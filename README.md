@@ -4,9 +4,13 @@
 
 *一款致力于纪念[万机星穹](https://www.bilibili.com/video/BV1hPfiBYE81/?vd_source=59f56b902741a19978c9eba11edef359)整合包的[高质量](https://www.bilibili.com/video/BV1Cf421q7mg/?spm_id_from=333.337.search-card.all.click&vd_source=59f56b902741a19978c9eba11edef359)科技包 目标是超越[GTNH](https://gtnh.huijiwiki.com/wiki/%E9%A6%96%E9%A1%B5)*
 
-本整合包基于1.21.1 [Neo](https://baike.baidu.com/item/NEO/23406326?fromModule=lemma_search-box)[forge](https://baike.baidu.com/item/%E9%82%93%E6%9D%B0/54473566?fromtitle=Forge&fromid=61738423#viewPageContent)版本制作，并在本仓库公布其脚本以及模组文件
+本整合包基于1.21.1 [Neo](https://baike.baidu.com/item/NEO/23406326?fromModule=lemma_search-box)[forge](https://baike.baidu.com/item/%E9%82%93%E6%9D%B0/54473566?fromtitle=Forge&fromid=61738423#viewPageContent)版本制作，并在本仓库公布其脚本以及模组文件,**本仓库不存储以及分发模组文件**
 
-**本仓库不存储以及分发模组文件**
+## 前言
+### 为什么我们会制作它
+由于前作者[秋寂](https://space.bilibili.com/600020285?spm_id_from=333.337.search-card.all.click)酷爱食用廉价[溜溜梅](https://baike.baidu.com/item/%E6%B3%95%E5%AD%A6%E7%A1%95%E5%A3%AB/2788902?fromtitle=llm&fromid=10842341)，在赛博[舍曲林](https://baike.baidu.com/item/%E8%88%8D%E6%9B%B2%E6%9E%97/9637416?fromModule=disambiguation)、[利他林](https://baike.baidu.com/item/%E5%93%8C%E9%86%8B%E7%94%B2%E9%85%AF%E7%BC%93%E9%87%8A%E7%89%87?fromtitle=%E5%88%A9%E4%BB%96%E6%9E%97&fromid=7799103&fromModule=lemma_search-box)和[多奈哌齐](https://baike.baidu.com/item/%E5%A4%9A%E5%A5%88%E5%93%8C%E9%BD%90?fromModule=lemma_search-box)问世之前过量使用[xQc式编程](https://www.bilibili.com/video/BV1fWU3zKEoK/?spm_id_from=333.337.search-card.all.click&vd_source=59f56b902741a19978c9eba11edef359),导致做出来的整合包热衷于表现自己对于[工具调用的主观能动性](https://baike.baidu.com/item/3A%E6%B8%B8%E6%88%8F?fromModule=lemma_search-box)和[惊人的注意力](https://wiki.ottohub.cn/%E6%A3%8D%E6%AF%8D)，以及某种近乎狂热的残障人士关怀。不过[可惜](https://music.163.com/#/song?id=333750)的是，由于邪恶的up主[晌明](https://space.bilibili.com/494382450?spm_id_from=333.788.0.0)虚空指出它[圈钱](https://zhuanlan.zhihu.com/p/472391738)的罪名，秋寂只能带着它[依法所得](https://ailegal.baidu.com/?fr=seo_qadetail_bing&template=business&articleType=qadetail&articleId=ec2b0b413677ad250930)的800余元，十分[不甘](https://baike.baidu.com/item/%E6%80%A7%E9%AB%98%E6%BD%AE?fromModule=lemma_search-box)地删库跑路。
+但是，由于遗留了太多万机星穹的[真爱粉](https://baike.baidu.com/item/%E4%B8%B2%E5%AD%90/2410737)，那些不舍得这个优秀整合包就此[落幕](https://www.mcmod.cn/modpack/1133.html)的人，这个故事并没有就此[完结](https://www.bilibili.com/video/BV1hPfiBYE81/?vd_source=59f56b902741a19978c9eba11edef359)。TrZeal召集了[前万机星穹SVIP+工会](https://baike.baidu.com/item/EDG%E7%94%B5%E5%AD%90%E7%AB%9E%E6%8A%80%E4%BF%B1%E4%B9%90%E9%83%A8/18714812?fromtitle=EDG&fromid=15092333)成员，投身于这个新整合包《新视野》的[制作](https://baike.baidu.com/item/%E8%B5%A4%E7%9F%B3?fromModule=lemma_search-box)。于是，它出现了。
+
 
 ## 模组
 
