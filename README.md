@@ -1,4 +1,6 @@
 # Chapter of Meteor New Horizon
+> [!NOTE]
+> 整合包制作详见：[CONTRIBUTING.md](CONTRIBUTING.md)
 
 *一款致力于纪念万机星穹整合包的高质量科技包 目标是超越GTNH*
 
