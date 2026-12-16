@@ -1,0 +1,130 @@
+# PRTS configuration. Generated on first start; operator values are preserved on upgrade.
+# Reload with /prts reload (no restart).
+# Parallel kernel configuration (scheduling, tick loop, chunk pipeline, entities, lighting, network, storage).
+version: 3
+enabled: true
+
+features:
+  # === Core Parallel Switches ===
+  # Parallel entity, AI, block-entity, scheduled/random tick, and multi-world execution.
+  entity-parallel: true
+  # Parallel chunk generation, light solving, and concurrent region I/O / saving.
+  chunk-parallel: true
+  # Worker pool size (0 = auto from CPU count, range 0..32).
+  worker-count: 0
+
+  # === Worker Pool & Batching ===
+  # Max in-flight worker batches before backpressure (range 1..4096).
+  worker-queue-cap: 24
+  # Chunk span grouped into one worker batch (range 1..64).
+  worker-batch-chunks: 4
+  # Extra merge-wait grace past tick boundary in ms (range 0..1000).
+  worker-deadline-grace-ms: 0
+  # Retry budget for retryable worker faults (range 0..2).
+  worker-retry-budget: 1
+  # Parallel commit lanes (0 = server thread only, range 0..16).
+  commit-lanes: 0
+  # Entity scale budget per tick window (range 1..1000000).
+  scale-entity-budget: 2000
+
+  # === Write Guard & Intent Routing ===
+  # Observe world write paths by thread and holder.
+  write-path-guard: true
+  # Refuse unregistered off-thread writes instead of only recording them.
+  enforce-unregistered-writes: false
+  # Defer unregistered writes into the intent queue instead of running inline.
+  route-unregistered-writes: false
+  # Apply queued intents on the server thread during the commit phase.
+  commit-intents: false
+  # Per-world intent queue capacity (range 1..65536).
+  intent-queue-cap: 256
+  # Max intents drained per tick commit walk (range 1..4096).
+  commit-budget: 64
+  # Retry budget for retryable deferred intents (range 0..16).
+  retry-budget: 2
+
+  # === Metering & Tick Budgets ===
+  # Enable per-class wall-time self timers.
+  self-timers: true
+  # Enable time-budget share table across domains and worlds.
+  share-table: true
+  # Enable wait-point registry and bounded wait accounting.
+  wait-registry: true
+  # Self-timer aggregation window in seconds (range 600..86400).
+  self-window-seconds: 600
+  # Leading warm-up window in seconds (range 0..3600).
+  self-warmup-seconds: 60
+  # Target tick time budget in ms (range 1..1000).
+  e-budget-ms: 50
+  # Fair per-world share inside the tick budget in ms (range 1..1000).
+  world-share-ms: 8
+  # Reserve budget for forced materialization or migration waits in ms (range 0..500).
+  reserve-ms: 4
+  # Host overhead reserved outside domain budgets in ms (range 0..500).
+  host-overhead-ms: 2
+  # Entity family wall-time quota per segment second in ms (range 0..1000).
+  quota-entity-ms: 1000
+  # Machine family wall-time quota per segment second in ms (range 0..1000).
+  quota-machine-ms: 50
+  # Upper bound for one registered wait in ms (range 1..60000).
+  wait-bound-ms: 50
+
+  # === Wait Ladder & Safety Controls ===
+  # Report a refusal code for waits not covered by a registered wait point.
+  refuse-unregistered-waits: false
+  # Run wait-ladder actions when a wait rung is reached.
+  wait-actions: false
+  # Clean ticks required before stepping down wait-ladder state (range 1..600).
+  wait-rollback-ticks: 3
+  # Run degrade-ladder actions under sustained budget overrun.
+  degrade-actions: false
+  # Clean ticks required before stepping down degrade state (range 1..600).
+  degrade-rollback-ticks: 3
+  # Enable safety-net zero-effect and cascade monitoring.
+  safety-net: false
+  # Allow safety-net to trigger automatic degradation.
+  safety-degrade: false
+  # Consecutive zero-effect ticks before safety-net trips (range 1..6000).
+  safety-zero-effect-ticks: 100
+  # Max safety cascades before latching (range 1..64).
+  safety-cascade-cap: 3
+  # Enable dual-exit window tracking.
+  dual-exits: false
+  # Window length in ticks for dual-exit checks (range 1..6000).
+  exit-window-ticks: 20
+
+  # === Advanced / Internal Contracts (auto-managed when entity-parallel is true) ===
+  # Freeze per-tick job graph, commit order, and share plan.
+  tick-plan: false
+  # Track write-domain version slots across ticks.
+  write-version-slots: false
+  # Issue exclusive owner grants for planned jobs.
+  write-owner-grants: false
+  # Claim declared domain write sets through controlled slots.
+  write-controlled-slot: false
+  # Schedule declared jobs through the dependency job graph.
+  job-graph: false
+  # Declare chunk-pipeline mailbox drain rounds as planned batch jobs (requires tick-plan).
+  pipeline-jobs: false
+  # Record ordered commits in per-(world, domain) replayable ring logs.
+  commit-log: false
+  # Attach schema version, instance identity, and effect records to commit-log rows.
+  product-commit: false
+  # Feed runtime observations back into the next tick plan.
+  plan-feedback: false
+  # Publish entity identity digests for diagnostic readouts.
+  r02-identity-digest: false
+  # Publish world-set plan/commit alignment readouts.
+  world-set-readouts: false
+  # Max job declarations accepted per tick (range 1..16384).
+  job-queue-cap: 256
+  # Per-(world, domain) commit-log ring capacity (range 1..65536).
+  commit-ring-cap: 512
+  # Recent tick plans retained for order lookup (range 1..64).
+  plan-history-cap: 8
+  # Product-commit schema version (-1 = unset, range -1..255).
+  product-schema-version: -1
+  # In-memory effect store byte capacity (range 0..1073741824).
+  effect-capacity-bytes: 0
+  # In-memory effect store record capacity (range 0..1048576).
+  effect-capacity-records: 0

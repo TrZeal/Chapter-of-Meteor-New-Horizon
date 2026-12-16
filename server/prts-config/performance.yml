@@ -1,0 +1,6 @@
+# PRTS configuration. Generated on first start; operator values are preserved on upgrade.
+# Reload with /prts reload (no restart).
+# Performance work outside parallel kernel seams.
+version: 3
+enabled: true
+features: {}

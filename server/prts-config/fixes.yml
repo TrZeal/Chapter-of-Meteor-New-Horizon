@@ -1,0 +1,6 @@
+# PRTS configuration. Generated on first start; operator values are preserved on upgrade.
+# Reload with /prts reload (no restart).
+# Correctness fixes (crashes, injection anchors, serialization fallbacks).
+version: 3
+enabled: true
+features: {}

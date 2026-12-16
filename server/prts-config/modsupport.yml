@@ -1,0 +1,50 @@
+# PRTS configuration. Generated on first start; operator values are preserved on upgrade.
+# Reload with /prts reload (no restart).
+# Mod interoperability ('auto' applies only when the matching mod is present).
+version: 3
+enabled: true
+
+features:
+  # === General ===
+  # Preload Bungee chat classes at startup for plugin compatibility.
+  preload-bungee-chat-classes: true
+  # Disable /reload and /bukkit:reload to avoid hybrid mod/plugin reload corruption.
+  disable-bukkit-reload-command: false
+
+  # === Create ===
+  # Skip Create funnel pickups whose filter state cannot be read instead of throwing.
+  guard-create-funnel-pickup: false
+  # Treat unloaded chunks as air during Create saw tree scans so saws never force-load chunk rings.
+  guard-create-tree-cutter-bounds: true
+  # Max block lookups per Create tree scan (0 = unbounded, range 0..65536).
+  tree-cutter-node-budget: 0
+  # Max wall time per Create tree scan in ms (0 = unbounded, range 0..60000).
+  tree-cutter-time-budget-ms: 0
+
+  # === Sable / Physics ===
+  # Guard memoized voxel lookups under a lock to prevent concurrent cache corruption.
+  guard-sable-voxel-cache: true
+  # Serialize physics step and rope native calls so the native library is never re-entered concurrently.
+  serialize-sable-native-calls: true
+
+  # === MineColonies & Recipes ===
+  # Isolate failing MineColonies compatibility scans so remaining steps still complete.
+  guard-minecolonies-compat-discovery: true
+  # Send recipe refresh packets only to the logging-in player instead of all online players.
+  narrow-unlockable-recipes-login-sync: true
+
+  # === Superb Warfare (SBW) ===
+  # Use a shorter default lifetime for SBW projectiles.
+  shorten-sbw-projectile-life: false
+  # Use a wider motion-sync interval for fast SBW projectiles.
+  spread-sbw-motion-sync: false
+  # Send SBW particles only to players within 96 blocks.
+  narrow-sbw-particle-viewers: false
+  # Send SBW friend-or-foe updates every third tick when using mod defaults.
+  throttle-sbw-iff-payloads: false
+  # Send SBW shoot broadcasts only to players tracking the vehicle.
+  narrow-sbw-vehicle-shoot: false
+
+  # === TaCZ ===
+  # Re-send TaCZ gun state after respawn when skin refresh packets push out the initial state.
+  resync-tacz-gun-state-on-respawn: true

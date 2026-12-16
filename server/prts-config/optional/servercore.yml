@@ -1,0 +1,14 @@
+# PRTS configuration. Generated on first start; operator values are preserved on upgrade.
+# Reload with /prts reload (no restart).
+# Optional reliable chunk-save journal (opt-in; mutually exclusive with external ServerCore).
+version: 3
+enabled: false
+
+features:
+  # === Reliable Chunk Save Journal ===
+  # Write each flush cycle to a journal before touching region files and replay after unclean exits.
+  reliable-chunk-save: false
+  # Interval between journal flush cycles in seconds (range 5..3600).
+  journal-interval-seconds: 30
+  # Max chunks serialized per tick during a journal cycle (range 1..4096).
+  journal-chunks-per-tick: 50
