@@ -17,4 +17,4 @@
 ## 理念
 
 
-*图一乐:) 整活向*
+致谢名单：[秋寂_antu](https://space.bilibili.com/600020285?spm_id_from=333.337.0.0)
