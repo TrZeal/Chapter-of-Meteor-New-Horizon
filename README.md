@@ -20,5 +20,28 @@
 
 ## 理念
 
+## 协议
+### 本项目遵循[MIT开源协议](https://mit-license.org/)
+这是[哈勃体积](https://baike.baidu.com/item/%E5%93%88%E5%8B%83%E4%BD%93%E7%A7%AF?fromtitle=%E5%8F%AF%E8%A7%82%E6%B5%8B%E5%AE%87%E5%AE%99&fromid=2948682&fromModule=lemma_search-box)内最为宽松的开源协议，这意味着你可以：
+  1. 随便拿走这个包体去玩
+  2. 把这个包体任意分发给任何人
+  3. 对这个包体进行你想要的修改并再分发
+  4. 标注你的署名并拿去[出售](https://www.goofish.com/search)
+  5. 用AI生成一段宣传片并租一个7天退款的服务器开始圈钱
+  6. 开一个QQ群分享此包并声明自己是作者开展商业服活动
+  7. 抹除其他开发者和AI的功劳并声明自己的技术力
+---
 
-致谢名单：[秋寂_antu](https://space.bilibili.com/600020285?spm_id_from=333.337.0.0)
+但是，如果有机会，我们还是希望您尽量可以
+  1. 再分发时声明原作者
+  2. 宣传时标注来源
+  3. 不要对外[虚张](https://baike.baidu.com/item/%E7%B2%BE%E7%A5%9E%E7%A9%BA%E8%99%9A%E7%97%87/5445599?fromModule=search-result_lemma)自己或者任何人的[学历](https://www.toutiao.com/article/7662970329924600356/)，更不要要求查询[学信网](https://www.chsi.com.cn/)信息
+  4. 不要在他人QQ空间底下[调情](https://baike.baidu.com/item/%E7%BD%91%E7%BB%9C%E6%9A%B4%E5%8A%9B/4707152)
+  5. 不要辱骂或者以任何形式攻击原作者(秋寂)和我们
+  6. 不要因为圈不到米而[急眼](https://baike.baidu.com/item/%E8%87%AA%E5%8F%91%E6%80%A7%E7%9F%A5%E8%A7%89%E7%BB%8F%E7%BB%9C%E5%8F%8D%E5%BA%94?fromtitle=%E9%A2%85%E5%86%85%E9%AB%98%E6%BD%AE&fromid=62106611&fromModule=lemma_search-box)
+  7. 不要超时空出警
+---
+致谢名单：
+  1. [秋寂_antu](https://space.bilibili.com/600020285?spm_id_from=333.337.0.0) 前作者
+  2. [孙笑川258](https://space.bilibili.com/402574397?spm_id_from=333.337.0.0) 前参谋
+  3. [永雏塔菲](https://space.bilibili.com/1265680561?spm_id_from=333.337.0.0) 开源了部分前作者的想法
