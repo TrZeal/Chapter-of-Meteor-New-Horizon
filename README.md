@@ -20,6 +20,8 @@
 
 2026-12-17 新增 **GregTech CEu Modern 7.0.2** 及前置 **LDLib**、**Configuration**、兼容层 **GregLink**，并用 KubeJS 实现 15 个电压档位的锻造模板与“空白模板 → ULV → … → MAX”升级链，详见 [docs/voltage-smithing-templates.md](docs/voltage-smithing-templates.md)。
 
+2026-12-17 新增自研整活模组 **翔（Xiang）1.0.0**（依赖 AE2 19.2.17、GuideME 21.1.17、JEI 19.51.0.418）；其触发方式、效果与安全警告见 [docs/xiang-mod.md](docs/xiang-mod.md)。
+
 ## CurseForge 打包
 
 按 CurseForge 提交标准打包：`python scripts/build_curseforge_pack.py`，生成的 `dist/Chapter-of-Meteor-New-Horizon-0.0.0.zip` 只包含 `manifest.json` 和 `overrides/`。模组 ID 映射、第三方模组披露清单和校验记录见 [docs/curseforge.md](docs/curseforge.md)。

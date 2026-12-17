@@ -5,16 +5,17 @@
 
 ## 统计
 
-- Modrinth 元数据：**54** 个（`mods/<modId>.pw.toml`）
+- Modrinth 元数据：**57** 个（`mods/<modId>.pw.toml`）
 - CurseForge 元数据：**4** 个（`mods/<modId>.pw.toml`）
-- 随仓库附带 jar：**8** 个（其中 SmoothBoot 同时有 Modrinth 元数据与 jar，供 CurseForge 第三方 overrides 使用）
-- 唯一模组：**65** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
+- 随仓库附带 jar：**9** 个（其中 SmoothBoot 同时有 Modrinth 元数据与 jar，供 CurseForge 第三方 overrides 使用）
+- 唯一模组：**69** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
 
 ## Modrinth（`.pw.toml`）
 
 | 模组文件（安装名） | modId | Modrinth 项目 | 版本 | 仓库文件 |
 |---|---|---|---|---|
 | `almanac-neoforge-1.21.1-1.26.11.1.jar` | `almanac` | [almanac](https://modrinth.com/mod/almanac) | 1.26.11.1 | `mods/almanac.pw.toml` |
+| `appliedenergistics2-19.2.17.jar` | `ae2` | [ae2](https://modrinth.com/mod/ae2) | 19.2.17 | `mods/ae2.pw.toml` |
 | `architectury-13.0.12-neoforge.jar` | `architectury` | [architectury-api](https://modrinth.com/mod/architectury-api) | 13.0.12+neoforge | `mods/architectury.pw.toml` |
 | `AsyncParticles-21.1.4.14+1.21.1.jar` | `asyncparticles` | [asyncparticles](https://modrinth.com/mod/asyncparticles) | 21.1.4.14 | `mods/asyncparticles.pw.toml` |
 | `BadOptimizations-2.4.1-1.21.1.jar` | `badoptimizations` | [badoptimizations](https://modrinth.com/mod/badoptimizations) | 2.4.1 | `mods/badoptimizations.pw.toml` |
@@ -36,9 +37,11 @@
 | `ferritecore-7.0.3-neoforge.jar` | `ferritecore` | [ferrite-core](https://modrinth.com/mod/ferrite-core) | 7.0.3-neoforge | `mods/ferritecore.pw.toml` |
 | `fzzy_config-0.7.7+1.21+neoforge.jar` | `fzzy_config` | [fzzy-config](https://modrinth.com/mod/fzzy-config) | 0.7.7+1.21+neoforge | `mods/fzzy_config.pw.toml` |
 | `geckolib-neoforge-1.21.1-4.9.6.jar` | `geckolib` | [geckolib](https://modrinth.com/mod/geckolib) | 4.9.6 | `mods/geckolib.pw.toml` |
+| `guideme-21.1.17.jar` | `guideme` | [guideme](https://modrinth.com/mod/guideme) | 21.1.17 | `mods/guideme.pw.toml` |
 | `gtceu-1.21.1-7.0.2.jar` | `gtceu` | [gregtechceu-modern](https://modrinth.com/mod/gregtechceu-modern) | mc1.21.1-7.0.2 | `mods/gtceu.pw.toml` |
 | `giantspawn-1.21.1-5.6.jar` | `giantspawn` | [giant-spawn](https://modrinth.com/mod/giant-spawn) | 1.21.1-5.6-fabric+forge+neo | `mods/giantspawn.pw.toml` |
 | `ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar` | `immediatelyfast` | [immediatelyfast](https://modrinth.com/mod/immediatelyfast) | 1.6.15+1.21.1-neoforge | `mods/immediatelyfast.pw.toml` |
+| `jei-1.21.1-neoforge-19.51.0.418.jar` | `jei` | [jei](https://modrinth.com/mod/jei) | 19.51.0.418 | `mods/jei.pw.toml` |
 | `kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar` | `kaleidoscope_cookery` | [kaleidoscope-cookery](https://modrinth.com/mod/kaleidoscope-cookery) | 1.7.0-neoforge+mc1.21.1 | `mods/kaleidoscope_cookery.pw.toml` |
 | `kotlinforforge-5.12.0-all.jar` | `kotlinforforge` | [kotlin-for-forge](https://modrinth.com/mod/kotlin-for-forge) | 5.12.0 | `mods/kotlinforforge.pw.toml` |
 | `Ksyxis-1.4.6.jar` | `ksyxis` | [ksyxis](https://modrinth.com/mod/ksyxis) | 1.4.6 | `mods/ksyxis.pw.toml` |
@@ -90,6 +93,7 @@
 | `mods/kubejs-neoforge-2101.7.2-build.381.jar` | `kubejs` | Modrinth: [kubejs](https://modrinth.com/mod/kubejs)（2101.7.2-build.381） | 维护者要求 KubeJS 随仓库上传固定版本，故直接附带 jar（不再使用 `kubejs.pw.toml`）；CurseForge 提交包在 manifest 中引用官方文件 `9396059` |
 | `mods/f3_mixin-1.0.0+1.21.1.jar` | `f3_mixin` | 仓库内附带（作者 CMNH，MIT；客户端恶搞模组，伪装 F3 调试信息） | 未在公开平台发布，由上游提交 `275b265` 随仓库附带 |
 | `mods/SmoothBoot-NeoForge+1.21-1.0.0.jar` | `smoothboot` | Modrinth: [smooth-boot](https://modrinth.com/mod/smooth-boot)（MIT） | CurseForge 项目只有 1.21.10+ 构建，故为 CurseForge 第三方 `overrides/mods/` 同时保留 jar；常规 packwiz 仍使用同名 `.pw.toml` |
+| `mods/xiang-1.0.0.jar` | `xiang` | GitHub: [Ky1l0N/xiang-mod](https://github.com/Ky1l0N/xiang-mod)（MIT，作者 dfzhb） | 自研整活 JEI 模组，未在 Modrinth / CurseForge 发布，随仓库附带 jar；依赖 AE2 19.x、GuideME、JEI（客户端） |
 
 ## 说明
 
@@ -99,5 +103,6 @@
 - 2026-12-17 按 MC百科最低评分档加入 3 个模组及 4 个必需前置（共 7 个 Modrinth `.pw.toml`）；选取依据与本地冒烟测试结果见 [low-rated-mods.md](low-rated-mods.md)。
 - 2026-12-17 新增 **True Darkness Biomes**（1.21.1 NeoForge 分支，modId `darkness`，真实黑暗/True Darkness 系列）。MC百科中条目名正好为“真实黑暗”的 RealNight 目前只有 1.20.1 Forge 版本，因此使用可兼容本整合包的 True Darkness Biomes。
 - 2026-12-17 新增 **GregTech CEu Modern 7.0.2**（`gtceu`）及必需前置 **LDLib 1.0.35.a**、**Configuration 3.1.1**，以及 GTM 7.0.x + KubeJS 2101.7.x 的兼容层 **GregLink 0.1.0**（MIT，CurseForge `8476337`）；同时通过 KubeJS 加入 15 个电压档位对应的锻造模板与模板升级链，见 [voltage-smithing-templates.md](voltage-smithing-templates.md)。
+- 2026-12-17 新增自研模组 **翔（Xiang）1.0.0**（`xiang-1.0.0.jar`，MIT）及其依赖 **AE2 19.2.17**、**GuideME 21.1.17**、**JEI 19.51.0.418**；玩法说明和安全警告见 [xiang-mod.md](xiang-mod.md)。
 - CurseForge 提交包（`manifest.json` + `overrides/`）的模组映射、第三方模组披露清单与构建命令见 [curseforge.md](curseforge.md)。
 - 新增/更新模组时：优先用 Modrinth/CurseForge 生成 `.pw.toml`；确实找不到公开来源再将 jar 放入 `mods/` 并更新本文件。

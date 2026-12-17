@@ -36,6 +36,7 @@ OVERRIDE_MODS = (
     "flyimpact-0.0.2-preview+NeoForge1.21.1.jar",  # no CurseForge project
     "flywheel-neoforge-1.21.1-1.0.6.jar",          # CurseForge only has the legacy Flywheel project
     "mekanismpoop-1.0.0.jar",                      # no CurseForge file
+    "xiang-1.0.0.jar",                             # project-owned local mod, not on CurseForge
 )
 
 # Jars kept in the repository for packwiz/offline use, but supplied through
