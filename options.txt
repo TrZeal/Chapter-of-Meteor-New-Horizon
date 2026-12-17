@@ -1,0 +1,16 @@
+lang:zh_cn
+graphicsMode:1
+renderDistance:10
+simulationDistance:8
+maxFps:260
+enableVsync:false
+particles:1
+renderClouds:"fast"
+entityShadows:false
+biomeBlendRadius:1
+mipmapLevels:2
+ao:true
+entityDistanceScaling:1.0
+fullscreen:false
+guiScale:0
+pauseOnLostFocus:true

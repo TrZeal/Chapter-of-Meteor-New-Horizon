@@ -1,0 +1,411 @@
+{
+  "name": "CMNH optimization mod set",
+  "generatedAt": "2026-12-17T07:29:33.357Z",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.268",
+  "sourceInstance": "AENX-0.5.1pillow",
+  "note": "The repository does not redistribute mod jars. Use scripts/install-optimization-mods.ps1 with a local source instance.",
+  "count": 40,
+  "files": [
+    {
+      "filename": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+      "sha256": "b524ccdace2ef8fd19f5b2074f7de1103ac5065c52553f064c00e098346c293e",
+      "size": 18382,
+      "modId": "clumps",
+      "name": "Clumps",
+      "version": "19.0.0.1",
+      "category": "core",
+      "role": "Clumps 经验球合并"
+    },
+    {
+      "filename": "[工作台性能优化] FastWorkbench-1.21.1-9.1.3.jar",
+      "sha256": "abf593ba1584c761f198989008d334c95932afe0a7c6b16af4baa16b54fd1449",
+      "size": 28635,
+      "modId": "fastbench",
+      "name": "Fast Workbench",
+      "version": "9.1.3",
+      "category": "core",
+      "role": "Fast Workbench 工作台配方缓存"
+    },
+    {
+      "filename": "[熔炉性能优化] FastFurnace-1.21.1-9.0.1.jar",
+      "sha256": "4a8743c5d870aa9885d65e20d728c76fec894e01e81d1b49ef0f4459a67f0eea",
+      "size": 4623,
+      "modId": "fastfurnace",
+      "name": "FastFurnace",
+      "version": "9.0.1",
+      "category": "core",
+      "role": "FastFurnace 熔炉配方缓存"
+    },
+    {
+      "filename": "FastSuite-1.21.1-6.0.7.jar",
+      "sha256": "cf4be0fb960654527d971b6848087c29cbef5fbe849ec9945a5259f75a72c354",
+      "size": 28192,
+      "modId": "fastsuite",
+      "name": "Fast Suite",
+      "version": "6.0.7",
+      "category": "core",
+      "role": "Fast Suite 配方并行匹配"
+    },
+    {
+      "filename": "ferritecore-7.0.3-neoforge.jar",
+      "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8",
+      "size": 121559,
+      "modId": "ferritecore",
+      "name": "Ferrite Core",
+      "version": "7.0.3",
+      "category": "core",
+      "role": "FerriteCore 方块状态/模型/内存占用优化"
+    },
+    {
+      "filename": "Ksyxis-1.4.6.jar",
+      "sha256": "e044b1b25227ceb49e3fa592543af602034a0a6a85b57edfeb41668f3bedf111",
+      "size": 23873,
+      "modId": "ksyxis",
+      "name": "Ksyxis",
+      "version": "1.4.6",
+      "category": "core",
+      "role": "Ksyxis 跳过出生点区块加载，加快进世界"
+    },
+    {
+      "filename": "letmedespawn-neoforge-1.21.1-1.26.11.1.jar",
+      "sha256": "94e5e9acd0092ae3decb95204df0b06054e68351358dce4b5ff38cfaa2b055d3",
+      "size": 29590,
+      "modId": "letmedespawn",
+      "name": "LetMeDespawn",
+      "version": "1.26.11.1",
+      "category": "core",
+      "role": "LetMeDespawn 修正意外持久化怪物以降低实体负担"
+    },
+    {
+      "filename": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+      "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757",
+      "size": 774220,
+      "modId": "lithium",
+      "name": "Lithium",
+      "version": "0.15.4+mc1.21.1",
+      "category": "core",
+      "role": "Lithium 游戏逻辑/区块/实体/集合优化"
+    },
+    {
+      "filename": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
+      "sha256": "a2a6c96a5b56a1ab329a6dab1b1ae84eb73942df394201bb53f3904b061d153a",
+      "size": 643128,
+      "modId": "modernfix",
+      "name": "ModernFix",
+      "version": "5.28.0+mc1.21.1",
+      "category": "core",
+      "role": "ModernFix 启动、资源加载、内存与补丁优化"
+    },
+    {
+      "filename": "noisium-neoforge-2.3.0+mc1.21-1.21.1.jar",
+      "sha256": "e95209d593bc00d7c5de94f746ffd1dfbfa70ac8fbe938393ef930d00416109c",
+      "size": 60296,
+      "modId": "noisium",
+      "name": "Noisium",
+      "version": "2.3.0+mc1.21-1.21.1",
+      "category": "core",
+      "role": "Noisium 世界生成噪声优化"
+    },
+    {
+      "filename": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+      "sha256": "2979a8a3f44e5d5df4f9f6315d18c220f3debf736bb8a2c2740acdfb13bd820f",
+      "size": 46623,
+      "modId": "packetfixer",
+      "name": "PacketFixer",
+      "version": "3.3.1",
+      "category": "core",
+      "role": "PacketFixer 网络包大小限制与超时修正"
+    },
+    {
+      "filename": "saturn-mc1.21.1-0.1.5.jar",
+      "sha256": "f49f4b51faeb4e9eb7568723fa259c0da1c3460f8019597f04a54c2137b76c32",
+      "size": 84147,
+      "modId": "saturn",
+      "name": "Saturn",
+      "version": "0.1.5",
+      "category": "core",
+      "role": "Saturn 内存分配与 GC 优化"
+    },
+    {
+      "filename": "servercore-neoforge-1.5.19+1.21.1.jar",
+      "sha256": "a5706aa0bb3a47c5f1adab44306685736688ec03414f60beb4fcbe05b99f5a82",
+      "size": 1462674,
+      "modId": "servercore",
+      "name": "ServerCore",
+      "version": "1.5.19+1.21.1",
+      "category": "core",
+      "role": "ServerCore 服务端/内置服务端优化"
+    },
+    {
+      "filename": "SmoothBoot-NeoForge+1.21-1.0.0.jar",
+      "sha256": "b6bbfd82706bb8f1b91c85395850c95e73cfe2b3edd7a85a2119e87c5fedb208",
+      "size": 33070,
+      "modId": "smoothboot",
+      "name": "Smooth Boot",
+      "version": "1.0.0",
+      "category": "core",
+      "role": "Smooth Boot 启动期 CPU 调度优化"
+    },
+    {
+      "filename": "almanac-neoforge-1.21.1-1.26.11.1.jar",
+      "sha256": "df5858e1013c78924c7201a0cd155c83f1aeba740303e94b3d49705937bcc771",
+      "size": 430991,
+      "modId": "almanac",
+      "name": "Almanac",
+      "version": "1.26.11.1",
+      "category": "library",
+      "role": "Almanac（LetMeDespawn 前置）"
+    },
+    {
+      "filename": "cloth-config-15.0.140-neoforge.jar",
+      "sha256": "65e722e0d98431a07c45f8bdd8d529a217cc8c175fde1740248bd5c1b4f3c0d4",
+      "size": 1163890,
+      "modId": "cloth_config",
+      "name": "Cloth Config v15 API",
+      "version": "15.0.140",
+      "category": "library",
+      "role": "Cloth Config（More Culling 前置）"
+    },
+    {
+      "filename": "conditional-mixin-neoforge-0.6.5.jar",
+      "sha256": "389c38e5d7e10ffd306c309f0e2a9d96db7010fbe2f8d439a64c6a8d867417c6",
+      "size": 28551,
+      "modId": "conditional_mixin",
+      "name": "conditional mixin",
+      "version": "0.6.5",
+      "category": "library",
+      "role": "Conditional Mixin（More Culling / Particle Core 相关库）"
+    },
+    {
+      "filename": "cupboard-1.21.1-4.2.jar",
+      "sha256": "5162922647fe07c7b9f446870915b57ddd0ae9dcf56b243611130fea30f2f77a",
+      "size": 30517,
+      "modId": "cupboard",
+      "name": "Cupboard mod",
+      "version": "4.2",
+      "category": "library",
+      "role": "Cupboard（betterfpsdist 前置）"
+    },
+    {
+      "filename": "DungeonConfig-1.21.1-neoforge-1.26.11.2.jar",
+      "sha256": "21c9cd77150ea2d19b2a70be5df7bcdaebdb8b700abd708e43e49b7b159c60de",
+      "size": 1353774,
+      "modId": "dungeonconfig",
+      "name": "Dungeon Config",
+      "version": "1.26.11.2",
+      "category": "library",
+      "role": "Dungeon Config（LetMeDespawn / Almanac 前置）"
+    },
+    {
+      "filename": "fzzy_config-0.7.7+1.21+neoforge.jar",
+      "sha256": "26af871cacd134ce52610384bbdd362a018707444eb2d498e4833063f378cf85",
+      "size": 2392693,
+      "modId": "fzzy_config",
+      "name": "Fzzy Config",
+      "version": "0.7.7+1.21+neoforge",
+      "category": "library",
+      "role": "Fzzy Config（Particle Core 配置前置）"
+    },
+    {
+      "filename": "kotlinforforge-5.12.0-all.jar",
+      "sha256": "2785a4dd6de5c6c56065fd8eb789c82771bd2ee773c30794c23160a3b2c39139",
+      "size": 7279264,
+      "modId": "kotlinforforge",
+      "name": "Kotlin For Forge",
+      "version": "5.12.0",
+      "category": "library",
+      "role": "KotlinForForge（Particle Core / Fzzy Config 前置）"
+    },
+    {
+      "filename": "midnightlib-neoforge-1.10.0+1.21.1.jar",
+      "sha256": "16ddfdcccd3cb6b18bb20e50b3ccf1c93e1b43098ac0b547af8ff3dc42cc05a4",
+      "size": 64794,
+      "modId": "midnightlib",
+      "name": "MidnightLib",
+      "version": "1.10.0",
+      "category": "library",
+      "role": "MidnightLib（CullLeaves 前置）"
+    },
+    {
+      "filename": "Placebo-1.21.1-9.9.4.jar",
+      "sha256": "d8952c019d6e54befe37155bc9876985ec57bf73dd33872115c7a65ac6bceba0",
+      "size": 326063,
+      "modId": "placebo",
+      "name": "Placebo",
+      "version": "9.9.4",
+      "category": "library",
+      "role": "Placebo（FastSuite / FastWorkbench / FastFurnace 前置）"
+    },
+    {
+      "filename": "AsyncParticles-21.1.4.14+1.21.1.jar",
+      "sha256": "f5a113296288f3e9b04726f1e4ee0bce82f6dde22db216d9a511e85f501fed56",
+      "size": 1335239,
+      "modId": "asyncparticles",
+      "name": "AsyncParticles",
+      "version": "21.1.4.14",
+      "category": "render",
+      "role": "AsyncParticles 粒子 tick 异步化与 GPU 加速"
+    },
+    {
+      "filename": "BadOptimizations-2.4.1-1.21.1.jar",
+      "sha256": "22e2467892d3706f43d1cf2aa637785bb8601c20b0098a82ab956e6a8fc4d2ba",
+      "size": 283566,
+      "modId": "badoptimizations",
+      "name": "BadOptimizations",
+      "version": "2.4.1",
+      "category": "render",
+      "role": "BadOptimizations 非渲染微优化（光照/天空/粒子/调试）"
+    },
+    {
+      "filename": "betterfpsdist-1.21.1-6.1.jar",
+      "sha256": "0c9a93977f574563b3fa425a8ea934333ce8ae4e282771dd3bcd4248d56f1b03",
+      "size": 23505,
+      "modId": "betterfpsdist",
+      "name": "betterfpsdist mod",
+      "version": "6.1",
+      "category": "render",
+      "role": "betterfpsdist 渲染距离椭球裁剪（减少角落区块段）"
+    },
+    {
+      "filename": "cullleaves-neoforge-4.1.1+1.21.1.jar",
+      "sha256": "6e860e8aa56dbc8bfdad0d2d3591bbc2e491bbf38fae5e19892460d54bac0df3",
+      "size": 94735,
+      "modId": "cullleaves",
+      "name": "CullLeaves",
+      "version": "4.1.1",
+      "category": "render",
+      "role": "CullLeaves 树叶剔除"
+    },
+    {
+      "filename": "dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar",
+      "sha256": "78cb67c9faeff5d1cb4da48d41e48ecc47baddaaec0f792e6edc8207aee0ab8e",
+      "size": 220193,
+      "modId": "dynamic_fps",
+      "name": "Dynamic FPS",
+      "version": "3.11.4",
+      "category": "render",
+      "role": "Dynamic FPS 后台/闲置降帧降资源"
+    },
+    {
+      "filename": "entityculling-neoforge-1.12.2-mc1.21.1.jar",
+      "sha256": "9b4cf7678e8d3e5ee6a2110ca56d5be247c89bce28269804723f2c16c4c2f914",
+      "size": 1524256,
+      "modId": "entityculling",
+      "name": "EntityCulling",
+      "version": "1.12.2",
+      "category": "render",
+      "role": "EntityCulling 实体与方块实体可见性剔除"
+    },
+    {
+      "filename": "fast-ip-ping-v1.0.12-mc1.21.1-neoforge.jar",
+      "sha256": "f849ddf7a3eb39b58d5ad8abc96673130685017f0990620522f4f2a07cf40c55",
+      "size": 10414,
+      "modId": "fastipping",
+      "name": "Fast IP Ping",
+      "version": "1.0.12",
+      "category": "render",
+      "role": "Fast IP Ping 跳过 IP 反向 DNS 查询"
+    },
+    {
+      "filename": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
+      "sha256": "7d7b1d7b9f71d5303e42b2fa45f222a5ab06e0ef5982abb6da5dd9cc449b3702",
+      "size": 368896,
+      "modId": "immediatelyfast",
+      "name": "ImmediatelyFast",
+      "version": "1.6.15+1.21.1",
+      "category": "render",
+      "role": "ImmediatelyFast 即时模式渲染批处理"
+    },
+    {
+      "filename": "liubai-neoforge-1.21.1-1.0.3.jar",
+      "sha256": "f6347e387a1cb52227bde85bfc914213d0a0a0810d5941ea67a95e10e06541f3",
+      "size": 215213,
+      "modId": "liubai",
+      "name": "Liubai",
+      "version": "1.0.3-1.21.1",
+      "category": "render",
+      "role": "Liubai 大型技术基地遮挡剔除与远处特效 LOD"
+    },
+    {
+      "filename": "moreculling-neoforge-1.21.1-1.0.11.jar",
+      "sha256": "fbde3e7f2d0489c465c6b9f1642e53b9ef9b07126b505ab0193fa8679f0466e1",
+      "size": 337255,
+      "modId": "moreculling",
+      "name": "More Culling",
+      "version": "1.0.11",
+      "category": "render",
+      "role": "More Culling 方块面/云/告示牌/画/信标等剔除"
+    },
+    {
+      "filename": "particle_core-0.3.3+1.21+neoforge.jar",
+      "sha256": "38c05981d1dc8428c7ab1130b9ec7f05bca1b70f909aba9c454c9611702a8dda",
+      "size": 138375,
+      "modId": "particle_core",
+      "name": "Particle Core",
+      "version": "0.3.3+1.21+neoforge",
+      "category": "render",
+      "role": "Particle Core 粒子剔除/渲染/异步 tick"
+    },
+    {
+      "filename": "reeses-sodium-options-neoforge-2.2.6+mc1.21.1.jar",
+      "sha256": "9e636024b592b580b53b32d38aedcd1ff5e0a429b0b1b79629ef628e0199e881",
+      "size": 266738,
+      "modId": "reeses_sodium_options",
+      "name": "Reese's Sodium Options",
+      "version": "2.2.6+mc1.21.1",
+      "category": "render",
+      "role": "Sodium 选项界面重排"
+    },
+    {
+      "filename": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+      "sha256": "575d187b15328d7bddd8a9b1bee64333c22c14735f5780ec49eac0cd5503c08d",
+      "size": 1292934,
+      "modId": "sodium",
+      "name": "Sodium",
+      "version": "0.8.13+mc1.21.1",
+      "category": "render",
+      "role": "Sodium 渲染引擎（帧率与卡顿核心优化）"
+    },
+    {
+      "filename": "cyanide-neoforge-1.21.1-5.0.0.jar",
+      "sha256": "02aa89419f272ee958568e3e2eb79edce7ec7dcb59a6d61bb4f254131bf87e50",
+      "size": 49610,
+      "modId": "cyanide",
+      "name": "Cyanide",
+      "version": "5.0.0",
+      "category": "stability",
+      "role": "Cyanide 世界生成数据错误检测与恢复"
+    },
+    {
+      "filename": "entityguardian-1.0.jar",
+      "sha256": "1f20e1087735bb956aee3809e349af79cce3818df067aa505fcc9d305c7a3f66",
+      "size": 1423554,
+      "modId": "entityguardian",
+      "name": "EntityGuardian",
+      "version": "1.0",
+      "category": "stability",
+      "role": "EntityGuardian 修复实体区块管理器并发修改崩溃"
+    },
+    {
+      "filename": "Chunky-NeoForge-1.4.23.jar",
+      "sha256": "d72f235cf1f56f2c374f52c00bdda5034524b28142305a84cfc123a3f92ad274",
+      "size": 340572,
+      "modId": "chunky",
+      "name": "Chunky",
+      "version": "1.4.23",
+      "category": "tool",
+      "role": "Chunky 区块预生成（减少游玩时区块生成卡顿）"
+    },
+    {
+      "filename": "spark-1.10.124-neoforge.jar",
+      "sha256": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db",
+      "size": 3642581,
+      "modId": "spark",
+      "name": "spark",
+      "version": "1.10.124",
+      "category": "tool",
+      "role": "spark 性能剖析器（/spark profiler）"
+    }
+  ]
+}
