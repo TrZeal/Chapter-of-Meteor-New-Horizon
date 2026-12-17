@@ -5,10 +5,10 @@
 
 ## 统计
 
-- Modrinth 元数据：**50** 个（`mods/<modId>.pw.toml`）
+- Modrinth 元数据：**51** 个（`mods/<modId>.pw.toml`）
 - CurseForge 元数据：**3** 个（`mods/<modId>.pw.toml`）
 - 随仓库附带 jar：**8** 个（其中 SmoothBoot 同时有 Modrinth 元数据与 jar，供 CurseForge 第三方 overrides 使用）
-- 唯一模组：**60** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
+- 唯一模组：**61** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
 
 ## Modrinth（`.pw.toml`）
 
@@ -25,6 +25,7 @@
 | `collective-1.21.1-9.1.jar` | `collective` | [collective](https://modrinth.com/mod/collective) | 1.21.1-9.1-fabric+forge+neo | `mods/collective.pw.toml` |
 | `cullleaves-neoforge-4.1.1+1.21.1.jar` | `cullleaves` | [cull-leaves](https://modrinth.com/mod/cull-leaves) | 4.1.1+1.21.1-neoforge | `mods/cullleaves.pw.toml` |
 | `cyanide-neoforge-1.21.1-5.0.0.jar` | `cyanide` | [cyanide](https://modrinth.com/mod/cyanide) | 5.0.0 | `mods/cyanide.pw.toml` |
+| `darkness-1.2.1.jar` | `darkness` | [true-darkness-biomes](https://modrinth.com/mod/true-darkness-biomes) | 1.2.1 | `mods/darkness.pw.toml` |
 | `dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar` | `dynamic_fps` | [dynamic-fps](https://modrinth.com/mod/dynamic-fps) | 3.11.4 | `mods/dynamic_fps.pw.toml` |
 | `entityculling-neoforge-1.12.2-mc1.21.1.jar` | `entityculling` | [entityculling](https://modrinth.com/mod/entityculling) | 1.12.2 | `mods/entityculling.pw.toml` |
 | `FastWorkbench-1.21.1-9.1.3.jar` | `fastbench` | [fastworkbench](https://modrinth.com/mod/fastworkbench) | 1.21.1-9.1.3 | `mods/fastbench.pw.toml` |
@@ -92,5 +93,6 @@
 - 少数模组在 CMNH 实例中的文件名带中文前缀（如 `[通用机械] Mekanism-...`、`[犀牛] rhino-...`），`.pw.toml` 中使用官方文件名；功能与版本一致。
 - 2 个 Modrinth 模组（FastWorkbench、FastFurnace）本地 jar 与官方包仅在 MANIFEST/压缩时间戳上有差异（类文件一致），元数据按 Modrinth 官方文件哈希与地址生成。KubeJS 已改为随仓库附带 jar。
 - 2026-12-17 按 MC百科最低评分档加入 3 个模组及 4 个必需前置（共 7 个 Modrinth `.pw.toml`）；选取依据与本地冒烟测试结果见 [low-rated-mods.md](low-rated-mods.md)。
+- 2026-12-17 新增 **True Darkness Biomes**（1.21.1 NeoForge 分支，modId `darkness`，真实黑暗/True Darkness 系列）。MC百科中条目名正好为“真实黑暗”的 RealNight 目前只有 1.20.1 Forge 版本，因此使用可兼容本整合包的 True Darkness Biomes。
 - CurseForge 提交包（`manifest.json` + `overrides/`）的模组映射、第三方模组披露清单与构建命令见 [curseforge.md](curseforge.md)。
 - 新增/更新模组时：优先用 Modrinth/CurseForge 生成 `.pw.toml`；确实找不到公开来源再将 jar 放入 `mods/` 并更新本文件。

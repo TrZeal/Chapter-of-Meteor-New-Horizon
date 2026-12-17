@@ -16,6 +16,8 @@
 
 2026-12-17 按 MC百科最低评分档加入的模组和本地冒烟测试记录见 [docs/low-rated-mods.md](docs/low-rated-mods.md)。
 
+2026-12-17 新增真实黑暗模组 **True Darkness Biomes**（Minecraft 1.21.1 / NeoForge，`mods/darkness.pw.toml`）。
+
 ## CurseForge 打包
 
 按 CurseForge 提交标准打包：`python scripts/build_curseforge_pack.py`，生成的 `dist/Chapter-of-Meteor-New-Horizon-0.0.0.zip` 只包含 `manifest.json` 和 `overrides/`。模组 ID 映射、第三方模组披露清单和校验记录见 [docs/curseforge.md](docs/curseforge.md)。

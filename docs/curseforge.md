@@ -26,11 +26,13 @@ Chapter-of-Meteor-New-Horizon-0.0.0.zip
 - 名称：`星之篇章：新视野`
 - 版本：`0.0.0`
 - 作者：`TrZeal`
-- `files`：**54** 个 CurseForge 文件条目（全部 `required: true`、`isLocked: false`，projectID/fileID 均唯一）
+- `files`：**55** 个 CurseForge 文件条目（全部 `required: true`、`isLocked: false`，projectID/fileID 均唯一）
 - `overrides`：`overrides`
 - `recommendedRam`：`8192`
 
-仓库里 **53 个 `mods/*.pw.toml`** 中的 52 个在 `manifest.json` 中有对应的 CurseForge 文件条目；Smooth Boot 的 CurseForge 项目目前没有 1.21.1 构建，因此它的 jar 进入 `overrides/mods/`。另外，仓库里保留的 DungeonConfig、KubeJS jar 也匹配到了官方 CurseForge 文件（DungeonConfig `9848935`、KubeJS `9396059`），在 CurseForge 包中通过 manifest 下载，不在 `overrides/mods/` 重复附带。于是：52 + 2 = 54 个 manifest 条目，加 6 个 overrides 模组，共 60 个模组。
+仓库里 **54 个 `mods/*.pw.toml`** 中的 53 个在 `manifest.json` 中有对应的 CurseForge 文件条目；Smooth Boot 的 CurseForge 项目目前没有 1.21.1 构建，因此它的 jar 进入 `overrides/mods/`。另外，仓库里保留的 DungeonConfig、KubeJS jar 也匹配到了官方 CurseForge 文件（DungeonConfig `9848935`、KubeJS `9396059`），在 CurseForge 包中通过 manifest 下载，不在 `overrides/mods/` 重复附带。于是：53 + 2 = 55 个 manifest 条目，加 6 个 overrides 模组，共 61 个模组。
+
+新增的 **True Darkness Biomes**（`darkness-1.2.1.jar`，True Darkness / 真实黑暗的 1.21.1 NeoForge 分支，modId `darkness`）在 CurseForge manifest 中使用 `projectID 1120802 / fileID 5837265`。
 
 部分模组在 CurseForge 与 Modrinth 上的官方文件名不同（例如 AsyncParticles、ModernFix、Noisium、Kaleidoscope Cookery、MMCR、Reese's Sodium Options），manifest 使用的是 CurseForge 上对应版本的 fileID，版本号与仓库 `.pw.toml` 一致。
 
@@ -76,7 +78,7 @@ python scripts/build_curseforge_pack.py
 
 ## 校验记录（2026-12-17）
 
-- `manifest.json`：54 个 projectID/fileID 对全部唯一；54 个文件条目都通过 CFWidget 的项目数据核对，只有 Noisium 例外：其 CurseForge 项目已归档，CFWidget 不再返回文件列表，fileID `5650508` 通过该 2.3.0 NeoForge 文件在 CurseMaven/packwiz 元数据中的记录核对。
+- `manifest.json`：55 个 projectID/fileID 对全部唯一；55 个文件条目都通过 CFWidget 的项目数据核对，只有 Noisium 例外：其 CurseForge 项目已归档，CFWidget 不再返回文件列表，fileID `5650508` 通过该 2.3.0 NeoForge 文件在 CurseMaven/packwiz 元数据中的记录核对。
 - 仓库 `mods/` 中 8 个 jar 全部完成分类：6 个进 overrides，2 个（DungeonConfig、KubeJS）由 manifest 的官方 CurseForge 文件提供。
 - 生成的 ZIP 已检查：根目录只有 `manifest.json` 和 `overrides/`，不包含 `docs/`、`server/`、`scripts/`、`.pw.toml` 等仓库文件。
 
