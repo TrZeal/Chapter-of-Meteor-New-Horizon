@@ -1,0 +1,13 @@
+name = "realisticdining"
+filename = "realisticdining-2.4.2-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "10d7cc4df3ce128f6ebf267d783a0a740ba71e8b536cf35edf95b8defb7cf35ae23f346e3ea9773e51571cc4feff75faa87b5378110e3e7812fd03add234049c"
+url = "https://cdn.modrinth.com/data/dvmceGpb/versions/37KGbZIU/realisticdining-2.4.2-neoforge-1.21.1.jar"
+
+[update]
+[update.modrinth]
+mod-id = "dvmceGpb"
+version = "2.4.2"

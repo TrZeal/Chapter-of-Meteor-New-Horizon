@@ -14,6 +14,8 @@
 
 ## 模组
 
+2026-12-17 按 MC百科最低评分档加入的模组和本地冒烟测试记录见 [docs/low-rated-mods.md](docs/low-rated-mods.md)。
+
 ## 流程
 
 ## 魔改

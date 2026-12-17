@@ -5,22 +5,24 @@
 
 ## 统计
 
-- Modrinth 元数据：**43** 个（`mods/<modId>.pw.toml`）
+- Modrinth 元数据：**50** 个（`mods/<modId>.pw.toml`）
 - CurseForge 元数据：**3** 个（`mods/<modId>.pw.toml`）
-- 随仓库附带 jar（无法解析 + 维护者要求固定）：**6** 个
-- 合计：**52** 个模组（与 CMNH 实例 `mods/` 一致）
+- 随仓库附带 jar（无法解析 + 维护者要求固定）：**7** 个
+- 合计：**60** 个模组（含 [低评分模组](low-rated-mods.md) 新增的 7 个，安装后与实例 `mods/` 一致）
 
 ## Modrinth（`.pw.toml`）
 
 | 模组文件（安装名） | modId | Modrinth 项目 | 版本 | 仓库文件 |
 |---|---|---|---|---|
 | `almanac-neoforge-1.21.1-1.26.11.1.jar` | `almanac` | [almanac](https://modrinth.com/mod/almanac) | 1.26.11.1 | `mods/almanac.pw.toml` |
+| `architectury-13.0.12-neoforge.jar` | `architectury` | [architectury-api](https://modrinth.com/mod/architectury-api) | 13.0.12+neoforge | `mods/architectury.pw.toml` |
 | `AsyncParticles-21.1.4.14+1.21.1.jar` | `asyncparticles` | [asyncparticles](https://modrinth.com/mod/asyncparticles) | 21.1.4.14 | `mods/asyncparticles.pw.toml` |
 | `BadOptimizations-2.4.1-1.21.1.jar` | `badoptimizations` | [badoptimizations](https://modrinth.com/mod/badoptimizations) | 2.4.1 | `mods/badoptimizations.pw.toml` |
 | `better-advanced-tooltips-2101.1.0-build.5.jar` | `betteradvancedtooltips` | [better-advanced-tooltips](https://modrinth.com/mod/better-advanced-tooltips) | 2101.1.0-build.5 | `mods/betteradvancedtooltips.pw.toml` |
 | `Chunky-NeoForge-1.4.23.jar` | `chunky` | [chunky](https://modrinth.com/mod/chunky) | 1.4.23 | `mods/chunky.pw.toml` |
 | `cloth-config-15.0.140-neoforge.jar` | `cloth_config` | [cloth-config](https://modrinth.com/mod/cloth-config) | 15.0.140+neoforge | `mods/cloth_config.pw.toml` |
 | `Clumps-neoforge-1.21.1-19.0.0.1.jar` | `clumps` | [clumps](https://modrinth.com/mod/clumps) | 19.0.0.1 | `mods/clumps.pw.toml` |
+| `collective-1.21.1-9.1.jar` | `collective` | [collective](https://modrinth.com/mod/collective) | 1.21.1-9.1-fabric+forge+neo | `mods/collective.pw.toml` |
 | `cullleaves-neoforge-4.1.1+1.21.1.jar` | `cullleaves` | [cull-leaves](https://modrinth.com/mod/cull-leaves) | 4.1.1+1.21.1-neoforge | `mods/cullleaves.pw.toml` |
 | `cyanide-neoforge-1.21.1-5.0.0.jar` | `cyanide` | [cyanide](https://modrinth.com/mod/cyanide) | 5.0.0 | `mods/cyanide.pw.toml` |
 | `dynamic-fps-3.11.4+minecraft-1.21.0-neoforge.jar` | `dynamic_fps` | [dynamic-fps](https://modrinth.com/mod/dynamic-fps) | 3.11.4 | `mods/dynamic_fps.pw.toml` |
@@ -31,7 +33,10 @@
 | `FastSuite-1.21.1-6.0.7.jar` | `fastsuite` | [fastsuite](https://modrinth.com/mod/fastsuite) | 1.21.1-6.0.7 | `mods/fastsuite.pw.toml` |
 | `ferritecore-7.0.3-neoforge.jar` | `ferritecore` | [ferrite-core](https://modrinth.com/mod/ferrite-core) | 7.0.3-neoforge | `mods/ferritecore.pw.toml` |
 | `fzzy_config-0.7.7+1.21+neoforge.jar` | `fzzy_config` | [fzzy-config](https://modrinth.com/mod/fzzy-config) | 0.7.7+1.21+neoforge | `mods/fzzy_config.pw.toml` |
+| `geckolib-neoforge-1.21.1-4.9.6.jar` | `geckolib` | [geckolib](https://modrinth.com/mod/geckolib) | 4.9.6 | `mods/geckolib.pw.toml` |
+| `giantspawn-1.21.1-5.6.jar` | `giantspawn` | [giant-spawn](https://modrinth.com/mod/giant-spawn) | 1.21.1-5.6-fabric+forge+neo | `mods/giantspawn.pw.toml` |
 | `ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar` | `immediatelyfast` | [immediatelyfast](https://modrinth.com/mod/immediatelyfast) | 1.6.15+1.21.1-neoforge | `mods/immediatelyfast.pw.toml` |
+| `kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar` | `kaleidoscope_cookery` | [kaleidoscope-cookery](https://modrinth.com/mod/kaleidoscope-cookery) | 1.7.0-neoforge+mc1.21.1 | `mods/kaleidoscope_cookery.pw.toml` |
 | `kotlinforforge-5.12.0-all.jar` | `kotlinforforge` | [kotlin-for-forge](https://modrinth.com/mod/kotlin-for-forge) | 5.12.0 | `mods/kotlinforforge.pw.toml` |
 | `Ksyxis-1.4.6.jar` | `ksyxis` | [ksyxis](https://modrinth.com/mod/ksyxis) | 1.4.6 | `mods/ksyxis.pw.toml` |
 | `letmedespawn-neoforge-1.21.1-1.26.11.1.jar` | `letmedespawn` | [lmd](https://modrinth.com/mod/lmd) | 1.26.11.1 | `mods/letmedespawn.pw.toml` |
@@ -44,12 +49,14 @@
 | `mmcr-neoforge-mc1.21.1-0.2.5+dev-3701aae93.jar` | `mmcr` | [modular-machinery-community-refoxed](https://modrinth.com/mod/modular-machinery-community-refoxed) | 1.21.1-0.2.5+dev-3701aae93 | `mods/mmcr.pw.toml` |
 | `modernfix-neoforge-5.28.0+mc1.21.1.jar` | `modernfix` | [modernfix](https://modrinth.com/mod/modernfix) | 5.28.0+mc1.21.1 | `mods/modernfix.pw.toml` |
 | `moreculling-neoforge-1.21.1-1.0.11.jar` | `moreculling` | [moreculling](https://modrinth.com/mod/moreculling) | 1.0.11 | `mods/moreculling.pw.toml` |
+| `moveslikemafuyu-neoforge-1.21.1-1.2.0.jar` | `moveslikemafuyu` | [moves-like-mafuyu](https://modrinth.com/mod/moves-like-mafuyu) | 1.2.0fix | `mods/moveslikemafuyu.pw.toml` |
 | `noisium-neoforge-2.3.0+mc1.21-1.21.1.jar` | `noisium` | [noisium](https://modrinth.com/mod/noisium) | 2.3.0+mc1.21-1.21.1 | `mods/noisium.pw.toml` |
 | `packetfixer-3.3.1-1.20.5-1.21.X-merged.jar` | `packetfixer` | [packet-fixer](https://modrinth.com/mod/packet-fixer) | 3.3.1 | `mods/packetfixer.pw.toml` |
 | `particle_core-0.3.3+1.21+neoforge.jar` | `particle_core` | [particle-core](https://modrinth.com/mod/particle-core) | 0.3.3+1.21+neoforge | `mods/particle_core.pw.toml` |
 | `Placebo-1.21.1-9.9.4.jar` | `placebo` | [placebo](https://modrinth.com/mod/placebo) | 1.21.1-9.9.4 | `mods/placebo.pw.toml` |
 | `poopsky-2.2+NeoForge1.21.1-Hotfix2.jar` | `poopsky` | [poopsky](https://modrinth.com/mod/poopsky) | 2.2+NeoForge1.21.1-Hotfix2 | `mods/poopsky.pw.toml` |
 | `reeses-sodium-options-neoforge-2.2.6+mc1.21.1.jar` | `reeses_sodium_options` | [reeses-sodium-options](https://modrinth.com/mod/reeses-sodium-options) | mc1.21.1-2.2.6+neoforge | `mods/reeses_sodium_options.pw.toml` |
+| `realisticdining-2.4.2-neoforge-1.21.1.jar` | `realisticdining` | [realisticdining](https://modrinth.com/mod/realisticdining) | 2.4.2 | `mods/realisticdining.pw.toml` |
 | `rhino-2101.2.8-build.91.jar` | `rhino` | [rhino](https://modrinth.com/mod/rhino) | 2101.2.8-build.91+Rhino-1.21 | `mods/rhino.pw.toml` |
 | `saturn-mc1.21.1-0.1.5.jar` | `saturn` | [saturn](https://modrinth.com/mod/saturn) | mc1.21.1-0.1.5 | `mods/saturn.pw.toml` |
 | `servercore-neoforge-1.5.19+1.21.1.jar` | `servercore` | [servercore](https://modrinth.com/mod/servercore) | 1.5.19+1.21.1 | `mods/servercore.pw.toml` |
@@ -76,10 +83,12 @@
 | `mods/flywheel-neoforge-1.21.1-1.0.6.jar` | `flywheel` | GitHub: [Engine-Room/Flywheel](https://github.com/Engine-Room/Flywheel) | Modrinth 仅有旧版 Legacy 项目，CurseForge API 未解析到 1.21.1 NeoForge 文件，随仓库附带 jar |
 | `mods/mekanismpoop-1.0.0.jar` | `mekanismpoop` | GitHub: [BLSDLSR/Mekanism-Poop](https://github.com/BLSDLSR/Mekanism-Poop)（MIT） | 未在 Modrinth / CurseForge 发布，随仓库附带 jar |
 | `mods/kubejs-neoforge-2101.7.2-build.381.jar` | `kubejs` | Modrinth: [kubejs](https://modrinth.com/mod/kubejs)（2101.7.2-build.381） | 维护者要求 KubeJS 随仓库上传固定版本，故直接附带 jar（不再使用 `kubejs.pw.toml`） |
+| `mods/f3_mixin-1.0.0+1.21.1.jar` | `f3_mixin` | 仓库内附带（作者 CMNH，MIT；客户端恶搞模组，伪装 F3 调试信息） | 未在公开平台发布，由上游提交 `275b265` 随仓库附带 |
 
 ## 说明
 
 - `.pw.toml` 采用 packwiz 格式，记录下载地址、SHA-512 与更新来源；可用 packwiz 或支持 packwiz 元数据的启动器读取。
 - 少数模组在 CMNH 实例中的文件名带中文前缀（如 `[通用机械] Mekanism-...`、`[犀牛] rhino-...`），`.pw.toml` 中使用官方文件名；功能与版本一致。
 - 2 个 Modrinth 模组（FastWorkbench、FastFurnace）本地 jar 与官方包仅在 MANIFEST/压缩时间戳上有差异（类文件一致），元数据按 Modrinth 官方文件哈希与地址生成。KubeJS 已改为随仓库附带 jar。
+- 2026-12-17 按 MC百科最低评分档加入 3 个模组及 4 个必需前置（共 7 个 Modrinth `.pw.toml`）；选取依据与本地冒烟测试结果见 [low-rated-mods.md](low-rated-mods.md)。
 - 新增/更新模组时：优先用 Modrinth/CurseForge 生成 `.pw.toml`；确实找不到公开来源再将 jar 放入 `mods/` 并更新本文件。
