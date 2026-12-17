@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CNNH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101216;
+    --panel:#181c22;
+    --line:#2a3038;
+    --txt:#e8eef5;
+    --muted:#8b97a6;
+    --px:'Press Start 2P','Courier New',monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    background:var(--bg);
+    color:var(--txt);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    min-height:100vh;
+    padding:48px 22px 110px;
+    overflow-x:hidden;
+  }
+
+  /* 像素网格背景 */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:34px 34px;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background:radial-gradient(ellipse at 50% -10%, rgba(124,179,66,.16), transparent 60%);
+  }
+
+  .wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;}
+
+  /* ---------- 顶部 ---------- */
+  header{text-align:center;margin-bottom:54px;}
+
+  .pill{
+    display:inline-block;
+    padding:7px 18px;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.5px;
+    color:#ffd76e;
+    background:rgba(255,201,60,.09);
+    border:2px solid rgba(255,201,60,.38);
+    margin-bottom:24px;
+  }
+
+  h1{
+    font-size:clamp(26px,4.2vw,46px);
+    font-weight:900;
+    letter-spacing:2px;
+    line-height:1.35;
+    text-shadow:4px 4px 0 rgba(0,0,0,.55);
+  }
+  h1 .g{color:#7cb342;}
+
+  .sub{
+    margin-top:16px;
+    color:#9aa7b5;
+    font-size:15px;
+    letter-spacing:1px;
+  }
+
+  .motd{
+    display:inline-block;
+    margin-top:26px;
+    padding:10px 20px;
+    font-size:13px;
+    color:#b9c4d0;
+    background:var(--panel);
+    border:2px solid var(--line);
+    border-left:4px solid #7cb342;
+    text-align:left;
+  }
+
+  .stats{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-top:22px;
+  }
+  .stats span{
+    font-size:12.5px;
+    color:#a8b3c0;
+    padding:7px 13px;
+    background:var(--panel);
+    border:2px solid var(--line);
+  }
+
+  /* ---------- 卡片区 ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:26px;
+    margin-top:14px;
+  }
+  @media (max-width:1120px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:620px){ .cards{grid-template-columns:1fr;} }
+
+  .card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    padding:34px 22px 24px;
+    background:var(--panel);
+    border:3px solid var(--accent);
+    box-shadow:6px 6px 0 0 #000, inset 0 -70px 70px -70px var(--accent);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{
+    transform:translateY(-8px);
+    box-shadow:10px 14px 0 0 #000, inset 0 -90px 90px -70px var(--accent);
+  }
+
+  .card-1{ --accent:#7cb342; }
+  .card-2{ --accent:#cfd6dd; }
+  .card-3{ --accent:#4aedd9; }
+  .card-4{ --accent:#ffc93c; box-shadow:6px 6px 0 0 #000, 0 0 46px -12px rgba(255,201,60,.55), inset 0 -70px 70px -70px var(--accent); }
+
+  .tag{
+    position:absolute;
+    top:-15px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:5px 14px;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:1px;
+    white-space:nowrap;
+    color:#0c0e11;
+    background:var(--accent);
+    border:2px solid #000;
+  }
+
+  /* 像素方块 */
+  .cube{
+    position:relative;
+    width:64px;
+    height:64px;
+    margin:6px 0 20px;
+    background:var(--accent);
+    border:2px solid #000;
+    box-shadow:
+      inset -9px -9px 0 rgba(0,0,0,.30),
+      inset 9px 9px 0 rgba(255,255,255,.26),
+      4px 4px 0 rgba(0,0,0,.45);
+  }
+  .cube::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(90deg, rgba(0,0,0,.09) 50%, transparent 50%),
+      linear-gradient(0deg, rgba(0,0,0,.09) 50%, transparent 50%);
+    background-size:16px 16px;
+  }
+
+  .tier{
+    font-family:var(--px);
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--accent);
+    opacity:.9;
+  }
+
+  .rank{
+    margin:10px 0 16px;
+    font-size:23px;
+    font-weight:900;
+    letter-spacing:1px;
+    color:#fff;
+  }
+
+  .price{
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    font-family:var(--px);
+    color:var(--accent);
+    line-height:1;
+  }
+  .price .yen{font-size:15px;margin-right:2px;}
+  .price .num{font-size:38px;}
+  .price .dec{font-size:17px;}
+  .price .per{
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-left:8px;
+    font-weight:700;
+  }
+
+  .slogan{
+    width:100%;
+    margin:16px 0 20px;
+    padding:11px 13px;
+    text-align:left;
+    font-size:12.5px;
+    line-height:1.75;
+    color:var(--muted);
+    background:rgba(255,255,255,.035);
+    border-left:3px solid var(--accent);
+  }
+
+  .perks{
+    width:100%;
+    list-style:none;
+    text-align:left;
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+    flex:1;
+    margin-bottom:22px;
+  }
+  .perks li{
+    position:relative;
+    padding-left:22px;
+    font-size:13.5px;
+    line-height:1.6;
+    color:#cfd8e3;
+  }
+  .perks li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:6px;
+    width:10px;
+    height:10px;
+    background:var(--accent);
+    box-shadow:inset -2px -2px 0 rgba(0,0,0,.4);
+  }
+  .perks b{
+    color:var(--accent);
+    font-weight:800;
+  }
+
+  .buy{
+    width:100%;
+    padding:14px 10px;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:2px;
+    color:#0c0e11;
+    background:var(--accent);
+    border:3px solid #000;
+    box-shadow:4px 4px 0 0 #000;
+    cursor:pointer;
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+  .buy:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 0 #000; }
+  .buy:active{ transform:translate(4px,4px); box-shadow:0 0 0 0 #000; }
+
+  .sold{
+    margin-top:13px;
+    font-size:11.5px;
+    color:#6b7683;
+    letter-spacing:.5px;
+  }
+
+  /* ---------- 页脚 ---------- */
+  footer{
+    margin-top:70px;
+    padding-top:26px;
+    border-top:2px dashed var(--line);
+    text-align:center;
+  }
+  footer p{
+    font-size:12.5px;
+    line-height:2;
+    color:#6b7683;
+  }
+  footer .hl{color:#8fbf5a;}
+
+  /* ---------- 吐司 ---------- */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:44px;
+    transform:translate(-50%,24px);
+    max-width:90vw;
+    padding:15px 24px;
+    font-size:14px;
+    line-height:1.6;
+    text-align:center;
+    color:var(--txt);
+    background:var(--panel);
+    border:2px solid #7cb342;
+    box-shadow:5px 5px 0 0 #000;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .28s ease, transform .28s ease;
+    z-index:99;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="pill">🔥 限时优惠 · SVIP 会员中心</div>
+    <h1><span class="g">CNNH</span> · 我的世界服务器</h1>
+    <p class="sub">SVIP 会员中心 —— 充钱真的能变强（大概）</p>
+
+    <div class="motd">📢 公告：本服已开启「氪金就是力量」模式，钱包准备好了吗？</div>
+
+    <div class="stats">
+      <span>🟢 当前在线 0 人</span>
+      <span>⛏️ 累计挖掉 9,999,999 格</span>
+      <span>💀 累计阵亡 1 次（都是你）</span>
+      <span>💰 服主已提车</span>
+    </div>
+  </header>
+
+  <main class="cards">
+
+    <!-- ========== SVIP 01 ========== -->
+    <article class="card card-1">
+      <div class="tag">性价比之王</div>
+      <div class="cube"></div>
+      <div class="tier">SVIP 01</div>
+      <h2 class="rank">草方块级</h2>
+
+      <div class="price">
+        <span class="yen">¥</span><span class="num">9</span><span class="dec">.9</span><span class="per">/ 月</span>
+      </div>
+
+      <p class="slogan">「九块九买个身份，剩下八块九买个心理安慰。」</p>
+
+      <ul class="perks">
+        <li>进服赠送 <b>64 个泥土</b>，附赠一句「加油」</li>
+        <li>允许你摸一下村长的羊（限一次）</li>
+        <li>死亡时保留背包里那块 <b>腐肉</b></li>
+        <li>专属称号：<b>[今天也没被炸]</b></li>
+        <li>服务器公告里会念到你的 ID（可能是错别字）</li>
+      </ul>
+
+      <button class="buy" data-toast="感谢您的 ¥9.9，已用于给服主买一根辣条。">我要变强</button>
+      <div class="sold">已售 12,847 份 · 好评率 3%</div>
+    </article>
+
+    <!-- ========== SVIP 02 ========== -->
+    <article class="card card-2">
+      <div class="tag">最受欢迎</div>
+      <div class="cube"></div>
+      <div class="tier">SVIP 02</div>
+      <h2 class="rank">铁锭级</h2>
+
+      <div class="price">
+        <span class="yen">¥</span><span class="num">99</span><span class="per">/ 月</span>
+      </div>
+
+      <p class="slogan">「你已经是铁了，虽然还是会生锈，但至少不生锈得那么快。」</p>
+
+      <ul class="perks">
+        <li>每天赠送 <b>3 颗钻石</b>（其中一颗确定是煤）</li>
+        <li>优先入住村长家隔壁（房子可能会塌）</li>
+        <li><b>苦力怕</b>见到你会先鞠个躬，然后再爆炸</li>
+        <li>死亡掉落减半（减的是你没来得及捡的那一半）</li>
+        <li>专属称号：<b>[我氪金故我在]</b></li>
+        <li>每周一次，服主亲口喊你的 ID</li>
+      </ul>
+
+      <button class="buy" data-toast="感谢您的 ¥99，已用于给服主买一瓶冰可乐。">我要更强</button>
+      <div class="sold">已售 2,391 份 · 好评率 61%</div>
+    </article>
+
+    <!-- ========== SVIP 03 ========== -->
+    <article class="card card-3">
+      <div class="tag">尊贵无比</div>
+      <div class="cube"></div>
+      <div class="tier">SVIP 03</div>
+      <h2 class="rank">钻石级</h2>
+
+      <div class="price">
+        <span class="yen">¥</span><span class="num">999</span><span class="per">/ 月</span>
+      </div>
+
+      <p class="slogan">「钻石级会员的皮肤，后脑勺都是带灯的。」</p>
+
+      <ul class="perks">
+        <li>自定义皮肤后脑勺自带 <b>发光广告位</b></li>
+        <li>为你多开一个维度（里面是空的，但确实是你的）</li>
+        <li><b>末影龙</b>正式改名为「你的小弟」</li>
+        <li>在聊天框说「不许说话」，全服噤声 3 秒</li>
+        <li>可跳过新手教程，直接跳过整个游戏</li>
+        <li>专属称号：<b>[这服就是我开的（其实不是）]</b></li>
+      </ul>
+
+      <button class="buy" data-toast="感谢您的 ¥999，已用于给服主换一张新显卡。">我要最强</button>
+      <div class="sold">已售 17 份 · 好评率 100%（都是我小号）</div>
+    </article>
+
+    <!-- ========== SVIP 04 ========== -->
+    <article class="card card-4">
+      <div class="tag">仅限 1 人（可能是 0 人）</div>
+      <div class="cube"></div>
+      <div class="tier">SVIP 04</div>
+      <h2 class="rank">基岩级</h2>
+
+      <div class="price">
+        <span class="yen">¥</span><span class="num">9999</span><span class="per">/ 月</span>
+      </div>
+
+      <p class="slogan">「神说要有光。你说要有光，才有光。」</p>
+
+      <ul class="perks">
+        <li>服务器物理硬盘拆下来寄你保管一周（<b>运费到付</b>）</li>
+        <li>服主亲自上门端茶倒水（茶水自带）</li>
+        <li>天气由你手动切换，包括 <b>下苦力怕</b></li>
+        <li>其他玩家进服前需默念你的 ID 三遍</li>
+        <li>世界边界由你手动拉，拉多大都行</li>
+        <li>专属称号：<b>[神说要有光，我说有光才有光]</b></li>
+      </ul>
+
+      <button class="buy" data-toast="感谢您的 ¥9999，服主已经开始打包硬盘了（运费到付，请注意查收）。">我放弃思考</button>
+      <div class="sold">已售 0 份 · 服主说他自己买了一份</div>
+    </article>
+
+  </main>
+
+  <footer>
+    <p>CNNH · 我的世界服务器 <span class="hl">SVIP 会员中心</span></p>
+    <p>四档会员，总有一档让你心甘情愿。</p>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let timer = null;
+
+  document.querySelectorAll('.buy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      toast.textContent = btn.dataset.toast || '感谢投喂！';
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        toast.classList.remove('show');
+      }, 2600);
+    });
+  });
+</script>
+</body>
+</html>
