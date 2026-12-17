@@ -1,0 +1,15 @@
+# CurseForge submission artifacts
+/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local/runtime files
+logs/
+crash-reports/
+screenshots/
+saves/
+run/
+.DS_Store
+Thumbs.db

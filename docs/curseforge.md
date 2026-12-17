@@ -1,0 +1,85 @@
+# CurseForge 打包与提交
+
+本仓库沿用与 [All the Mons](https://github.com/AllTheMods/All-the-Mons) 相同的源目录组织：`config/`、`kubejs/` 等直接放在仓库根目录。CurseForge 提交包由脚本生成，不使用仓库根目录以外的运行时文件。
+
+## 提交包结构
+
+```text
+Chapter-of-Meteor-New-Horizon-0.0.0.zip
+├─ manifest.json
+└─ overrides/
+   ├─ config/
+   ├─ kubejs/
+   ├─ defaultconfigs/       （非空时）
+   ├─ local/                （非空时）
+   ├─ resourcepacks/        （非空时）
+   ├─ options.txt
+   └─ mods/                 （仅非 CurseForge 第三方模组）
+```
+
+这与 All the Mons CurseForge 发布包的结构一致：ZIP 根目录只有 `manifest.json` 和 `overrides/`，`manifest.json` 指向已有的 CurseForge 项目/文件，配置文件放在 `overrides/` 下。当前标准不需要 `modlist.html`。
+
+## manifest.json
+
+- Minecraft：`1.21.1`
+- 加载器：`neoforge-21.1.268`
+- 名称：`星之篇章：新视野`
+- 版本：`0.0.0`
+- 作者：`TrZeal`
+- `files`：**54** 个 CurseForge 文件条目（全部 `required: true`、`isLocked: false`，projectID/fileID 均唯一）
+- `overrides`：`overrides`
+- `recommendedRam`：`8192`
+
+仓库里 **53 个 `mods/*.pw.toml`** 中的 52 个在 `manifest.json` 中有对应的 CurseForge 文件条目；Smooth Boot 的 CurseForge 项目目前没有 1.21.1 构建，因此它的 jar 进入 `overrides/mods/`。另外，仓库里保留的 DungeonConfig、KubeJS jar 也匹配到了官方 CurseForge 文件（DungeonConfig `9848935`、KubeJS `9396059`），在 CurseForge 包中通过 manifest 下载，不在 `overrides/mods/` 重复附带。于是：52 + 2 = 54 个 manifest 条目，加 6 个 overrides 模组，共 60 个模组。
+
+部分模组在 CurseForge 与 Modrinth 上的官方文件名不同（例如 AsyncParticles、ModernFix、Noisium、Kaleidoscope Cookery、MMCR、Reese's Sodium Options），manifest 使用的是 CurseForge 上对应版本的 fileID，版本号与仓库 `.pw.toml` 一致。
+
+## 非 CurseForge 第三方模组
+
+CurseForge 要求项目简介中列出未托管在 CurseForge 的模组并署名作者。以下 6 个 jar 会放进 `overrides/mods/`：
+
+| 文件名 | 模组 | 作者 | 许可证 | 来源 / 原因 |
+|---|---|---|---|---|
+| `SmoothBoot-NeoForge+1.21-1.0.0.jar` | Smooth Boot | 5opka_Slay_Pobeda | MIT | Modrinth `smooth-boot`；CurseForge 项目仅发布 1.21.10+ 构建 |
+| `conditional-mixin-neoforge-0.6.5.jar` | Conditional Mixin | Fallen_Breath | LGPL-3.0-only | GitHub `Fallen-Breath/conditional-mixin`；无对应 CurseForge 文件 |
+| `f3_mixin-1.0.0+1.21.1.jar` | F3 Mixin | CMNH | MIT | 仓库自有客户端模组；未在公开平台发布 |
+| `flyimpact-0.0.2-preview+NeoForge1.21.1.jar` | PoopSky: Flyimpact | Clockcycas | MIT | PoopSky 附属；无 CurseForge 项目 |
+| `flywheel-neoforge-1.21.1-1.0.6.jar` | Flywheel | Jozufozu, PepperCode1 | MIT | GitHub `Engine-Room/Flywheel`；CurseForge 仅有旧版 Legacy 项目 |
+| `mekanismpoop-1.0.0.jar` | Mekanism Poop | BLSDLSR | MIT | GitHub `BLSDLSR/Mekanism-Poop`；无 CurseForge 文件 |
+
+可直接粘贴到 CurseForge 项目简介中的披露文本：
+
+```text
+非 CurseForge 模组：
+- Smooth Boot — 作者 5opka_Slay_Pobeda（MIT）
+- Conditional Mixin — 作者 Fallen_Breath（LGPL-3.0-only）
+- F3 Mixin — 作者 CMNH（MIT）
+- PoopSky: Flyimpact — 作者 Clockcycas（MIT）
+- Flywheel — 作者 Jozufozu, PepperCode1（MIT）
+- Mekanism Poop — 作者 BLSDLSR（MIT）
+```
+
+## 构建
+
+需要 Python 3.11+（仅使用标准库）：
+
+```powershell
+python scripts/build_curseforge_pack.py
+```
+
+产物默认位于 `dist/Chapter-of-Meteor-New-Horizon-0.0.0.zip`。脚本会：
+
+1. 校验 `manifest.json` 的格式、Minecraft/NeoForge 版本、`files` 条目唯一性；
+2. 把 `config/`、`defaultconfigs/`、`kubejs/`、`local/`、`resourcepacks/`、`options.txt` 放进 `overrides/`（跳过 `.gitkeep`）；
+3. 只把上面 6 个第三方 jar 放进 `overrides/mods/`；
+4. 如果 `mods/` 出现既未列入 manifest 也未列入第三方清单的 jar，直接报错，避免漏包或误把 CurseForge 模组重复打进 overrides。
+
+## 校验记录（2026-12-17）
+
+- `manifest.json`：54 个 projectID/fileID 对全部唯一；54 个文件条目都通过 CFWidget 的项目数据核对，只有 Noisium 例外：其 CurseForge 项目已归档，CFWidget 不再返回文件列表，fileID `5650508` 通过该 2.3.0 NeoForge 文件在 CurseMaven/packwiz 元数据中的记录核对。
+- 仓库 `mods/` 中 8 个 jar 全部完成分类：6 个进 overrides，2 个（DungeonConfig、KubeJS）由 manifest 的官方 CurseForge 文件提供。
+- 生成的 ZIP 已检查：根目录只有 `manifest.json` 和 `overrides/`，不包含 `docs/`、`server/`、`scripts/`、`.pw.toml` 等仓库文件。
+
+## 提交到 CurseForge 前
+
+在 CurseForge 项目后台创建项目并上传生成的 ZIP；网站还要求独立上传 400×400 以上的项目 Logo，并提供说明整合包用途和特色的简介。上面的六项第三方模组清单也属于提交信息。第三方模组能否通过审核取决于 CurseForge 的第三方模组政策；仓库侧已经准备好它们各自的许可证与作者信息。

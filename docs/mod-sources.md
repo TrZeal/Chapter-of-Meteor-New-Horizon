@@ -7,8 +7,8 @@
 
 - Modrinth 元数据：**50** 个（`mods/<modId>.pw.toml`）
 - CurseForge 元数据：**3** 个（`mods/<modId>.pw.toml`）
-- 随仓库附带 jar（无法解析 + 维护者要求固定）：**7** 个
-- 合计：**60** 个模组（含 [低评分模组](low-rated-mods.md) 新增的 7 个，安装后与实例 `mods/` 一致）
+- 随仓库附带 jar：**8** 个（其中 SmoothBoot 同时有 Modrinth 元数据与 jar，供 CurseForge 第三方 overrides 使用）
+- 唯一模组：**60** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
 
 ## Modrinth（`.pw.toml`）
 
@@ -77,13 +77,14 @@
 
 | 模组文件 | modId | 来源 / 仓库 | 附带原因 |
 |---|---|---|---|
-| `mods/DungeonConfig-1.21.1-neoforge-1.26.11.2.jar` | `dungeonconfig` | GitHub: [frikinjay/dungeonconfig](https://github.com/frikinjay/dungeonconfig) | CurseForge 项目无法通过公开 API 解析到精确文件，随仓库附带 jar |
+| `mods/DungeonConfig-1.21.1-neoforge-1.26.11.2.jar` | `dungeonconfig` | GitHub: [frikinjay/dungeonconfig](https://github.com/frikinjay/dungeonconfig) | 随仓库附带 jar 供本地/packwiz 使用；CurseForge 提交包在 manifest 中使用官方文件 `9848935` |
 | `mods/conditional-mixin-neoforge-0.6.5.jar` | `conditional_mixin` | GitHub: [Fallen-Breath/conditional-mixin](https://github.com/Fallen-Breath/conditional-mixin) | 未在 Modrinth / CurseForge 发布对应 NeoForge 构建，随仓库附带 jar |
 | `mods/flyimpact-0.0.2-preview+NeoForge1.21.1.jar` | `flyimpact` | PoopSky 附属（作者 Clockcycas，MIT） | 未在 Modrinth / CurseForge 找到独立项目，随仓库附带 jar |
 | `mods/flywheel-neoforge-1.21.1-1.0.6.jar` | `flywheel` | GitHub: [Engine-Room/Flywheel](https://github.com/Engine-Room/Flywheel) | Modrinth 仅有旧版 Legacy 项目，CurseForge API 未解析到 1.21.1 NeoForge 文件，随仓库附带 jar |
 | `mods/mekanismpoop-1.0.0.jar` | `mekanismpoop` | GitHub: [BLSDLSR/Mekanism-Poop](https://github.com/BLSDLSR/Mekanism-Poop)（MIT） | 未在 Modrinth / CurseForge 发布，随仓库附带 jar |
-| `mods/kubejs-neoforge-2101.7.2-build.381.jar` | `kubejs` | Modrinth: [kubejs](https://modrinth.com/mod/kubejs)（2101.7.2-build.381） | 维护者要求 KubeJS 随仓库上传固定版本，故直接附带 jar（不再使用 `kubejs.pw.toml`） |
+| `mods/kubejs-neoforge-2101.7.2-build.381.jar` | `kubejs` | Modrinth: [kubejs](https://modrinth.com/mod/kubejs)（2101.7.2-build.381） | 维护者要求 KubeJS 随仓库上传固定版本，故直接附带 jar（不再使用 `kubejs.pw.toml`）；CurseForge 提交包在 manifest 中引用官方文件 `9396059` |
 | `mods/f3_mixin-1.0.0+1.21.1.jar` | `f3_mixin` | 仓库内附带（作者 CMNH，MIT；客户端恶搞模组，伪装 F3 调试信息） | 未在公开平台发布，由上游提交 `275b265` 随仓库附带 |
+| `mods/SmoothBoot-NeoForge+1.21-1.0.0.jar` | `smoothboot` | Modrinth: [smooth-boot](https://modrinth.com/mod/smooth-boot)（MIT） | CurseForge 项目只有 1.21.10+ 构建，故为 CurseForge 第三方 `overrides/mods/` 同时保留 jar；常规 packwiz 仍使用同名 `.pw.toml` |
 
 ## 说明
 
@@ -91,4 +92,5 @@
 - 少数模组在 CMNH 实例中的文件名带中文前缀（如 `[通用机械] Mekanism-...`、`[犀牛] rhino-...`），`.pw.toml` 中使用官方文件名；功能与版本一致。
 - 2 个 Modrinth 模组（FastWorkbench、FastFurnace）本地 jar 与官方包仅在 MANIFEST/压缩时间戳上有差异（类文件一致），元数据按 Modrinth 官方文件哈希与地址生成。KubeJS 已改为随仓库附带 jar。
 - 2026-12-17 按 MC百科最低评分档加入 3 个模组及 4 个必需前置（共 7 个 Modrinth `.pw.toml`）；选取依据与本地冒烟测试结果见 [low-rated-mods.md](low-rated-mods.md)。
+- CurseForge 提交包（`manifest.json` + `overrides/`）的模组映射、第三方模组披露清单与构建命令见 [curseforge.md](curseforge.md)。
 - 新增/更新模组时：优先用 Modrinth/CurseForge 生成 `.pw.toml`；确实找不到公开来源再将 jar 放入 `mods/` 并更新本文件。
