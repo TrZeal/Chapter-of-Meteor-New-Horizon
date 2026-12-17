@@ -12,16 +12,6 @@
 但是，由于遗留了太多万机星穹的[真爱粉](https://baike.baidu.com/item/%E4%B8%B2%E5%AD%90/2410737)，那些不舍得这个优秀整合包就此[落幕](https://www.mcmod.cn/modpack/1133.html)的人，这个故事并没有就此[完结](https://www.bilibili.com/video/BV1hPfiBYE81/?vd_source=59f56b902741a19978c9eba11edef359)。TrZeal召集了[前万机星穹SVIP+工会](https://baike.baidu.com/item/EDG%E7%94%B5%E5%AD%90%E7%AB%9E%E6%8A%80%E4%BF%B1%E4%B9%90%E9%83%A8/18714812?fromtitle=EDG&fromid=15092333)成员，投身于这个新整合包《新视野》的[制作](https://baike.baidu.com/item/%E8%B5%A4%E7%9F%B3?fromModule=lemma_search-box)。于是，它出现了。
 
 
-## 模组
-
-2026-12-17 按 MC百科最低评分档加入的模组和本地冒烟测试记录见 [docs/low-rated-mods.md](docs/low-rated-mods.md)。
-
-2026-12-17 新增真实黑暗模组 **True Darkness Biomes**（Minecraft 1.21.1 / NeoForge，`mods/darkness.pw.toml`）。
-
-2026-12-17 新增 **GregTech CEu Modern 7.0.2** 及前置 **LDLib**、**Configuration**、兼容层 **GregLink**，并用 KubeJS 实现 15 个电压档位的锻造模板与“空白模板 → ULV → … → MAX”升级链，详见 [docs/voltage-smithing-templates.md](docs/voltage-smithing-templates.md)。
-
-2026-12-17 新增自研整活模组 **翔（Xiang）1.0.0**（依赖 AE2 19.2.17、GuideME 21.1.17、JEI 19.51.0.418）；其触发方式、效果与安全警告见 [docs/xiang-mod.md](docs/xiang-mod.md)。
-
 ## CurseForge 打包
 
 按 CurseForge 提交标准打包：`python scripts/build_curseforge_pack.py`，生成的 `dist/Chapter-of-Meteor-New-Horizon-0.0.0.zip` 只包含 `manifest.json` 和 `overrides/`。模组 ID 映射、第三方模组披露清单和校验记录见 [docs/curseforge.md](docs/curseforge.md)。
