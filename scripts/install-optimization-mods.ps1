@@ -1,5 +1,5 @@
 # Installs/verifies the CMNH optimization mod set from a local source instance.
-# The repository intentionally does not redistribute mod jars (see README.md).
+# The repository stores packwiz metadata for public sources and bundles jars only when no public source can be resolved. This script is an optional local bulk-install/verify helper for the optimization set.
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File scripts\install-optimization-mods.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts\install-optimization-mods.ps1 -SourceDir "D:\.minecraft\versions\AENX-0.5.1pillow\mods" -TargetDir "D:\.minecraft\versions\CMNH\mods"

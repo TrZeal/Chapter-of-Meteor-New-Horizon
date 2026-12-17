@@ -1,0 +1,13 @@
+name = "liubai"
+filename = "liubai-neoforge-1.21.1-1.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "adf781aa29c99840ee6c2fdefef78de101f07761025b48f95b4a30631b1508d1618d1e88ee7a81f74db68c3aa8303fd8e3da6790093470dcd9ad9167632c9e9c"
+url = "https://cdn.modrinth.com/data/voXIyNEn/versions/iLALqMLc/liubai-neoforge-1.21.1-1.0.3.jar"
+
+[update]
+[update.modrinth]
+mod-id = "voXIyNEn"
+version = "1.0.3-1.21.1"
