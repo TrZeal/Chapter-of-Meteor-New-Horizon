@@ -5,9 +5,9 @@
 
 ## 统计
 
-- Modrinth 元数据：**44** 个（`mods/<modId>.pw.toml`）
+- Modrinth 元数据：**43** 个（`mods/<modId>.pw.toml`）
 - CurseForge 元数据：**3** 个（`mods/<modId>.pw.toml`）
-- 无法从 Modrinth / CurseForge 解析、随仓库附带 jar：**5** 个
+- 随仓库附带 jar（无法解析 + 维护者要求固定）：**6** 个
 - 合计：**52** 个模组（与 CMNH 实例 `mods/` 一致）
 
 ## Modrinth（`.pw.toml`）
@@ -34,7 +34,6 @@
 | `ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar` | `immediatelyfast` | [immediatelyfast](https://modrinth.com/mod/immediatelyfast) | 1.6.15+1.21.1-neoforge | `mods/immediatelyfast.pw.toml` |
 | `kotlinforforge-5.12.0-all.jar` | `kotlinforforge` | [kotlin-for-forge](https://modrinth.com/mod/kotlin-for-forge) | 5.12.0 | `mods/kotlinforforge.pw.toml` |
 | `Ksyxis-1.4.6.jar` | `ksyxis` | [ksyxis](https://modrinth.com/mod/ksyxis) | 1.4.6 | `mods/ksyxis.pw.toml` |
-| `kubejs-neoforge-2101.7.2-build.381.jar` | `kubejs` | [kubejs](https://modrinth.com/mod/kubejs) | 2101.7.2-build.381 | `mods/kubejs.pw.toml` |
 | `letmedespawn-neoforge-1.21.1-1.26.11.1.jar` | `letmedespawn` | [lmd](https://modrinth.com/mod/lmd) | 1.26.11.1 | `mods/letmedespawn.pw.toml` |
 | `lithium-neoforge-0.15.4+mc1.21.1.jar` | `lithium` | [lithium](https://modrinth.com/mod/lithium) | mc1.21.1-0.15.4-neoforge | `mods/lithium.pw.toml` |
 | `liubai-neoforge-1.21.1-1.0.3.jar` | `liubai` | [liubai](https://modrinth.com/mod/liubai) | 1.0.3-1.21.1 | `mods/liubai.pw.toml` |
@@ -76,10 +75,11 @@
 | `mods/flyimpact-0.0.2-preview+NeoForge1.21.1.jar` | `flyimpact` | PoopSky 附属（作者 Clockcycas，MIT） | 未在 Modrinth / CurseForge 找到独立项目，随仓库附带 jar |
 | `mods/flywheel-neoforge-1.21.1-1.0.6.jar` | `flywheel` | GitHub: [Engine-Room/Flywheel](https://github.com/Engine-Room/Flywheel) | Modrinth 仅有旧版 Legacy 项目，CurseForge API 未解析到 1.21.1 NeoForge 文件，随仓库附带 jar |
 | `mods/mekanismpoop-1.0.0.jar` | `mekanismpoop` | GitHub: [BLSDLSR/Mekanism-Poop](https://github.com/BLSDLSR/Mekanism-Poop)（MIT） | 未在 Modrinth / CurseForge 发布，随仓库附带 jar |
+| `mods/kubejs-neoforge-2101.7.2-build.381.jar` | `kubejs` | Modrinth: [kubejs](https://modrinth.com/mod/kubejs)（2101.7.2-build.381） | 维护者要求 KubeJS 随仓库上传固定版本，故直接附带 jar（不再使用 `kubejs.pw.toml`） |
 
 ## 说明
 
 - `.pw.toml` 采用 packwiz 格式，记录下载地址、SHA-512 与更新来源；可用 packwiz 或支持 packwiz 元数据的启动器读取。
 - 少数模组在 CMNH 实例中的文件名带中文前缀（如 `[通用机械] Mekanism-...`、`[犀牛] rhino-...`），`.pw.toml` 中使用官方文件名；功能与版本一致。
-- 3 个 Modrinth 模组（KubeJS、FastWorkbench、FastFurnace）本地 jar 与官方包仅在 MANIFEST/压缩时间戳上有差异（类文件一致），元数据按 Modrinth 官方文件哈希与地址生成。
+- 2 个 Modrinth 模组（FastWorkbench、FastFurnace）本地 jar 与官方包仅在 MANIFEST/压缩时间戳上有差异（类文件一致），元数据按 Modrinth 官方文件哈希与地址生成。KubeJS 已改为随仓库附带 jar。
 - 新增/更新模组时：优先用 Modrinth/CurseForge 生成 `.pw.toml`；确实找不到公开来源再将 jar 放入 `mods/` 并更新本文件。

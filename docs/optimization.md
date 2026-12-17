@@ -2,7 +2,7 @@
 
 > 适用实例：`D:\.minecraft\versions\CMNH`（Minecraft 1.21.1 / NeoForge 21.1.268）
 > 优化模组来源：`D:\.minecraft\versions\AENX-0.5.1pillow\mods`
-> 说明：仓库 `mods/` 以 packwiz `.pw.toml` 标注每个模组的来源与版本（Modrinth / CurseForge），仅对公开平台无法解析的 5 个模组附带 jar（详见 [mod-sources.md](mod-sources.md)）。优化模组清单与 SHA-256 见 [optimization-mods.json](optimization-mods.json)，也可用 `scripts/install-optimization-mods.ps1` 从本地 AENX 实例批量安装/校验。
+> 说明：仓库 `mods/` 以 packwiz `.pw.toml` 标注每个模组的来源与版本（Modrinth / CurseForge），仅对公开平台无法解析或维护者要求固定的 6 个模组附带 jar（含 KubeJS）（详见 [mod-sources.md](mod-sources.md)）。优化模组清单与 SHA-256 见 [optimization-mods.json](optimization-mods.json)，也可用 `scripts/install-optimization-mods.ps1` 从本地 AENX 实例批量安装/校验。
 
 ## 1. 结果摘要
 
@@ -150,7 +150,7 @@ powershell -ExecutionPolicy Bypass -File scripts\install-optimization-mods.ps1
 powershell -ExecutionPolicy Bypass -File scripts\install-optimization-mods.ps1 -VerifyOnly
 ```
 
-配置文件直接从仓库 `config/` 同步到实例 `D:\.minecraft\versions\CMNH\config\`，`options.txt` 从仓库根目录同步到实例根目录即可。仓库 `mods/` 的 `.pw.toml` 可直接交给 packwiz 或支持 packwiz 元数据的启动器/脚本读取；随仓库附带的 5 个 jar 放入 `mods/` 即可。
+配置文件直接从仓库 `config/` 同步到实例 `D:\.minecraft\versions\CMNH\config\`，`options.txt` 从仓库根目录同步到实例根目录即可。仓库 `mods/` 的 `.pw.toml` 可直接交给 packwiz 或支持 packwiz 元数据的启动器/脚本读取；随仓库附带的 6 个 jar 放入 `mods/` 即可。
 
 ## 7. 回滚
 
