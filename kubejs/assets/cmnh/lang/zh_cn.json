@@ -1,0 +1,18 @@
+{
+  "item.cmnh.blank_voltage_template": "空白电压模板",
+  "item.cmnh.ulv_smithing_template": "超低压锻造模板",
+  "item.cmnh.lv_smithing_template": "低压锻造模板",
+  "item.cmnh.mv_smithing_template": "中压锻造模板",
+  "item.cmnh.hv_smithing_template": "高压锻造模板",
+  "item.cmnh.ev_smithing_template": "超高压锻造模板",
+  "item.cmnh.iv_smithing_template": "强导压锻造模板",
+  "item.cmnh.luv_smithing_template": "剧差压锻造模板",
+  "item.cmnh.zpm_smithing_template": "零点压锻造模板",
+  "item.cmnh.uv_smithing_template": "极限压锻造模板",
+  "item.cmnh.uhv_smithing_template": "极高压锻造模板",
+  "item.cmnh.uev_smithing_template": "极超压锻造模板",
+  "item.cmnh.uiv_smithing_template": "极巨压锻造模板",
+  "item.cmnh.uxv_smithing_template": "极顶压锻造模板",
+  "item.cmnh.opv_smithing_template": "过载压锻造模板",
+  "item.cmnh.max_smithing_template": "上限压锻造模板"
+}

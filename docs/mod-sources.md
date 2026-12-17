@@ -5,10 +5,10 @@
 
 ## 统计
 
-- Modrinth 元数据：**51** 个（`mods/<modId>.pw.toml`）
-- CurseForge 元数据：**3** 个（`mods/<modId>.pw.toml`）
+- Modrinth 元数据：**54** 个（`mods/<modId>.pw.toml`）
+- CurseForge 元数据：**4** 个（`mods/<modId>.pw.toml`）
 - 随仓库附带 jar：**8** 个（其中 SmoothBoot 同时有 Modrinth 元数据与 jar，供 CurseForge 第三方 overrides 使用）
-- 唯一模组：**61** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
+- 唯一模组：**65** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
 
 ## Modrinth（`.pw.toml`）
 
@@ -21,6 +21,7 @@
 | `better-advanced-tooltips-2101.1.0-build.5.jar` | `betteradvancedtooltips` | [better-advanced-tooltips](https://modrinth.com/mod/better-advanced-tooltips) | 2101.1.0-build.5 | `mods/betteradvancedtooltips.pw.toml` |
 | `Chunky-NeoForge-1.4.23.jar` | `chunky` | [chunky](https://modrinth.com/mod/chunky) | 1.4.23 | `mods/chunky.pw.toml` |
 | `cloth-config-15.0.140-neoforge.jar` | `cloth_config` | [cloth-config](https://modrinth.com/mod/cloth-config) | 15.0.140+neoforge | `mods/cloth_config.pw.toml` |
+| `configuration-neoforge-1.21.1-3.1.1.jar` | `configuration` | [configuration](https://modrinth.com/mod/configuration) | 3.1.1 | `mods/configuration.pw.toml` |
 | `Clumps-neoforge-1.21.1-19.0.0.1.jar` | `clumps` | [clumps](https://modrinth.com/mod/clumps) | 19.0.0.1 | `mods/clumps.pw.toml` |
 | `collective-1.21.1-9.1.jar` | `collective` | [collective](https://modrinth.com/mod/collective) | 1.21.1-9.1-fabric+forge+neo | `mods/collective.pw.toml` |
 | `cullleaves-neoforge-4.1.1+1.21.1.jar` | `cullleaves` | [cull-leaves](https://modrinth.com/mod/cull-leaves) | 4.1.1+1.21.1-neoforge | `mods/cullleaves.pw.toml` |
@@ -35,11 +36,13 @@
 | `ferritecore-7.0.3-neoforge.jar` | `ferritecore` | [ferrite-core](https://modrinth.com/mod/ferrite-core) | 7.0.3-neoforge | `mods/ferritecore.pw.toml` |
 | `fzzy_config-0.7.7+1.21+neoforge.jar` | `fzzy_config` | [fzzy-config](https://modrinth.com/mod/fzzy-config) | 0.7.7+1.21+neoforge | `mods/fzzy_config.pw.toml` |
 | `geckolib-neoforge-1.21.1-4.9.6.jar` | `geckolib` | [geckolib](https://modrinth.com/mod/geckolib) | 4.9.6 | `mods/geckolib.pw.toml` |
+| `gtceu-1.21.1-7.0.2.jar` | `gtceu` | [gregtechceu-modern](https://modrinth.com/mod/gregtechceu-modern) | mc1.21.1-7.0.2 | `mods/gtceu.pw.toml` |
 | `giantspawn-1.21.1-5.6.jar` | `giantspawn` | [giant-spawn](https://modrinth.com/mod/giant-spawn) | 1.21.1-5.6-fabric+forge+neo | `mods/giantspawn.pw.toml` |
 | `ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar` | `immediatelyfast` | [immediatelyfast](https://modrinth.com/mod/immediatelyfast) | 1.6.15+1.21.1-neoforge | `mods/immediatelyfast.pw.toml` |
 | `kaleidoscopecookery-1.7.0-neoforge+mc1.21.1.jar` | `kaleidoscope_cookery` | [kaleidoscope-cookery](https://modrinth.com/mod/kaleidoscope-cookery) | 1.7.0-neoforge+mc1.21.1 | `mods/kaleidoscope_cookery.pw.toml` |
 | `kotlinforforge-5.12.0-all.jar` | `kotlinforforge` | [kotlin-for-forge](https://modrinth.com/mod/kotlin-for-forge) | 5.12.0 | `mods/kotlinforforge.pw.toml` |
 | `Ksyxis-1.4.6.jar` | `ksyxis` | [ksyxis](https://modrinth.com/mod/ksyxis) | 1.4.6 | `mods/ksyxis.pw.toml` |
+| `ldlib-neoforge-1.21.1-1.0.35.a.jar` | `ldlib` | [ldlib](https://modrinth.com/mod/ldlib) | mc1.21.1-1.0.35.a-neoforge | `mods/ldlib.pw.toml` |
 | `letmedespawn-neoforge-1.21.1-1.26.11.1.jar` | `letmedespawn` | [lmd](https://modrinth.com/mod/lmd) | 1.26.11.1 | `mods/letmedespawn.pw.toml` |
 | `lithium-neoforge-0.15.4+mc1.21.1.jar` | `lithium` | [lithium](https://modrinth.com/mod/lithium) | mc1.21.1-0.15.4-neoforge | `mods/lithium.pw.toml` |
 | `liubai-neoforge-1.21.1-1.0.3.jar` | `liubai` | [liubai](https://modrinth.com/mod/liubai) | 1.0.3-1.21.1 | `mods/liubai.pw.toml` |
@@ -73,6 +76,7 @@
 | `betterfpsdist-1.21.1-6.1.jar` | `betterfpsdist` | [Better FPS - Render Distance](https://www.curseforge.com/minecraft/mc-mods/better-fps-render-distance) | 8319712 | `mods/betterfpsdist.pw.toml` |
 | `cupboard-1.21.1-4.2.jar` | `cupboard` | [Cupboard](https://www.curseforge.com/minecraft/mc-mods/cupboard) | 8889050 | `mods/cupboard.pw.toml` |
 | `entityguardian-1.0.jar` | `entityguardian` | [EntityGuardian](https://www.curseforge.com/minecraft/mc-mods/entityguardian) | 6806054 | `mods/entityguardian.pw.toml` |
+| `GregLink-0.1.0.jar` | `greglink` | [GregLink](https://www.curseforge.com/minecraft/mc-mods/greglink) | 8476337 | `mods/greglink.pw.toml` |
 
 ## 随仓库附带的 jar
 
@@ -94,5 +98,6 @@
 - 2 个 Modrinth 模组（FastWorkbench、FastFurnace）本地 jar 与官方包仅在 MANIFEST/压缩时间戳上有差异（类文件一致），元数据按 Modrinth 官方文件哈希与地址生成。KubeJS 已改为随仓库附带 jar。
 - 2026-12-17 按 MC百科最低评分档加入 3 个模组及 4 个必需前置（共 7 个 Modrinth `.pw.toml`）；选取依据与本地冒烟测试结果见 [low-rated-mods.md](low-rated-mods.md)。
 - 2026-12-17 新增 **True Darkness Biomes**（1.21.1 NeoForge 分支，modId `darkness`，真实黑暗/True Darkness 系列）。MC百科中条目名正好为“真实黑暗”的 RealNight 目前只有 1.20.1 Forge 版本，因此使用可兼容本整合包的 True Darkness Biomes。
+- 2026-12-17 新增 **GregTech CEu Modern 7.0.2**（`gtceu`）及必需前置 **LDLib 1.0.35.a**、**Configuration 3.1.1**，以及 GTM 7.0.x + KubeJS 2101.7.x 的兼容层 **GregLink 0.1.0**（MIT，CurseForge `8476337`）；同时通过 KubeJS 加入 15 个电压档位对应的锻造模板与模板升级链，见 [voltage-smithing-templates.md](voltage-smithing-templates.md)。
 - CurseForge 提交包（`manifest.json` + `overrides/`）的模组映射、第三方模组披露清单与构建命令见 [curseforge.md](curseforge.md)。
 - 新增/更新模组时：优先用 Modrinth/CurseForge 生成 `.pw.toml`；确实找不到公开来源再将 jar 放入 `mods/` 并更新本文件。

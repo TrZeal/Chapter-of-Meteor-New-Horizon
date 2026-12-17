@@ -1,0 +1,13 @@
+name = "ldlib"
+filename = "ldlib-neoforge-1.21.1-1.0.35.a.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "0270432f0a184f872fe1f8795f354432d99c9ae1d7b1eb46fafe101f2339bf2d9b5250a7a0f178171d0d5f4be8448e536b7421c8d380ccd6204333baf432a770"
+url = "https://cdn.modrinth.com/data/B1CBVXHX/versions/yaNxRSmL/ldlib-neoforge-1.21.1-1.0.35.a.jar"
+
+[update]
+[update.modrinth]
+mod-id = "B1CBVXHX"
+version = "mc1.21.1-1.0.35.a-neoforge"

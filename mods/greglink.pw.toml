@@ -1,0 +1,13 @@
+name = "greglink"
+filename = "GregLink-0.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "baa4d99f577b9e9fc1b4e1a8cc5f1e6687bd7cb38da55b0678ee014bf0f4b778ae68139b477ecd663dfbdc947256e3a4f2503cbbeb985a84cfceabc281a3733a"
+url = "https://mediafilez.forgecdn.net/files/8476/337/GregLink-0.1.0.jar"
+
+[update]
+[update.curseforge]
+file-id = 8476337
+project-id = 1618662
