@@ -61,6 +61,13 @@ jobs:
       - name: Test packaging and release behavior offline
         if: steps.plan.outputs.build == 'true'
         run: python -m unittest discover -s scripts -p test_modpack.py -b
+      - name: Prepare CurseForge fingerprint lookup
+        if: steps.plan.outputs.build == 'true'
+        env:
+          GOBIN: ${{ runner.temp }}/bin
+        run: |
+          timeout 180 go install github.com/packwiz/packwiz@v0.0.0-20261014010756-170b22d78595 ||
+            echo "::warning::packwiz unavailable, using offline matches"
       - name: Build and verify CurseForge ZIP
         if: steps.plan.outputs.build == 'true'
         id: pack
@@ -70,7 +77,8 @@ jobs:
           VERSION: ${{ steps.plan.outputs.version }}
         run: |
           test "$(git -C "$SOURCE" rev-parse HEAD)" = "$EXPECTED_SHA"
-          python scripts/validate_modpack.py --root "$SOURCE" --version "$VERSION" --output-dir "$RUNNER_TEMP/pack"
+          python scripts/validate_modpack.py --root "$SOURCE" --version "$VERSION" \
+            --packwiz "$RUNNER_TEMP/bin/packwiz" --output-dir "$RUNNER_TEMP/pack"
       - name: Upload ZIP and SHA-256
         if: steps.plan.outputs.build == 'true'
         id: upload

@@ -71,6 +71,36 @@ class PackageTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.output = Path(temp.name) / "dist"
 
+    def test_new_jars_are_matched_by_content_and_others_bundled(self):
+        root = self.output.parent
+        (root / "mods").mkdir()
+        (root / "options.txt").write_text("test")
+        for name in ("local.jar", "renamed.jar"):
+            with zipfile.ZipFile(root / "mods" / name, "w") as jar:
+                jar.writestr("data", name)
+        matched = root / "mods/renamed.jar"
+        digest = hashlib.sha1(matched.read_bytes()).hexdigest()
+
+        def detect(args, *, cwd, **kwargs):
+            self.assertNotEqual(cwd, root)
+            (cwd / "mods/detected.pw.toml").write_text(
+                f'[download]\nhash-format="sha1"\nhash="{digest}"\n'
+                '[update.curseforge]\nproject-id=123\nfile-id=456\n')
+            return subprocess.CompletedProcess(args, 0, "Detection complete!")
+
+        with patch("subprocess.run", side_effect=detect):
+            path = pack.build(pack.DEFAULT_MANIFEST, self.output, root=root, packwiz="packwiz")
+        with zipfile.ZipFile(path) as archive:
+            self.assertIn("overrides/mods/local.jar", archive.namelist())
+            self.assertNotIn("overrides/mods/renamed.jar", archive.namelist())
+            entries = json.loads(archive.read("manifest.json"))["files"]
+            self.assertEqual([f["fileID"] for f in entries if f["projectID"] == 123], [456])
+        self.assertTrue(matched.exists())
+        with patch("subprocess.run", side_effect=FileNotFoundError):
+            path = pack.build(pack.DEFAULT_MANIFEST, self.output, root=root, packwiz="packwiz")
+        with zipfile.ZipFile(path) as archive:
+            self.assertIn("overrides/mods/renamed.jar", archive.namelist())
+
     def test_build_versions_the_zip_without_changing_source(self):
         before = pack.DEFAULT_MANIFEST.read_bytes()
         version = "1.2.3-rc.1+build.2"
@@ -81,15 +111,16 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(verify_assets(self.output, version, digest), path)
         with zipfile.ZipFile(path) as archive:
             self.assertEqual(json.loads(archive.read("manifest.json"))["version"], version)
-            self.assertEqual({Path(n).name for n in archive.namelist() if n.endswith(".jar")},
-                             set(pack.OVERRIDE_MODS))
+            jars = [n for n in archive.namelist() if n.endswith(".jar")]
+            self.assertTrue(all(n.startswith("overrides/mods/") for n in jars))
+            self.assertEqual(len(jars), len(set(jars)))
 
     def test_rejects_incomplete_or_unsafe_packages_even_with_matching_checksum(self):
         version = "1.0.0"
         path, _ = build_checked(pack.ROOT, self.output, version)
         with zipfile.ZipFile(path) as archive:
             files = {name: archive.read(name) for name in archive.namelist()}
-        for name in ("overrides/options.txt", "overrides/mods/" + pack.OVERRIDE_MODS[0],
+        for name in ("overrides/options.txt", "overrides/mods/unexpected.txt",
                      "overrides/kubejs/server_scripts/cmnh_voltage_templates.js",
                      "overrides/kubejs/assets/cmnh/lang/zh_cn.json", "overrides/config/../escape",
                      "overrides/config/logs/latest.log", "overrides/config/extra.pw.toml",
@@ -125,7 +156,7 @@ class PackageTests(unittest.TestCase):
         path, _ = build_checked(pack.ROOT, self.output, "1.0.0")
         with zipfile.ZipFile(path) as archive:
             files = {name: archive.read(name) for name in archive.namelist()}
-        files["overrides/mods/" + pack.OVERRIDE_MODS[0]] = b"damaged"
+        files["overrides/mods/damaged.jar"] = b"damaged"
         with zipfile.ZipFile(path, "w") as archive:
             for name, data in files.items():
                 archive.writestr(name, data)

@@ -22,29 +22,12 @@ import sys
 import zipfile
 from pathlib import Path
 
+from resolve_mods import resolve_jars
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST = ROOT / "manifest.json"
 DEFAULT_OUTPUT_DIR = ROOT / "dist"
 PACK_ID = "Chapter-of-Meteor-New-Horizon"
-
-# Non-CurseForge mods that must be shipped inside overrides/mods/.
-# See docs/curseforge.md for licenses, authors and reasons.
-OVERRIDE_MODS = (
-    "SmoothBoot-NeoForge+1.21-1.0.0.jar",          # CurseForge project only has 1.21.10+ files
-    "conditional-mixin-neoforge-0.6.5.jar",        # no CurseForge file
-    "f3_mixin-1.0.0+1.21.1.jar",                   # project-owned joke mod, not on CurseForge
-    "flyimpact-0.0.2-preview+NeoForge1.21.1.jar",  # no CurseForge project
-    "flywheel-neoforge-1.21.1-1.0.6.jar",          # CurseForge only has the legacy Flywheel project
-    "mekanismpoop-1.0.0.jar",                      # no CurseForge file
-    "xiang-1.0.0.jar",                             # project-owned local mod, not on CurseForge
-)
-
-# Jars kept in the repository for packwiz/offline use, but supplied through
-# CurseForge in this package (so they must NOT be duplicated in overrides).
-MANIFEST_PROVIDED_JARS = (
-    "DungeonConfig-1.21.1-neoforge-1.26.11.2.jar",
-    "kubejs-neoforge-2101.7.2-build.381.jar",
-)
 
 OVERRIDE_DIRS = ("config", "defaultconfigs", "kubejs", "local", "resourcepacks")
 OVERRIDE_FILES = ("options.txt",)
@@ -129,27 +112,15 @@ def safe_filename(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9._+-]+", "_", value).strip("._") or "0.0.0"
 
 
-def build(manifest_path: Path, output_dir: Path, *, root: Path = ROOT) -> Path:
+def build(manifest_path: Path, output_dir: Path, *, root: Path = ROOT,
+          packwiz: str | None = None) -> Path:
     manifest = load_manifest(manifest_path)
     version = safe_filename(str(manifest["version"]))
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / f"{PACK_ID}-{version}.zip"
 
-    # Validate third-party classification before creating any archive.
-    known_repo_jars = set(OVERRIDE_MODS) | set(MANIFEST_PROVIDED_JARS)
-    for jar in sorted((root / "mods").glob("*.jar")):
-        if jar.name not in known_repo_jars:
-            raise ValueError(
-                f"mods/{jar.name} 尚未分类为 CurseForge 条目或 overrides/mods 第三方模组；"
-                "请更新 manifest.json 和本脚本的 OVERRIDE_MODS"
-            )
-
-    third_party = []
-    for filename in OVERRIDE_MODS:
-        path = root / "mods" / filename
-        if not path.is_file():
-            raise FileNotFoundError(f"缺少第三方模组 jar: mods/{filename}")
-        third_party.append(path)
+    third_party = resolve_jars(root, manifest, packwiz)
+    validate_manifest(manifest)
 
     for dirname in OVERRIDE_DIRS:
         if not isinstance(dirname, str) or not dirname or "/" in dirname or "\\" in dirname:
@@ -175,6 +146,11 @@ def build(manifest_path: Path, output_dir: Path, *, root: Path = ROOT) -> Path:
                 archive.write(root / filename, f"overrides/{filename}")
             for path in third_party:
                 archive.write(path, f"overrides/mods/{path.name}")
+        with zipfile.ZipFile(temp_path) as archive:
+            actual = {n for n in archive.namelist() if n.startswith("overrides/mods/")}
+            expected = {f"overrides/mods/{jar.name}" for jar in third_party}
+            if actual != expected:
+                raise ValueError(f"内置 JAR 与打包计划不符: {actual ^ expected}")
         temp_path.replace(output_path)
     finally:
         if temp_path.exists():
@@ -187,10 +163,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build a CurseForge-ready modpack ZIP")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--packwiz", help="packwiz executable for online CurseForge detection")
     args = parser.parse_args(argv)
 
     try:
-        output = build(args.manifest, args.output_dir)
+        output = build(args.manifest, args.output_dir, packwiz=args.packwiz)
     except (OSError, ValueError) as exc:
         print(f"构建失败: {exc}", file=sys.stderr)
         return 1
@@ -200,7 +177,8 @@ def main(argv: list[str] | None = None) -> int:
         manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
     digest = hashlib.sha256(output.read_bytes()).hexdigest()
     print(f"已生成 CurseForge 提交包: {output}")
-    print(f"文件条目: {len(manifest['files'])} 个 CurseForge 模组 | overrides 第三方模组: {len(OVERRIDE_MODS)} 个 | ZIP 条目: {len(names)}")
+    bundled = sum(n.startswith("overrides/mods/") for n in names)
+    print(f"文件条目: {len(manifest['files'])} 个 CurseForge 模组 | 内置: {bundled} 个 | ZIP 条目: {len(names)}")
     print(f"SHA-256: {digest}")
     return 0
 

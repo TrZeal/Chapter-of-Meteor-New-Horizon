@@ -26,11 +26,11 @@ Chapter-of-Meteor-New-Horizon-0.0.0.zip
 - 名称：`星之篇章：新视野`
 - 版本：`0.0.0`
 - 作者：`TrZeal`
-- `files`：**62** 个 CurseForge 文件条目（全部 `required: true`、`isLocked: false`，projectID/fileID 均唯一）
+- `files`：**68** 个基础 CurseForge 文件条目（全部 `required: true`、`isLocked: false`，projectID/fileID 均唯一）
 - `overrides`：`overrides`
 - `recommendedRam`：`8192`
 
-仓库里 **61 个 `mods/*.pw.toml`** 中的 60 个在 `manifest.json` 中有对应的 CurseForge 文件条目；Smooth Boot 的 CurseForge 项目目前没有 1.21.1 构建，因此它的 jar 进入 `overrides/mods/`。另外，仓库里保留的 DungeonConfig、KubeJS jar 也匹配到了官方 CurseForge 文件（DungeonConfig `9848935`、KubeJS `9396059`），在 CurseForge 包中通过 manifest 下载，不在 `overrides/mods/` 重复附带。于是：60 + 2 = 62 个 manifest 条目，加 7 个 overrides 模组，共 69 个模组。
+当前清单已收录 ChestLie、Evil Seagull、Sacrifice、WhatVersioning、YourEnder 及其中四个模组所需的 Duplicationless。DungeonConfig 和 KubeJS 的本地 JAR 已与 CurseForge 文件逐字节核对，离线构建也走清单下载。最终条目取决于构建时的文件匹配结果。
 
 新增的 **True Darkness Biomes**（`darkness-1.2.1.jar`，True Darkness / 真实黑暗的 1.21.1 NeoForge 分支，modId `darkness`）在 CurseForge manifest 中使用 `projectID 1120802 / fileID 5837265`。
 
@@ -42,7 +42,7 @@ Chapter-of-Meteor-New-Horizon-0.0.0.zip
 
 ## 非 CurseForge 第三方模组
 
-CurseForge 要求项目简介中列出未托管在 CurseForge 的模组并署名作者。以下 7 个 jar 会放进 `overrides/mods/`：
+CurseForge 要求项目简介中列出未托管在 CurseForge 的模组并署名作者。以下 7 个 jar 在离线构建时放进 `overrides/mods/`：
 
 | 文件名 | 模组 | 作者 | 许可证 | 来源 / 原因 |
 |---|---|---|---|---|
@@ -79,8 +79,10 @@ python scripts/build_curseforge_pack.py
 
 1. 校验 `manifest.json` 的格式、Minecraft/NeoForge 版本、`files` 条目唯一性；
 2. 把 `config/`、`defaultconfigs/`、`kubejs/`、`local/`、`resourcepacks/`、`options.txt` 放进 `overrides/`（跳过 `.gitkeep`）；
-3. 只把上面 7 个第三方 jar 放进 `overrides/mods/`；
-4. 如果 `mods/` 出现既未列入 manifest 也未列入第三方清单的 jar，直接报错，避免漏包或误把 CurseForge 模组重复打进 overrides。
+3. 扫描 `mods/` 顶层的 JAR，按哈希核对已有映射和 packwiz 的 CurseForge 元数据。
+4. 已匹配的文件在生成的清单中按项目去重，文件 ID 冲突会停止构建。其余文件写入 `overrides/mods/`。
+
+Actions 自动在临时目录对副本运行 `packwiz curseforge detect`，向 CurseForge 发送文件指纹。查询超时或工具不可用时使用离线映射，未确认的文件会内置。请按实际内置列表核对分发许可和署名。可在安装 packwiz 后运行 `python scripts/validate_modpack.py --packwiz packwiz` 复现在线构建。新增的 JAR 无需维护文件名列表，依赖仍需自行一并提供。
 
 ## 校验记录（2026-12-17）
 

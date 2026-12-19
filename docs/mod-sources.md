@@ -1,14 +1,14 @@
 # 模组来源清单
 
 > 本目录说明仓库 `mods/` 的组成方式（packwiz 元数据 + 少量随仓库附带的 jar）。
-> 生成时间：2026-12-17
+> 更新时间：2026-12-19
 
 ## 统计
 
 - Modrinth 元数据：**57** 个（`mods/<modId>.pw.toml`）
-- CurseForge 元数据：**4** 个（`mods/<modId>.pw.toml`）
+- CurseForge 元数据：**10** 个（`mods/<modId>.pw.toml`）
 - 随仓库附带 jar：**9** 个（其中 SmoothBoot 同时有 Modrinth 元数据与 jar，供 CurseForge 第三方 overrides 使用）
-- 唯一模组：**69** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
+- 唯一模组：**75** 个（含 [低评分模组](low-rated-mods.md) 新增的 7 个；CurseForge 提交包见 [curseforge.md](curseforge.md)）
 
 ## Modrinth（`.pw.toml`）
 
@@ -80,6 +80,12 @@
 | `cupboard-1.21.1-4.2.jar` | `cupboard` | [Cupboard](https://www.curseforge.com/minecraft/mc-mods/cupboard) | 8889050 | `mods/cupboard.pw.toml` |
 | `entityguardian-1.0.jar` | `entityguardian` | [EntityGuardian](https://www.curseforge.com/minecraft/mc-mods/entityguardian) | 6806054 | `mods/entityguardian.pw.toml` |
 | `GregLink-0.1.0.jar` | `greglink` | [GregLink](https://www.curseforge.com/minecraft/mc-mods/greglink) | 8476337 | `mods/greglink.pw.toml` |
+| `chestlie-1.21.1-1.0.1.jar` | `chestlie` | [ChestLie](https://www.curseforge.com/minecraft/mc-mods/chestlie) | 7360411 | `mods/chestlie.pw.toml` |
+| `EvilSeagull-1.0.0-NeoForge.jar` | `evil-seagull` | [Evil Seagull](https://www.curseforge.com/minecraft/mc-mods/evil-seagull) | 7599964 | `mods/evil-seagull.pw.toml` |
+| `sacrifice-1.21.1-1.0.1.jar` | `sacrifice` | [Sacrifice](https://www.curseforge.com/minecraft/mc-mods/sacrifice) | 7281690 | `mods/sacrifice.pw.toml` |
+| `whatversioning-1.21.1-1.0.1.jar` | `whatversioning` | [WhatVersioning](https://www.curseforge.com/minecraft/mc-mods/whatversioning) | 7289266 | `mods/whatversioning.pw.toml` |
+| `yourender-1.21.1-1.0.0.jar` | `yourender` | [YourEnder](https://www.curseforge.com/minecraft/mc-mods/yourender) | 7285428 | `mods/yourender.pw.toml` |
+| `duplicationless-1.21.1-1.2.1.jar` | `duplicationless` | [Duplicationless](https://www.curseforge.com/minecraft/mc-mods/duplicationless) | 8646414 | `mods/duplicationless.pw.toml` |
 
 ## 随仓库附带的 jar
 

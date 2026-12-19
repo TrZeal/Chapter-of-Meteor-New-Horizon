@@ -54,11 +54,13 @@ git push origin refs/tags/v1.2.3
 - 手动运行时，在 **Run workflow** 选择引用。留空 `release_tag` 仅测试所选引用，即使选中 Tag 也不会发布。重发时建议从 `main` 运行，填入已存在的完整 Tag 名。工作流按该 Tag 的提交构建，发布前再次核对提交和摘要。Tag 无效、不存在或已移动时会失败，不会创建新 Tag。
 - 同一 Tag 的发布依次执行，重发会覆盖同名 ZIP 和校验文件。请把手写更新日志放在 `<!-- cmnh:build:start -->` 与 `<!-- cmnh:build:end -->` 标记区域之外。该区域自动记录版本、提交、字节数和 SHA-256。
 
-### 排查失败
+### 新增模组与排查失败
 
-先看 Actions 中首个失败步骤。缺少文件或出现未分类 JAR 时，对照 [打包说明](docs/curseforge.md) 核对源文件及 `OVERRIDE_MODS`。CurseForge ID 冲突时核对 `mods/*.pw.toml`、`manifest.json` 和 `scripts/validate_modpack.py` 中的跨平台映射。缺少可靠映射的条目会列出文件名，需人工核对。
+把新的 JAR 放进 `mods/` 顶层并提交即可。Actions 会用 packwiz 查询 CurseForge 指纹，再比对文件哈希。确认匹配的文件由 CurseForge 下载，其余 JAR 随包提供。工作流只修改 ZIP 里的清单。离线打包使用本地映射，已安装 packwiz 时可运行 `python scripts/validate_modpack.py --packwiz packwiz` 开启同样的查询。
 
-当前 `chestlie`、`evil-seagull`、`sacrifice`、`whatversioning` 和 `yourender` 仅有 packwiz 元数据，尚未进入 CurseForge 清单。工作流会逐项提示。确认要收录时，请同步清单并从 `PENDING_PROJECTS` 移除对应项目。发布失败时检查 Tag 指向、自动说明标记、仓库 Actions 写权限及 Release 是否允许修改。
+如果日志提示指纹查询失败，检查内置文件列表并在网络恢复后重跑。同一项目有不同文件 ID 时构建会停止，请核对 `mods/` 和 `manifest.json`，避免重复安装。仅有 Modrinth 元数据且没有本地 JAR 的项目仍需人工核对跨平台映射。详见 [打包说明](docs/curseforge.md)。
+
+发布失败时检查 Tag 指向、自动说明标记、仓库 Actions 写权限及 Release 是否允许修改。
 
 ## 魔改
 

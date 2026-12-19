@@ -23,8 +23,6 @@ CURSEFORGE_IDS = {
     "guideme": (1173950, 8420861),
     "jei": (238222, 8792638),
 }
-# Added in c42ea97 without matching manifest entries. Keep these omissions visible.
-PENDING_PROJECTS = {1409659, 1394272, 1395785, 1396966, 1396469}
 
 REQUIRED = {
     "manifest.json",
@@ -37,7 +35,6 @@ REQUIRED = {
       for tier in "ulv lv mv hv ev iv luv zpm uv uhv uev uiv uxv opv max".split()),
     "overrides/kubejs/assets/gtceu/models/block/machine/template/generator_machine.json",
     *(f"overrides/{name}" for name in pack.OVERRIDE_FILES),
-    *(f"overrides/mods/{name}" for name in pack.OVERRIDE_MODS),
 }
 
 
@@ -56,7 +53,7 @@ def check_metadata(root: Path, manifest: dict) -> list[str]:
             project, file = cf.get("project-id"), cf.get("file-id")
             if any(type(value) is not int or value <= 0 for value in (project, file)):
                 raise ValueError(f"{label}: CurseForge project-id/file-id 无效")
-        elif metadata.get("filename") in pack.OVERRIDE_MODS:
+        elif (root / "mods" / str(metadata.get("filename"))).is_file():
             continue
         elif pair := CURSEFORGE_IDS.get(path.name.removesuffix(".pw.toml")):
             project, file = pair
@@ -64,11 +61,7 @@ def check_metadata(root: Path, manifest: dict) -> list[str]:
             unmapped.append(path.name)
             continue
         if projects.get(project) != file:
-            message = f"{label}: CurseForge {project}/{file}，清单 fileID={projects.get(project)}"
-            if project in PENDING_PROJECTS and project not in projects:
-                warnings.append(message + "，该模组未进入客户端包")
-            else:
-                raise ValueError(message)
+            raise ValueError(f"{label}: CurseForge {project}/{file}，清单 fileID={projects.get(project)}")
     if unmapped:
         warnings.append("mods/ 下缺少可离线核实的 CurseForge 映射: " + ", ".join(unmapped))
     return warnings
@@ -83,6 +76,8 @@ def allowed_path(name: str) -> bool:
     parts = name.split("/")
     if "\\" in name or ":" in name or any(not p or p in (".", "..") for p in parts):
         return False
+    if len(parts) == 3 and parts[:2] == ["overrides", "mods"]:
+        return parts[2].lower().endswith(".jar")
     if name in REQUIRED:
         return True
     return (
@@ -111,9 +106,11 @@ def verify_archive(path: Path, version: str) -> None:
         bad_file = archive.testzip()
         if bad_file is not None:
             raise ValueError(f"ZIP 校验失败: {bad_file}")
-        for filename in pack.OVERRIDE_MODS:
+        for filename in archive.namelist():
+            if not filename.startswith("overrides/mods/"):
+                continue
             try:
-                with zipfile.ZipFile(io.BytesIO(archive.read(f"overrides/mods/{filename}"))) as jar:
+                with zipfile.ZipFile(io.BytesIO(archive.read(filename))) as jar:
                     if not jar.namelist() or jar.testzip() is not None:
                         raise ValueError(f"内置 JAR 为空或已损坏: {filename}")
             except zipfile.BadZipFile as error:
@@ -134,7 +131,8 @@ def verify_assets(directory: Path, version: str, expected: str) -> Path:
     return path
 
 
-def build_checked(root: Path, output: Path, version: str = "") -> tuple[Path, str]:
+def build_checked(root: Path, output: Path, version: str = "",
+                  packwiz: str | None = None) -> tuple[Path, str]:
     manifest = pack.load_manifest(root / "manifest.json")
     for message in check_metadata(root, manifest):
         print("::warning::" + message.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))
@@ -143,7 +141,7 @@ def build_checked(root: Path, output: Path, version: str = "") -> tuple[Path, st
     with tempfile.TemporaryDirectory() as tmp:
         source = Path(tmp) / "manifest.json"
         source.write_text(json.dumps(manifest), encoding="utf-8")
-        path = pack.build(source, output, root=root)
+        path = pack.build(source, output, root=root, packwiz=packwiz)
     verify_archive(path, version)
     digest = checksum(path)
     path.with_suffix(".zip.sha256").write_text(f"{digest}  {path.name}\n", encoding="ascii", newline="\n")
@@ -155,8 +153,9 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, default=pack.ROOT)
     parser.add_argument("--output-dir", type=Path, default=pack.DEFAULT_OUTPUT_DIR)
     parser.add_argument("--version", default="")
+    parser.add_argument("--packwiz", help="packwiz executable for online CurseForge detection")
     args = parser.parse_args()
-    archive, sha256 = build_checked(args.root, args.output_dir, args.version)
+    archive, sha256 = build_checked(args.root, args.output_dir, args.version, args.packwiz)
     print(f"{archive.name} ({archive.stat().st_size} bytes) SHA-256: {sha256}")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
