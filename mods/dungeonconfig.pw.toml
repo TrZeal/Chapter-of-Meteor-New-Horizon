@@ -1,0 +1,12 @@
+name = "Dungeon Config"
+filename = "DungeonConfig-1.21.1-neoforge-1.26.11.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b3b022a604ef2498d02180bebce08f67969366f6"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1745540
+file-id = 9848935

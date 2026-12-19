@@ -1,0 +1,12 @@
+name = "Mekanism Poop"
+filename = "mekanismpoop-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3bf72ce783693bfac425be75a93502397bf80873"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1820953
+file-id = 9866616

@@ -1,0 +1,12 @@
+name = "PoopSky: Flyimpact"
+filename = "flyimpact-0.0.2-preview+NeoForge1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "943edee014caa758f192d55fb94a9892e45d2820"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1658346
+file-id = 8950582

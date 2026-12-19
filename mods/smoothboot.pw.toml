@@ -11,3 +11,7 @@ url = "https://cdn.modrinth.com/data/gk3B4zrk/versions/Qf76J2L2/SmoothBoot-NeoFo
 [update.modrinth]
 mod-id = "gk3B4zrk"
 version = "1.0.0"
+
+[update.curseforge]
+project-id = 1427359
+file-id = 7451554
