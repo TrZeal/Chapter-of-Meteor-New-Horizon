@@ -1,4 +1,7 @@
 # Chapter of Meteor New Horizon
+
+[![Build modpack](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/actions/workflows/build-modpack.yml/badge.svg?branch=main)](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/actions/workflows/build-modpack.yml)
+
 > [!NOTE]
 > 整合包制作详见：[CONTRIBUTING.md](CONTRIBUTING.md)
 
@@ -17,6 +20,45 @@
 按 CurseForge 提交标准打包：`python scripts/build_curseforge_pack.py`，生成的 `dist/Chapter-of-Meteor-New-Horizon-0.0.0.zip` 只包含 `manifest.json` 和 `overrides/`。模组 ID 映射、第三方模组披露清单和校验记录见 [docs/curseforge.md](docs/curseforge.md)。
 
 ## 流程
+
+### 下载与验证
+
+在 [Releases](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/releases) 下载同一版本的 `Chapter-of-Meteor-New-Horizon-<版本>.zip` 和 `.zip.sha256`。选择带版本号的客户端包，跳过 GitHub 自动附带的源码压缩包。导入 CurseForge 时仍需联网下载清单中的模组。
+
+测试包在 [Actions → Build modpack](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/actions/workflows/build-modpack.yml) 的运行详情页，保留 14 天。下载 `curseforge-client-*` 后先解开外层压缩包，再校验里面的客户端 ZIP。以正式版 `1.2.3` 为例，在两个文件所在目录运行 PowerShell 命令。
+
+```powershell
+$zip = 'Chapter-of-Meteor-New-Horizon-1.2.3.zip'
+$expected = (Get-Content -LiteralPath "$zip.sha256" -Raw).Split(' ')[0]
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw '校验失败，请重新下载' }
+```
+
+### 构建与发布
+
+任意分支推送和 PR 都会构建并校验客户端包。同一分支或 PR 的新提交会取消旧构建。只改 `docs/`、`website/`、Markdown 或 `LICENSE` 时跳过，混合提交照常运行。测试包采用源清单版本。使用 Python 3.12 可在仓库根目录复现检查，产物写入 `dist/`。
+
+```powershell
+python -m unittest discover -s scripts -p test_modpack.py -b
+python scripts/validate_modpack.py
+```
+
+**推送版本 Tag 会自动发布。** 确认当前提交是发版目标后，选择一个未使用的版本号。以下命令会直接发布正式版。
+
+```powershell
+git tag -a v1.2.3 -m "1.2.3"
+git push origin refs/tags/v1.2.3
+```
+
+- 使用 SemVer，可省略前导小写 `v`。例如 `v1.2.3-rc.1`、`v1.2.3-beta.1` 会标为预发布，单独的构建元数据（如 `1.2.3+build.7`）不改变正式版状态。工作流仅在临时清单里去掉前导 `v`，保留完整版本后缀。
+- Tag 指向的提交即使只改文档也会发布。删除 Tag、推送 `latest`、`v1.2` 或 `v01.2.3` 等无效版本不会打包或发版。
+- 手动运行时，在 **Run workflow** 选择引用。留空 `release_tag` 仅测试所选引用，即使选中 Tag 也不会发布。重发时建议从 `main` 运行，填入已存在的完整 Tag 名。工作流按该 Tag 的提交构建，发布前再次核对提交和摘要。Tag 无效、不存在或已移动时会失败，不会创建新 Tag。
+- 同一 Tag 的发布依次执行，重发会覆盖同名 ZIP 和校验文件。请把手写更新日志放在 `<!-- cmnh:build:start -->` 与 `<!-- cmnh:build:end -->` 标记区域之外。该区域自动记录版本、提交、字节数和 SHA-256。
+
+### 排查失败
+
+先看 Actions 中首个失败步骤。缺少文件或出现未分类 JAR 时，对照 [打包说明](docs/curseforge.md) 核对源文件及 `OVERRIDE_MODS`。CurseForge ID 冲突时核对 `mods/*.pw.toml`、`manifest.json` 和 `scripts/validate_modpack.py` 中的跨平台映射。缺少可靠映射的条目会列出文件名，需人工核对。
+
+当前 `chestlie`、`evil-seagull`、`sacrifice`、`whatversioning` 和 `yourender` 仅有 packwiz 元数据，尚未进入 CurseForge 清单。工作流会逐项提示。确认要收录时，请同步清单并从 `PENDING_PROJECTS` 移除对应项目。发布失败时检查 Tag 指向、自动说明标记、仓库 Actions 写权限及 Release 是否允许修改。
 
 ## 魔改
 

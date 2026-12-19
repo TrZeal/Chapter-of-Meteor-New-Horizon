@@ -48,14 +48,20 @@ MANIFEST_PROVIDED_JARS = (
 
 OVERRIDE_DIRS = ("config", "defaultconfigs", "kubejs", "local", "resourcepacks")
 OVERRIDE_FILES = ("options.txt",)
-EXCLUDED_NAMES = {".gitkeep", ".DS_Store", "Thumbs.db", "desktop.ini"}
-EXCLUDED_DIR_NAMES = {".git", "__pycache__"}
+EXCLUDED_NAMES = {".gitkeep", ".ds_store", "thumbs.db", "desktop.ini", ".env", ".gitignore"}
+EXCLUDED_DIR_NAMES = {
+    ".git", ".github", ".vscode", ".idea", "__pycache__", "saves", "logs", "crash-reports",
+    "screenshots", "cache", ".cache", "caches", "run", "node_modules", "build", "dist",
+}
+EXCLUDED_SUFFIXES = (".pw.toml", ".log", ".log.gz", ".py", ".pyc", ".ps1", ".tmp", ".bak")
 
 
 def load_manifest(path: Path) -> dict:
     with path.open("r", encoding="utf-8") as handle:
-        manifest = json.load(handle)
+        return validate_manifest(json.load(handle))
 
+
+def validate_manifest(manifest: dict) -> dict:
     if not isinstance(manifest, dict):
         raise ValueError("manifest.json 顶层必须是 JSON 对象")
     if manifest.get("manifestType") != "minecraftModpack":
@@ -80,23 +86,30 @@ def load_manifest(path: Path) -> dict:
         raise ValueError("需要且只能有一个主加载器 neoforge-21.1.268")
 
     files = manifest.get("files")
-    if not isinstance(files, list):
-        raise ValueError("files 必须是数组")
+    if not isinstance(files, list) or not files:
+        raise ValueError("files 必须是非空数组")
+    seen_projects = set()
     seen_files = set()
     for entry in files:
         if not isinstance(entry, dict):
             raise ValueError("files 的每个条目必须是对象")
         for key in ("projectID", "fileID"):
-            if not isinstance(entry.get(key), int) or entry[key] <= 0:
+            if type(entry.get(key)) is not int or entry[key] <= 0:
                 raise ValueError(f"files 条目缺少整数 {key}: {entry!r}")
         if entry.get("required") is not True:
             raise ValueError(f"files 条目的 required 必须为 true: {entry!r}")
-        pair = (entry["projectID"], entry["fileID"])
-        if pair in seen_files:
-            raise ValueError(f"files 条目重复: projectID={pair[0]}, fileID={pair[1]}")
-        seen_files.add(pair)
+        if entry["projectID"] in seen_projects or entry["fileID"] in seen_files:
+            raise ValueError(f"files 项目或文件重复: {entry!r}")
+        seen_projects.add(entry["projectID"])
+        seen_files.add(entry["fileID"])
 
     return manifest
+
+
+def excluded(parts) -> bool:
+    return (any(part.lower() in EXCLUDED_DIR_NAMES for part in parts[:-1])
+            or parts[-1].lower() in EXCLUDED_NAMES
+            or parts[-1].lower().endswith(EXCLUDED_SUFFIXES))
 
 
 def iter_source_files(base: Path):
@@ -105,10 +118,10 @@ def iter_source_files(base: Path):
         if not path.is_file():
             continue
         relative_parts = path.relative_to(base).parts
-        if any(part in EXCLUDED_DIR_NAMES for part in relative_parts):
+        if excluded(relative_parts):
             continue
-        if path.name in EXCLUDED_NAMES:
-            continue
+        if path.is_symlink():
+            raise ValueError(f"不支持打包符号链接: {path}")
         yield path
 
 
@@ -116,7 +129,7 @@ def safe_filename(value: str) -> str:
     return re.sub(r"[^A-Za-z0-9._+-]+", "_", value).strip("._") or "0.0.0"
 
 
-def build(manifest_path: Path, output_dir: Path) -> Path:
+def build(manifest_path: Path, output_dir: Path, *, root: Path = ROOT) -> Path:
     manifest = load_manifest(manifest_path)
     version = safe_filename(str(manifest["version"]))
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -124,7 +137,7 @@ def build(manifest_path: Path, output_dir: Path) -> Path:
 
     # Validate third-party classification before creating any archive.
     known_repo_jars = set(OVERRIDE_MODS) | set(MANIFEST_PROVIDED_JARS)
-    for jar in sorted((ROOT / "mods").glob("*.jar")):
+    for jar in sorted((root / "mods").glob("*.jar")):
         if jar.name not in known_repo_jars:
             raise ValueError(
                 f"mods/{jar.name} 尚未分类为 CurseForge 条目或 overrides/mods 第三方模组；"
@@ -133,7 +146,7 @@ def build(manifest_path: Path, output_dir: Path) -> Path:
 
     third_party = []
     for filename in OVERRIDE_MODS:
-        path = ROOT / "mods" / filename
+        path = root / "mods" / filename
         if not path.is_file():
             raise FileNotFoundError(f"缺少第三方模组 jar: mods/{filename}")
         third_party.append(path)
@@ -142,7 +155,7 @@ def build(manifest_path: Path, output_dir: Path) -> Path:
         if not isinstance(dirname, str) or not dirname or "/" in dirname or "\\" in dirname:
             raise ValueError(f"非法的 overrides 目录名: {dirname!r}")
     for filename in OVERRIDE_FILES:
-        if not (ROOT / filename).is_file():
+        if not (root / filename).is_file():
             raise FileNotFoundError(f"缺少 overrides 文件: {filename}")
 
     temp_path = output_path.with_suffix(output_path.suffix + ".tmp")
@@ -153,13 +166,13 @@ def build(manifest_path: Path, output_dir: Path) -> Path:
                 json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
             )
             for dirname in OVERRIDE_DIRS:
-                base = ROOT / dirname
+                base = root / dirname
                 if not base.is_dir():
                     continue
                 for path in iter_source_files(base):
                     archive.write(path, f"overrides/{dirname}/{path.relative_to(base).as_posix()}")
             for filename in OVERRIDE_FILES:
-                archive.write(ROOT / filename, f"overrides/{filename}")
+                archive.write(root / filename, f"overrides/{filename}")
             for path in third_party:
                 archive.write(path, f"overrides/mods/{path.name}")
         temp_path.replace(output_path)
