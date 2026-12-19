@@ -1,0 +1,18 @@
+# 邪恶海鸥 Evil Seagull
+# CurseForge: https://www.curseforge.com/minecraft/mc-mods/evil-seagull
+# MC版本: 1.21.1 | 加载器: NeoForge  (与 1.21.1 NeoForge 兼容)
+# 前置: Alex's Mobs（海鸥实体，1.21.1 需非官方移植版）
+# 可选联动: 精妙背包 / AE2 / 精致存储(RS) / 机械动力(Create)
+name = "Evil Seagull"
+filename = "EvilSeagull-1.0.0-NeoForge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "abac8dee1e307b4d637203fe7528d62d2738c719"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+project-id = 1394272
+file-id = 7599964
