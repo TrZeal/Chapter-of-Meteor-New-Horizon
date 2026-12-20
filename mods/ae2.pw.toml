@@ -1,13 +1,12 @@
-name = "ae2"
-filename = "appliedenergistics2-19.2.17.jar"
+name = "Applied Energistics 2"
+filename = "appliedenergistics2-19.2.20.jar"
 side = "both"
 
 [download]
-hash-format = "sha512"
-hash = "55edfd948366aff620881e0625e48c333a2cb847e73249bc0b588efbc4b86709992a8ffbca97ea387e270df4186fe7f74ee2f27b739f1c952e932becfb9dea33"
-url = "https://cdn.modrinth.com/data/XxWD5pD3/versions/kfyIqgJ6/appliedenergistics2-19.2.17.jar"
+hash-format = "sha1"
+hash = "6ea9ea3e1c036a1f036173f3f38d4f7badaf1d28"
+mode = "metadata:curseforge"
 
-[update]
-[update.modrinth]
-mod-id = "XxWD5pD3"
-version = "19.2.17"
+[update.curseforge]
+project-id = 223794
+file-id = 9676922

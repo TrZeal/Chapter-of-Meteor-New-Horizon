@@ -1,0 +1,13 @@
+name = "Diorama"
+filename = "diorama-0.14.0+neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "c9467e855560f3c2ceb3630fb254b4fc9828b7c866fb9c4ecf0e9f5fb4e3b230029812edb20ab630b56dcdd0028f54dc26da9f1c076ab2e3836a878339e55f83"
+url = "https://cdn.modrinth.com/data/kwpTgbCk/versions/Yy4C9tjR/diorama-0.14.0%2Bneoforge-1.21.1.jar"
+
+[update]
+[update.modrinth]
+mod-id = "kwpTgbCk"
+version = "0.14.0+neoforge-1.21.1"

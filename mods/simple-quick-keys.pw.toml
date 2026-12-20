@@ -1,0 +1,12 @@
+name = "Simple Quick Keys"
+filename = "SimpleQuickKeys-1.21.1-neoforge-1.2.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b33c6aa3a80224bb66837166985694513b76e237"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1711839
+file-id = 9229125

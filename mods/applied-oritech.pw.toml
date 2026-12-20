@@ -1,0 +1,12 @@
+name = "Applied Oritech"
+filename = "applied_oritech-1.0.9-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5660fe33791b6531b780ac6fa8bb872b8223859d"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1686167
+file-id = 9950878

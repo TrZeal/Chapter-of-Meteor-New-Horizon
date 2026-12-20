@@ -1,0 +1,12 @@
+name = "More Tier Upgrade"
+filename = "more_tier_upgrade-1.0.26-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2638338f3278b95c4ec83389c7ac56d4e9f0ceb4"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1452020
+file-id = 7575630

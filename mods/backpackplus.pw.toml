@@ -1,0 +1,13 @@
+name = "Backpack Plus: Sophisticated Backpacks Addon"
+filename = "backpackplus-neoforge-1.21.1-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "13eded961d9780137707660783b49b4bf30bb0db3e26eb94a7da165dc7e207f76f53c89a5960044c83f2e313f04b88041ef5f08023e340c7ef122fc42c559229"
+url = "https://cdn.modrinth.com/data/EZ7MuTYN/versions/GAwZMGly/backpackplus-neoforge-1.21.1-1.0.0.jar"
+
+[update]
+[update.modrinth]
+mod-id = "EZ7MuTYN"
+version = "1.21.1-1.0.0"

@@ -1,0 +1,13 @@
+name = "Spear Core"
+filename = "spearcore-1.21.1-neo-3.3.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "f79514cb6788eca9e96e4823a8e66189aa89b2dc70f9ddb5f40d8864c0fe26dda6e72ebf1e7c954489198cc66d95254c36be4e056d97422a51fd38b00b90e8a9"
+url = "https://cdn.modrinth.com/data/V8rh24lv/versions/vLRoVjLY/spearcore-1.21.1-neo-3.3.0.jar"
+
+[update]
+[update.modrinth]
+mod-id = "V8rh24lv"
+version = "3.3.0"

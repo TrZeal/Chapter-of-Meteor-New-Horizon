@@ -1,0 +1,12 @@
+name = "KubeJS PneumaticCraft"
+filename = "kubejs_pneumaticcraft-2101.2.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "762a40802786fb7c591041fa6943c966165d0332"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+project-id = 1703040
+file-id = 9096609

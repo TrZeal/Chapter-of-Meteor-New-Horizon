@@ -1,0 +1,13 @@
+name = "KubeJS Oritech"
+filename = "kubejs_oritech-neoforge-1.21.1-0.4.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "88c4587ef1c7a07aa76ed94500ea6c94326268d9f07f9690568067a63b8b9cf006889a115959f5f5e9a8320db3f02320cfb4e0a18db7f2e7134b363ae41f6970"
+url = "https://cdn.modrinth.com/data/dobSKckb/versions/c6KScIlq/kubejs_oritech-neoforge-1.21.1-0.4.6.jar"
+
+[update]
+[update.modrinth]
+mod-id = "dobSKckb"
+version = "1.21.1-0.4.6+neoforge"
