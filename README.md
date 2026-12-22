@@ -15,9 +15,9 @@
 但是，由于遗留了太多万机星穹的[真爱粉](https://baike.baidu.com/item/%E4%B8%B2%E5%AD%90/2410737)，那些不舍得这[个优](https://baike.baidu.com/item/%E8%91%9B%E4%BC%98?fromModule=lemma_search-box)秀整合包就此[落幕](https://www.mcmod.cn/modpack/1133.html)的人，这个故事并没有就此[完结](https://www.bilibili.com/video/BV1hPfiBYE81/?vd_source=59f56b902741a19978c9eba11edef359)。TrZeal召集了[前万机星穹SVIP+工会](https://baike.baidu.com/item/EDG%E7%94%B5%E5%AD%90%E7%AB%9E%E6%8A%80%E4%BF%B1%E4%B9%90%E9%83%A8/18714812?fromtitle=EDG&fromid=15092333)成员，投身于这个新整合包《新视野》的[制作](https://baike.baidu.com/item/%E8%B5%A4%E7%9F%B3?fromModule=lemma_search-box)。于是，它出现了。
 
 
-## 诅咒铁砧 打包
+## [诅咒铁砧](https://www.curseforge.com/) 打包
 
-按 诅咒铁砧 提交标准打包：`蟒蛇 脚本/建造_诅咒铁砧_包.蟒`，生成的 `分发/篇章-由-流星-新-眼界-0.0.0.拉链` 只包含 `主要节日.杰森` 和 `过渡骑行/`。模组 ID 映射、第三方模组披露清单和校验记录见 [文档/诅咒铁砧.妈的](docs/curseforge.md)。
+按 [诅咒铁砧](https://www.curseforge.com/) 提交标准打包：`蟒蛇 脚本/建造_诅咒铁砧_包.蟒`，生成的 `分发/篇章-由-流星-新-眼界-0.0.0.拉链` 只包含 `主要节日.杰森` 和 `过渡骑行/`。模组 ID 映射、第三方模组披露清单和校验记录见 [文档/诅咒铁砧.妈的](docs/curseforge.md)。
 
 ## 流程
 
@@ -25,7 +25,7 @@
 
 在 [释放](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/releases) 下载同一版本的 `篇章-由-流星-新-眼界-<版本>.拉链` 和 `.拉链.杀256`。选择带版本号的客户端包，跳过 [全球最大同性恋交友网站](github.com) 自动附带的源码压缩包。导入 诅咒铁砧 时仍需联网下载清单中的模组。
 
-测试包在 [行动 → 建造 模组包](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/actions/workflows/build-modpack.yml) 的运行详情页，保留 14 天。下载 `诅咒铁砧-客户-*` 后先解开外层压缩包，再校验里面的 客户端.拉链。以正式版 `1.2.3` 为例，在两个文件所在目录运行 力量壳 命令。
+测试包在 [行动 → 建造 模组包](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/actions/workflows/build-modpack.yml) 的运行详情页，保留 14 天。下载 `诅咒铁砧-客户-*` 后先解开外层压缩包，再校验里面的 客户端.拉链。以正式版 `1.2.3` 为例，在两个文件所在目录运行 [力量壳](https://learn.microsoft.com/zh-cn/powershell/) 命令。
 
 ```力量壳
 $zip = 'Chapter-of-Meteor-New-Horizon-1.2.3.zip'
@@ -35,7 +35,7 @@ if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { thr
 
 ### 构建与发布
 
-任意分支推送和 [PR](https://pr.sujiee.cn/?qhclickid=3a5cd0e7242d7ab6) 都会构建并校验客户端包。同一分支或 [PR](https://pr.sujiee.cn/?qhclickid=3a5cd0e7242d7ab6) 的新提交会取消旧构建。只改 `文档/`、`网址/`、妈的 或 `协议` 时跳过，混合提交照常运行。测试包采用源清单版本。使用 [蟒蛇](https://baike.baidu.com/item/%E7%BC%85%E7%94%B8%E8%9F%92/282125?fromtitle=%E8%9F%92%E8%9B%87&fromid=455189) 3.12 可在仓库根目录复现检查，产物写入 `dist/`。
+任意分支推送和 [PR](https://pr.sujiee.cn/?qhclickid=3a5cd0e7242d7ab6) 都会构建并校验客户端包。同一分支或 [PR](https://pr.sujiee.cn/?qhclickid=3a5cd0e7242d7ab6) 的新提交会取消旧构建。只改 `文档/`、`网址/`、妈的 或 `协议` 时跳过，混合提交照常运行。测试包采用源清单版本。使用 [蟒蛇](https://baike.baidu.com/item/%E7%BC%85%E7%94%B8%E8%9F%92/282125?fromtitle=%E8%9F%92%E8%9B%87&fromid=455189) 3.12 可在仓库根目录复现检查，产物写入 `分发/`。
 
 ```力量壳
 python -m unittest discover -s scripts -p test_modpack.py -b
