@@ -11,23 +11,23 @@
 
 ## 前言
 ### 为什么我们会制作它
-由于前作者[秋寂](https://space.bilibili.com/600020285?spm_id_from=333.337.search-card.all.click)酷爱食用廉价[溜溜梅](https://baike.baidu.com/item/%E6%B3%95%E5%AD%A6%E7%A1%95%E5%A3%AB/2788902?fromtitle=llm&fromid=10842341)，在赛博[舍曲林](https://baike.baidu.com/item/%E8%88%8D%E6%9B%B2%E6%9E%97/9637416?fromModule=disambiguation)、[利他林](https://baike.baidu.com/item/%E5%93%8C%E9%86%8B%E7%94%B2%E9%85%AF%E7%BC%93%E9%87%8A%E7%89%87?fromtitle=%E5%88%A9%E4%BB%96%E6%9E%97&fromid=7799103&fromModule=lemma_search-box)和[多奈哌齐](https://baike.baidu.com/item/%E5%A4%9A%E5%A5%88%E5%93%8C%E9%BD%90?fromModule=lemma_search-box)问世之前过量使用[xQc式编程](https://www.bilibili.com/video/BV1fWU3zKEoK/?spm_id_from=333.337.search-card.all.click&vd_source=59f56b902741a19978c9eba11edef359),导致做出来的整合包热衷于表现自己对于[工具调用的主观能动性](https://baike.baidu.com/item/3A%E6%B8%B8%E6%88%8F?fromModule=lemma_search-box)和[惊人的注意力](https://wiki.ottohub.cn/%E6%A3%8D%E6%AF%8D)，以及某种近乎狂热的残障人士关怀。不过[可惜](https://music.163.com/#/song?id=333750)的是，由于邪恶的up主[晌明](https://space.bilibili.com/494382450?spm_id_from=333.788.0.0)虚空指出它[圈钱](https://zhuanlan.zhihu.com/p/472391738)的罪名，秋寂只能带着它[依法所得](https://ailegal.baidu.com/?fr=seo_qadetail_bing&template=business&articleType=qadetail&articleId=ec2b0b413677ad250930)的800余元，十分[不甘](https://baike.baidu.com/item/%E6%80%A7%E9%AB%98%E6%BD%AE?fromModule=lemma_search-box)地删库跑路。
-但是，由于遗留了太多万机星穹的[真爱粉](https://baike.baidu.com/item/%E4%B8%B2%E5%AD%90/2410737)，那些不舍得这个优秀整合包就此[落幕](https://www.mcmod.cn/modpack/1133.html)的人，这个故事并没有就此[完结](https://www.bilibili.com/video/BV1hPfiBYE81/?vd_source=59f56b902741a19978c9eba11edef359)。TrZeal召集了[前万机星穹SVIP+工会](https://baike.baidu.com/item/EDG%E7%94%B5%E5%AD%90%E7%AB%9E%E6%8A%80%E4%BF%B1%E4%B9%90%E9%83%A8/18714812?fromtitle=EDG&fromid=15092333)成员，投身于这个新整合包《新视野》的[制作](https://baike.baidu.com/item/%E8%B5%A4%E7%9F%B3?fromModule=lemma_search-box)。于是，它出现了。
+由于前作者[秋寂](https://space.bilibili.com/600020285?spm_id_from=333.337.search-card.all.click)酷爱食用廉价[溜溜梅](https://baike.baidu.com/item/%E6%B3%95%E5%AD%A6%E7%A1%95%E5%A3%AB/2788902?fromtitle=llm&fromid=10842341)，在赛博[舍曲林](https://baike.baidu.com/item/%E8%88%8D%E6%9B%B2%E6%9E%97/9637416?fromModule=disambiguation)、[利他林](https://baike.baidu.com/item/%E5%93%8C%E9%86%8B%E7%94%B2%E9%85%AF%E7%BC%93%E9%87%8A%E7%89%87?fromtitle=%E5%88%A9%E4%BB%96%E6%9E%97&fromid=7799103&fromModule=lemma_search-box)和[多奈哌齐](https://baike.baidu.com/item/%E5%A4%9A%E5%A5%88%E5%93%8C%E9%BD%90?fromModule=lemma_search-box)问世之前过量使用[xQc式编程](https://www.bilibili.com/video/BV1fWU3zKEoK/?spm_id_from=333.337.search-card.all.click&vd_source=59f56b902741a19978c9eba11edef359),导致做出来的整合包热衷于表现自己对于[工具调用的主观能动性](https://baike.baidu.com/item/3A%E6%B8%B8%E6%88%8F?fromModule=lemma_search-box)和[惊人的注意力](https://wiki.ottohub.cn/%E6%A3%8D%E6%AF%8D)，以及某种近乎狂热的残障人士关怀。不过[可惜](https://music.163.com/#/song?id=333750)的是，由于邪恶的up主[晌明](https://space.bilibili.com/494382450?spm_id_from=333.788.0.0)虚空指出它[圈钱](https://zhuanlan.zhihu.com/p/472391738)的罪名，秋寂只能带着它[依法所得](https://ailegal.baidu.com/?fr=seo_qadetail_bing&template=business&articleType=qadetail&articleId=ec2b0b413677ad250930)的800余元，十分[不甘](https://baike.baidu.com/item/%E6%80%A7%E9%AB%98%E6%BD%AE?fromModule=lemma_search-box)地删[库跑](https://pao.qq.com/main.shtml)路。
+但是，由于遗留了太多万机星穹的[真爱粉](https://baike.baidu.com/item/%E4%B8%B2%E5%AD%90/2410737)，那些不舍得这[个优](https://baike.baidu.com/item/%E8%91%9B%E4%BC%98?fromModule=lemma_search-box)秀整合包就此[落幕](https://www.mcmod.cn/modpack/1133.html)的人，这个故事并没有就此[完结](https://www.bilibili.com/video/BV1hPfiBYE81/?vd_source=59f56b902741a19978c9eba11edef359)。TrZeal召集了[前万机星穹SVIP+工会](https://baike.baidu.com/item/EDG%E7%94%B5%E5%AD%90%E7%AB%9E%E6%8A%80%E4%BF%B1%E4%B9%90%E9%83%A8/18714812?fromtitle=EDG&fromid=15092333)成员，投身于这个新整合包《新视野》的[制作](https://baike.baidu.com/item/%E8%B5%A4%E7%9F%B3?fromModule=lemma_search-box)。于是，它出现了。
 
 
-## CurseForge 打包
+## 诅咒铁砧 打包
 
-按 CurseForge 提交标准打包：`python scripts/build_curseforge_pack.py`，生成的 `dist/Chapter-of-Meteor-New-Horizon-0.0.0.zip` 只包含 `manifest.json` 和 `overrides/`。模组 ID 映射、第三方模组披露清单和校验记录见 [docs/curseforge.md](docs/curseforge.md)。
+按 诅咒铁砧 提交标准打包：`蟒蛇 脚本/建造_诅咒铁砧_包.蟒`，生成的 `分发/篇章-由-流星-新-眼界-0.0.0.拉链` 只包含 `主要节日.杰森` 和 `过渡骑行/`。模组 ID 映射、第三方模组披露清单和校验记录见 [文档/诅咒铁砧.妈的](docs/curseforge.md)。
 
 ## 流程
 
 ### 下载与验证
 
-在 [Releases](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/releases) 下载同一版本的 `Chapter-of-Meteor-New-Horizon-<版本>.zip` 和 `.zip.sha256`。选择带版本号的客户端包，跳过 GitHub 自动附带的源码压缩包。导入 CurseForge 时仍需联网下载清单中的模组。
+在 [释放](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/releases) 下载同一版本的 `篇章-由-流星-新-眼界-<版本>.拉链` 和 `.拉链.杀256`。选择带版本号的客户端包，跳过 [全球最大同性恋交友网站](github.com) 自动附带的源码压缩包。导入 诅咒铁砧 时仍需联网下载清单中的模组。
 
-测试包在 [Actions → Build modpack](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/actions/workflows/build-modpack.yml) 的运行详情页，保留 14 天。下载 `curseforge-client-*` 后先解开外层压缩包，再校验里面的客户端 ZIP。以正式版 `1.2.3` 为例，在两个文件所在目录运行 PowerShell 命令。
+测试包在 [行动 → 建造 模组包](https://github.com/TrZeal/Chapter-of-Meteor-New-Horizon/actions/workflows/build-modpack.yml) 的运行详情页，保留 14 天。下载 `诅咒铁砧-客户-*` 后先解开外层压缩包，再校验里面的 客户端.拉链。以正式版 `1.2.3` 为例，在两个文件所在目录运行 力量壳 命令。
 
-```powershell
+```力量壳
 $zip = 'Chapter-of-Meteor-New-Horizon-1.2.3.zip'
 $expected = (Get-Content -LiteralPath "$zip.sha256" -Raw).Split(' ')[0]
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw '校验失败，请重新下载' }
@@ -35,32 +35,32 @@ if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { thr
 
 ### 构建与发布
 
-任意分支推送和 PR 都会构建并校验客户端包。同一分支或 PR 的新提交会取消旧构建。只改 `docs/`、`website/`、Markdown 或 `LICENSE` 时跳过，混合提交照常运行。测试包采用源清单版本。使用 Python 3.12 可在仓库根目录复现检查，产物写入 `dist/`。
+任意分支推送和 [PR](https://pr.sujiee.cn/?qhclickid=3a5cd0e7242d7ab6) 都会构建并校验客户端包。同一分支或 [PR](https://pr.sujiee.cn/?qhclickid=3a5cd0e7242d7ab6) 的新提交会取消旧构建。只改 `文档/`、`网址/`、妈的 或 `协议` 时跳过，混合提交照常运行。测试包采用源清单版本。使用 [蟒蛇](https://baike.baidu.com/item/%E7%BC%85%E7%94%B8%E8%9F%92/282125?fromtitle=%E8%9F%92%E8%9B%87&fromid=455189) 3.12 可在仓库根目录复现检查，产物写入 `dist/`。
 
-```powershell
+```力量壳
 python -m unittest discover -s scripts -p test_modpack.py -b
 python scripts/validate_modpack.py
 ```
 
-**推送版本 Tag 会自动发布。** 确认当前提交是发版目标后，选择一个未使用的版本号。以下命令会直接发布正式版。
+**推送版本 标签 会自动发布。** 确认当前提交是发版目标后，选择一个未使用的版本号。以下命令会直接发布正式版。
 
-```powershell
+```力量壳
 git tag -a v1.2.3 -m "1.2.3"
 git push origin refs/tags/v1.2.3
 ```
 
-- 使用 SemVer，可省略前导小写 `v`。例如 `v1.2.3-rc.1`、`v1.2.3-beta.1` 会标为预发布，单独的构建元数据（如 `1.2.3+build.7`）不改变正式版状态。工作流仅在临时清单里去掉前导 `v`，保留完整版本后缀。
-- Tag 指向的提交即使只改文档也会发布。删除 Tag、推送 `latest`、`v1.2` 或 `v01.2.3` 等无效版本不会打包或发版。
-- 手动运行时，在 **Run workflow** 选择引用。留空 `release_tag` 仅测试所选引用，即使选中 Tag 也不会发布。重发时建议从 `main` 运行，填入已存在的完整 Tag 名。工作流按该 Tag 的提交构建，发布前再次核对提交和摘要。Tag 无效、不存在或已移动时会失败，不会创建新 Tag。
-- 同一 Tag 的发布依次执行，重发会覆盖同名 ZIP 和校验文件。请把手写更新日志放在 `<!-- cmnh:build:start -->` 与 `<!-- cmnh:build:end -->` 标记区域之外。该区域自动记录版本、提交、字节数和 SHA-256。
+- 使用 [神烦](https://semver.org/lang/zh-CN/)，可省略前导小写 [v](https://baike.baidu.com/item/v/24492145?fromModule=lemma_sense-layer#viewPageContent)。例如 `v1.2.3-rc.1`、`v1.2.3-beta.1` 会标为预发布，单独的构建元数据（如 `1.2.3+建造.7`）不改变正式版状态。工作流仅在临时清单里去掉前导 `v`，保留完整版本后缀。
+- Tag 指向的提交即使只改文档也会发布。删除 Tag、推送 `最新`、`v1.2` 或 `v01.2.3` 等无效版本不会打包或发版。
+- 手动运行时，在 **跑 工作流** 选择引用。留空 `释放_标签` 仅测试所选引用，即使选中 标签 也不会发布。重发时建议从 `主要` 运行，填入已存在的完整 标签 名。工作流按该 标签 的提交构建，发布前再次核对提交和摘要。标签 无效、不存在或已移动时会失败，不会创建新 标签。
+- 同一 标签 的发布依次执行，重发会覆盖同名 拉链 和校验文件。请把手写更新日志放在 `<!-- 村民娘化:建造:开始 -->` 与 `<!-- 村民娘化:建造:结束 -->` 标记区域之外。该区域自动记录版本、提交、字节数和 [SHA](https://www.sanguosha.com/)-256。
 
 ### 新增模组与排查失败
 
-把新的 JAR 放进 `mods/` 顶层并提交即可。Actions 会用 packwiz 查询 CurseForge 指纹，再比对文件哈希。确认匹配的文件由 CurseForge 下载，其余 JAR 随包提供。工作流只修改 ZIP 里的清单。离线打包使用本地映射，已安装 packwiz 时可运行 `python scripts/validate_modpack.py --packwiz packwiz` 开启同样的查询。
+把新的 JAR 放进 `模组/` 顶层并提交即可。行动们 会用 包巫师 查询 诅咒铁砧 指纹，再比对文件哈希。确认匹配的文件由 诅咒铁砧 下载，其余 加尔 随包提供。工作流只修改 拉链 里的清单。离线打包使用本地映射，已安装 包巫师 时可运行 `蟒蛇 脚本/校验_模组包.蟒 --包巫师 包巫师` 开启同样的查询。
 
-如果日志提示指纹查询失败，检查内置文件列表并在网络恢复后重跑。同一项目有不同文件 ID 时构建会停止，请核对 `mods/` 和 `manifest.json`，避免重复安装。仅有 Modrinth 元数据且没有本地 JAR 的项目仍需人工核对跨平台映射。详见 [打包说明](docs/curseforge.md)。
+如果日志提示指纹查询失败，检查内置文件列表并在网络恢复后重跑。同一项目有不同文件 ID 时构建会停止，请核对 `mods/` 和 `manifest.json`，避免重复安装。仅有 魔豆润驰 元数据且没有本地 加尔 的项目仍需人工核对跨平台映射。详见 [打包说明](docs/curseforge.md)。
 
-发布失败时检查 Tag 指向、自动说明标记、仓库 Actions 写权限及 Release 是否允许修改。
+发布失败时检查 标签 指向、自动说明标记、仓库 行动们 写权限及 释放 是否允许修改。
 
 ## 魔改
 
@@ -68,22 +68,22 @@ git push origin refs/tags/v1.2.3
 
 ## 协议
 ### 本项目遵循[MIT开源协议](https://mit-license.org/)
-这是[哈勃体积](https://baike.baidu.com/item/%E5%93%88%E5%8B%83%E4%BD%93%E7%A7%AF?fromtitle=%E5%8F%AF%E8%A7%82%E6%B5%8B%E5%AE%87%E5%AE%99&fromid=2948682&fromModule=lemma_search-box)内最为宽松的开源协议，这意味着你可以：
+这是[哈勃体积](https://baike.baidu.com/item/%E5%93%88%E5%8B%83%E4%BD%93%E7%A7%AF?fromtitle=%E5%8F%AF%E8%A7%82%E6%B5%8B%E5%AE%87%E5%AE%99&fromid=2948682&fromModule=lemma_search-box)内最为宽松的开[源](ys.mihoyo.com)协议，这意味着你可以：
   1. 随便拿走这个包体去玩
   2. 把这个包体任意分发给任何人
   3. 对这个包体进行你想要的修改并再分发
   4. 标注你的署名并拿去[出售](https://www.goofish.com/search)
   5. 用AI生成一段宣传片并租一个7天退款的服务器开始圈钱
-  6. 开一个QQ群分享此包并声明自己是作者开展商业服活动
-  7. 抹除其他开发者和AI的功劳并声明自己的技术力
+  6. 开一个[QQ群](https://baike.baidu.com/item/%E7%8C%AA%E5%9C%88/8565728)分享此包并声明自己是作者开展商业服活动
+  7. 抹除其他开发者和AI的功劳并声明自己的[技术力](https://maimaimoe.cn/region)
 ---
 
 但是，如果有机会，我们还是希望您尽量可以
-  1. 再分发时声明原作者
-  2. 宣传时标注来源
+  1. 再分发时声明[原作者](https://wiki.ottohub.cn/%E6%A3%8D%E6%AF%8D)
+  2. 宣传时标注来[源](ys.mihoyo.com)
   3. 不要对外[虚张](https://baike.baidu.com/item/%E7%B2%BE%E7%A5%9E%E7%A9%BA%E8%99%9A%E7%97%87/5445599?fromModule=search-result_lemma)自己或者任何人的[学历](https://www.toutiao.com/article/7662970329924600356/)，更不要要求查询[学信网](https://www.chsi.com.cn/)信息
   4. 不要在他人QQ空间底下[调情](https://baike.baidu.com/item/%E7%BD%91%E7%BB%9C%E6%9A%B4%E5%8A%9B/4707152)
-  5. 不要辱骂或者以任何形式攻击原作者(秋寂)和我们
+  5. 不要辱骂或者以任何形式攻击[原](ys.mihoyo.com)作者(秋寂)和我们
   6. 不要因为圈不到米而[急眼](https://baike.baidu.com/item/%E8%87%AA%E5%8F%91%E6%80%A7%E7%9F%A5%E8%A7%89%E7%BB%8F%E7%BB%9C%E5%8F%8D%E5%BA%94?fromtitle=%E9%A2%85%E5%86%85%E9%AB%98%E6%BD%AE&fromid=62106611&fromModule=lemma_search-box)
   7. 不要超时空出警
 ---
