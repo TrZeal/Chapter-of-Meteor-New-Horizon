@@ -1,0 +1,8 @@
+{
+  "comparator_output": 15,
+  "description": {
+    "translate": "jukebox_song.kubejs.deep_space_static"
+  },
+  "length_in_seconds": 24.0,
+  "sound_event": "kubejs:deep_space_static"
+}

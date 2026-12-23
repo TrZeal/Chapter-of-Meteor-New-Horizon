@@ -1,0 +1,4 @@
+{
+  "_comment": "match: exact item id, namespace:*, *, or #tag; minTier: 1-4; highest matching minTier wins",
+  "rules": []
+}

@@ -1,0 +1,899 @@
+{
+	chapter.045249B7360CDF00.title: "植物魔法：花语与魔力"
+	chapter.187B944315A9D494.title: "第一阶段：荒野与钢铁"
+	chapter.1AB5F6DE16A6E186.title: "气动进阶：无人机与装配线"
+	chapter.3039868FC46E8A9A.title: "实用仓储与生存工具"
+	chapter.4732E0A09E55FE4E.title: "第三阶段：星网与量子工业"
+	chapter.4966085D9C7CECAF.title: "第五阶段：新视野"
+	chapter.54BAC4177E466F7C.title: "新生魔艺：进阶施法"
+	chapter.55A18A040D42FDC5.title: "第四阶段：权能纪元"
+	chapter.590D0D82A00CF8A8.title: "星外奇物与遗迹探索"
+	chapter.69F894675B7C7E2B.title: "Oritech：另一条工业线"
+	chapter.7B0423B090CBB136.title: "第二阶段：蓄能憋网"
+	chapter_group.00D8BCA6BBC1F065.title: "主线任务"
+	chapter_group.48E17BA57CB27ADB.title: "科技支线"
+	chapter_group.552D27335CDA8FE3.title: "魔法与探索"
+	quest.009713810427ED84.quest_desc: [
+		"&e「明眸破夜，百步生灵尽入怀。」&r"
+		""
+		"赋予常驻夜视，并高亮标记周围32格内的所有存活生物。"
+	]
+	quest.009713810427ED84.title: "权能卡·洞悉"
+	quest.01230EDE7C2AAF7B.quest_desc: ["穿戴后可提升对被动生物的掉落或提供驯服伙伴增益的遗物腰带。"]
+	quest.01230EDE7C2AAF7B.title: "狩猎腰带"
+	quest.01233DD1AC3893C7.quest_desc: ["&7MI的LV/MV/HV电缆和能源仓按等级隔离，不能混接；升压时需更换对应电缆或加装变压器。"]
+	quest.01233DD1AC3893C7.title: "电压等级隔离"
+	quest.01A37CCBB7E85D8A.quest_desc: ["大容量储电多方块，可给后期高耗电设备兜底。"]
+	quest.01A37CCBB7E85D8A.title: "大型能量存储"
+	quest.01EA87942951BBDC.quest_desc: ["饥饿值下降时自动吃包里的食物，不用在快捷栏常备吃的。"]
+	quest.01EA87942951BBDC.title: "背包喂食升级"
+	quest.01F2EFC6060A4472.quest_desc: ["进一步扩容格子与升级槽位。"]
+	quest.01F2EFC6060A4472.title: "金制背包"
+	quest.027851F122C71A8E.quest_desc: ["无线接入点插无线增幅卡扩大覆盖，将无线合成终端放进接入点绑定后可在范围内随时存取与下单。"]
+	quest.027851F122C71A8E.title: "无线合成终端"
+	quest.0390A37087326D0E.quest_desc: ["把相连的整片精妙箱子/木桶汇总到一个接口，后期给它贴一个AE2存储总线就能当大型外挂仓库。"]
+	quest.0390A37087326D0E.title: "精妙存储控制器"
+	quest.0444055E30D68B0F.quest_desc: ["较稀有的深层金属矿，用于制作电炉与中后期高级合金。"]
+	quest.0444055E30D68B0F.title: "粗铂"
+	quest.0452F505C2701887.quest_desc: ["自动把附近掉落物直接吸进背包，支持开关与黑白名单过滤。"]
+	quest.0452F505C2701887.title: "背包磁铁升级"
+	quest.045411937AEEDDF2.quest_desc: ["召唤风转草在花草树苗附近消耗魔源自动复制原木、作物和植物产物。"]
+	quest.045411937AEEDDF2.title: "风转草护符"
+	quest.04B43530BC60EAEA.quest_desc: ["四枚寻路之眼用于定位灾变Boss建筑，配合第二阶段收集灾变唱片。"]
+	quest.04B43530BC60EAEA.title: "灾变寻路之眼"
+	quest.04CF8E19FB6E4A37.quest_desc: ["在热力加工厂塑形而成的通用升级基板，几乎所有气动升级模块都以它为核心。"]
+	quest.04CF8E19FB6E4A37.title: "升级矩阵"
+	quest.050222D6409FA5E6.quest_desc: ["装备后直接增加最大生命上限。"]
+	quest.050222D6409FA5E6.title: "生命水晶"
+	quest.050B82E42C122ADA.quest_desc: ["多方块核反应堆，用于后期高功率发电与核材料加工；摆燃料棒和散热/冷却组件前先算好热量。"]
+	quest.050B82E42C122ADA.title: "核反应堆"
+	quest.0609556B61E3291B.quest_desc: ["压印出逻辑、运算、工程三枚处理器，再备好氟石水晶与石英玻璃，便能着手构筑星网核心。"]
+	quest.0609556B61E3291B.title: "三种处理器与基础材料"
+	quest.0661F98A87EEFD6B.quest_desc: [
+		"四条路线可以并行推进，最终一同汇向&d奥术ME控制器&r："
+		""
+		"•&d魔源线&r：魔源宝石、魔源罐、中转器与支配之杖，为控制器源源不断输送魔源"
+		"•&a魔力线&r：白雏菊、火红莲、发射器与魔力池，凝练魔力钢并持续发射魔力光束"
+		"•&e气动线&r：压缩铁、安全阀、压力室与PCB，把气压稳稳托在4.5bar以上"
+		"•&5灾变线&r：讨伐八位首领集齐九张唱片，锻出外星唱片并唤出神秘方块"
+	]
+	quest.0661F98A87EEFD6B.title: "憋 AE 前置清单"
+	quest.0724D61D7DB4C269.quest_desc: ["速度升级加快机器加工（同时增加耗气）；物品栏升级给无人机或气动设备扩容。"]
+	quest.0724D61D7DB4C269.title: "速度与物品栏升级"
+	quest.076A3D326C4756E3.quest_desc: ["MI第二级（MV）电路板（由模拟电路升级），第四阶段&b创造资源单元II&r需要它。"]
+	quest.076A3D326C4756E3.title: "电子电路（MV）"
+	quest.079EB9E6192B732D.quest_desc: ["充能、压印与纳能三台基础设备，借外星唱片共鸣与气动电路成型（锻造时外星唱片完好保留）。"]
+	quest.079EB9E6192B732D.title: "AE2 起步三机"
+	quest.07AE4D179FFF114E.quest_desc: ["用魔力发射器供魔合成各类元素与季节符文；进度条满后丢一块活石上去，再用森林法杖右键完成。"]
+	quest.07AE4D179FFF114E.title: "符文祭坛"
+	quest.09780737B67E236A.quest_desc: ["做出奥术ME网络后可用，把气动工艺的压缩空气直接接入ME网络统一调度。"]
+	quest.09780737B67E236A.title: "应用气动：ME 气压接口"
+	quest.0A3003D31C0505D1.quest_desc: ["鼠标悬停模拟创造任意物品按G可打开四页中文GuideME指南，查看方块、概率参数与九种权能。"]
+	quest.0A3003D31C0505D1.title: "内置指南（按 G）"
+	quest.0A5FEEA099807BB8.quest_desc: ["放进对应仪式石板再消耗魔源启动，可以改天气、唤昼夜、飞翔或召唤特定生物。"]
+	quest.0A5FEEA099807BB8.title: "仪式火盆"
+	quest.0A944868896E5EF6.quest_desc: ["给背包自带一个3×3合成台页签，野外随时合成。"]
+	quest.0A944868896E5EF6.title: "背包合成升级"
+	quest.0ABA0FCF3C7751A5.quest_desc: ["右键抛出，指引前往冰霜监狱（咒翼灵骸）。"]
+	quest.0ABA0FCF3C7751A5.title: "诅咒之眼"
+	quest.0BE497530B343A21.quest_desc: ["驱动器断电、缺频道、奥术控制器停机或区块卸载都会导致目录和权能失效，出门前记得加载机房区块。"]
+	quest.0BE497530B343A21.title: "保持在线与区块加载"
+	quest.0C362B5FF7A7C087.quest_desc: ["烧固体燃料发FE电力（已整体加强奥瑞全系发电倍率），也是升级蒸汽机与燃料发电机的起点。"]
+	quest.0C362B5FF7A7C087.title: "基础发电机"
+	quest.0C3B6FD99792D5D6.quest_desc: ["带喷气推进功能的升级版外骨骼胸甲。"]
+	quest.0C3B6FD99792D5D6.title: "外骨骼喷气背包"
+	quest.0CD4B0A81A30583C.quest_desc: ["可在抄写台刻录接触类法术的长剑，每次挥砍命中目标时会自动触发内嵌法术。"]
+	quest.0CD4B0A81A30583C.title: "巫师之剑"
+	quest.0E701CFB59D58881.quest_desc: ["直接把锭压成板和环，替代锻压台手敲，效率更高且不耗锤子耐久。"]
+	quest.0E701CFB59D58881.title: "青铜压缩机"
+	quest.0F048A5DE4298484.quest_desc: ["用活木和发光活木搭好门框，两侧放满魔力的魔力池和自然水晶，用森林法杖右键核心即可开启精灵门。"]
+	quest.0F048A5DE4298484.title: "精灵门核心"
+	quest.0F9E3A94F625B3E4.quest_desc: [
+		"空气压缩机烧固体燃料打气（过热掉效，可用散热片降温）。"
+		""
+		"&e安全阀管道模块&r在4.9bar时自动泄压防炸；给奥术ME控制器供气（>4.5bar开机、>5.0bar会炸）时务必装上它或压力调节器。"
+	]
+	quest.0F9E3A94F625B3E4.title: "空气压缩机与安全阀"
+	quest.0FF0397BC76F0526.quest_desc: ["现代工业化的第一代电路板，有了它就能向低压电力与更精密的自动化产线迈进。"]
+	quest.0FF0397BC76F0526.title: "模拟电路（LV）"
+	quest.109B3FB2ACFEB23D.quest_desc: ["受到致命伤害时有概率触发随机传送保命。"]
+	quest.109B3FB2ACFEB23D.title: "紫颂图腾"
+	quest.115CCCFF54150799.quest_desc: ["最高阶法术书，解锁全部三阶魔符。"]
+	quest.115CCCFF54150799.title: "大法师法术书"
+	quest.12315274D99FDB4F.quest_desc: ["双层概率综合平均约400个样本激活一次；建议给端口接漏斗/管道自动投料，先拿圆石练手。"]
+	quest.12315274D99FDB4F.title: "用圆石等廉价物品练手"
+	quest.12F053BCCD38502C.quest_desc: ["粗铀加工得到的铀晶体，制作反应堆燃料棒的原料。"]
+	quest.12F053BCCD38502C.title: "铀晶体"
+	quest.1361C2C20B501351.quest_desc: ["抽屉存满后自动销毁溢出物品，避免采石场或刷怪塔堵死管道。"]
+	quest.1361C2C20B501351.title: "抽屉虚空升级"
+	quest.14C73A093D35C479.quest_desc: [
+		"&d「枯木逢春生不息，绝处回澜再续命。」&r"
+		""
+		"每秒持续回复生命，遭遇致命一击时免死并瞬间回满（冷却5分钟）。"
+	]
+	quest.14C73A093D35C479.title: "权能卡·复苏"
+	quest.16634D683D9BFF4C.quest_desc: ["分别击败下界烈焰竞技场「焰魔」、下界灵魂锻炉「下界合金巨兽」、风暴神殿「斯库拉」、沉没之城「利维坦」，同样&a100%必掉&r。"]
+	quest.16634D683D9BFF4C.title: "灾变首领唱片（二）"
+	quest.16806FB33E70A24B.quest_desc: ["奥术ME控制器低于4.5bar直接停机，超过5.0bar会爆炸；串接安全阀或压力调节器稳在4.6–4.9bar。"]
+	quest.16806FB33E70A24B.title: "控制器 4.5–5.0 bar 气压线"
+	quest.169802C60FFF94D4.quest_desc: ["用精灵门换回的梦之木合成，单发魔力量和传输距离都高于普通发射器，用来给奥术ME控制器供魔很稳。"]
+	quest.169802C60FFF94D4.title: "精灵魔力发射器"
+	quest.16A670BB2C8E5314.quest_desc: ["驱动器（10槽）插存储元件、奥术线缆贴合成终端，统一存取与合成网内物品。"]
+	quest.16A670BB2C8E5314.title: "ME 驱动器与合成终端"
+	quest.1759AAC8C682E1DC.quest_desc: ["群星寂灭而凝成的&d&n无尽锭&r——握住它，便已触及至高权能与最终新视野的门槛。"]
+	quest.1759AAC8C682E1DC.title: "无尽锭"
+	quest.177C7C3A32CBE275.quest_desc: ["在附魔装置合出法师之花种子并种下收获，织成纤维后用来制作法师护甲和饰品。"]
+	quest.177C7C3A32CBE275.title: "法师之花"
+	quest.17BBD5B8A7AED270.quest_desc: ["钢锅炉蒸汽接进低压蒸汽涡轮机输出LV电力，注意核对进汽口、电缆输出面与LV电缆等级。"]
+	quest.17BBD5B8A7AED270.title: "低压电力（LV）"
+	quest.180184AA94EB026D.quest_desc: ["自动在块、锭、粒三种形态之间实时互换，非常适合存常用金属和红石。"]
+	quest.180184AA94EB026D.title: "压缩抽屉（3层）"
+	quest.18024E9B06D88ED8.quest_desc: ["可穿戴在背部饰品栏并按快捷键随手开启，支持加装磁铁、喂食、合成与堆叠等实用升级；以强化箱子为内胆，远比寻常行囊结实耐装。"]
+	quest.18024E9B06D88ED8.title: "精妙背包"
+	quest.1968025449A1FEAB.quest_desc: [
+		"&b「一念崩山，万仞顽岩应手落。」&r"
+		""
+		"左键瞬间破除方块并正常掉落，无视工具种类与方块硬度。"
+	]
+	quest.1968025449A1FEAB.title: "权能卡·瞬掘"
+	quest.19F3284D0263A3A5.quest_desc: ["统一收发相连抽屉墙的所有物品，同样很适合接AE2存储总线。"]
+	quest.19F3284D0263A3A5.title: "抽屉管理器"
+	quest.1A0F67FCF9ABCFFC.quest_desc: ["MI第三级（HV）电路板（由电子电路升级），第四阶段&b创造资源单元III&r需要它。"]
+	quest.1A0F67FCF9ABCFFC.title: "数字电路（HV）"
+	quest.1A6B1C96A788148C.quest_desc: [
+		"用锻压台把金属锭加工成双层锭、板、粉、杆和齿轮。"
+		""
+		"&7铁锤放入锻压台左侧槽位后可启用低损耗配方，省下前期金属锭。"
+	]
+	quest.1A6B1C96A788148C.title: "锻压台与铁锤"
+	quest.1A8845F3539C1FCE.quest_desc: ["三条探索线互不阻塞；找地牢与灾变结构可配合结构罗盘。"]
+	quest.1A8845F3539C1FCE.title: "遗迹与奇物"
+	quest.1A95743EAEF2A30D.quest_desc: ["消耗饥饿值向准星位置瞬移的位移饰品。"]
+	quest.1A95743EAEF2A30D.title: "传送腰带"
+	quest.1AAD4710FD61FD9F.quest_desc: [
+		"九首灾变乐章融铸而成的&d&n外星唱片&r，放入点唱机可聆听《逆星丿辰·深空静电》。"
+		""
+		"1、锻造AE2充能器、压印器与能源接收器时&a不会消耗唱片&r；"
+		"2、手持它右键&7无瑕的赛特斯石英母岩&r（普通母岩无效）：&a75%&r震碎母岩并完好保留唱片，&c25%&r消耗唱片将其点化为神秘方块。"
+	]
+	quest.1AAD4710FD61FD9F.title: "外星唱片"
+	quest.1AECE08E3B109994.quest_desc: [
+		"&d「水火不侵雷电散，百毒难染一身清。」&r"
+		""
+		"免疫摔落、火焰、溺水、冰冻与雷击等环境伤害，并持续净化一切负面状态。"
+	]
+	quest.1AECE08E3B109994.title: "权能卡·无垢"
+	quest.1B00664120E47F75.quest_desc: ["能承受高能粒子与极端算力的顶级机壳，标志着工业产线正式踏入量子纪元。"]
+	quest.1B00664120E47F75.title: "量子机器外壳"
+	quest.1BF764DF48A3FA85.quest_desc: [
+		"&e「长风借翼，扶摇直上九重云。」&r"
+		""
+		"写入创造权能单元并在线生效后，赋予持续的创造模式自由飞行。"
+	]
+	quest.1BF764DF48A3FA85.title: "权能卡·御风"
+	quest.1CAEFB84C8C42CD0.quest_desc: ["充能穿戴的动力护甲核心部件。"]
+	quest.1CAEFB84C8C42CD0.title: "外骨骼胸甲"
+	quest.1DDA85BB4DB00596.quest_desc: ["电力高炉淬炼出的轻盈硬金属，是铸造量子外壳与后期尖端器具的关键材料。"]
+	quest.1DDA85BB4DB00596.title: "钛锭与钛板"
+	quest.1DE2A928DC2D2CBB.quest_desc: ["消耗电力的多方块熔炉，可插升级插件提速，适合接入自动化产线。"]
+	quest.1DE2A928DC2D2CBB.title: "电炉"
+	quest.1E4C86438610B67B.quest_desc: ["通过奥术ME线缆远程传输气压，省去跨区拉长距离压力管的麻烦。"]
+	quest.1E4C86438610B67B.title: "空气 P2P 通道"
+	quest.1FE019CE6826E532.quest_desc: ["把粗矿与金属锭磨成粉（粗矿增产1.5倍），配青铜粉和未烧炼钢粉都要用它。"]
+	quest.1FE019CE6826E532.title: "青铜研磨机"
+	quest.200ABFC6917D4D19.quest_desc: ["将魔力钢锭投入开启的精灵门，即可向精灵世界换回闪耀绯光的源质钢锭。"]
+	quest.200ABFC6917D4D19.title: "源质钢锭"
+	quest.20E138A168EEF2A0.quest_desc: ["把激活好的资源单元和绑定卡放进同一奥术ME电网的在线驱动器，从权能终端取出一次物品（每取1件消耗电网&e100AE&r）。"]
+	quest.20E138A168EEF2A0.title: "第二证：终端取物"
+	quest.216BB283DE47D56C.quest_desc: ["凝聚奥术能量的基座核心，必须放在附魔装置正下方一格才能启动仪式合成。"]
+	quest.216BB283DE47D56C.title: "奥术核心"
+	quest.21B7FA842B8EE7AB.quest_desc: [
+		"&b「神兵自砺不生锈，矢去无竭戟自归。」&r"
+		""
+		"自动修复随身装备耐久；弓箭不耗箭矢，弩箭返还弹药，掷出的三叉戟自动飞回手中。"
+	]
+	quest.21B7FA842B8EE7AB.title: "权能卡·军械"
+	quest.2268C1FB19881892.quest_desc: ["接在机器插件口加快工作速度，但会提高单次耗电。"]
+	quest.2268C1FB19881892.title: "速度升级插件"
+	quest.22BF8AAA1B4A7576.quest_desc: ["魔源罐已在第二阶段做好，从附魔装置与法术书起步。"]
+	quest.22BF8AAA1B4A7576.title: "新生魔艺进阶"
+	quest.231E49812A4B4F35.quest_desc: ["右键抛出，指引前往下界烈焰竞技场（焰魔）。"]
+	quest.231E49812A4B4F35.title: "烈焰之眼"
+	quest.2462F5B4191D57C0.quest_desc: ["最高规格的终极机器核心，可将多方块机器的运转效率推至极限。"]
+	quest.2462F5B4191D57C0.title: "终极机器核心"
+	quest.258F913C9BD7634F.quest_desc: ["四周贴紧水源方块并通入蒸汽即可持续抽水，用流体管道接回锅炉自动补水。"]
+	quest.258F913C9BD7634F.title: "青铜水泵"
+	quest.2683A7828863A163.quest_desc: ["容量依次为&e2/4/8&r格（待激活与已激活条目均占格），三阶单元各自独立制作，无需牺牲上一级成品。"]
+	quest.2683A7828863A163.title: "创造资源单元 I–III"
+	quest.26850FEA75839CBC.quest_desc: ["把铁丢在地上以爆炸锤炼成压缩铁（略有损耗，建好压力室后即可无损压制），再借助钢机器外壳拉出第一代压力管道（耐压上限5.0bar）。"]
+	quest.26850FEA75839CBC.title: "压缩铁与压力管道"
+	quest.28234C0929AE3103.quest_desc: ["消耗水与固体燃料（推荐焦炭）产蒸汽，蒸汽可经流体管道或直接贴靠输给青铜机器。先通水再放燃料，断水只烧燃料不产汽。"]
+	quest.28234C0929AE3103.title: "青铜锅炉"
+	quest.28DE6866BADC9950.quest_desc: ["充气升级加快充气台/护甲补气；容量升级增大储气容积，减缓气压波动。"]
+	quest.28DE6866BADC9950.title: "充气与容量升级"
+	quest.28E7C58AFD984C0D.quest_desc: ["提高磨粉和部分加工配方的副产物产出率。"]
+	quest.28E7C58AFD984C0D.title: "产量升级插件"
+	quest.2948F158A73C28B4.quest_desc: ["右键可按名称搜索并定位世界里的地下城与遗迹（含灾变建筑与地牢崛起等大型结构）。"]
+	quest.2948F158A73C28B4.title: "结构罗盘"
+	quest.2A219442B7686DA0.quest_desc: ["召唤德格米后，只要附近有存活生物和箱子，就能不击杀生物定期产出对应战利品。"]
+	quest.2A219442B7686DA0.title: "德格米护符"
+	quest.2A9AE9B9ED3A358E.quest_desc: [
+		"&b「沧海横行如履地，熔岩信步不沾尘。」&r"
+		""
+		"可在水面与岩浆表面如履平地，按住潜行即可正常下沉。"
+	]
+	quest.2A9AE9B9ED3A358E.title: "权能卡·踏虚"
+	quest.2C5437E182462CF9.quest_desc: ["通蒸汽+少量水（或润滑油）把金属切成杆、螺栓和齿轮，比手搓省料。"]
+	quest.2C5437E182462CF9.title: "青铜切割机"
+	quest.2C74E44EA0BB992A.quest_desc: ["初级储电方块，用来存电和稳压。"]
+	quest.2C74E44EA0BB992A.title: "便携能量存储"
+	quest.2C8A3DB2AD29AB22.quest_desc: ["粗镍烧炼所得，基础发电机、马达和第一批多方块机器都要用到。"]
+	quest.2C8A3DB2AD29AB22.title: "镍锭"
+	quest.2CF10C53C4A2C548.quest_desc: ["宝箱、营地或宝箱怪掉落的饰品，装进Curios饰品栏生效。"]
+	quest.2CF10C53C4A2C548.title: "Artifacts 饰品"
+	quest.2D1CF866AA129815.quest_desc: ["主线之外，左侧科技与魔法支线还有仓储工具、气动无人机、Oritech、新生魔艺、植物魔法与星外奇物等待探索。"]
+	quest.2D1CF866AA129815.title: "星海未尽"
+	quest.2D7F1A79F084BC7E.quest_desc: ["拼成长方体多方块（至少1块合成存储器），加并行处理单元提高并发步数、加显示面板查看卡料步骤。"]
+	quest.2D7F1A79F084BC7E.title: "合成 CPU"
+	quest.2EDFB128CC85EEDC.quest_desc: ["&7电力高炉炼钛持续耗电高，供电不足会直接掉进度；接稳高压电网再批量投料。"]
+	quest.2EDFB128CC85EEDC.title: "电力高炉别断电"
+	quest.2F03B50E1B3E4092.quest_desc: [
+		"天外陨石已无迹可寻，唯有手持外星唱片点化「无瑕的赛特斯石英母岩」方能按75/25概率唤出神秘方块。"
+		""
+		"普通镐敲碎会掉落全部4种压印模板与AE2指南；精准采集则完整带走方块本身。"
+	]
+	quest.2F03B50E1B3E4092.title: "神秘方块"
+	quest.2FB8772AEC06F1DC.quest_desc: ["分馏原油得到柴油和石化基础液体（做塑料与化工料必经），柴油发电机单机发电量高于蒸汽涡轮。"]
+	quest.2FB8772AEC06F1DC.title: "蒸馏室与柴油发电"
+	quest.30918CE1054A9513.quest_desc: ["中转器负责长距离转发魔源；用&d支配之杖&r先右键魔源罐/中转器、再右键奥术ME控制器即可持续补魔源（控制器缓存10,000，消耗1/tick）。"]
+	quest.30918CE1054A9513.title: "魔源中转器与支配之杖"
+	quest.30FFBB91EC5EA993.quest_desc: [
+		"现代工业化的算力巅峰。"
+		""
+		"后续无论是高阶创造资源单元还是终局权能器具都会频繁需求，建议趁早挂进AE2自动合成产线。"
+	]
+	quest.30FFBB91EC5EA993.title: "量子电路"
+	quest.317C9F58B07DA192.quest_desc: ["多方块&6焦炉&r（手持MI扳手对准控制器可看结构预览，记得配物品输入/输出仓），烧煤产出&a焦炭&r与焦炉煤油。"]
+	quest.317C9F58B07DA192.title: "焦炉与焦炭"
+	quest.3232F94999668F00.quest_desc: [
+		"右槽放创造资源单元，左槽投便宜可再生的普通物品："
+		""
+		"1、先学满&e32个样本&r进入待激活，此时本批&c立刻暂停&r（剩余堆叠留在左槽）；"
+		"2、再次编辑左槽投入（放取、交换或管道自动插入）后开始判定：第一层触发&e0.01%起，每次未触发+0.02%，上限5%&r（按物品ID全服共享累进，触发后清零）；"
+		"3、触发后再判终层&a30%成功/70%失败重置&r（清空该单元此ID进度并冷却5秒）。"
+	]
+	quest.3232F94999668F00.title: "第一证：激活成功"
+	quest.33A314D197A6F461.quest_desc: ["单盘可铭刻&e32&r种物资的巅峰资源单元，也是铸就最终通用创造单元的重要基石。"]
+	quest.33A314D197A6F461.title: "创造资源单元 V"
+	quest.34DD870DCAEACCF0.quest_desc: ["在锻压台上将铁锻打成&a铁板&r，它是锅炉、蒸汽机器与强化箱子的基本骨架。"]
+	quest.34DD870DCAEACCF0.title: "铁板"
+	quest.350BCF5E1DF157D8.quest_desc: [
+		"分别讨伐沙漠诅咒金字塔「远古遗魂」、末地废墟要塞「末影守卫」、冰霜监狱「咒翼灵骸」与古代工厂「先驱者」。"
+		""
+		"每位灾变首领被击败后都会&a100%必定掉落&r专属唱片；寻迹可借助结构罗盘或灾变寻路之眼。"
+	]
+	quest.350BCF5E1DF157D8.title: "灾变首领唱片（一）"
+	quest.356E6426A2AF2BD8.quest_desc: ["散热片给压缩机降温防掉效；涡流管一端产热一端制冷，常用来给热力加工厂和炼油厂控温。"]
+	quest.356E6426A2AF2BD8.title: "散热片、涡流管与太阳能压缩机"
+	quest.35B14F009B094F01.quest_desc: ["凝结末地星辉的7×7精密工坊，可在此锻造&b踏虚、瞬掘、军械&r等进阶权能卡，并迈向终焉。"]
+	quest.35B14F009B094F01.title: "终末工作台（7×7）"
+	quest.35E50617647E7A73.quest_desc: ["2级高压管道（耐压20bar），需通过装配激光烧制，配合压力调节器可给整片气动设备稳定供气。"]
+	quest.35E50617647E7A73.title: "高级压力管道"
+	quest.35E5F87FA908DD7F.quest_desc: ["装入铀燃料粒后即可启动核反应堆发电。"]
+	quest.35E5F87FA908DD7F.title: "单反应堆棒"
+	quest.3639FE1CC35A7D0D.quest_desc: ["摆在奥术核心正上方即可进行魔艺合成，法师之花、仆从护符、法术装备和高级附魔都靠它。"]
+	quest.3639FE1CC35A7D0D.title: "附魔装置"
+	quest.371EBEBEC7C2B073.quest_desc: ["平台、激光头与钻头紧贴装配台控制器摆放，按程序自动执行切割与钻孔。"]
+	quest.371EBEBEC7C2B073.title: "装配平台、激光与钻头"
+	quest.37AAB1C7629451AD.quest_desc: ["容量跃升至&e16&r格的高阶创造资源单元，足以收纳一整条主力产线的常用物资。"]
+	quest.37AAB1C7629451AD.title: "创造资源单元 IV"
+	quest.37F310E12E0CA383.quest_desc: ["抗爆耐炸的坚固储物箱，配以柔韧的&a橡胶片&r，正好用来缝制随身携带的精妙背包（背包升级见支线《实用仓储与生存工具》）。"]
+	quest.37F310E12E0CA383.title: "强化箱子与橡胶片（可选）"
+	quest.3801B451A6B87937.quest_desc: ["打包机自动压双层锭、金属块与组合零件，拆包机把块拆回散料。"]
+	quest.3801B451A6B87937.title: "电动打包与拆包机"
+	quest.3804B05CF1AA1F7E.quest_desc: ["右键抛出，指引前往深海沉没之城（利维坦）。"]
+	quest.3804B05CF1AA1F7E.title: "深渊之眼"
+	quest.3A159F6427D1CE16.quest_desc: ["把铁锭丢进存有魔力的魔力池得到&b魔力钢锭&r，合成奥术ME控制器与所有奥术线缆都要用到它。"]
+	quest.3A159F6427D1CE16.title: "魔力池与魔力钢锭"
+	quest.3A8ED1269360D466.quest_desc: ["可同时销毁物品、流体和能量，一个方块处理各种多余废料。"]
+	quest.3A8ED1269360D466.title: "终极垃圾桶"
+	quest.3AD7E9024286A6B6.quest_desc: ["右键抛出，指引前往古代工厂（先驱者）。"]
+	quest.3AD7E9024286A6B6.title: "机械之眼"
+	quest.3B07C9AF33645327.quest_desc: ["围成核反应堆堆芯的外壁方块。"]
+	quest.3B07C9AF33645327.title: "反应堆墙"
+	quest.3B922D1E9519A38B.quest_desc: ["无需编程：物流无人机配合箱子上的物流框架自动搬运；采集无人机放容器上方自动捡取周围掉落物。"]
+	quest.3B922D1E9519A38B.title: "物流与采集无人机"
+	quest.3C242B3F113E39AB.quest_desc: [
+		"&d「万劫加身如拂袖，金身不坏傲星穹。」&r"
+		""
+		"免疫一切常规伤害（无视无敌的特殊伤害除外）。"
+	]
+	quest.3C242B3F113E39AB.title: "权能卡·不朽"
+	quest.3CFD390647B6C1EC.quest_desc: ["提高疾跑移速并附带自动跨格，前期跑图很顺手。"]
+	quest.3CFD390647B6C1EC.title: "跑鞋"
+	quest.3DDF7029C48D1732.quest_desc: ["让背包单格堆叠上限翻倍，多个堆叠升级还可以叠加生效。"]
+	quest.3DDF7029C48D1732.title: "背包堆叠升级 T1"
+	quest.3DEC51661A1D67CF.quest_desc: ["把空白创造权能单元放右槽、权能卡放左槽完成一次成功写入（默认&e50%成功&r，成败均消耗1张卡）；写好后放入在线驱动器生效。"]
+	quest.3DEC51661A1D67CF.title: "第三证：写入权能卡"
+	quest.3E89A3A3D930AE4D.quest_desc: ["高温多方块电炉，炼制&a钛&r与后期合金的必需设备。注意线圈等级，且运行中途断电会导致配方进度回退。"]
+	quest.3E89A3A3D930AE4D.title: "电力高炉"
+	quest.3EA1FEE936F468C4.quest_desc: ["让近战攻击自带火焰附加效果。"]
+	quest.3EA1FEE936F468C4.title: "烈火手套"
+	quest.3ED36FF2C5FC4FFC.quest_desc: ["合金熔炼机，用来把两种金属熔成琥珀金、精金等Oritech专用合金。"]
+	quest.3ED36FF2C5FC4FFC.title: "铸造器"
+	quest.3F433A109F1239A2.quest_desc: ["背包、大箱子、抽屉墙、垃圾桶、防刷怪火炬与结构罗盘；建好奥术ME网络后还可以接应用气动和应用Oritech。"]
+	quest.3F433A109F1239A2.title: "实用仓储与工具"
+	quest.4012C15497327A1B.quest_desc: ["终局见证只认可亲手在工作台合成出的成品，指令获取、创造拿取或他人转交均不会触发。"]
+	quest.4012C15497327A1B.title: "须亲手锻造"
+	quest.4050860D660D26CD.quest_desc: [
+		"统御整座星网的奥术中枢——普通ME控制器已无法运转，唯此核心可用。"
+		""
+		"&e三能共鸣&r：同时供给&dArs魔源&r（1/tick）、&aBotania魔力&r（1/tick）与&6气动气压>4.5bar&r（≤5.0bar防炸），缺一即整网断电。"
+		""
+		"&e频道法则&r：无临时网络（0频道）；&b单个控制器单面提供32频道&r，&c线缆本身也会单独算频道&r，且&c小机器无法传递频道&r（必须由奥术线缆直连）。"
+	]
+	quest.4050860D660D26CD.title: "奥术 ME 控制器"
+	quest.40F23D289ED07151.quest_desc: ["Oritech后期核心材料，终极机器核心、核反应堆与动力装甲都要用到。"]
+	quest.40F23D289ED07151.title: "超导体"
+	quest.40F42AA04F17A780.quest_desc: ["可短暂进入隐身状态、降低被怪物发现概率的遗物披风。"]
+	quest.40F42AA04F17A780.title: "幽灵披风"
+	quest.41E7169A57966A05.quest_desc: ["终层70%失败会清空该单元内此物品ID的学习进度并冷却5秒（首层触发累进已在触发时清零）。"]
+	quest.41E7169A57966A05.title: "触发一次终层重置"
+	quest.426D022A3C87827C.quest_desc: ["更高阶的致密与终极收集器、压缩器，大幅缩短中子积累与奇点压制的等待时间。"]
+	quest.426D022A3C87827C.title: "高阶中子提速机（可选）"
+	quest.4368D4F2158807D0.quest_desc: ["单罐容量10,000魔源；农艺魔源通道摆在作物、树苗或魔源浆果旁自动产魔源（需要更高产率可用火山魔源通道烧燃料）。"]
+	quest.4368D4F2158807D0.title: "魔源罐与农艺魔源通道"
+	quest.43E1FB5AB698A048.quest_desc: ["把基础箱子一步升为大容量钻石箱。"]
+	quest.43E1FB5AB698A048.title: "精妙存储：基础→钻石升级"
+	quest.44312494677062BA.quest_desc: ["消耗精炼厂产出的液体燃料，单机发电功率远高于基础发电机。"]
+	quest.44312494677062BA.title: "燃料发电机"
+	quest.45EE0AE88C6C876D.quest_desc: ["蒸汽驱动熔炉，耗蒸汽代替煤炭，速度高于原版熔炉。"]
+	quest.45EE0AE88C6C876D.title: "青铜炉"
+	quest.464ABD455ED4B77F.quest_desc: ["能源元件存AE电量防止高耗电掉网；石英纤维只传电不传频道，可正常贴在奥术线缆上隔离子网。"]
+	quest.464ABD455ED4B77F.title: "能源元件与石英纤维"
+	quest.49C7A391AFDC2F17.quest_desc: ["阻止周围自然生成蝙蝠、鱿鱼等被动生物。"]
+	quest.49C7A391AFDC2F17.title: "恐惧灯"
+	quest.4ADB85E8C3ED9D4B.quest_desc: ["化工核心设备：合成塑料、酸液、炼钛前体（四氯化钛等），以及电解铝、氢、氧、氯。"]
+	quest.4ADB85E8C3ED9D4B.title: "化学反应釜与电解机"
+	quest.4B97AC29142E4A9C.quest_desc: ["由基础发电机升级而来，通入蒸汽即可稳定发电。"]
+	quest.4B97AC29142E4A9C.title: "蒸汽机"
+	quest.4CCAF40F0E4EAF15.quest_desc: ["Oritech的硅系原料，做电炉、储能和硅晶圆都要用到。"]
+	quest.4CCAF40F0E4EAF15.title: "粗硅"
+	quest.4D0B29D755BDD131.quest_desc: ["消耗工业TNT压制钨、铱等高密度材料，做量子外壳的前置设备。"]
+	quest.4D0B29D755BDD131.title: "内爆压缩机"
+	quest.4F0B0CD2BB2EC22E.quest_desc: ["替换原始核心后可提高机器的基础速度与插件容量。"]
+	quest.4F0B0CD2BB2EC22E.title: "中级机器核心"
+	quest.4F1A0399265F8E02.quest_desc: ["手钻装水与焦炭使用：按&eY&r切3×3挖掘，潜行右键切精准采集；多方块蒸汽采石场放入青铜/钢钻头消耗蒸汽持续产矿。"]
+	quest.4F1A0399265F8E02.title: "蒸汽采矿手钻与采石场"
+	quest.4F6A8F6F36731455.quest_desc: [
+		"普通AE2线缆无法铺设，需以&d奥术智能线缆（8频道）&r与&d致密线缆（32频道）&r织就星网。"
+		""
+		"切记&c线缆本身也会占频道&r且小机器不传频道，尽量从控制器各面拉出致密主干；可用染料分色防串线，单根放合成格可洗回透明。"
+	]
+	quest.4F6A8F6F36731455.title: "奥术智能与致密线缆"
+	quest.4FB7B6DA8FA1E8B7.quest_desc: ["&7铁锤或钢锤放进锻压台左侧槽位可解锁低损耗配方；锤子本身不作为合成材料消耗。"]
+	quest.4FB7B6DA8FA1E8B7.title: "锻压台配锤子"
+	quest.5033F5555018E377.quest_desc: ["搭建Oritech多方块机器用的基础核心方块，后期可原地替换为更高级的核心提速。"]
+	quest.5033F5555018E377.title: "原始机器核心"
+	quest.50A6D205EED8B940.quest_desc: ["容纳81格星穹的9×9终极工坊。中子机械、无尽催化剂、至高权能卡与最后的通用创造单元皆诞生于此。"]
+	quest.50A6D205EED8B940.title: "终焉工作台（9×9）"
+	quest.510D8D830AEB30FC.quest_desc: ["精密装配流水线的中枢，用来生产高级压力管道，也能跳过蚀刻直接批量产出未组装PCB。"]
+	quest.510D8D830AEB30FC.title: "装配台控制器"
+	quest.519CC41E3F0873E8.quest_desc: ["铜锡相融成青铜，由此铸成的&a青铜机器外壳&r是整套蒸汽工坊的基石。"]
+	quest.519CC41E3F0873E8.title: "青铜机器外壳"
+	quest.51A1CB363A5970BA.quest_desc: ["&7锅炉必须持续进水才能产汽，建议早点接青铜水泵和流体管道。"]
+	quest.51A1CB363A5970BA.title: "锅炉供水"
+	quest.5272041D37F4A8A7.quest_desc: ["水下探索向遗物，提供游泳加速并在受击时电击附近敌人。"]
+	quest.5272041D37F4A8A7.title: "水母项链"
+	quest.53036DD05F6823D5.quest_desc: [
+		"由幽匿工作台升华而成的5×5烈焰工坊。"
+		""
+		"铸成此桌即刻开启第五阶段，可率先锻造&e御风、洞悉、无饥&r三张权能卡。"
+	]
+	quest.53036DD05F6823D5.title: "炼狱工作台（5×5）"
+	quest.542766CE4F81B392.quest_desc: [
+		"•&e绑定卡&r：手持右键绑定自己（默认消耗30级经验，可依次绑定多名玩家），放入在线权能驱动器右侧卡槽；同一奥术ME电网共享授权与单元数据，跨网不共享。"
+		"•&e权能驱动器&r：左侧10槽只收资源单元/创造权能单元/通用创造单元，&c不收权能卡&r。"
+		"•&e权能终端&r：装在奥术线缆上打开原版创造界面，只显示含已激活或待激活物品的页签（待激活灰显不可取）。"
+	]
+	quest.542766CE4F81B392.title: "绑定卡、驱动器与终端"
+	quest.548448F38848C404.quest_desc: [
+		"森林法杖潜行右键切换「绑定模式/功能模式」；火红莲吃掉落的煤炭/木炭产魔（每次只吃1个，可用花格箱+木压力板自动投料）。"
+		""
+		"绑定模式下先潜行右键魔力发射器，再潜行右键魔力池或奥术ME控制器（光束路径不能挡方块，控制器缓存10,000，消耗1/tick）。"
+	]
+	quest.548448F38848C404.title: "森林法杖、火红莲与发射器"
+	quest.54F94D9ECB2B7191.quest_desc: ["大容量随身背包，配合堆叠升级后下矿很久都装不满。"]
+	quest.54F94D9ECB2B7191.title: "钻石背包"
+	quest.54FB4685A84A4499.quest_desc: ["防火耐烧、容量与升级槽均达顶配；在锻造台升级后，包内原有物品与升级模块均会完好保留。"]
+	quest.54FB4685A84A4499.title: "下界合金背包"
+	quest.55361809224F0CAB.quest_desc: ["装配完成的&e印刷电路板&r是点亮高级电子设备与奥术中枢的精密核心。无人机与装配台等玩法见支线《气动进阶》。"]
+	quest.55361809224F0CAB.title: "印刷电路板（PCB）"
+	quest.55F1AF17948734B0.quest_desc: [
+		"领取一套入门权能演示件：绑定卡、权能端口、权能驱动器、权能终端、创造资源单元I、空白创造权能单元与一张「无饥」权能卡（所有部件均可重复制作）。"
+		""
+		"下方无尽工作台推进到「炼狱工作台」时，便可提前前往第五阶段锻造第一批权能卡。"
+	]
+	quest.55F1AF17948734B0.title: "领取：权能启程包"
+	quest.5668767786C57F16.quest_desc: ["无需供能，静置即可从虚空中缓缓凝结中子尘埃；建议多摆几台并行收集，积尘成锭。"]
+	quest.5668767786C57F16.title: "中子素收集与中子锭"
+	quest.56BC434F44813EC5.quest_desc: ["分别负责从箱子抓取原料放上平台、把成品放回容器，装齐即可无人值守运转。"]
+	quest.56BC434F44813EC5.title: "装配台输入/输出机械臂"
+	quest.56C31A4B226B5409.quest_desc: ["将矿石和材料磨成粉，既能矿石增产，也是后续合金与晶圆的前置机器。"]
+	quest.56C31A4B226B5409.title: "磨粉机"
+	quest.57E5DDC369119293.quest_desc: ["权能卡不能直接放进驱动器槽位，必须经权能端口写入空白创造权能单元（默认50%成功，成败均消耗1张卡）。"]
+	quest.57E5DDC369119293.title: "权能卡只能走端口写入"
+	quest.57FD9C6E668C911A.quest_desc: [
+		"以物质聚合器将海量杂物坍缩成奇点，再与末影粉一同爆破，便可得到一对跨越空间的&d&n量子纠缠奇点&r。"
+		""
+		"握住它即可提前迈入第四阶段《权能纪元》。"
+	]
+	quest.57FD9C6E668C911A.title: "量子纠缠奇点"
+	quest.5852F0F27B31A235.quest_desc: ["升级高压发电与进阶机器框架，准备给电力高炉与高压机器供能。"]
+	quest.5852F0F27B31A235.title: "高压电网（HV）"
+	quest.58AC63B6E271891B.quest_desc: ["做充能器/压印器/能源接收器不耗外星唱片；右键无瑕母岩有25%几率消耗唱片变成神秘方块，顺序别反。"]
+	quest.58AC63B6E271891B.title: "先做三台起步机，再点母岩"
+	quest.59DDF84360757E70.quest_desc: ["研磨、压缩、线材轧机、切割与搅拌全部换成电动版，贴上AE2样板供应器自动化处理板、线、杆、齿轮和合金粉。"]
+	quest.59DDF84360757E70.title: "LV 电动加工线"
+	quest.5C150B2E1FC1D8A4.quest_desc: ["进一步突破加工速度与插件槽位上限的精良机器核心。"]
+	quest.5C150B2E1FC1D8A4.title: "精良机器核心"
+	quest.5CF953B419AB7A49.quest_desc: ["直接右键原版箱子或木桶即可原地升级成精妙铁箱，里面的物品不会掉落，还能插堆叠和压缩升级。"]
+	quest.5CF953B419AB7A49.title: "精妙存储：基础→铁升级"
+	quest.5D35376C3BCEBF53.quest_desc: [
+		"用耐火砖搭蒸汽高炉（需物品输入/输出仓与流体输入仓，手持扳手看预览），把未烧炼钢粉烧成&a钢锭&r。"
+		""
+		"高炉耗汽较高，建议配多台青铜锅炉持续供汽。"
+	]
+	quest.5D35376C3BCEBF53.title: "钢锭"
+	quest.5D5D977A3E3DF51A.quest_desc: ["Oritech前期最常用的基础矿石，烧成镍锭后即可开始造基础发电机和加工机。"]
+	quest.5D5D977A3E3DF51A.title: "粗镍"
+	quest.5DB8EF21C7801208.quest_desc: ["放在魔力池和泰拉凝聚板上方，实现大流量无线传魔，传魔速度比普通发射器快得多。"]
+	quest.5DB8EF21C7801208.title: "火花"
+	quest.5E48E4894E13B767.quest_desc: ["格子和升级槽都比基础背包多一档，前期最划算的升级。"]
+	quest.5E48E4894E13B767.title: "铁制背包"
+	quest.5FA610C0397A88D1.quest_desc: ["在装配器里合成的中阶核心芯片，解锁离心机、精炼厂、升级插件与高级机器。"]
+	quest.5FA610C0397A88D1.title: "处理器"
+	quest.5FE5CB7EBBDA372B.quest_desc: ["自动装配处理器、高级马达与机器零件的核心加工机。"]
+	quest.5FE5CB7EBBDA372B.title: "装配器"
+	quest.603878E62BE6A0E4.quest_desc: ["充气后可高速连锁采矿与开采整片方块，插钻头与速度升级效率很高。"]
+	quest.603878E62BE6A0E4.title: "气动凿岩锤"
+	quest.607F94DFA8813C4C.quest_desc: ["单机产汽量翻倍，供钢机器、采石场和第三阶段的低压蒸汽涡轮机使用。"]
+	quest.607F94DFA8813C4C.title: "钢锅炉"
+	quest.6090A61045782582.quest_desc: ["样板终端可写「合成样板」（配分子装配室）与「处理样板」（配MI机器/压印器），放进样板供应器即可自动推料收成品。"]
+	quest.6090A61045782582.title: "样板终端与样板供应器"
+	quest.609C5357FC525480.quest_desc: ["召唤星宝石兽自动在箱子之间搬运物品或拾取掉落物，用支配之杖设置起点和终点。"]
+	quest.609C5357FC525480.title: "星宝石兽护符"
+	quest.621184E58FB9BFC3.quest_desc: ["阻止大范围内自然刷出敌对生物（不影响刷怪笼），省得满基地插火把。"]
+	quest.621184E58FB9BFC3.title: "超级火把"
+	quest.63799D0F0C9B079A.quest_desc: ["多方块光伏发电板，放露天即可在白天持续产电，免维护。"]
+	quest.63799D0F0C9B079A.title: "大型太阳能电池板"
+	quest.6398FAACD41CDCA9.quest_desc: ["用于串联发电机、储能与各台加工设备的能量导管。"]
+	quest.6398FAACD41CDCA9.title: "能量线缆"
+	quest.63AFDC4346B1CF7F.quest_desc: ["装在头部饰品栏提供常驻夜视，下矿省去大量火把。"]
+	quest.63AFDC4346B1CF7F.title: "夜视仪"
+	quest.63F4003439B26021.quest_desc: ["放入青金石或紫水晶碎片即可自动灌注&d魔源宝石&r；无魔源也能慢速工作，旁边放魔源罐会快很多。奥术控制器与线缆都要用到它。"]
+	quest.63F4003439B26021.title: "灌注室与魔源宝石"
+	quest.63FD0FF82EF56222.quest_desc: ["一阶施法书，可以自由组合一阶魔符（如挖掘、照明、投射、加速）。"]
+	quest.63FD0FF82EF56222.title: "初学者法术书"
+	quest.644F38719E8BDFB1.quest_desc: [
+		"&e「玉液常盈，万里奔行不知饥。」&r"
+		""
+		"时刻维持满饱食度与饱和度，彻底免受饥饿困扰。"
+	]
+	quest.644F38719E8BDFB1.title: "权能卡·无饥"
+	quest.65292FAC6FC79E8A.quest_desc: ["向泰拉凝聚板同时丢下魔力钢锭、魔力珍珠和魔力钻石，消耗半池魔力凝成&a泰拉钢锭&r。"]
+	quest.65292FAC6FC79E8A.title: "泰拉钢锭"
+	quest.65AAC3076D6BDC12.quest_desc: ["戴上后下界猪灵默认保持中立，不用为了防仇恨特意占一格金甲。"]
+	quest.65AAC3076D6BDC12.title: "猪灵面具"
+	quest.671233A35F6DAF82.quest_desc: ["围绕奥术核心3格内摆放用来放副材料，同时也是合成仪式火盆的原料。"]
+	quest.671233A35F6DAF82.title: "奥术基座"
+	quest.677EE950EE259663.quest_desc: ["提供一次空中二段跳，同时能用来抵消部分摔落高度。"]
+	quest.677EE950EE259663.title: "云朵瓶"
+	quest.688F8F3436BC188C.quest_desc: ["钻石投入魔力池浸润而成，做符文祭坛与凝聚泰拉钢的必需材料。"]
+	quest.688F8F3436BC188C.title: "魔力钻石"
+	quest.68A9366A6DF8EBF4.quest_desc: ["降低机器耗电量，常和速度插件搭配使用。"]
+	quest.68A9366A6DF8EBF4.title: "效率升级插件"
+	quest.68B0EA671F7D6144.quest_desc: ["Oritech核反应堆的控制核心，搭建前注意留足冷却组件防止过热熔毁。"]
+	quest.68B0EA671F7D6144.title: "核反应堆控制器"
+	quest.6912781E173280D2.quest_desc: [
+		"①无临时网络（0频道），不能跳过控制器直接拉网；"
+		"②单个控制器&b单面32频道&r；"
+		"③&c线缆本身也会单独占频道&r，且&c小机器/普通设备无法传递频道&r，设备之间必须由奥术线缆直连。"
+	]
+	quest.6912781E173280D2.title: "奥术控制器频道规则"
+	quest.692320139C91522A.quest_desc: [
+		"&d「九权归位，万象同源；星之篇章，于此启新。」&r"
+		""
+		"在终焉工作台亲手锻造出这枚最终的&d&n通用创造单元&r。"
+		""
+		"将它置入在线权能驱动器，权能终端便为你敞开全部原版与模组的创造图鉴——自此，星海万物尽在掌中。"
+	]
+	quest.692320139C91522A.title: "通用创造单元"
+	quest.6AB5C1F042CE38CC.quest_desc: ["可通过拼图台编程执行搬运、采掘、战斗等任务，需用充气台充气后放出。"]
+	quest.6AB5C1F042CE38CC.title: "无人机"
+	quest.6B02D0D020C6F58A.quest_desc: ["持续奔跑会不断提速的遗物靴子，长距离跑图很实用。"]
+	quest.6B02D0D020C6F58A.title: "轮滑鞋"
+	quest.6B28AFA703FB38D9.quest_desc: ["在信标旁搭好盖亚水晶阵，用泰拉钢召唤盖亚守护者获取盖亚之魂，再与泰拉钢合成盖亚魂锭。"]
+	quest.6B28AFA703FB38D9.title: "盖亚魂锭"
+	quest.6C917B7176F1A215.quest_desc: ["自带过滤黑白名单的物品销毁箱，用来清理产线多余副产物。"]
+	quest.6C917B7176F1A215.title: "物品垃圾桶"
+	quest.6CB40370EEBF4818.quest_desc: ["作为插件直接贴在Oritech机器侧面，由AE2直接下发自动加工任务。"]
+	quest.6CB40370EEBF4818.title: "ME 样板供应器插件"
+	quest.6D3AA93FEAE5B36E.quest_desc: ["在压力室压出空印刷电路板、电容与晶体管；空板放进&e紫外灯箱&r曝光到高成功率后，送进装有蚀刻酸的&e蚀刻器&r（加热蚀刻更快）得到未组装电路板。"]
+	quest.6D3AA93FEAE5B36E.title: "空板、紫外曝光与蚀刻"
+	quest.6DC9A2980D0E250E.quest_desc: ["从地牢与遗迹宝箱开出，穿戴后可消耗经验升级各项能力。"]
+	quest.6DC9A2980D0E250E.title: "Relics 遗物"
+	quest.6E9904B870F9735E.quest_desc: ["魔力池与魔力钢已在第二阶段做好，从魔力珍珠/钻石与符文祭坛起步。"]
+	quest.6E9904B870F9735E.title: "植物魔法进阶"
+	quest.6FCCB262E5967932.quest_desc: ["用来分离混合粉末或加装流体插件处理液体，加工硅晶圆和化工料都要靠它。"]
+	quest.6FCCB262E5967932.title: "离心机"
+	quest.703590F27BB03710.quest_desc: ["幽匿微光流转的3×3锻造台——四座无尽工作台一脉相承，每一阶都将由上一座工作台蜕变升华而成。"]
+	quest.703590F27BB03710.title: "幽匿工作台（3×3）"
+	quest.7182C2C3AFA1EF1F.quest_desc: ["如果同时游玩Oritech支线，可用它把Oritech机器直接接入ME网络。"]
+	quest.7182C2C3AFA1EF1F.title: "应用 Oritech：ME 扩展坞"
+	quest.735ADA2B2765337D.quest_desc: ["驱动各类多方块工业机械的通用动力部件，磨粉机、铸造器、装配器和离心机都离不开它。"]
+	quest.735ADA2B2765337D.title: "马达"
+	quest.7380F949A59C10E5.quest_desc: ["万象奇点坍缩于一隅，流光溢彩的&d无尽催化剂&r是锻造无尽锭与至高权能的引信。"]
+	quest.7380F949A59C10E5.title: "无尽催化剂"
+	quest.7382EA0D51400FFB.quest_desc: ["亲手击败全部八位灾变首领后自动赠予的纪念唱片（若背包已满会掉落在脚下）。每位冒险者仅此一张，切记妥善收好。"]
+	quest.7382EA0D51400FFB.title: "第九张：灾变远航者"
+	quest.73E73E6CBB1B9111.quest_desc: ["学习、激活与写卡都在这里完成：左6格放普通物品、权能卡或空白单元（暂放不消耗），右6格放创造资源单元或创造权能单元（有数据的单元只能放右侧）。左键点击空左槽可查看右侧全部进度。"]
+	quest.73E73E6CBB1B9111.title: "权能端口"
+	quest.73FABB7066397C35.quest_desc: ["粗铂烧炼或粉碎处理得到的铂锭。"]
+	quest.73FABB7066397C35.title: "铂锭"
+	quest.7433F3379C2147FB.quest_desc: ["消耗电力的手持高能激光工具，既能远程采矿也能打怪。"]
+	quest.7433F3379C2147FB.title: "末影电磁炮"
+	quest.7441DA2D3CA8199A.quest_desc: ["在ME驱动器里存储压缩空气，配合ME气压接口和空气P2P给全基地供气。"]
+	quest.7441DA2D3CA8199A.title: "1K ME 空气存储元件"
+	quest.750DF9FA4D46EF83.quest_desc: ["末影珍珠投入魔力池浸润而成，合成符文和泰拉钢都要用到。"]
+	quest.750DF9FA4D46EF83.title: "魔力珍珠"
+	quest.752778DEFDC2CCFD.quest_desc: ["第二阶段做完PCB后可在此按需推进装配台、热管理、无人机与升级模块。"]
+	quest.752778DEFDC2CCFD.title: "气动进阶"
+	quest.76156C66B7046D5B.quest_desc: ["放在活石与青金石块交错摆成的3×3底座中央，插上火花从附近魔力池抽魔来合成泰拉钢。"]
+	quest.76156C66B7046D5B.title: "泰拉凝聚板"
+	quest.772430C871F88CBA.quest_desc: ["晶格叠翠，矩光成棱——由钻石晶格凝华而成的水晶矩阵，是承载终焉工坊与高阶权能的核心骨架。"]
+	quest.772430C871F88CBA.title: "钻石晶格与水晶矩阵"
+	quest.7766E6B46F6A1566.quest_desc: ["中子压缩器可将海量常见金属与方块压缩为奇点；配齐中子齿轮、精炼煤与寰宇肉丸，为凝练无尽催化剂做好准备。"]
+	quest.7766E6B46F6A1566.title: "压缩器、中子齿轮与寰宇肉丸"
+	quest.77C31E9374C59DB6.quest_desc: ["可定向短距传送的遗物法杖，翻地形和进出地牢都很方便。"]
+	quest.77C31E9374C59DB6.title: "紫颂法杖"
+	quest.780591A4A1CDBB21.quest_desc: ["配合电脑或自动化设备向无人机下发指令、交互物品与流体的接口方块。"]
+	quest.780591A4A1CDBB21.title: "无人机接口"
+	quest.78280377D145ACF6.quest_desc: ["磁铁升级自动吸附掉落物，范围升级扩大设备与工具的作用半径。"]
+	quest.78280377D145ACF6.title: "磁铁与范围升级"
+	quest.789D21A148EFBFBC.quest_desc: ["格挡攻击后可反弹或释放蓄能反击伤害的遗物盾牌。"]
+	quest.789D21A148EFBFBC.title: "反击之盾"
+	quest.7A6231844B99F58F.quest_desc: ["花药台注水酿出白雏菊；将原木或石头紧贴它围成一圈，静候片刻便会蜕变为活木与活石。"]
+	quest.7A6231844B99F58F.title: "花药台与白雏菊"
+	quest.7ACBCC0B9BED6AEF.quest_desc: ["通过持续奔跑积攒动能、强化移动与冲击效果的遗物腰带。"]
+	quest.7ACBCC0B9BED6AEF.title: "动能腰带"
+	quest.7BD4C1CEE4B315E8.quest_desc: ["放射性矿石，供后期Oritech核反应堆路线使用。"]
+	quest.7BD4C1CEE4B315E8.title: "粗铀"
+	quest.7C0560CE04C7CCBF.quest_desc: ["跨过蒸汽高炉的门槛，&a钢机器外壳&r不仅支撑起更强劲的工业机械，也是通往气动管网与第二阶段的钥匙。"]
+	quest.7C0560CE04C7CCBF.title: "钢机器外壳"
+	quest.7D1C67658EAC242C.quest_desc: [
+		"九张权能卡各司一界法则，随无尽工作台逐步升阶而启封："
+		""
+		"•&e炼狱工坊&r：御风、洞悉、无饥——乘风破夜，饱食无忧"
+		"•&b终末工坊&r：踏虚、瞬掘、军械——履水崩岩，锋刃长新"
+		"•&d终焉工坊&r：不朽、复苏、无垢——劫火难侵，死生由己"
+		""
+		"权能卡需经权能端口写入空白创造权能单元、放进在线驱动器方可生效；集齐九卡，便能铸就最终的通用创造单元。"
+	]
+	quest.7D1C67658EAC242C.title: "九重权能，终汇一盘"
+	quest.7D341FCB43DFBBEB.quest_desc: ["分馏原油与生物燃料，产出可供燃料发电机使用的液体燃料。"]
+	quest.7D341FCB43DFBBEB.title: "精炼厂"
+	quest.7E2B5E19A1C62B86.quest_desc: ["通过离心机或原子锻炉制成，制作高级计算元件与精良机器核心的必需材料。"]
+	quest.7E2B5E19A1C62B86.title: "硅晶圆"
+	quest.7E6AD133E7047E0D.quest_desc: ["二阶施法书，解锁二阶魔符并提升法力上限与回复。"]
+	quest.7E6AD133E7047E0D.title: "法师法术书"
+	quest.7E760EF28EB1D31A.quest_desc: ["至少3×3×3空心立方体，八条棱必须用墙壁；六个面中心可装玻璃、气阀（接压力管充气）与一对接口（一进一出，注意朝向）。"]
+	quest.7E760EF28EB1D31A.title: "压力室结构"
+	quest.7F783268B82881CE.quest_desc: ["升级中压蒸汽涡轮机（或中压柴油发电机）与中级机器框架，同步更换MV电缆或用变压器降压。"]
+	quest.7F783268B82881CE.title: "中压电网（MV）"
+	quest.7FE65346D60DCB97.quest_desc: ["击败末影守卫掉落的虚空核心，用来制作末影守卫系的强力武器与防具。"]
+	quest.7FE65346D60DCB97.title: "虚空核心"
+	task.002D2A973BA46974.title: "创造资源单元 II"
+	task.00324A1AA454BF15.title: "压缩铁块"
+	task.01351C6DA8DC9277.title: "精良机器核心"
+	task.01F4A6486E753CB9.title: "末影电磁炮"
+	task.02031ABD39BECF0E.title: "音乐唱片·咒翼灵骸"
+	task.024AAE2CF30908DB.title: "白雏菊"
+	task.025171328D2B53DF.title: "权能卡 · 踏虚"
+	task.028C5027610B53D0.title: "大型太阳能电池板"
+	task.03AF1A241BA124DD.title: "钢机器外壳"
+	task.03DF061D1F14437E.title: "基础发电机"
+	task.040FD5C85CE3A11F.title: "ME合成终端"
+	task.0428AC768C78714B.title: "装配器"
+	task.05D422D122ACF537.title: "钢锭"
+	task.05F3A9C1D26654E9.title: "权能绑定卡"
+	task.06E520CDED5B3AE6.title: "奥术核心"
+	task.06F9B29852BA3B24.title: "核反应堆控制器"
+	task.074C742859EAC369.title: "压缩抽屉 (3层)"
+	task.08125FEC7DB22367.title: "青铜锭"
+	task.09010FAAE5B1A907.title: "幽匿工作台"
+	task.09C673C8AAFC7593.title: "中级机器框架"
+	task.0A0360DB1DC0BC45.title: "进阶机器框架"
+	task.0ABB4377418FA208.title: "音乐唱片·末影守卫"
+	task.0B18FB96277397D8.title: "奥术基座"
+	task.0B345949AB998D56.title: "紫颂法杖"
+	task.0B8626B176DF8D33.title: "太阳能压缩机"
+	task.0C62B1ABFC5F58CC.title: "粗硅"
+	task.0C9C34F399018A25.title: "明白"
+	task.0C9E560AD8873F14.title: "中子锭"
+	task.0CDAE484300ECBC0.title: "深渊之眼"
+	task.0D19A7C122E953E7.title: "符文祭坛"
+	task.0D6107C8CA0B8C9C.title: "开启"
+	task.0D6F614E922F689F.title: "巫师之剑"
+	task.0E342E110764715E.title: "机械之眼"
+	task.0E5B6571ADE79045.title: "确认"
+	task.0E5E8339570CBFC7.title: "充气升级"
+	task.0EB3E11350F1A1F9.title: "铀晶体"
+	task.0EBBA031FB40AA5F.title: "音乐唱片·远古遗魂"
+	task.0ED756A10371601A.title: "水晶矩阵"
+	task.0F22C87B6F6AD1F0.title: "青铜压缩机"
+	task.102D01BA1967E43D.title: "装配平台"
+	task.1078D9BA804EA041.title: "外骨骼喷气背包"
+	task.11885B880BB88857.title: "压力室气阀"
+	task.11F153D2E798200D.title: "蚀刻器"
+	task.1214D3C487B88EEA.title: "空气压缩机"
+	task.123DB6EEDA4AFD77.title: "幽灵披风"
+	task.1245D9D680C49046.title: "德格米护符"
+	task.124A124CEC58376E.title: "权能卡 · 无饥"
+	task.13A322289057627C.title: "数字电路"
+	task.13AE350D4F51FC9D.title: "压缩工作台"
+	task.1438BF08F5E68D8A.title: "铸造器"
+	task.148ED02AA8858110.title: "钻石背包"
+	task.14CDF8505ABF2ACC.title: "石英纤维"
+	task.14D8C924AF251438.title: "粗铂"
+	task.15BD18A34C97797B.title: "电炉"
+	task.15F37D20CFFC8B4A.title: "音乐唱片·斯库拉"
+	task.160DEA6E98C26606.title: "硅晶圆"
+	task.166F585886F86580.title: "权能驱动器"
+	task.17506C44D600DFA6.title: "中级机器核心"
+	task.17A6A0290D3A7D17.title: "速度升级插件"
+	task.17E25ED1365AB7C2.title: "水晶矩阵锭"
+	task.187D8DB3B50B7149.title: "涡流管"
+	task.18EEC5DBACA8E5D6.title: "轮滑鞋"
+	task.1912CC340C802778.title: "堆叠升级T1"
+	task.1A3958C05CCAA178.title: "铂锭"
+	task.1A79A6C93667BF0E.title: "明白"
+	task.1B4B0ABB1F9F145B.title: "云朵瓶"
+	task.1B70F4ED081B1E21.title: "速度升级"
+	task.1C1D8D741A5894D9.title: "魔力钻石"
+	task.1C847C4CA729A657.title: "权能终端"
+	task.1CAA746CF593E2D0.title: "电力高炉"
+	task.1CD840B0BF314560.title: "夜视仪"
+	task.1CFE9868408A9B4E.title: "权能卡 · 不朽"
+	task.1D23A92BB8DC2D6A.title: "生命水晶"
+	task.1DBDAC7F4BEF4555.title: "烈焰之眼"
+	task.1E388E1C729DAE60.title: "青铜锅炉"
+	task.1F24B076CB88EA5A.title: "精炼煤炭"
+	task.1F28B5761E7533F9.title: "基础->钻石升级"
+	task.1F697636FF78D531.title: "权能卡 · 军械"
+	task.1F87F59CD4D766B8.title: "中子素颗粒"
+	task.1FB68A8212E5F03F.title: "钛板"
+	task.20FF70B37AD5FA1E.title: "农艺魔源通道"
+	task.211121B1C8CEB30E.title: "外星唱片"
+	task.2243C9CD489AD7D4.title: "法师之花"
+	task.2293335482853A0F.title: "工程处理器"
+	task.230EDF29C953B6AF.title: "范围升级"
+	task.235B9C0D83EE64F8.title: "权能卡 · 复苏"
+	task.24642CD864530D08.title: "充能器"
+	task.253E1DFB5EAA1856.title: "极限中子态素压缩机"
+	task.2625E51592BFB31C.title: "电炉"
+	task.2647E2B52A805D18.title: "大法师法术书"
+	task.26F9DD027256C94E.title: "魔力池"
+	task.27202DE1835B5977.title: "钢锅炉"
+	task.273275D2A92315B0.title: "采集无人机"
+	task.2781E7654398870C.title: "开启"
+	task.27F3D879C1FB3CD1.title: "ME气压接口"
+	task.280C6B03435EA1BE.title: "柴油桶"
+	task.283BE2048568D5A5.title: "电容"
+	task.291B15309A2120FF.title: "烈火手套"
+	task.29575DE66FE2F2AD.title: "单反应堆棒"
+	task.2979AC2431ED061B.title: "开启"
+	task.2A31D428FBA1458D.title: "压力室玻璃"
+	task.2ABE1DFEA24C0599.title: "明白"
+	task.2AE7402FA6C2C7C6.title: "确认"
+	task.2B5303E7CEC15ABB.title: "镍锭"
+	task.2B5C7AF6285AB3DB.title: "创造资源单元 V"
+	task.2BCBB51C8751D0E1.title: "无尽之锭"
+	task.2C1D1227046BB109.title: "终极机器核心"
+	task.2D13D01B7D55A92A.title: "虚空核心"
+	task.2D19412CA584ABAE.title: "合成监控器"
+	task.2D60308E28EFB2E5.title: "1k合成存储器"
+	task.2D96AAEDEB02A136.title: "电动研磨机"
+	task.2DAF248F50177EB1.title: "猪灵面具"
+	task.2DF9746303EEF018.title: "晶体管"
+	task.2E5C1417BB9606FA.title: "压力室墙壁"
+	task.2F66BAB7D7967D34.title: "低压蒸汽涡轮机"
+	task.2FA06EDC6C46156A.title: "创造资源单元 IV"
+	task.3187979A03B87291.title: "运算处理器"
+	task.3192DFC855893982.title: "虚空升级"
+	task.31A2738E4BE766F8.title: "物品栏升级"
+	task.31F62B4C588836B8.title: "能源元件"
+	task.321D98DB0D7273C7.title: "存储控制器"
+	task.3291E32C139151F8.title: "装配激光"
+	task.32F29B1A34D72B4C.title: "明白"
+	task.338C313C3E876EB4.title: "蒸馏室"
+	task.33BCB74D1A3B05BB.title: "高压蒸汽涡轮机"
+	task.33E3EF333CEF8AF9.title: "火红莲"
+	task.340B2F5DA776D195.title: "源质钢锭"
+	task.3550D70F9CF790BA.title: "创造资源单元 III"
+	task.35C040469677FA15.title: "磁铁升级"
+	task.363870134D75E318.title: "电子电路"
+	task.36E68156F133F8C6.title: "权能端口"
+	task.384FC30B6E756363.title: "领取"
+	task.38541BBE4D55606C.title: "铁锤"
+	task.385F7616E800B448.title: "量子电路"
+	task.3889EFBFBE9FEB14.title: "福鲁伊克斯水晶"
+	task.38D7BA7AE2AC6F39.title: "中压蒸汽涡轮机"
+	task.394B42E5D39A2B7C.title: "奥术 ME 智能线缆（透明）"
+	task.3AB22B037750F073.title: "音乐唱片·焰魔"
+	task.3B1CAD51A98BC67B.title: "焦炉"
+	task.3BFFFADBCB9BD1B1.title: "蒸汽机"
+	task.3C32D644276A151F.title: "权能卡 · 瞬掘"
+	task.3D6FE083F07CA49C.title: "权能卡 · 洞悉"
+	task.3E713802257A77F0.title: "魔源中转器"
+	task.3EB77B44CFBD3AC0.title: "超导体"
+	task.3F2BC3E3AE4380EE.title: "内爆压缩机"
+	task.3F3BE1051AA4B623.title: "奥术 ME 控制器"
+	task.41009A154D96B5A3.title: "支配之杖"
+	task.412DE99973A7597C.title: "能量线缆"
+	task.42D2C92BBD19E496.title: "紫颂图腾"
+	task.430E36605E95F5AF.title: "无线合成终端"
+	task.434DE48DE443D099.title: "焦炭"
+	task.4355FC0A09E25BC5.title: "狩猎腰带"
+	task.439BDC1B940E0B19.title: "明白"
+	task.43DBB475FC905DD4.title: "钛锭"
+	task.448131D80577AD3F.title: "压力管道"
+	task.44DD1E2C86479884.title: "电动搅拌机"
+	task.4704E823720D8CBB.title: "钻石晶格"
+	task.47200C96522122AA.title: "散热片"
+	task.481204A17043BCE3.title: "电动压缩机"
+	task.49D72491C82C2159.title: "核反应堆"
+	task.4AA7FCE219814CAA.title: "ME 扩展坞"
+	task.4AB76FDBA2793E9C.title: "花药台"
+	task.4ABA0E2216A73322.title: "中子素尘埃"
+	task.4B3A41C152B2DAEB.title: "ME样板供应器"
+	task.4B417AED07805FCD.title: "物流无人机"
+	task.4B762FEDD5652C65.title: "灌注室"
+	task.4BCCDD2AEC77A9EE.title: "附魔装置"
+	task.4BE2C9D90CDA3F1A.title: "权能卡 · 御风"
+	task.4CF8B2D97B69CBD4.title: "电解机"
+	task.4D82DD39A662FD40.title: "锻压台"
+	task.4DC50E7ACA3CD714.title: "音乐唱片·下界合金巨兽"
+	task.4DD09D3D915BF4CC.title: "终极垃圾桶"
+	task.4E33E631782C246B.title: "1k ME物品存储元件"
+	task.4E96C7AFEB57A972.title: "寰宇肉丸"
+	task.4EB2A1DF1E892909.title: "外骨骼胸甲"
+	task.4ED059BB980D54F0.title: "动能腰带"
+	task.4EE76CEBD5342BEB.title: "量子机器外壳"
+	task.4F28BE432EEC18DB.title: "磨粉机"
+	task.4FD67E962F78463B.title: "大型能量存储"
+	task.4FEE9142919F4FE2.title: "星宝石兽护符"
+	task.509EF5B4A35738DE.title: "青铜切割机"
+	task.50D1491C506FEC4F.title: "明白"
+	task.51E390F248D49DBF.title: "开启"
+	task.521BA7DCB11624D9.title: "仪式火盆"
+	task.52CC5B2DFA58C838.title: "石英玻璃"
+	task.533DCF3734DF009E.title: "效率升级插件"
+	task.5358FBE35897BCF0.title: "压印器"
+	task.5380D97263E12DC1.title: "低压柴油发电机"
+	task.53E0A37CC7DDEE8F.title: "处理器"
+	task.546DEB51B49E0194.title: "升级矩阵"
+	task.54B2ADE189694A5B.title: "无人机接口"
+	task.54F9BBD71DB07F34.title: "极限中子态素收集器"
+	task.5534331F00905E38.title: "电动线材轧机"
+	task.558851A0AAEC1E70.title: "化学反应釜"
+	task.55F5DAF0F8EBE0A0.title: "基础->铁升级"
+	task.5662DB6C29AC867D.title: "音乐唱片·灾变远航者"
+	task.56C12F94DBA301A7.title: "并行处理单元"
+	task.56C215DCDFBA0FAD.title: "确认"
+	task.579D0098B466E32D.title: "强化箱子"
+	task.58C0B6486596AA9F.title: "ME 样板供应器插件"
+	task.59D574F4B740B7E2.title: "精炼厂"
+	task.5A3C38F47A20A8E5.title: "粗铀"
+	task.5A932DD444463889.title: "魔力钢锭"
+	task.5AC23760380FE473.title: "马达"
+	task.5C4023F1C3B72924.title: "致密中子态素收集器"
+	task.5C710072D96AD73F.title: "明白"
+	task.5DAC478662F027D4.title: "确认"
+	task.5DAD6654E470F6B4.title: "铁制背包"
+	task.5E00AA6D33ED57A7.title: "压力室接口"
+	task.5E2C879689C3DB40.title: "空印刷电路板"
+	task.5E777922F02E0883.title: "泰拉凝聚板"
+	task.5F11544763A80530.title: "蒸汽采石场"
+	task.5F2EBD4B1DF3C0E6.title: "能源接收器"
+	task.5F47F5BE4513585C.title: "音乐唱片·先驱者"
+	task.5FE192D0B46FB89F.title: "燃料发电机"
+	task.60281379FA66361B.title: "结构罗盘"
+	task.603A6D5236B76361.title: "物品垃圾桶"
+	task.6056B6C4072617A0.title: "原始机器核心"
+	task.6104545A22F2D842.title: "终末工作台"
+	task.61CB3B1ACB7F6B9F.title: "奥术 ME 致密智能线缆（透明）"
+	task.623A68ADCADC1E58.title: "蒸汽采矿手钻"
+	task.625F5C9063004DBD.title: "喂食升级"
+	task.62A177C7E8FB793D.title: "电动切割机"
+	task.6315D4B8EC9BFBC7.title: "风转草护符"
+	task.63709676E7B27A89.title: "魔源宝石"
+	task.63A422DDF0593C6E.title: "空气P2P通道"
+	task.63D93D21509931C2.title: "高级压力管道"
+	task.648528D90E0F50B4.title: "容量升级"
+	task.65272A175818A24C.title: "电动打包机"
+	task.6594D1FB572E4599.title: "森林法杖"
+	task.659FF8A3CBF60D6D.title: "安全阀管道模块"
+	task.65A0AB7CC0048B0F.title: "青铜炉"
+	task.65F762EBD9893514.title: "反击之盾"
+	task.66F18A67BE3E4B2A.title: "离心机"
+	task.67087EF78F7F9D59.title: "ME无线访问点"
+	task.6739D547FE7A1044.title: "二重压缩工作台"
+	task.673C7BFEF06524A0.title: "火花"
+	task.67EA38FEA0DA7A7B.title: "基础中子态素收集器"
+	task.6814E3B3A00FA024.title: "气动凿岩锤"
+	task.682A14B436C1104D.title: "开启"
+	task.68587FBCD943484C.title: "明白"
+	task.688767B0FF00E475.title: "炼狱工作台"
+	task.6918CC7069FAF8E8.title: "盖亚魂锭"
+	task.696F789A7662F5A7.title: "传送腰带"
+	task.6985BA3E44F4049C.title: "终焉工作台"
+	task.698798580BCF33C2.title: "无尽催化剂"
+	task.699F0975E6032639.title: "超级火把"
+	task.6A0B413AFC134DAF.title: "磁铁升级"
+	task.6A21220EE96E58B6.title: "ME驱动器"
+	task.6A7AF40C59D19622.title: "青铜水泵"
+	task.6A95D134F0B8CC72.title: "装配台"
+	task.6ABBA2D2F1690FAD.title: "法师法术书"
+	task.6ADD36F19606E0CF.title: "魔力珍珠"
+	task.6AFB4DCCE2F75122.title: "跑鞋"
+	task.6B4B76060A395B37.title: "橡胶片"
+	task.6BB36D5919095E04.title: "中子齿轮"
+	task.6C875F42EC13C6FE.title: "魔源罐"
+	task.6CE04CC767D81E97.title: "明白"
+	task.6D095E0A0C6B2089.title: "空白样板"
+	task.6DA029B7539F381D.title: "水母项链"
+	task.6DA8BB8E3ABB7FCB.title: "青铜机器外壳"
+	task.6E141AA9EA0C24C9.title: "确认"
+	task.6E4CB6BCDCA8CC68.title: "创造资源单元 I"
+	task.6EB8DFA1DEB2E5BD.title: "便携能量存储"
+	task.6EC354A289CD476F.title: "明白"
+	task.6F1371B3986F98A8.title: "背包"
+	task.6FDBB5688FF4907E.title: "音乐唱片·利维坦"
+	task.702CB218694BA390.title: "抽屉管理器"
+	task.710A800D3A20007A.title: "装配台交互设备（输出）"
+	task.713FDC2062174470.title: "产量升级插件"
+	task.71DEFE0091E8EE52.title: "精灵魔力发射器"
+	task.73411DC1B4233BF3.title: "合成单元"
+	task.7354C44F6EB0918B.title: "ME样板编码终端"
+	task.73B6F8F586700FF8.title: "初学者法术书"
+	task.73D50E304DF8AA93.title: "无人机"
+	task.743B3F0BCA9B2F11.title: "精灵门核心"
+	task.7498C8F0201D6A98.title: "组装好的印刷电路板"
+	task.74C71AA3F7BE8709.title: "恐惧灯"
+	task.7516CB85FBA28BFB.title: "诅咒之眼"
+	task.752DEF513F3D5ACD.title: "粗镍"
+	task.75A31C4055B3976B.title: "泰拉钢锭"
+	task.7626D6F411533C43.title: "铁板"
+	task.768AA37314F96090.title: "金制背包"
+	task.768E948B814BE447.title: "魔力发射器"
+	task.769D50FA94868A12.title: "电动拆包机"
+	task.77E343CAB8FC9498.title: "逻辑处理器"
+	task.781AC0D7C875846F.title: "反应堆墙"
+	task.783C726CA6DDDD1B.title: "明白"
+	task.789678DB8FA2DB84.title: "装配钻头"
+	task.7AE519D71DBC2E9C.title: "1K ME空气存储元件"
+	task.7B4310061E03A47C.title: "基础中子态素压缩机"
+	task.7BC7D835685F82A4.title: "神秘方块"
+	task.7C4F5007772D6BCE.title: "量子缠绕态奇点"
+	task.7C71E2C88654C10D.title: "模拟电路"
+	task.7CA300B952C7027A.title: "明白"
+	task.7CD3E512CE47CD8F.title: "装配台交互设备（输入）"
+	task.7D66EA24DC222CFF.title: "致密中子态素压缩机"
+	task.7D9B716C134E3702.title: "紫外线灯箱"
+	task.7DBDF3664597C7B2.title: "合成升级"
+	task.7E268D5E1E705D79.title: "权能卡 · 无垢"
+	task.7E2F68C64C38812C.title: "下界合金背包"
+	task.7E53CD6AB3AC494A.title: "青铜研磨机"
+	task.7FEE8F3F54682604.title: "明白"
+}

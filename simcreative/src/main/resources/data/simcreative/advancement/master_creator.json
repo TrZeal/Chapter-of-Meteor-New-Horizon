@@ -1,0 +1,243 @@
+{
+  "parent": "simcreative:full_creative",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "simcreative:creative_unit"
+    },
+    "title": {
+      "translate": "advancement.simcreative.master_creator.title"
+    },
+    "description": {
+      "translate": "advancement.simcreative.master_creator.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "has_terminal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:authority_terminal"
+          }
+        ]
+      }
+    },
+    "has_drive": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:authority_drive"
+          }
+        ]
+      }
+    },
+    "has_port": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:authority_port"
+          }
+        ]
+      }
+    },
+    "has_binding_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:binding_card"
+          }
+        ]
+      }
+    },
+    "has_disk_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_1"
+          }
+        ]
+      }
+    },
+    "has_disk_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_2"
+          }
+        ]
+      }
+    },
+    "has_disk_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_3"
+          }
+        ]
+      }
+    },
+    "has_disk_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_4"
+          }
+        ]
+      }
+    },
+    "has_disk_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_5"
+          }
+        ]
+      }
+    },
+    "has_creative_unit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:creative_unit"
+          }
+        ]
+      }
+    },
+    "has_ability_unit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:ability_unit"
+          }
+        ]
+      }
+    },
+    "has_flight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_flight"
+          }
+        ]
+      }
+    },
+    "has_invulnerable": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_invulnerable"
+          }
+        ]
+      }
+    },
+    "has_satiety": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_satiety"
+          }
+        ]
+      }
+    },
+    "has_instant_mine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_instant_mine"
+          }
+        ]
+      }
+    },
+    "has_armament": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_armament"
+          }
+        ]
+      }
+    },
+    "has_purity": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_purity"
+          }
+        ]
+      }
+    },
+    "has_revival": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_revival"
+          }
+        ]
+      }
+    },
+    "has_insight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_insight"
+          }
+        ]
+      }
+    },
+    "has_voidstep": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_voidstep"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_terminal",
+      "has_drive",
+      "has_port",
+      "has_binding_card",
+      "has_disk_1",
+      "has_disk_2",
+      "has_disk_3",
+      "has_disk_4",
+      "has_disk_5",
+      "has_creative_unit",
+      "has_ability_unit",
+      "has_flight",
+      "has_invulnerable",
+      "has_satiety",
+      "has_instant_mine",
+      "has_armament",
+      "has_purity",
+      "has_revival",
+      "has_insight",
+      "has_voidstep"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

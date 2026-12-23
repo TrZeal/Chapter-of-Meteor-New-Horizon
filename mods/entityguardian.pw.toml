@@ -1,0 +1,8 @@
+name = "entityguardian"
+filename = "entityguardian-1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "1ee0a98642fb5c5a40a97f3630041f387b0600c8"
+url = "https://mediafilez.forgecdn.net/files/6806/54/entityguardian-1.0.jar"

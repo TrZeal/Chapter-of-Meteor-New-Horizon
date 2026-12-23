@@ -1,0 +1,13 @@
+{
+  "parent": "simcreative:root",
+  "display": {
+    "icon": { "count": 1, "id": "simcreative:authority_terminal" },
+    "title": { "translate": "advancement.simcreative.quest.terminal_take.title" },
+    "description": { "translate": "advancement.simcreative.quest.terminal_take.description" },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": { "witness": { "trigger": "minecraft:impossible" } },
+  "requirements": [["witness"]],
+  "sends_telemetry_event": false
+}

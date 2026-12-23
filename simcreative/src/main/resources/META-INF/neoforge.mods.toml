@@ -1,0 +1,66 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="simcreative"
+version="0.10.15"
+displayName="CMNHcore"
+authors="Chapter of Meteor: New Horizon"
+logoFile="simcreative_logo.png"
+description='''
+A pack-focused Applied Energistics 2 addon that splits the power of creative mode into
+creation units. An Authority Drive built on AE2's original ME Drive model and textures has
+ten creation-unit slots and one AE2-style upgrade panel slot for a bound Authority Binding Card.
+Creation Resource Units I-V hold recorded item IDs with capacities 2/4/8/16/32; the Creative
+Unit unlocks every item in the vanilla creative tabs. Normal items first learn 32 samples,
+then become pending activation; each further sample attempts activation (default 30% success,
+70% reset, configurable in config/simulated_creative/gameplay.json). Ability cards skip
+learning and have a flat 50% success chance. Nine Authority Cards provide Flight,
+Invulnerability, Satiety, Instant Mining, Armament, Purity, Revival, Insight and Voidstep.
+Each card's centre icon is a 16-frame breathing light animation with each frame lasting 4 ticks.
+At the user's request the Creative Unit, Creation Resource Units I-V and Creation Authority
+Unit use Re-Avaritia's own avaritia:cosmic model loader; their masks are generated from the
+units' own coloured pixels in assets/avaritia/textures/mask/item. The Authority Drive uses
+AE2's own drive geometry, recessed cell models and CellLedRenderer. The Authority Terminal is
+a real AE2 ItemTerminalPart.
+All AE2-authored block and part textures used by this addon are recoloured with neutral-grey
+casings and green accents, keeping AE2's original layouts, shading and display transforms.
+Jade uses AE2's own grid-state tooltip. Unit-tier rules live in
+config/simulated_creative/unit_tiers.json.
+'''
+
+[[dependencies.simcreative]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.169,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="ae2"
+type="required"
+versionRange="[19.2.20,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="jade"
+type="optional"
+versionRange="[15,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="avaritia"
+type="required"
+versionRange="[1.4.5,)"
+ordering="AFTER"
+side="BOTH"

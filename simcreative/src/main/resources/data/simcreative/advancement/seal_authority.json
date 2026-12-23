@@ -1,0 +1,34 @@
+{
+  "parent": "simcreative:root",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "simcreative:ability_unit"
+    },
+    "title": {
+      "translate": "advancement.simcreative.seal_authority.title"
+    },
+    "description": {
+      "translate": "advancement.simcreative.seal_authority.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_ability_unit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:ability_unit"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_ability_unit"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "simcreative:item/general_disk_1"
+  },
+  "loader": "simcreative:cosmic_tint",
+  "cosmic": {
+    "mask": "avaritia:mask/item/cmnhcore_general_disk_1_mask"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "learning_required": 32,
+  "activation_success_percent": 30.0,
+  "activation_reset_percent": 70.0,
+  "activation_trigger_start_percent": 0.01,
+  "activation_trigger_step_percent": 0.02,
+  "activation_trigger_max_percent": 5.0,
+  "ability_card_success_percent": 50.0,
+  "binding_cost_experience_levels": 30,
+  "withdraw_costs": [
+    {
+      "type": "ae",
+      "amount": 100.0,
+      "item": "",
+      "count": 1
+    }
+  ]
+}

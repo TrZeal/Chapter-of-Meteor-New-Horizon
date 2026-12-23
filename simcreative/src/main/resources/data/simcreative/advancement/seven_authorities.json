@@ -1,0 +1,100 @@
+{
+  "parent": "simcreative:root",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "simcreative:module_armament"
+    },
+    "title": {
+      "translate": "advancement.simcreative.seven_authorities.title"
+    },
+    "description": {
+      "translate": "advancement.simcreative.seven_authorities.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_flight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_flight"
+          }
+        ]
+      }
+    },
+    "has_invulnerable": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_invulnerable"
+          }
+        ]
+      }
+    },
+    "has_satiety": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_satiety"
+          }
+        ]
+      }
+    },
+    "has_instant_mine": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_instant_mine"
+          }
+        ]
+      }
+    },
+    "has_armament": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_armament"
+          }
+        ]
+      }
+    },
+    "has_purity": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_purity"
+          }
+        ]
+      }
+    },
+    "has_revival": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_revival"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_flight",
+      "has_invulnerable",
+      "has_satiety",
+      "has_instant_mine",
+      "has_armament",
+      "has_purity",
+      "has_revival"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

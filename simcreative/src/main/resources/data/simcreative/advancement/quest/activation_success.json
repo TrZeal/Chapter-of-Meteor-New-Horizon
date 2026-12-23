@@ -1,0 +1,13 @@
+{
+  "parent": "simcreative:root",
+  "display": {
+    "icon": { "count": 1, "id": "simcreative:general_disk_1" },
+    "title": { "translate": "advancement.simcreative.quest.activation_success.title" },
+    "description": { "translate": "advancement.simcreative.quest.activation_success.description" },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": { "witness": { "trigger": "minecraft:impossible" } },
+  "requirements": [["witness"]],
+  "sends_telemetry_event": false
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "simcreative:root",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "simcreative:binding_card"
+    },
+    "title": {
+      "translate": "advancement.simcreative.binding_contract.title"
+    },
+    "description": {
+      "translate": "advancement.simcreative.binding_contract.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_binding_card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:binding_card"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_binding_card"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

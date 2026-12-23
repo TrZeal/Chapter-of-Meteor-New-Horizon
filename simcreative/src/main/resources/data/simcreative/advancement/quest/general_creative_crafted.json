@@ -1,0 +1,13 @@
+{
+  "parent": "simcreative:root",
+  "display": {
+    "icon": { "count": 1, "id": "simcreative:creative_unit" },
+    "title": { "translate": "advancement.simcreative.quest.general_creative_crafted.title" },
+    "description": { "translate": "advancement.simcreative.quest.general_creative_crafted.description" },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": { "witness": { "trigger": "minecraft:impossible" } },
+  "requirements": [["witness"]],
+  "sends_telemetry_event": false
+}

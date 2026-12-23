@@ -13,3 +13,8 @@ saves/
 run/
 .DS_Store
 Thumbs.db
+
+# CMNHcore local build cache (keep build/libs output jar)
+simcreative/build/*
+!simcreative/build/libs/
+simcreative/logs/

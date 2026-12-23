@@ -1,0 +1,11 @@
+{
+  "parent": "ae2:block/spatial_io_port",
+  "textures": {
+    "particle": "simcreative:block/authority_port_front",
+    "top": "simcreative:block/authority_port_top",
+    "front": "simcreative:block/authority_port_front",
+    "back": "simcreative:block/authority_generic_back",
+    "bottom": "simcreative:block/authority_generic_bottom",
+    "side": "simcreative:block/authority_generic_side"
+  }
+}

@@ -1,0 +1,289 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "05_new_horizon"
+	group: "00D8BCA6BBC1F065"
+	icon: {
+		id: "simcreative:creative_unit"
+	}
+	id: "4966085D9C7CECAF"
+	images: [ ]
+	order_index: 4
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["53036DD05F6823D5"]
+			icon: {
+				id: "avaritia:extreme_crafting_table"
+			}
+			id: "7D1C67658EAC242C"
+			min_width: 340
+			rewards: [{
+				id: "589F25B793A45E7A"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "56C215DCDFBA0FAD"
+				type: "checkmark"
+			}]
+			x: -4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D1C67658EAC242C"]
+			icon: {
+				id: "simcreative:module_flight"
+			}
+			id: "1BF764DF48A3FA85"
+			rewards: [{
+				id: "787AE335CE5F32D2"
+				type: "xp"
+				xp: 20
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "4BE2C9D90CDA3F1A"
+				item: { count: 1, id: "simcreative:module_flight" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1BF764DF48A3FA85"]
+			icon: {
+				id: "simcreative:module_insight"
+			}
+			id: "009713810427ED84"
+			rewards: [{
+				id: "3A542464321AC33A"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "3D6FE083F07CA49C"
+				item: { count: 1, id: "simcreative:module_insight" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["009713810427ED84"]
+			icon: {
+				id: "simcreative:module_satiety"
+			}
+			id: "644F38719E8BDFB1"
+			rewards: [{
+				id: "7FFF95A9DFE295F9"
+				type: "xp"
+				xp: 20
+			}]
+			tasks: [{
+				id: "124A124CEC58376E"
+				item: { count: 1, id: "simcreative:module_satiety" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"7D1C67658EAC242C"
+				"35B14F009B094F01"
+				"30FFBB91EC5EA993"
+			]
+			icon: {
+				id: "simcreative:module_voidstep"
+			}
+			id: "2A9AE9B9ED3A358E"
+			rewards: [{
+				id: "6263D4C9A7BB2BC4"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "025171328D2B53DF"
+				item: { count: 1, id: "simcreative:module_voidstep" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2A9AE9B9ED3A358E"]
+			icon: {
+				id: "simcreative:module_instant_mine"
+			}
+			id: "1968025449A1FEAB"
+			rewards: [{
+				id: "4DACB7044913C6D2"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "3C32D644276A151F"
+				item: { count: 1, id: "simcreative:module_instant_mine" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1968025449A1FEAB"]
+			icon: {
+				id: "simcreative:module_armament"
+			}
+			id: "21B7FA842B8EE7AB"
+			rewards: [{
+				id: "1CB254B4A95E12F6"
+				type: "xp"
+				xp: 25
+			}]
+			tasks: [{
+				id: "1F697636FF78D531"
+				item: { count: 1, id: "simcreative:module_armament" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"7D1C67658EAC242C"
+				"1759AAC8C682E1DC"
+			]
+			icon: {
+				id: "simcreative:module_invulnerable"
+			}
+			id: "3C242B3F113E39AB"
+			rewards: [{
+				id: "0E4E40D2F558F46D"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [{
+				id: "1CFE9868408A9B4E"
+				item: { count: 1, id: "simcreative:module_invulnerable" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["3C242B3F113E39AB"]
+			icon: {
+				id: "simcreative:module_revival"
+			}
+			id: "14C73A093D35C479"
+			rewards: [{
+				id: "334A5B80D1846A96"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "235B9C0D83EE64F8"
+				item: { count: 1, id: "simcreative:module_revival" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["14C73A093D35C479"]
+			icon: {
+				id: "simcreative:module_purity"
+			}
+			id: "1AECE08E3B109994"
+			rewards: [{
+				id: "71D30DDBF958D7C2"
+				type: "xp"
+				xp: 30
+			}]
+			tasks: [{
+				id: "7E268D5E1E705D79"
+				item: { count: 1, id: "simcreative:module_purity" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"644F38719E8BDFB1"
+				"21B7FA842B8EE7AB"
+				"1AECE08E3B109994"
+				"33A314D197A6F461"
+			]
+			icon: {
+				id: "simcreative:creative_unit"
+			}
+			id: "692320139C91522A"
+			min_width: 340
+			rewards: [{
+				id: "75C96A796E1D8D80"
+				type: "xp"
+				xp: 200
+			}]
+			shape: "hexagon"
+			size: 3.0d
+			tasks: [{
+				advancement: "simcreative:quest/general_creative_crafted"
+				criterion: "witness"
+				id: "05ECEF2EDCEC02F2"
+				type: "advancement"
+			}]
+			x: 4.75d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D1C67658EAC242C"]
+			icon: {
+				id: "minecraft:crafting_table"
+			}
+			id: "4012C15497327A1B"
+			optional: true
+			rewards: [{
+				id: "7445DD16B8D8AF82"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "0C9C34F399018A25"
+				type: "checkmark"
+			}]
+			x: -4.5d
+			y: -2.25d
+		}
+		{
+			dependencies: ["692320139C91522A"]
+			icon: {
+				id: "avaritia:infinity_ingot"
+			}
+			id: "2D1CF866AA129815"
+			optional: true
+			rewards: [{
+				id: "580307FB73B37279"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "50D1491C506FEC4F"
+				type: "checkmark"
+			}]
+			x: 4.75d
+			y: -2.5d
+		}
+	]
+}

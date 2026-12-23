@@ -1,0 +1,72 @@
+#显示帧率倍率：显示帧率 = 真实帧率 × 倍率 ± 浮动值。
+#只改显示，不影响真实帧率。
+# Default: 2.0
+# Range: 0.01 ~ 1000.0
+multiplier = 12.0
+#显示帧率每秒随机跳动的幅度（±浮动值）。0 = 不跳动。
+# Default: 10.0
+# Range: 0.0 ~ 100000.0
+fluctuation = 10.0
+#F3 的 Java 版本。留空 = 显示真实 Java 版本。
+javaVersion = "Forbic 0.6.7"
+#F3 的 Minecraft 版本。留空 = 显示真实版本。
+minecraftVersion = "1.14.51-4"
+#F3 的 CPU 核心数。0 = 使用真实核心数。
+# Default: 0
+# Range: 0 ~ 100000
+cpuCores = 2048
+#F3 的 CPU 型号。留空 = 使用真实型号。
+cpuName = "Intel(R) Celeron(R) G5905 @ 35.00GHz"
+#F3 内存相关行的显示模式：REAL = 不修改；
+#SCALED = 按本机真实占用百分比/速率折算到 memoryTotalMb（随真实内存实时波动）；
+#CUSTOM = 使用下方基准值，每秒按 memoryJitterPercent 随机跳动。
+#Allowed Values: REAL, SCALED, CUSTOM
+memoryMode = "SCALED"
+#仅 CUSTOM 模式生效：每秒在 ±该百分比内随机跳动一次。0 = 不跳动。
+# Default: 5.0
+# Range: 0.0 ~ 100.0
+memoryJitterPercent = 2.0
+#F3 的内存总量（MB），SCALED 与 CUSTOM 模式都用它作为总量。0 = 使用真实值。
+# Default: 0
+# Range: 0 ~ 1000000000
+memoryTotalMb = 512000
+#仅 CUSTOM 模式：已用内存基准值（MB）。-1 = 使用真实值。
+# Default: -1
+# Range: -1 ~ 1000000000
+memoryUsedMb = 8000
+#仅 CUSTOM 模式：Allocated（已分配堆内存，MB）基准值。-1 = 使用真实值。
+# Default: -1
+# Range: -1 ~ 1000000000
+allocatedMb = 2048
+#仅 CUSTOM 模式：Allocation rate（MB/s）基准值。-1 = 使用真实值。
+# Default: -1
+# Range: -1 ~ 1000000000
+allocationRateMb = 96
+#仅 CUSTOM 模式：Off-Heap（堆外内存，MB）基准值。-1 = 使用真实值。
+# Default: -1
+# Range: -1 ~ 1000000000
+offHeapMb = 128
+#F3 的显卡型号行。留空 = 使用真实值。
+gpuName = "Intel(R) UHD Graphics 610/PCIe/SSE2"
+#F3 的 Display 行括号内厂商名。留空 = 使用真实值。
+gpuVendor = "Intel Corporation"
+#F3 的 OpenGL/驱动版本行。留空 = 使用真实值。
+gpuDriverVersion = "4.6.0 - Build 31.0.101.2111"
+#F3 的 Display 分辨率（如 1920x1080）。留空 = 使用真实值。
+displayResolution = "1366x768"
+#坐标显示模式：OFF = 不修改；ABSOLUTE = 使用下方绝对坐标；RELATIVE = 真实坐标加上下方偏移量。
+#修改坐标时 Block/Chunk 行会一起重算。
+#Allowed Values: OFF, ABSOLUTE, RELATIVE
+coordinateMode = "RELATIVE"
+#X 坐标或 X 偏移量。
+# Default: 0.0
+# Range: -3.0E7 ~ 3.0E7
+coordX = 100.0
+#Y 坐标或 Y 偏移量。
+# Default: 0.0
+# Range: -3.0E7 ~ 3.0E7
+coordY = 50.0
+#Z 坐标或 Z 偏移量。
+# Default: 0.0
+# Range: -3.0E7 ~ 3.0E7
+coordZ = -200.0

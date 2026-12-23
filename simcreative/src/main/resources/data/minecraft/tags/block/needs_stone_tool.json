@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "simcreative:authority_port",
+    "simcreative:authority_drive"
+  ]
+}

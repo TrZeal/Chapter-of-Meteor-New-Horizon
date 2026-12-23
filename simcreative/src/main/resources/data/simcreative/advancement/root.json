@@ -1,0 +1,34 @@
+{
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "simcreative:authority_port"
+    },
+    "title": {
+      "translate": "advancement.simcreative.root.title"
+    },
+    "description": {
+      "translate": "advancement.simcreative.root.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "frame": "task"
+  },
+  "criteria": {
+    "has_port": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:authority_port"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_port"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

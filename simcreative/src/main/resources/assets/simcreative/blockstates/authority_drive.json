@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "ae2:block/simcreative_authority_drive" },
+    "facing=east": { "model": "ae2:block/simcreative_authority_drive", "y": 90 },
+    "facing=south": { "model": "ae2:block/simcreative_authority_drive", "y": 180 },
+    "facing=west": { "model": "ae2:block/simcreative_authority_drive", "y": 270 }
+  }
+}

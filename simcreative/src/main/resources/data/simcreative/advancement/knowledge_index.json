@@ -1,0 +1,46 @@
+{
+  "parent": "simcreative:root",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "simcreative:general_disk_1"
+    },
+    "title": {
+      "translate": "advancement.simcreative.knowledge_index.title"
+    },
+    "description": {
+      "translate": "advancement.simcreative.knowledge_index.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "has_resource_unit": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_1"
+          },
+          {
+            "items": "simcreative:general_disk_2"
+          },
+          {
+            "items": "simcreative:general_disk_3"
+          },
+          {
+            "items": "simcreative:general_disk_4"
+          },
+          {
+            "items": "simcreative:general_disk_5"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_resource_unit"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

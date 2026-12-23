@@ -1,0 +1,13 @@
+name = "mmcr"
+filename = "mmcr-neoforge-mc1.21.1-0.2.5+dev-3701aae93.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "b4499706d6ce80b29345d5f28261e12a4e0b6de03bc978184927ef17c6b0ad05994246b5d1564a513c0963a19b7e792e5a3b598816d2a8a98d64e9f87c347bf2"
+url = "https://cdn.modrinth.com/data/bUctkb7B/versions/9Zjp9JuB/mmcr-neoforge-mc1.21.1-0.2.5%2Bdev-3701aae93.jar"
+
+[update]
+[update.modrinth]
+mod-id = "bUctkb7B"
+version = "9Zjp9JuB"

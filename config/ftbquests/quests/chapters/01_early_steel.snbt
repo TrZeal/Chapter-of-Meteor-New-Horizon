@@ -1,0 +1,415 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "01_early_steel"
+	group: "00D8BCA6BBC1F065"
+	icon: {
+		id: "modern_industrialization:forge_hammer"
+	}
+	id: "187B944315A9D494"
+	images: [ ]
+	order_index: 0
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "modern_industrialization:forge_hammer"
+			}
+			id: "1A6B1C96A788148C"
+			rewards: [{
+				id: "4A522D3D6F6CF3AA"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [
+				{
+					id: "4D82DD39A662FD40"
+					item: { count: 1, id: "modern_industrialization:forge_hammer" }
+					type: "item"
+				}
+				{
+					id: "38541BBE4D55606C"
+					item: { count: 1, id: "modern_industrialization:iron_hammer" }
+					type: "item"
+				}
+			]
+			x: -7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A6B1C96A788148C"]
+			icon: {
+				id: "modern_industrialization:iron_plate"
+			}
+			id: "34DD870DCAEACCF0"
+			rewards: [{
+				id: "374BC5778048F51B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "7626D6F411533C43"
+				item: { count: 1, id: "modern_industrialization:iron_plate" }
+				type: "item"
+			}]
+			x: -5.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1A6B1C96A788148C"]
+			icon: {
+				id: "modern_industrialization:coke_oven"
+			}
+			id: "317C9F58B07DA192"
+			rewards: [{
+				id: "7A2655F0EA0284F1"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "3B1CAD51A98BC67B"
+					item: { count: 1, id: "modern_industrialization:coke_oven" }
+					type: "item"
+				}
+				{
+					id: "434DE48DE443D099"
+					item: { count: 1, id: "modern_industrialization:coke" }
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A6B1C96A788148C"]
+			icon: {
+				id: "modern_industrialization:bronze_machine_casing"
+			}
+			id: "519CC41E3F0873E8"
+			rewards: [{
+				id: "7D822F59ED343F89"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "08125FEC7DB22367"
+					item: { count: 1, id: "modern_industrialization:bronze_ingot" }
+					type: "item"
+				}
+				{
+					id: "6DA8BB8E3ABB7FCB"
+					item: { count: 1, id: "modern_industrialization:bronze_machine_casing" }
+					type: "item"
+				}
+			]
+			x: -5.0d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"34DD870DCAEACCF0"
+				"317C9F58B07DA192"
+				"519CC41E3F0873E8"
+			]
+			icon: {
+				id: "modern_industrialization:bronze_boiler"
+			}
+			id: "28234C0929AE3103"
+			rewards: [{
+				id: "6780EA04CB6483C3"
+				type: "xp"
+				xp: 20
+			}]
+			shape: "gear"
+			size: 1.8d
+			tasks: [{
+				id: "1E388E1C729DAE60"
+				item: { count: 1, id: "modern_industrialization:bronze_boiler" }
+				type: "item"
+			}]
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28234C0929AE3103"]
+			icon: {
+				id: "modern_industrialization:bronze_water_pump"
+			}
+			id: "258F913C9BD7634F"
+			rewards: [{
+				id: "7CA5F964888D0A38"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "6A7AF40C59D19622"
+				item: { count: 1, id: "modern_industrialization:bronze_water_pump" }
+				type: "item"
+			}]
+			x: -1.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["28234C0929AE3103"]
+			icon: {
+				id: "modern_industrialization:bronze_macerator"
+			}
+			id: "1FE019CE6826E532"
+			rewards: [{
+				id: "1483C9BD19F8F13B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "7E53CD6AB3AC494A"
+				item: { count: 1, id: "modern_industrialization:bronze_macerator" }
+				type: "item"
+			}]
+			x: -1.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["28234C0929AE3103"]
+			icon: {
+				id: "modern_industrialization:bronze_compressor"
+			}
+			id: "0E701CFB59D58881"
+			rewards: [{
+				id: "12B1BC1D881A62CE"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "0F22C87B6F6AD1F0"
+				item: { count: 1, id: "modern_industrialization:bronze_compressor" }
+				type: "item"
+			}]
+			x: -1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["28234C0929AE3103"]
+			icon: {
+				id: "modern_industrialization:bronze_cutting_machine"
+			}
+			id: "2C5437E182462CF9"
+			rewards: [{
+				id: "70B6F049779BA00A"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "509EF5B4A35738DE"
+				item: { count: 1, id: "modern_industrialization:bronze_cutting_machine" }
+				type: "item"
+			}]
+			x: -1.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["28234C0929AE3103"]
+			icon: {
+				id: "modern_industrialization:bronze_furnace"
+			}
+			id: "45EE0AE88C6C876D"
+			rewards: [{
+				id: "76B19EC91E9271BB"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "65A0AB7CC0048B0F"
+				item: { count: 1, id: "modern_industrialization:bronze_furnace" }
+				type: "item"
+			}]
+			x: -1.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"258F913C9BD7634F"
+				"1FE019CE6826E532"
+				"0E701CFB59D58881"
+				"2C5437E182462CF9"
+				"45EE0AE88C6C876D"
+			]
+			icon: {
+				id: "modern_industrialization:steel_ingot"
+			}
+			id: "5D35376C3BCEBF53"
+			rewards: [{
+				id: "1F2950748592196D"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.8d
+			tasks: [{
+				id: "05D422D122ACF537"
+				item: { count: 1, id: "modern_industrialization:steel_ingot" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5D35376C3BCEBF53"]
+			icon: {
+				id: "modern_industrialization:steel_machine_casing"
+			}
+			id: "7C0560CE04C7CCBF"
+			rewards: [{
+				id: "2DC941B737AF7337"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "03AF1A241BA124DD"
+				item: { count: 1, id: "modern_industrialization:steel_machine_casing" }
+				type: "item"
+			}]
+			x: 3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C0560CE04C7CCBF"]
+			icon: {
+				id: "modern_industrialization:steel_boiler"
+			}
+			id: "607F94DFA8813C4C"
+			rewards: [{
+				id: "52942F81DF8D2C3B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "27202DE1835B5977"
+				item: { count: 1, id: "modern_industrialization:steel_boiler" }
+				type: "item"
+			}]
+			x: 5.75d
+			y: -1.75d
+		}
+		{
+			dependencies: ["607F94DFA8813C4C"]
+			icon: {
+				id: "modern_industrialization:steam_quarry"
+			}
+			id: "4F1A0399265F8E02"
+			rewards: [{
+				id: "79C855650BC88296"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "623A68ADCADC1E58"
+					item: { count: 1, id: "modern_industrialization:steam_mining_drill" }
+					type: "item"
+				}
+				{
+					id: "5F11544763A80530"
+					item: { count: 1, id: "modern_industrialization:steam_quarry" }
+					type: "item"
+				}
+			]
+			x: 7.75d
+			y: -1.75d
+		}
+		{
+			dependencies: ["7C0560CE04C7CCBF"]
+			icon: {
+				id: "pneumaticcraft:reinforced_chest"
+			}
+			id: "37F310E12E0CA383"
+			optional: true
+			rewards: [{
+				id: "27DEBA3783019F2B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "6B4B76060A395B37"
+					item: { count: 1, id: "modern_industrialization:rubber_sheet" }
+					type: "item"
+				}
+				{
+					id: "579D0098B466E32D"
+					item: { count: 1, id: "pneumaticcraft:reinforced_chest" }
+					type: "item"
+				}
+			]
+			x: 5.75d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C0560CE04C7CCBF"]
+			icon: {
+				id: "modern_industrialization:analog_circuit"
+			}
+			id: "0FF0397BC76F0526"
+			rewards: [{
+				id: "733A68392DD66D3E"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [{
+				id: "7C71E2C88654C10D"
+				item: { count: 1, id: "modern_industrialization:analog_circuit" }
+				type: "item"
+			}]
+			x: 5.75d
+			y: 1.75d
+		}
+		{
+			dependencies: ["1A6B1C96A788148C"]
+			icon: {
+				id: "ftbquests:book"
+			}
+			id: "4FB7B6DA8FA1E8B7"
+			optional: true
+			rewards: [{
+				id: "7BC61058B55A1454"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "68587FBCD943484C"
+				type: "checkmark"
+			}]
+			x: -7.0d
+			y: -2.25d
+		}
+		{
+			dependencies: ["28234C0929AE3103"]
+			icon: {
+				id: "ftbquests:book"
+			}
+			id: "51A1CB363A5970BA"
+			optional: true
+			rewards: [{
+				id: "1C53F20EF32E0DA9"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "5C710072D96AD73F"
+				type: "checkmark"
+			}]
+			x: -3.0d
+			y: -2.25d
+		}
+	]
+}

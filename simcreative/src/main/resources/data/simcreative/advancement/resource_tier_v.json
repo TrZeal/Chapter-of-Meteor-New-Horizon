@@ -1,0 +1,78 @@
+{
+  "parent": "simcreative:knowledge_index",
+  "display": {
+    "icon": {
+      "count": 1,
+      "id": "simcreative:general_disk_5"
+    },
+    "title": {
+      "translate": "advancement.simcreative.resource_tier_v.title"
+    },
+    "description": {
+      "translate": "advancement.simcreative.resource_tier_v.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "has_disk_1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_1"
+          }
+        ]
+      }
+    },
+    "has_disk_2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_2"
+          }
+        ]
+      }
+    },
+    "has_disk_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_3"
+          }
+        ]
+      }
+    },
+    "has_disk_4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_4"
+          }
+        ]
+      }
+    },
+    "has_disk_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:general_disk_5"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_disk_1",
+      "has_disk_2",
+      "has_disk_3",
+      "has_disk_4",
+      "has_disk_5"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

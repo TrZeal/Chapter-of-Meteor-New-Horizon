@@ -1,0 +1,8 @@
+name = "dungeonconfig"
+filename = "DungeonConfig-1.21.1-neoforge-1.26.11.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "b3b022a604ef2498d02180bebce08f67969366f6"
+url = "https://mediafilez.forgecdn.net/files/9848/935/DungeonConfig-1.21.1-neoforge-1.26.11.2.jar"

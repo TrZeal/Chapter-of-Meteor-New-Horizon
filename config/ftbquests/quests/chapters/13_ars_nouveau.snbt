@@ -1,0 +1,290 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "diamond"
+	filename: "13_ars_nouveau"
+	group: "552D27335CDA8FE3"
+	icon: {
+		id: "ars_nouveau:archmage_spell_book"
+	}
+	id: "54BAC4177E466F7C"
+	images: [ ]
+	order_index: 0
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4368D4F2158807D0"]
+			icon: {
+				id: "ars_nouveau:arcane_core"
+			}
+			id: "22BF8AAA1B4A7576"
+			optional: true
+			rewards: [{
+				id: "0FAF3A309CE47B9A"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "hexagon"
+			size: 1.7d
+			tasks: [{
+				id: "682A14B436C1104D"
+				type: "checkmark"
+			}]
+			x: -5.25d
+			y: 0.0d
+		}
+		{
+			dependencies: ["22BF8AAA1B4A7576"]
+			icon: {
+				id: "ars_nouveau:arcane_core"
+			}
+			id: "216BB283DE47D56C"
+			optional: true
+			rewards: [{
+				id: "1C157550A1D8FD1C"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "06E520CDED5B3AE6"
+				item: { count: 1, id: "ars_nouveau:arcane_core" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["216BB283DE47D56C"]
+			icon: {
+				id: "ars_nouveau:arcane_pedestal"
+			}
+			id: "671233A35F6DAF82"
+			optional: true
+			rewards: [{
+				id: "7059B95B890B582B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "0B18FB96277397D8"
+				item: { count: 1, id: "ars_nouveau:arcane_pedestal" }
+				type: "item"
+			}]
+			x: -1.75d
+			y: 0.5d
+		}
+		{
+			dependencies: ["671233A35F6DAF82"]
+			icon: {
+				id: "ars_nouveau:enchanting_apparatus"
+			}
+			id: "3639FE1CC35A7D0D"
+			optional: true
+			rewards: [{
+				id: "15C69542F01CE6FC"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [{
+				id: "4BCCDD2AEC77A9EE"
+				item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3639FE1CC35A7D0D"]
+			icon: {
+				id: "ars_nouveau:magebloom"
+			}
+			id: "177C7C3A32CBE275"
+			optional: true
+			rewards: [{
+				id: "765EC422664E979F"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "2243C9CD489AD7D4"
+				item: { count: 1, id: "ars_nouveau:magebloom" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["671233A35F6DAF82"]
+			icon: {
+				id: "ars_nouveau:ritual_brazier"
+			}
+			id: "0A5FEEA099807BB8"
+			optional: true
+			rewards: [{
+				id: "6DB0DBBEA48CA023"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "521BA7DCB11624D9"
+				item: { count: 1, id: "ars_nouveau:ritual_brazier" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["22BF8AAA1B4A7576"]
+			icon: {
+				id: "ars_nouveau:novice_spell_book"
+			}
+			id: "63FD0FF82EF56222"
+			optional: true
+			rewards: [{
+				id: "0ED9305C59BA5C3E"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "73B6F8F586700FF8"
+				item: { count: 1, id: "ars_nouveau:novice_spell_book" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["63FD0FF82EF56222"]
+			icon: {
+				id: "ars_nouveau:apprentice_spell_book"
+			}
+			id: "7E6AD133E7047E0D"
+			optional: true
+			rewards: [{
+				id: "096D86D330A03FFF"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "6ABBA2D2F1690FAD"
+				item: { count: 1, id: "ars_nouveau:apprentice_spell_book" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: -2.5d
+		}
+		{
+			dependencies: ["7E6AD133E7047E0D"]
+			icon: {
+				id: "ars_nouveau:archmage_spell_book"
+			}
+			id: "115CCCFF54150799"
+			optional: true
+			rewards: [{
+				id: "2D1C09E37B647365"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "2647E2B52A805D18"
+				item: { count: 1, id: "ars_nouveau:archmage_spell_book" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -2.5d
+		}
+		{
+			dependencies: ["3639FE1CC35A7D0D"]
+			icon: {
+				id: "ars_nouveau:starbuncle_charm"
+			}
+			id: "609C5357FC525480"
+			optional: true
+			rewards: [{
+				id: "23296712B03EA69B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "4FEE9142919F4FE2"
+				item: { count: 1, id: "ars_nouveau:starbuncle_charm" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 0.5d
+		}
+		{
+			dependencies: ["609C5357FC525480"]
+			icon: {
+				id: "ars_nouveau:drygmy_charm"
+			}
+			id: "2A219442B7686DA0"
+			optional: true
+			rewards: [{
+				id: "4B79298FA31A1A65"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1245D9D680C49046"
+				item: { count: 1, id: "ars_nouveau:drygmy_charm" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["2A219442B7686DA0"]
+			icon: {
+				id: "ars_nouveau:whirlisprig_charm"
+			}
+			id: "045411937AEEDDF2"
+			optional: true
+			rewards: [{
+				id: "6F8E51A1A09FE9C3"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "6315D4B8EC9BFBC7"
+				item: { count: 1, id: "ars_nouveau:whirlisprig_charm" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.5d
+		}
+		{
+			dependencies: [
+				"177C7C3A32CBE275"
+				"115CCCFF54150799"
+				"0A5FEEA099807BB8"
+				"045411937AEEDDF2"
+			]
+			icon: {
+				id: "ars_nouveau:enchanters_sword"
+			}
+			id: "0CD4B0A81A30583C"
+			optional: true
+			rewards: [{
+				id: "10F500CACC2B71B8"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [{
+				id: "0D6F614E922F689F"
+				item: { count: 1, id: "ars_nouveau:enchanters_sword" }
+				type: "item"
+			}]
+			x: 6.5d
+			y: 0.0d
+		}
+	]
+}

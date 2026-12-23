@@ -1,0 +1,655 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "03_me_and_quantum"
+	group: "00D8BCA6BBC1F065"
+	icon: {
+		id: "modern_industrialization:quantum_circuit"
+	}
+	id: "4732E0A09E55FE4E"
+	images: [ ]
+	order_index: 2
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["4050860D660D26CD"]
+			icon: {
+				id: "arcanegrid:arcane_smart_cable"
+			}
+			id: "4F6A8F6F36731455"
+			min_width: 320
+			rewards: [{
+				id: "01C26975F14BBC26"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [
+				{
+					id: "394B42E5D39A2B7C"
+					item: { count: 1, id: "arcanegrid:arcane_smart_cable" }
+					type: "item"
+				}
+				{
+					id: "61CB3B1ACB7F6B9F"
+					item: { count: 1, id: "arcanegrid:arcane_dense_smart_cable" }
+					type: "item"
+				}
+			]
+			x: -9.5d
+			y: -2.75d
+		}
+		{
+			dependencies: ["4F6A8F6F36731455"]
+			icon: {
+				id: "ae2:energy_cell"
+			}
+			id: "464ABD455ED4B77F"
+			rewards: [{
+				id: "729B9113520F5703"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "31F62B4C588836B8"
+					item: { count: 1, id: "ae2:energy_cell" }
+					type: "item"
+				}
+				{
+					id: "14CDF8505ABF2ACC"
+					item: { count: 1, id: "ae2:quartz_fiber" }
+					type: "item"
+				}
+			]
+			x: -9.5d
+			y: -0.5d
+		}
+		{
+			dependencies: ["4F6A8F6F36731455"]
+			icon: {
+				id: "ae2:crafting_terminal"
+			}
+			id: "16A670BB2C8E5314"
+			rewards: [{
+				id: "79A96F3956A80628"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [
+				{
+					id: "6A21220EE96E58B6"
+					item: { count: 1, id: "ae2:drive" }
+					type: "item"
+				}
+				{
+					id: "4E33E631782C246B"
+					item: { count: 1, id: "ae2:item_storage_cell_1k" }
+					type: "item"
+				}
+				{
+					id: "040FD5C85CE3A11F"
+					item: { count: 1, id: "ae2:crafting_terminal" }
+					type: "item"
+				}
+			]
+			x: -7.5d
+			y: -2.75d
+		}
+		{
+			dependencies: ["16A670BB2C8E5314"]
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+			id: "6090A61045782582"
+			rewards: [{
+				id: "393C91E45B9FC1ED"
+				type: "xp"
+				xp: 20
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [
+				{
+					id: "7354C44F6EB0918B"
+					item: { count: 1, id: "ae2:pattern_encoding_terminal" }
+					type: "item"
+				}
+				{
+					id: "6D095E0A0C6B2089"
+					item: { count: 1, id: "ae2:blank_pattern" }
+					type: "item"
+				}
+				{
+					id: "4B3A41C152B2DAEB"
+					item: { count: 1, id: "ae2:pattern_provider" }
+					type: "item"
+				}
+			]
+			x: -5.5d
+			y: -2.75d
+		}
+		{
+			dependencies: ["6090A61045782582"]
+			icon: {
+				id: "ae2:1k_crafting_storage"
+			}
+			id: "2D7F1A79F084BC7E"
+			rewards: [{
+				id: "13312818B3F45CF7"
+				type: "xp"
+				xp: 20
+			}]
+			shape: "gear"
+			size: 1.7d
+			tasks: [
+				{
+					id: "73411DC1B4233BF3"
+					item: { count: 1, id: "ae2:crafting_unit" }
+					type: "item"
+				}
+				{
+					id: "56C12F94DBA301A7"
+					item: { count: 1, id: "ae2:crafting_accelerator" }
+					type: "item"
+				}
+				{
+					id: "2D19412CA584ABAE"
+					item: { count: 1, id: "ae2:crafting_monitor" }
+					type: "item"
+				}
+				{
+					id: "2D60308E28EFB2E5"
+					item: { count: 1, id: "ae2:1k_crafting_storage" }
+					type: "item"
+				}
+			]
+			x: -3.5d
+			y: -2.75d
+		}
+		{
+			dependencies: ["2D7F1A79F084BC7E"]
+			icon: {
+				id: "ae2:wireless_crafting_terminal"
+			}
+			id: "027851F122C71A8E"
+			rewards: [{
+				id: "7C225812E96B0260"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "67087EF78F7F9D59"
+					item: { count: 1, id: "ae2:wireless_access_point" }
+					type: "item"
+				}
+				{
+					id: "430E36605E95F5AF"
+					item: { count: 1, id: "ae2:wireless_crafting_terminal" }
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: -2.75d
+		}
+		{
+			dependencies: ["027851F122C71A8E"]
+			icon: {
+				id: "ae2:quantum_entangled_singularity"
+			}
+			id: "57FD9C6E668C911A"
+			rewards: [{
+				id: "4CBF782A4CA440A0"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "7C4F5007772D6BCE"
+				item: { count: 1, id: "ae2:quantum_entangled_singularity" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: -2.75d
+		}
+		{
+			dependencies: [
+				"2D7F1A79F084BC7E"
+				"0FF0397BC76F0526"
+			]
+			icon: {
+				id: "modern_industrialization:lv_steam_turbine"
+			}
+			id: "17BBD5B8A7AED270"
+			rewards: [{
+				id: "403EE376A08E8C15"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [
+				{
+					id: "2F66BAB7D7967D34"
+					item: { count: 1, id: "modern_industrialization:lv_steam_turbine" }
+					type: "item"
+				}
+				{
+					id: "2625E51592BFB31C"
+					item: { count: 1, id: "modern_industrialization:electric_furnace" }
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: 1.25d
+		}
+		{
+			dependencies: ["17BBD5B8A7AED270"]
+			icon: {
+				id: "modern_industrialization:electric_wiremill"
+			}
+			id: "59DDF84360757E70"
+			rewards: [{
+				id: "4DC7B6B249BDEDB8"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2D96AAEDEB02A136"
+					item: { count: 1, id: "modern_industrialization:electric_macerator" }
+					type: "item"
+				}
+				{
+					id: "481204A17043BCE3"
+					item: { count: 1, id: "modern_industrialization:electric_compressor" }
+					type: "item"
+				}
+				{
+					id: "5534331F00905E38"
+					item: { count: 1, id: "modern_industrialization:electric_wiremill" }
+					type: "item"
+				}
+				{
+					id: "62A177C7E8FB793D"
+					item: { count: 1, id: "modern_industrialization:electric_cutting_machine" }
+					type: "item"
+				}
+				{
+					id: "44DD1E2C86479884"
+					item: { count: 1, id: "modern_industrialization:electric_mixer" }
+					type: "item"
+				}
+			]
+			x: -2.75d
+			y: -0.25d
+		}
+		{
+			dependencies: ["17BBD5B8A7AED270"]
+			icon: {
+				id: "modern_industrialization:electric_packer"
+			}
+			id: "3801B451A6B87937"
+			rewards: [{
+				id: "22DF0C4BEA5A0091"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "65272A175818A24C"
+					item: { count: 1, id: "modern_industrialization:electric_packer" }
+					type: "item"
+				}
+				{
+					id: "769D50FA94868A12"
+					item: { count: 1, id: "modern_industrialization:electric_unpacker" }
+					type: "item"
+				}
+			]
+			x: -2.75d
+			y: 1.25d
+		}
+		{
+			dependencies: ["17BBD5B8A7AED270"]
+			icon: {
+				id: "modern_industrialization:distillery"
+			}
+			id: "2FB8772AEC06F1DC"
+			rewards: [{
+				id: "0B50AA6A0B0E8379"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "338C313C3E876EB4"
+					item: { count: 1, id: "modern_industrialization:distillery" }
+					type: "item"
+				}
+				{
+					id: "280C6B03435EA1BE"
+					item: { count: 1, id: "modern_industrialization:diesel_bucket" }
+					type: "item"
+				}
+				{
+					id: "5380D97263E12DC1"
+					item: { count: 1, id: "modern_industrialization:lv_diesel_generator" }
+					type: "item"
+				}
+			]
+			x: -2.75d
+			y: 2.75d
+		}
+		{
+			dependencies: [
+				"59DDF84360757E70"
+				"3801B451A6B87937"
+				"2FB8772AEC06F1DC"
+			]
+			icon: {
+				id: "modern_industrialization:mv_steam_turbine"
+			}
+			id: "7F783268B82881CE"
+			rewards: [{
+				id: "38082B3A53AA35F2"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "gear"
+			size: 1.8d
+			tasks: [
+				{
+					id: "38D7BA7AE2AC6F39"
+					item: { count: 1, id: "modern_industrialization:mv_steam_turbine" }
+					type: "item"
+				}
+				{
+					id: "09C673C8AAFC7593"
+					item: { count: 1, id: "modern_industrialization:turbo_machine_hull" }
+					type: "item"
+				}
+			]
+			x: -1.0d
+			y: 1.25d
+		}
+		{
+			dependencies: ["7F783268B82881CE"]
+			icon: {
+				id: "modern_industrialization:chemical_reactor"
+			}
+			id: "4ADB85E8C3ED9D4B"
+			rewards: [{
+				id: "3BCEC3804E3000CB"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "558851A0AAEC1E70"
+					item: { count: 1, id: "modern_industrialization:chemical_reactor" }
+					type: "item"
+				}
+				{
+					id: "4CF8B2D97B69CBD4"
+					item: { count: 1, id: "modern_industrialization:electrolyzer" }
+					type: "item"
+				}
+			]
+			x: 0.75d
+			y: 0.25d
+		}
+		{
+			dependencies: ["7F783268B82881CE"]
+			icon: {
+				id: "modern_industrialization:electronic_circuit"
+			}
+			id: "076A3D326C4756E3"
+			rewards: [{
+				id: "55535516BC79FA4C"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "363870134D75E318"
+				item: { count: 1, id: "modern_industrialization:electronic_circuit" }
+				type: "item"
+			}]
+			x: 0.75d
+			y: 2.25d
+		}
+		{
+			dependencies: [
+				"4ADB85E8C3ED9D4B"
+				"076A3D326C4756E3"
+			]
+			icon: {
+				id: "modern_industrialization:hv_steam_turbine"
+			}
+			id: "5852F0F27B31A235"
+			rewards: [{
+				id: "235FCA6BED111CCE"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "gear"
+			size: 1.8d
+			tasks: [
+				{
+					id: "33BCB74D1A3B05BB"
+					item: { count: 1, id: "modern_industrialization:hv_steam_turbine" }
+					type: "item"
+				}
+				{
+					id: "0A0360DB1DC0BC45"
+					item: { count: 1, id: "modern_industrialization:advanced_machine_hull" }
+					type: "item"
+				}
+			]
+			x: 2.5d
+			y: 1.25d
+		}
+		{
+			dependencies: ["5852F0F27B31A235"]
+			icon: {
+				id: "modern_industrialization:digital_circuit"
+			}
+			id: "1A0F67FCF9ABCFFC"
+			rewards: [{
+				id: "120AC638C3CBFFFD"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "13A322289057627C"
+				item: { count: 1, id: "modern_industrialization:digital_circuit" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["5852F0F27B31A235"]
+			icon: {
+				id: "modern_industrialization:electric_blast_furnace"
+			}
+			id: "3E89A3A3D930AE4D"
+			rewards: [{
+				id: "6260B4DD70B6DBC5"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1CAA746CF593E2D0"
+				item: { count: 1, id: "modern_industrialization:electric_blast_furnace" }
+				type: "item"
+			}]
+			x: 4.25d
+			y: -0.25d
+		}
+		{
+			dependencies: ["3E89A3A3D930AE4D"]
+			icon: {
+				id: "modern_industrialization:titanium_ingot"
+			}
+			id: "1DDA85BB4DB00596"
+			rewards: [{
+				id: "69B5C83EC0351F00"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [
+				{
+					id: "43DBB475FC905DD4"
+					item: { count: 1, id: "modern_industrialization:titanium_ingot" }
+					type: "item"
+				}
+				{
+					id: "1FB68A8212E5F03F"
+					item: { count: 1, id: "modern_industrialization:titanium_plate" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -0.25d
+		}
+		{
+			dependencies: ["1DDA85BB4DB00596"]
+			icon: {
+				id: "modern_industrialization:implosion_compressor"
+			}
+			id: "4D0B29D755BDD131"
+			rewards: [{
+				id: "24274C9D6B4E230B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "3F2BC3E3AE4380EE"
+				item: { count: 1, id: "modern_industrialization:implosion_compressor" }
+				type: "item"
+			}]
+			x: 7.75d
+			y: -1.25d
+		}
+		{
+			dependencies: ["1DDA85BB4DB00596"]
+			icon: {
+				id: "modern_industrialization:nuclear_reactor"
+			}
+			id: "050B82E42C122ADA"
+			rewards: [{
+				id: "739B526EEB6F55D1"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "49D72491C82C2159"
+				item: { count: 1, id: "modern_industrialization:nuclear_reactor" }
+				type: "item"
+			}]
+			x: 7.75d
+			y: 0.5d
+		}
+		{
+			dependencies: [
+				"4D0B29D755BDD131"
+				"050B82E42C122ADA"
+				"1A0F67FCF9ABCFFC"
+			]
+			icon: {
+				id: "modern_industrialization:quantum_machine_casing"
+			}
+			id: "1B00664120E47F75"
+			rewards: [{
+				id: "158A020BCD153DC4"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.8d
+			tasks: [{
+				id: "4EE76CEBD5342BEB"
+				item: { count: 1, id: "modern_industrialization:quantum_machine_casing" }
+				type: "item"
+			}]
+			x: 9.5d
+			y: 0.75d
+		}
+		{
+			dependencies: ["1B00664120E47F75"]
+			icon: {
+				id: "modern_industrialization:quantum_circuit"
+			}
+			id: "30FFBB91EC5EA993"
+			rewards: [{
+				id: "03D24A088C0BE021"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "hexagon"
+			size: 2.2d
+			tasks: [{
+				id: "385F7616E800B448"
+				item: { count: 1, id: "modern_industrialization:quantum_circuit" }
+				type: "item"
+			}]
+			x: 11.75d
+			y: 0.75d
+		}
+		{
+			dependencies: ["7F783268B82881CE"]
+			icon: {
+				id: "ftbquests:book"
+			}
+			id: "01233DD1AC3893C7"
+			optional: true
+			rewards: [{
+				id: "771E4555EFB93B9C"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "1A79A6C93667BF0E"
+				type: "checkmark"
+			}]
+			x: -1.0d
+			y: -0.75d
+		}
+		{
+			dependencies: ["3E89A3A3D930AE4D"]
+			icon: {
+				id: "ftbquests:book"
+			}
+			id: "2EDFB128CC85EEDC"
+			optional: true
+			rewards: [{
+				id: "006DB90165FA3981"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "7CA300B952C7027A"
+				type: "checkmark"
+			}]
+			x: 4.25d
+			y: -2.0d
+		}
+	]
+}

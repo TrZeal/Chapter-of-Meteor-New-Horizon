@@ -1,0 +1,171 @@
+{
+  "categories": [
+    {
+      "id": "vanilla",
+      "display": "原版",
+      "icon": "minecraft:grass_block",
+      "match": [
+        "minecraft:*"
+      ]
+    },
+    {
+      "id": "tech",
+      "display": "科技",
+      "icon": "create:cogwheel",
+      "match": [
+        "create:*",
+        "mekanism:*",
+        "ae2:*",
+        "appliedenergistics2:*",
+        "immersiveengineering:*",
+        "modern_industrialization:*",
+        "oritech:*",
+        "oritechthings:*",
+        "applied_oritech:*",
+        "rftools*:*",
+        "fluxnetworks:*",
+        "bigreactors:*",
+        "extreme_reactors:*",
+        "extremereactors:*",
+        "ironfurnaces:*",
+        "curvy_pipes:*",
+        "cobblegen:*",
+        "mysticalagriculture:*",
+        "mysticalagradditions:*"
+      ]
+    },
+    {
+      "id": "tech_create",
+      "parent": "tech",
+      "display": "机械动力",
+      "icon": "create:cogwheel",
+      "match": [
+        "create:*"
+      ]
+    },
+    {
+      "id": "tech_ae2",
+      "parent": "tech",
+      "display": "应用能源",
+      "icon": "ae2:controller",
+      "match": [
+        "ae2:*",
+        "appliedenergistics2:*"
+      ]
+    },
+    {
+      "id": "tech_mekanism",
+      "parent": "tech",
+      "display": "通用机械",
+      "icon": "minecraft:redstone_block",
+      "match": [
+        "mekanism:*"
+      ]
+    },
+    {
+      "id": "magic",
+      "display": "魔法",
+      "icon": "minecraft:enchanted_book",
+      "match": [
+        "ars_nouveau:*",
+        "goety:*",
+        "forbidden_arcanus:*",
+        "primalmagick:*",
+        "astralsorcery:*",
+        "apotheosis:*",
+        "irons_spellbooks:*",
+        "enigmaticlegacyplus:*",
+        "enigmaticlegacy:*"
+      ]
+    },
+    {
+      "id": "magic_ars",
+      "parent": "magic",
+      "display": "新生魔艺",
+      "icon": "minecraft:lapis_lazuli",
+      "match": [
+        "ars_nouveau:*"
+      ]
+    },
+    {
+      "id": "magic_goety",
+      "parent": "magic",
+      "display": "诡厄巫法",
+      "icon": "minecraft:soul_lantern",
+      "match": [
+        "goety:*"
+      ]
+    },
+    {
+      "id": "adventure",
+      "display": "冒险",
+      "icon": "minecraft:diamond_sword",
+      "match": [
+        "twilightforest:*",
+        "aether:*",
+        "eternal_starlight:*",
+        "the_bumblezone:*",
+        "cataclysm:*",
+        "mowziesmobs:*",
+        "artifacts:*",
+        "relics:*",
+        "alexscaves:*",
+        "alexsmobs:*",
+        "l2hostility:*",
+        "l2weaponry:*",
+        "l2damagetracker:*",
+        "legendary_monsters:*"
+      ]
+    },
+    {
+      "id": "mischief",
+      "display": "整活·违和",
+      "icon": "minecraft:end_crystal",
+      "match": [
+        "avaritia:*",
+        "avaritia_expand:*",
+        "more_avaritia:*",
+        "reavaritia:*",
+        "zenith:*",
+        "projecte:*",
+        "touhou_little_maid:*",
+        "stargatejourney:*",
+        "rolling_gate:*",
+        "portal_transform:*",
+        "creeper_super:*",
+        "target_dummy:*",
+        "gugs:*"
+      ]
+    },
+    {
+      "id": "utility",
+      "display": "生活辅助",
+      "icon": "minecraft:chest",
+      "match": [
+        "sophisticatedbackpacks:*",
+        "sophisticatedstorage:*",
+        "storagedrawers:*",
+        "trashcans:*",
+        "trashslot:*",
+        "waystones:*",
+        "simpletp:*",
+        "explorerscompass:*",
+        "effortlessbuilding:*",
+        "rts:*",
+        "buildinggadgets2:*",
+        "comforts:*",
+        "torchmaster:*",
+        "justasink:*",
+        "cosmeticarmor:*",
+        "backpackplus:*",
+        "curios:*"
+      ]
+    },
+    {
+      "id": "uncategorized",
+      "display": "未分类",
+      "icon": "minecraft:barrier",
+      "match": []
+    }
+  ]
+}

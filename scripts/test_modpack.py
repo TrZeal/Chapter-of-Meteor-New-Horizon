@@ -121,8 +121,8 @@ class PackageTests(unittest.TestCase):
         with zipfile.ZipFile(path) as archive:
             files = {name: archive.read(name) for name in archive.namelist()}
         for name in ("overrides/options.txt", "overrides/mods/unexpected.txt",
-                     "overrides/kubejs/server_scripts/cmnh_voltage_templates.js",
-                     "overrides/kubejs/assets/cmnh/lang/zh_cn.json", "overrides/config/../escape",
+                     "overrides/kubejs/server_scripts/mmcr_greenhouse.js",
+                     "overrides/kubejs/assets/kubejs/lang/zh_cn.json", "overrides/config/../escape",
                      "overrides/config/logs/latest.log", "overrides/config/extra.pw.toml",
                      "overrides/config/cache/file", "overrides/config/C:bad", "server/README.md"):
             with self.subTest(name=name):

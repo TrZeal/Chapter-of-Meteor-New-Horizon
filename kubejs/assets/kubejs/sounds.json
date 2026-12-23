@@ -1,0 +1,12 @@
+{
+  "deep_space_static": {
+    "category": "record",
+    "subtitle": "subtitles.kubejs.deep_space_static",
+    "sounds": [
+      {
+        "name": "kubejs:deep_space_static",
+        "stream": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+[controller]
+	# Default: 1
+	# Range: 1 ~ 10000
+	sourceConsumption = 1
+	# Default: 1
+	# Range: 1 ~ 10000
+	manaConsumption = 1
+	# Default: 1
+	# Range: 0 ~ 10000
+	airLeakPerTick = 1
+	# Default: 4.5
+	# Range: 0.0 ~ 5.0
+	minimumPressure = 4.5
+
+[compatibility]
+	allowedCables = []

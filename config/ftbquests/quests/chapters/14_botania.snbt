@@ -1,0 +1,249 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "diamond"
+	filename: "14_botania"
+	group: "552D27335CDA8FE3"
+	icon: {
+		id: "botania:terrasteel_ingot"
+	}
+	id: "045249B7360CDF00"
+	images: [ ]
+	order_index: 1
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["3A159F6427D1CE16"]
+			icon: {
+				id: "botania:runic_altar"
+			}
+			id: "6E9904B870F9735E"
+			optional: true
+			rewards: [{
+				id: "74DB831F1F08FE97"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "hexagon"
+			size: 1.7d
+			tasks: [{
+				id: "2781E7654398870C"
+				type: "checkmark"
+			}]
+			x: -6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E9904B870F9735E"]
+			icon: {
+				id: "botania:mana_pearl"
+			}
+			id: "750DF9FA4D46EF83"
+			optional: true
+			rewards: [{
+				id: "6D5B1A92401B6FF2"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "6ADD36F19606E0CF"
+				item: { count: 1, id: "botania:mana_pearl" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: -1.75d
+		}
+		{
+			dependencies: ["6E9904B870F9735E"]
+			icon: {
+				id: "botania:mana_diamond"
+			}
+			id: "688F8F3436BC188C"
+			optional: true
+			rewards: [{
+				id: "02B83D84303D39EF"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1C1D8D741A5894D9"
+				item: { count: 1, id: "botania:mana_diamond" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"750DF9FA4D46EF83"
+				"688F8F3436BC188C"
+			]
+			icon: {
+				id: "botania:runic_altar"
+			}
+			id: "07AE4D179FFF114E"
+			optional: true
+			rewards: [{
+				id: "1BC206DFD6ECA42E"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [{
+				id: "0D19A7C122E953E7"
+				item: { count: 1, id: "botania:runic_altar" }
+				type: "item"
+			}]
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["07AE4D179FFF114E"]
+			icon: {
+				id: "botania:mana_spark"
+			}
+			id: "5DB8EF21C7801208"
+			optional: true
+			rewards: [{
+				id: "4695E9E7BCF0DE85"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "673C7BFEF06524A0"
+				item: { count: 1, id: "botania:mana_spark" }
+				type: "item"
+			}]
+			x: -0.75d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5DB8EF21C7801208"]
+			icon: {
+				id: "botania:terrestrial_agglomeration_plate"
+			}
+			id: "76156C66B7046D5B"
+			optional: true
+			rewards: [{
+				id: "21D92A5C2DBE3E12"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "5E777922F02E0883"
+				item: { count: 1, id: "botania:terrestrial_agglomeration_plate" }
+				type: "item"
+			}]
+			x: 0.75d
+			y: 0.0d
+		}
+		{
+			dependencies: ["76156C66B7046D5B"]
+			icon: {
+				id: "botania:terrasteel_ingot"
+			}
+			id: "65292FAC6FC79E8A"
+			optional: true
+			rewards: [{
+				id: "5C5572B3FDF4B15C"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.7d
+			tasks: [{
+				id: "75A31C4055B3976B"
+				item: { count: 1, id: "botania:terrasteel_ingot" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["65292FAC6FC79E8A"]
+			icon: {
+				id: "botania:elven_gateway_core"
+			}
+			id: "0F048A5DE4298484"
+			optional: true
+			rewards: [{
+				id: "12907CF093026D4C"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "743B3F0BCA9B2F11"
+				item: { count: 1, id: "botania:elven_gateway_core" }
+				type: "item"
+			}]
+			x: 4.25d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F048A5DE4298484"]
+			icon: {
+				id: "botania:elven_mana_spreader"
+			}
+			id: "169802C60FFF94D4"
+			optional: true
+			rewards: [{
+				id: "3CEA125B5A771375"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "71DEFE0091E8EE52"
+				item: { count: 1, id: "botania:elven_mana_spreader" }
+				type: "item"
+			}]
+			x: 5.75d
+			y: -1.75d
+		}
+		{
+			dependencies: ["0F048A5DE4298484"]
+			icon: {
+				id: "botania:elementium_ingot"
+			}
+			id: "200ABFC6917D4D19"
+			optional: true
+			rewards: [{
+				id: "7388DDEBCF7452AF"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "340B2F5DA776D195"
+				item: { count: 1, id: "botania:elementium_ingot" }
+				type: "item"
+			}]
+			x: 5.75d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"200ABFC6917D4D19"
+				"169802C60FFF94D4"
+			]
+			icon: {
+				id: "botania:gaia_ingot"
+			}
+			id: "6B28AFA703FB38D9"
+			optional: true
+			rewards: [{
+				id: "51BF7A09FB627D32"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [{
+				id: "6918CC7069FAF8E8"
+				item: { count: 1, id: "botania:gaia_ingot" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+	]
+}

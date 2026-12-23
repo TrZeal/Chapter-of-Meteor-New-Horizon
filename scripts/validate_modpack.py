@@ -26,14 +26,16 @@ CURSEFORGE_IDS = {
 
 REQUIRED = {
     "manifest.json",
-    "overrides/kubejs/startup_scripts/cmnh_voltage_templates.js",
-    "overrides/kubejs/server_scripts/cmnh_voltage_templates.js",
-    "overrides/kubejs/assets/cmnh/lang/zh_cn.json",
-    "overrides/kubejs/assets/cmnh/lang/en_us.json",
-    "overrides/kubejs/assets/cmnh/textures/item/blank_voltage_template.png",
-    *(f"overrides/kubejs/assets/cmnh/textures/item/{tier}_smithing_template.png"
-      for tier in "ulv lv mv hv ev iv luv zpm uv uhv uev uiv uxv opv max".split()),
-    "overrides/kubejs/assets/gtceu/models/block/machine/template/generator_machine.json",
+    "overrides/kubejs/startup_scripts/alien_music_disc.js",
+    "overrides/kubejs/startup_scripts/mmcr_greenhouse.js",
+    "overrides/kubejs/server_scripts/alien_disc_flawless_budding_quartz.js",
+    "overrides/kubejs/server_scripts/mmcr_greenhouse.js",
+    "overrides/kubejs/server_scripts/simcreative_progression_recipes.js",
+    "overrides/kubejs/assets/kubejs/lang/zh_cn.json",
+    "overrides/kubejs/assets/kubejs/lang/en_us.json",
+    "overrides/kubejs/assets/mmcr/lang/zh_cn.json",
+    "overrides/kubejs/assets/mmcr/lang/en_us.json",
+    "overrides/config/ftbquests/quests/data.snbt",
     *(f"overrides/{name}" for name in pack.OVERRIDE_FILES),
 }
 

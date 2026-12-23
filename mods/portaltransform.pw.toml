@@ -1,0 +1,17 @@
+name = "Portal Transform"
+filename = "portaltransform-0.7.2+1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "d734812efb8d06fc57e1132f5d9f4911ca0be03ad9dc5d75a5ab384f1ee0c385d33b8ad8eee9a1367ded71873a784838a446359319adef176b5b8977623380f5"
+url = "https://cdn.modrinth.com/data/HeFr4Yf2/versions/8k5sk4r2/portaltransform-0.7.2%2B1.21.1.jar"
+
+[update]
+[update.modrinth]
+mod-id = "HeFr4Yf2"
+version = "8k5sk4r2"
+
+[update.curseforge]
+file-id = 7429541
+project-id = 1271140

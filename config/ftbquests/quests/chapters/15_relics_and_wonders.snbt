@@ -1,0 +1,917 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "diamond"
+	filename: "15_relics_and_wonders"
+	group: "552D27335CDA8FE3"
+	icon: {
+		components: {
+			"relics:data": {
+				abilities: {
+					abilities: {
+						blink: {
+							stats: {
+								cooldown: {
+									initialQuality: 1
+								}
+								distance: {
+									initialQuality: 8
+								}
+								max_charge: {
+									initialQuality: 6
+								}
+							}
+						}
+					}
+					synergies: { }
+				}
+				leveling: { }
+				statistic: { }
+			}
+		}
+		id: "relics:chorus_staff"
+	}
+	id: "590D0D82A00CF8A8"
+	images: [ ]
+	order_index: 2
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7C0560CE04C7CCBF"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								blink: {
+									stats: {
+										cooldown: {
+											initialQuality: 2
+										}
+										distance: {
+											initialQuality: 2
+										}
+										max_charge: {
+											initialQuality: 4
+										}
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:chorus_staff"
+			}
+			id: "1A8845F3539C1FCE"
+			optional: true
+			rewards: [{
+				id: "0FBDEEE9D1A98FC0"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [{
+				id: "51E390F248D49DBF"
+				type: "checkmark"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A8845F3539C1FCE"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								regeneration: {
+									stats: {
+										max_health: {
+											initialQuality: 9
+										}
+										regeneration: {
+											initialQuality: 6
+										}
+									}
+								}
+								shock: {
+									stats: {
+										bounces: {
+											initialQuality: 3
+										}
+										cooldown: {
+											initialQuality: 1
+										}
+										damage: {
+											initialQuality: 10
+										}
+										damage_modifier: {
+											initialQuality: 9
+										}
+										distance: {
+											initialQuality: 9
+										}
+										duration: {
+											initialQuality: 1
+										}
+										knockback: {
+											initialQuality: 9
+										}
+										paralysis: {
+											initialQuality: 4
+										}
+										radius: {
+											initialQuality: 9
+										}
+										rings: { }
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:jellyfish_necklace"
+			}
+			id: "6DC9A2980D0E250E"
+			optional: true
+			rewards: [{
+				id: "2281CAAC51A57DE2"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "0E5B6571ADE79045"
+				type: "checkmark"
+			}]
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6DC9A2980D0E250E"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								pack: {
+									stats: {
+										damage_modifier: {
+											initialQuality: 4
+										}
+										pet_radius: {
+											initialQuality: 2
+										}
+										resistance_per_pet: {
+											initialQuality: 8
+										}
+										revival_cost: {
+											initialQuality: 7
+										}
+									}
+								}
+								slots: {
+									stats: {
+										amount: {
+											initialQuality: 9
+										}
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:hunting_belt"
+			}
+			id: "01230EDE7C2AAF7B"
+			optional: true
+			rewards: [{
+				id: "1A13549C3BB8E896"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "4355FC0A09E25BC5"
+				item: { components: { "relics:data": { abilities: { abilities: { pack: { stats: { damage_modifier: { initialQuality: 4 }, pet_radius: { initialQuality: 8 }, resistance_per_pet: { initialQuality: 3 }, revival_cost: { } } }, slots: { stats: { amount: { initialQuality: 4 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:hunting_belt" }
+				type: "item"
+			}]
+			x: 4.25d
+			y: -2.25d
+		}
+		{
+			dependencies: ["01230EDE7C2AAF7B"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								gliding: {
+									stats: {
+										damage: {
+											initialQuality: 2
+										}
+										efficiency: {
+											initialQuality: 10
+										}
+										resistance: {
+											initialQuality: 2
+										}
+									}
+								}
+								slots: {
+									stats: {
+										amount: {
+											initialQuality: 9
+										}
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:kinetic_belt"
+			}
+			id: "7ACBCC0B9BED6AEF"
+			optional: true
+			rewards: [{
+				id: "3C982C181E22239B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "4ED059BB980D54F0"
+				item: { components: { "relics:data": { abilities: { abilities: { gliding: { stats: { damage: { initialQuality: 7 }, efficiency: { initialQuality: 3 }, resistance: { initialQuality: 7 } } }, slots: { stats: { amount: { initialQuality: 1 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:kinetic_belt" }
+				type: "item"
+			}]
+			x: 5.75d
+			y: -2.25d
+		}
+		{
+			dependencies: ["6DC9A2980D0E250E"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								regeneration: {
+									stats: {
+										max_health: {
+											initialQuality: 5
+										}
+										regeneration: {
+											initialQuality: 10
+										}
+									}
+								}
+								shock: {
+									stats: {
+										bounces: {
+											initialQuality: 6
+										}
+										cooldown: {
+											initialQuality: 2
+										}
+										damage: {
+											initialQuality: 3
+										}
+										damage_modifier: {
+											initialQuality: 4
+										}
+										distance: {
+											initialQuality: 2
+										}
+										duration: {
+											initialQuality: 1
+										}
+										knockback: {
+											initialQuality: 4
+										}
+										paralysis: {
+											initialQuality: 3
+										}
+										radius: {
+											initialQuality: 4
+										}
+										rings: {
+											initialQuality: 3
+										}
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:jellyfish_necklace"
+			}
+			id: "5272041D37F4A8A7"
+			optional: true
+			rewards: [{
+				id: "6614DD55222B685F"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "6DA029B7539F381D"
+				item: { components: { "relics:data": { abilities: { abilities: { regeneration: { stats: { max_health: { initialQuality: 2 }, regeneration: { initialQuality: 2 } } }, shock: { stats: { bounces: { }, cooldown: { initialQuality: 1 }, damage: { initialQuality: 2 }, damage_modifier: { }, distance: { initialQuality: 8 }, duration: { initialQuality: 1 }, knockback: { }, paralysis: { initialQuality: 4 }, radius: { initialQuality: 8 }, rings: { initialQuality: 2 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:jellyfish_necklace" }
+				type: "item"
+			}]
+			x: 4.25d
+			y: -0.75d
+		}
+		{
+			dependencies: ["5272041D37F4A8A7"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								fog: {
+									stats: {
+										air_loss: {
+											initialQuality: 8
+										}
+										duration: { }
+										radius: {
+											initialQuality: 2
+										}
+										suffocation_damage: {
+											initialQuality: 5
+										}
+										tremor: {
+											initialQuality: 1
+										}
+									}
+								}
+								gaze: {
+									stats: {
+										charges: {
+											initialQuality: 7
+										}
+										damage: {
+											initialQuality: 10
+										}
+										range: { }
+										weakness: {
+											initialQuality: 3
+										}
+									}
+								}
+								spectral_escape: {
+									stats: {
+										cooldown: {
+											initialQuality: 5
+										}
+										damage: {
+											initialQuality: 1
+										}
+										duration: {
+											initialQuality: 7
+										}
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:ghostly_mantle"
+			}
+			id: "40F42AA04F17A780"
+			optional: true
+			rewards: [{
+				id: "65E1285451702B16"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "123DB6EEDA4AFD77"
+				item: { components: { "relics:data": { abilities: { abilities: { fog: { stats: { air_loss: { initialQuality: 1 }, duration: { initialQuality: 8 }, radius: { initialQuality: 6 }, suffocation_damage: { initialQuality: 2 }, tremor: { initialQuality: 5 } } }, gaze: { stats: { charges: { initialQuality: 1 }, damage: { initialQuality: 5 }, range: { initialQuality: 10 }, weakness: { initialQuality: 3 } } }, spectral_escape: { stats: { cooldown: { initialQuality: 4 }, damage: { }, duration: { initialQuality: 1 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:ghostly_mantle" }
+				type: "item"
+			}]
+			x: 5.75d
+			y: -0.75d
+		}
+		{
+			dependencies: ["6DC9A2980D0E250E"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								blink: {
+									stats: {
+										cooldown: {
+											initialQuality: 8
+										}
+										distance: {
+											initialQuality: 8
+										}
+										max_charge: {
+											initialQuality: 10
+										}
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:chorus_staff"
+			}
+			id: "77C31E9374C59DB6"
+			optional: true
+			rewards: [{
+				id: "31BFD07CC44C755F"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "0B345949AB998D56"
+				item: { components: { "relics:data": { abilities: { abilities: { blink: { stats: { cooldown: { initialQuality: 3 }, distance: { initialQuality: 6 }, max_charge: { initialQuality: 8 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:chorus_staff" }
+				type: "item"
+			}]
+			x: 4.25d
+			y: 0.75d
+		}
+		{
+			dependencies: ["77C31E9374C59DB6"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								barter: {
+									stats: {
+										items_count: {
+											initialQuality: 4
+										}
+										trades: {
+											initialQuality: 10
+										}
+									}
+								}
+								looting: {
+									stats: {
+										attack_damage: {
+											initialQuality: 5
+										}
+										attack_speed: {
+											initialQuality: 5
+										}
+										chance: {
+											initialQuality: 9
+										}
+										duration: {
+											initialQuality: 3
+										}
+										health: {
+											initialQuality: 9
+										}
+									}
+								}
+								neutrality: { }
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:piglin_mask"
+			}
+			id: "65AAC3076D6BDC12"
+			optional: true
+			rewards: [{
+				id: "469014CDD8191B09"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "2DAF248F50177EB1"
+				item: { components: { "relics:data": { abilities: { abilities: { barter: { stats: { items_count: { initialQuality: 8 }, trades: { initialQuality: 8 } } }, looting: { stats: { attack_damage: { initialQuality: 4 }, attack_speed: { initialQuality: 10 }, chance: { initialQuality: 4 }, duration: { initialQuality: 8 }, health: { initialQuality: 3 } } }, neutrality: { } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:piglin_mask" }
+				type: "item"
+			}]
+			x: 5.75d
+			y: 0.75d
+		}
+		{
+			dependencies: ["6DC9A2980D0E250E"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								skating: {
+									stats: {
+										damage: {
+											initialQuality: 8
+										}
+										ignite: {
+											initialQuality: 6
+										}
+										resistance: {
+											initialQuality: 9
+										}
+										speed: {
+											initialQuality: 1
+										}
+										step_height: {
+											initialQuality: 5
+										}
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:roller_skate"
+			}
+			id: "6B02D0D020C6F58A"
+			optional: true
+			rewards: [{
+				id: "5646DD0E1EA4043D"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "18EEC5DBACA8E5D6"
+				item: { components: { "relics:data": { abilities: { abilities: { skating: { stats: { damage: { initialQuality: 4 }, ignite: { initialQuality: 8 }, resistance: { initialQuality: 8 }, speed: { initialQuality: 5 }, step_height: { initialQuality: 3 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:roller_skate" }
+				type: "item"
+			}]
+			x: 4.25d
+			y: 2.25d
+		}
+		{
+			dependencies: ["6B02D0D020C6F58A"]
+			icon: {
+				components: {
+					"relics:data": {
+						abilities: {
+							abilities: {
+								retaliation: {
+									stats: {
+										cooldown: {
+											initialQuality: 5
+										}
+										extension: {
+											initialQuality: 2
+										}
+										miss_damage: {
+											initialQuality: 2
+										}
+										miss_duration: {
+											initialQuality: 5
+										}
+										projectile_damage: {
+											initialQuality: 1
+										}
+										stun: {
+											initialQuality: 9
+										}
+										stun_radius: {
+											initialQuality: 5
+										}
+										window: {
+											initialQuality: 5
+										}
+									}
+								}
+							}
+							synergies: { }
+						}
+						leveling: { }
+						statistic: { }
+					}
+				}
+				id: "relics:shield_of_retaliation"
+			}
+			id: "789D21A148EFBFBC"
+			optional: true
+			rewards: [{
+				id: "32D221331D3B3670"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "65F762EBD9893514"
+				item: { components: { "relics:data": { abilities: { abilities: { retaliation: { stats: { cooldown: { initialQuality: 9 }, extension: { initialQuality: 7 }, miss_damage: { initialQuality: 7 }, miss_duration: { initialQuality: 4 }, projectile_damage: { initialQuality: 7 }, stun: { initialQuality: 7 }, stun_radius: { initialQuality: 6 }, window: { initialQuality: 1 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:shield_of_retaliation" }
+				type: "item"
+			}]
+			x: 5.75d
+			y: 2.25d
+		}
+		{
+			dependencies: ["1A8845F3539C1FCE"]
+			icon: {
+				id: "artifacts:crystal_heart"
+			}
+			id: "2CF10C53C4A2C548"
+			optional: true
+			rewards: [{
+				id: "0F96E6ECF463F6BA"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "2AE7402FA6C2C7C6"
+				type: "checkmark"
+			}]
+			x: -2.5d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2CF10C53C4A2C548"]
+			icon: {
+				id: "artifacts:crystal_heart"
+			}
+			id: "050222D6409FA5E6"
+			optional: true
+			rewards: [{
+				id: "3D63B96B144BF929"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1D23A92BB8DC2D6A"
+				item: { count: 1, id: "artifacts:crystal_heart" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: -5.25d
+		}
+		{
+			dependencies: ["050222D6409FA5E6"]
+			icon: {
+				id: "artifacts:running_shoes"
+			}
+			id: "3CFD390647B6C1EC"
+			optional: true
+			rewards: [{
+				id: "601AC95E4098A7C5"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "6AFB4DCCE2F75122"
+				item: { count: 1, id: "artifacts:running_shoes" }
+				type: "item"
+			}]
+			x: -6.25d
+			y: -5.25d
+		}
+		{
+			dependencies: ["2CF10C53C4A2C548"]
+			icon: {
+				id: "artifacts:night_vision_goggles"
+			}
+			id: "63AFDC4346B1CF7F"
+			optional: true
+			rewards: [{
+				id: "758878A59D24EB1A"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1CD840B0BF314560"
+				item: { count: 1, id: "artifacts:night_vision_goggles" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: -3.75d
+		}
+		{
+			dependencies: ["63AFDC4346B1CF7F"]
+			icon: {
+				id: "artifacts:cloud_in_a_bottle"
+			}
+			id: "677EE950EE259663"
+			optional: true
+			rewards: [{
+				id: "6393C1674C84F4EB"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1B4B0ABB1F9F145B"
+				item: { count: 1, id: "artifacts:cloud_in_a_bottle" }
+				type: "item"
+			}]
+			x: -6.25d
+			y: -3.75d
+		}
+		{
+			dependencies: ["2CF10C53C4A2C548"]
+			icon: {
+				id: "artifacts:fire_gauntlet"
+			}
+			id: "3EA1FEE936F468C4"
+			optional: true
+			rewards: [{
+				id: "4D2543640F345F6A"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "291B15309A2120FF"
+				item: { count: 1, id: "artifacts:fire_gauntlet" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: -2.25d
+		}
+		{
+			dependencies: ["3EA1FEE936F468C4"]
+			icon: {
+				id: "artifacts:warp_drive"
+			}
+			id: "1A95743EAEF2A30D"
+			optional: true
+			rewards: [{
+				id: "2CF264FB80C93B7B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "696F789A7662F5A7"
+				item: { count: 1, id: "artifacts:warp_drive" }
+				type: "item"
+			}]
+			x: -6.25d
+			y: -2.25d
+		}
+		{
+			dependencies: ["2CF10C53C4A2C548"]
+			icon: {
+				id: "artifacts:chorus_totem"
+			}
+			id: "109B3FB2ACFEB23D"
+			optional: true
+			rewards: [{
+				id: "5181C28DD0AE557F"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "42D2C92BBD19E496"
+				item: { count: 1, id: "artifacts:chorus_totem" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: -0.75d
+		}
+		{
+			dependencies: ["1A8845F3539C1FCE"]
+			icon: {
+				id: "cataclysm:cursed_eye"
+			}
+			id: "04B43530BC60EAEA"
+			optional: true
+			rewards: [{
+				id: "11E4005DCFCEDC39"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "5DAC478662F027D4"
+				type: "checkmark"
+			}]
+			x: -2.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["04B43530BC60EAEA"]
+			icon: {
+				id: "cataclysm:cursed_eye"
+			}
+			id: "0ABA0FCF3C7751A5"
+			optional: true
+			rewards: [{
+				id: "4FEE815933F5B127"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "7516CB85FBA28BFB"
+				item: { count: 1, id: "cataclysm:cursed_eye" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: 0.75d
+		}
+		{
+			dependencies: ["04B43530BC60EAEA"]
+			icon: {
+				id: "cataclysm:flame_eye"
+			}
+			id: "231E49812A4B4F35"
+			optional: true
+			rewards: [{
+				id: "55E40DB062B9A490"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "1DBDAC7F4BEF4555"
+				item: { count: 1, id: "cataclysm:flame_eye" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: 2.25d
+		}
+		{
+			dependencies: ["04B43530BC60EAEA"]
+			icon: {
+				id: "cataclysm:mech_eye"
+			}
+			id: "3AD7E9024286A6B6"
+			optional: true
+			rewards: [{
+				id: "458BB423657DB87F"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "0E342E110764715E"
+				item: { count: 1, id: "cataclysm:mech_eye" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: 3.75d
+		}
+		{
+			dependencies: ["04B43530BC60EAEA"]
+			icon: {
+				id: "cataclysm:abyss_eye"
+			}
+			id: "3804B05CF1AA1F7E"
+			optional: true
+			rewards: [{
+				id: "7DA4EE904ECF1EC8"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "0CDAE484300ECBC0"
+				item: { count: 1, id: "cataclysm:abyss_eye" }
+				type: "item"
+			}]
+			x: -4.25d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"0ABA0FCF3C7751A5"
+				"231E49812A4B4F35"
+				"3AD7E9024286A6B6"
+				"3804B05CF1AA1F7E"
+			]
+			icon: {
+				id: "cataclysm:void_core"
+			}
+			id: "7FE65346D60DCB97"
+			optional: true
+			rewards: [{
+				id: "002E1C7EA113A477"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "hexagon"
+			size: 1.8d
+			tasks: [{
+				id: "2D13D01B7D55A92A"
+				item: { count: 1, id: "cataclysm:void_core" }
+				type: "item"
+			}]
+			x: -6.25d
+			y: 3.0d
+		}
+	]
+}

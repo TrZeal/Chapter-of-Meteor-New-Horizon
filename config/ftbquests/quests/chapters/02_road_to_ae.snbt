@@ -1,0 +1,662 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "diamond"
+	filename: "02_road_to_ae"
+	group: "00D8BCA6BBC1F065"
+	icon: {
+		id: "arcanegrid:controller"
+	}
+	id: "7B0423B090CBB136"
+	images: [ ]
+	order_index: 1
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["7C0560CE04C7CCBF"]
+			icon: {
+				id: "kubejs:alien_music_disc"
+			}
+			id: "0661F98A87EEFD6B"
+			min_width: 340
+			rewards: [{
+				id: "3E8FF35AA75F528D"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "6E141AA9EA0C24C9"
+				type: "checkmark"
+			}]
+			x: -7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0661F98A87EEFD6B"]
+			icon: {
+				id: "ars_nouveau:source_gem"
+			}
+			id: "63F4003439B26021"
+			rewards: [{
+				id: "15C52493AF874EE0"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "4B762FEDD5652C65"
+					item: { count: 1, id: "ars_nouveau:imbuement_chamber" }
+					type: "item"
+				}
+				{
+					id: "63709676E7B27A89"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: -3.75d
+		}
+		{
+			dependencies: ["63F4003439B26021"]
+			icon: {
+				id: "ars_nouveau:source_jar"
+			}
+			id: "4368D4F2158807D0"
+			rewards: [{
+				id: "6BCA4D89115D2C47"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6C875F42EC13C6FE"
+					item: { count: 1, id: "ars_nouveau:source_jar" }
+					type: "item"
+				}
+				{
+					id: "20FF70B37AD5FA1E"
+					item: { count: 1, id: "ars_nouveau:agronomic_sourcelink" }
+					type: "item"
+				}
+			]
+			x: -0.25d
+			y: -3.75d
+		}
+		{
+			dependencies: ["4368D4F2158807D0"]
+			icon: {
+				id: "ars_nouveau:dominion_wand"
+			}
+			id: "30918CE1054A9513"
+			rewards: [{
+				id: "3897F23F07AA461E"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "3E713802257A77F0"
+					item: { count: 1, id: "ars_nouveau:relay" }
+					type: "item"
+				}
+				{
+					id: "41009A154D96B5A3"
+					item: { count: 1, id: "ars_nouveau:dominion_wand" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -3.75d
+		}
+		{
+			dependencies: ["0661F98A87EEFD6B"]
+			icon: {
+				id: "botania:pure_daisy"
+			}
+			id: "7A6231844B99F58F"
+			rewards: [{
+				id: "4DD79EB5E8255043"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "4AB76FDBA2793E9C"
+					item: { count: 1, id: "botania:petal_apothecary" }
+					type: "item"
+				}
+				{
+					id: "024AAE2CF30908DB"
+					item: { count: 1, id: "botania:pure_daisy" }
+					type: "item"
+				}
+			]
+			x: -4.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7A6231844B99F58F"]
+			icon: {
+				id: "botania:wand_of_the_forest"
+			}
+			id: "548448F38848C404"
+			rewards: [{
+				id: "3FEE88216A5A34FC"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "6594D1FB572E4599"
+					item: { count: 1, id: "botania:wand_of_the_forest" }
+					type: "item"
+				}
+				{
+					id: "33E3EF333CEF8AF9"
+					item: { count: 1, id: "botania:endoflame" }
+					type: "item"
+				}
+				{
+					id: "768E948B814BE447"
+					item: { count: 1, id: "botania:mana_spreader" }
+					type: "item"
+				}
+			]
+			x: -0.25d
+			y: -2.0d
+		}
+		{
+			dependencies: ["548448F38848C404"]
+			icon: {
+				id: "botania:manasteel_ingot"
+			}
+			id: "3A159F6427D1CE16"
+			rewards: [{
+				id: "0E7F40177969F579"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [
+				{
+					id: "26F9DD027256C94E"
+					item: { count: 1, id: "botania:mana_pool" }
+					type: "item"
+				}
+				{
+					id: "5A932DD444463889"
+					item: { count: 1, id: "botania:manasteel_ingot" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0661F98A87EEFD6B"]
+			icon: {
+				id: "pneumaticcraft:pressure_tube"
+			}
+			id: "26850FEA75839CBC"
+			rewards: [{
+				id: "4E8D4EFD4CD6D910"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "00324A1AA454BF15"
+					item: { count: 1, id: "pneumaticcraft:compressed_iron_block" }
+					type: "item"
+				}
+				{
+					id: "448131D80577AD3F"
+					item: { count: 1, id: "pneumaticcraft:pressure_tube" }
+					type: "item"
+				}
+			]
+			x: -5.25d
+			y: 0.75d
+		}
+		{
+			dependencies: ["26850FEA75839CBC"]
+			icon: {
+				id: "pneumaticcraft:air_compressor"
+			}
+			id: "0F9E3A94F625B3E4"
+			rewards: [{
+				id: "2395F92590832B87"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "1214D3C487B88EEA"
+					item: { count: 1, id: "pneumaticcraft:air_compressor" }
+					type: "item"
+				}
+				{
+					id: "659FF8A3CBF60D6D"
+					item: { count: 1, id: "pneumaticcraft:safety_tube_module" }
+					type: "item"
+				}
+			]
+			x: -3.25d
+			y: 0.75d
+		}
+		{
+			dependencies: ["0F9E3A94F625B3E4"]
+			icon: {
+				id: "pneumaticcraft:pressure_chamber_valve"
+			}
+			id: "7E760EF28EB1D31A"
+			rewards: [{
+				id: "0C41473B86DEB41D"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2E5C1417BB9606FA"
+					item: { count: 1, id: "pneumaticcraft:pressure_chamber_wall" }
+					type: "item"
+				}
+				{
+					id: "2A31D428FBA1458D"
+					item: { count: 1, id: "pneumaticcraft:pressure_chamber_glass" }
+					type: "item"
+				}
+				{
+					id: "11885B880BB88857"
+					item: { count: 1, id: "pneumaticcraft:pressure_chamber_valve" }
+					type: "item"
+				}
+				{
+					id: "5E00AA6D33ED57A7"
+					item: { count: 1, id: "pneumaticcraft:pressure_chamber_interface" }
+					type: "item"
+				}
+			]
+			x: -1.25d
+			y: 0.75d
+		}
+		{
+			dependencies: ["7E760EF28EB1D31A"]
+			icon: {
+				id: "pneumaticcraft:etching_tank"
+			}
+			id: "6D3AA93FEAE5B36E"
+			rewards: [{
+				id: "49D6F1DEF6C8CF6A"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "5E2C879689C3DB40"
+					item: { count: 1, id: "pneumaticcraft:empty_pcb" }
+					type: "item"
+				}
+				{
+					id: "7D9B716C134E3702"
+					item: { count: 1, id: "pneumaticcraft:uv_light_box" }
+					type: "item"
+				}
+				{
+					id: "11F153D2E798200D"
+					item: { count: 1, id: "pneumaticcraft:etching_tank" }
+					type: "item"
+				}
+				{
+					id: "283BE2048568D5A5"
+					item: { count: 1, id: "pneumaticcraft:capacitor" }
+					type: "item"
+				}
+				{
+					id: "2DF9746303EEF018"
+					item: { count: 1, id: "pneumaticcraft:transistor" }
+					type: "item"
+				}
+			]
+			x: 0.5d
+			y: 0.75d
+		}
+		{
+			dependencies: ["6D3AA93FEAE5B36E"]
+			icon: {
+				id: "pneumaticcraft:printed_circuit_board"
+			}
+			id: "55361809224F0CAB"
+			rewards: [{
+				id: "5ECC2AC3796545A1"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.7d
+			tasks: [{
+				id: "7498C8F0201D6A98"
+				item: { count: 1, id: "pneumaticcraft:printed_circuit_board" }
+				type: "item"
+			}]
+			x: 2.25d
+			y: 0.75d
+		}
+		{
+			dependencies: ["0661F98A87EEFD6B"]
+			icon: {
+				id: "cataclysm:music_disc_the_harbinger"
+			}
+			id: "350BCF5E1DF157D8"
+			rewards: [{
+				id: "3975D94C5576AEE2"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "0EBBA031FB40AA5F"
+					item: { count: 1, id: "cataclysm:music_disc_ancient_remnant" }
+					type: "item"
+				}
+				{
+					id: "0ABB4377418FA208"
+					item: { count: 1, id: "cataclysm:music_disc_ender_guardian" }
+					type: "item"
+				}
+				{
+					id: "02031ABD39BECF0E"
+					item: { count: 1, id: "cataclysm:music_disc_maledictus" }
+					type: "item"
+				}
+				{
+					id: "5F47F5BE4513585C"
+					item: { count: 1, id: "cataclysm:music_disc_the_harbinger" }
+					type: "item"
+				}
+			]
+			x: -5.25d
+			y: 2.25d
+		}
+		{
+			dependencies: ["0661F98A87EEFD6B"]
+			icon: {
+				id: "cataclysm:music_disc_ignis"
+			}
+			id: "16634D683D9BFF4C"
+			rewards: [{
+				id: "1DA3C2B3C6E0B54B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "3AB22B037750F073"
+					item: { count: 1, id: "cataclysm:music_disc_ignis" }
+					type: "item"
+				}
+				{
+					id: "4DC50E7ACA3CD714"
+					item: { count: 1, id: "cataclysm:music_disc_netherite_monstrosity" }
+					type: "item"
+				}
+				{
+					id: "15F37D20CFFC8B4A"
+					item: { count: 1, id: "cataclysm:music_disc_scylla" }
+					type: "item"
+				}
+				{
+					id: "6FDBB5688FF4907E"
+					item: { count: 1, id: "cataclysm:music_disc_the_leviathan" }
+					type: "item"
+				}
+			]
+			x: -5.25d
+			y: 3.75d
+		}
+		{
+			dependencies: [
+				"350BCF5E1DF157D8"
+				"16634D683D9BFF4C"
+			]
+			icon: {
+				id: "cataclysm:music_disc_the_cataclysmfarer"
+			}
+			id: "7382EA0D51400FFB"
+			rewards: [{
+				id: "3D561F1D2B0978E4"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "5662DB6C29AC867D"
+				item: { count: 1, id: "cataclysm:music_disc_the_cataclysmfarer" }
+				type: "item"
+			}]
+			x: -3.25d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7382EA0D51400FFB"]
+			icon: {
+				id: "kubejs:alien_music_disc"
+			}
+			id: "1AAD4710FD61FD9F"
+			min_width: 320
+			rewards: [{
+				id: "3B4D06883F379009"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "211121B1C8CEB30E"
+				item: { count: 1, id: "kubejs:alien_music_disc" }
+				type: "item"
+			}]
+			x: -1.0d
+			y: 3.0d
+		}
+		{
+			dependencies: [
+				"1AAD4710FD61FD9F"
+				"55361809224F0CAB"
+			]
+			icon: {
+				id: "ae2:inscriber"
+			}
+			id: "079EB9E6192B732D"
+			rewards: [{
+				id: "4D51A751159BD219"
+				type: "xp"
+				xp: 20
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [
+				{
+					id: "24642CD864530D08"
+					item: { count: 1, id: "ae2:charger" }
+					type: "item"
+				}
+				{
+					id: "5358FBE35897BCF0"
+					item: { count: 1, id: "ae2:inscriber" }
+					type: "item"
+				}
+				{
+					id: "5F2EBD4B1DF3C0E6"
+					item: { count: 1, id: "ae2:energy_acceptor" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1AAD4710FD61FD9F"]
+			icon: {
+				id: "ae2:mysterious_cube"
+			}
+			id: "2F03B50E1B3E4092"
+			rewards: [{
+				id: "5C4D112130649DFB"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [{
+				id: "7BC7D835685F82A4"
+				item: { count: 1, id: "ae2:mysterious_cube" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 3.5d
+		}
+		{
+			dependencies: [
+				"079EB9E6192B732D"
+				"2F03B50E1B3E4092"
+			]
+			icon: {
+				id: "ae2:engineering_processor"
+			}
+			id: "0609556B61E3291B"
+			rewards: [{
+				id: "5079895406DB25CC"
+				type: "xp"
+				xp: 20
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [
+				{
+					id: "77E343CAB8FC9498"
+					item: { count: 1, id: "ae2:logic_processor" }
+					type: "item"
+				}
+				{
+					id: "3187979A03B87291"
+					item: { count: 1, id: "ae2:calculation_processor" }
+					type: "item"
+				}
+				{
+					id: "2293335482853A0F"
+					item: { count: 1, id: "ae2:engineering_processor" }
+					type: "item"
+				}
+				{
+					id: "3889EFBFBE9FEB14"
+					item: { count: 1, id: "ae2:fluix_crystal" }
+					type: "item"
+				}
+				{
+					id: "52CC5B2DFA58C838"
+					item: { count: 1, id: "ae2:quartz_glass" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: [
+				"30918CE1054A9513"
+				"3A159F6427D1CE16"
+				"0609556B61E3291B"
+			]
+			icon: {
+				id: "arcanegrid:controller"
+			}
+			id: "4050860D660D26CD"
+			min_width: 340
+			rewards: [{
+				id: "2CA5CD82B18F81A8"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "hexagon"
+			size: 2.2d
+			tasks: [{
+				id: "3F3BE1051AA4B623"
+				item: { count: 1, id: "arcanegrid:controller" }
+				type: "item"
+			}]
+			x: 7.75d
+			y: -0.5d
+		}
+		{
+			dependencies: ["0F9E3A94F625B3E4"]
+			icon: {
+				id: "pneumaticcraft:safety_tube_module"
+			}
+			id: "16806FB33E70A24B"
+			optional: true
+			rewards: [{
+				id: "41105E21BD570243"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "6CE04CC767D81E97"
+				type: "checkmark"
+			}]
+			x: -3.25d
+			y: -0.75d
+		}
+		{
+			dependencies: ["1AAD4710FD61FD9F"]
+			icon: {
+				id: "ae2:flawless_budding_quartz"
+			}
+			id: "58AC63B6E271891B"
+			optional: true
+			rewards: [{
+				id: "52A52C78064E28D3"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "6EC354A289CD476F"
+				type: "checkmark"
+			}]
+			x: -1.0d
+			y: 4.75d
+		}
+		{
+			dependencies: ["4050860D660D26CD"]
+			icon: {
+				id: "arcanegrid:arcane_dense_smart_cable"
+			}
+			id: "6912781E173280D2"
+			min_width: 300
+			optional: true
+			rewards: [{
+				id: "11417EAEFCF9C770"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "32F29B1A34D72B4C"
+				type: "checkmark"
+			}]
+			x: 10.0d
+			y: -0.5d
+		}
+	]
+}

@@ -1,0 +1,8 @@
+name = "fastfurnace"
+filename = "[熔炉性能优化] FastFurnace-1.21.1-9.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "acdcdc7c61b49b3b04490fce9843dcf8b531dfc3"
+url = "https://mediafilez.forgecdn.net/files/6751/551/FastFurnace-1.21.1-9.0.1.jar"

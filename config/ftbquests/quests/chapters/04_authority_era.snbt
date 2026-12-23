@@ -1,0 +1,696 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "04_authority_era"
+	group: "00D8BCA6BBC1F065"
+	icon: {
+		id: "simcreative:authority_terminal"
+	}
+	id: "55A18A040D42FDC5"
+	images: [ ]
+	order_index: 3
+	progression_mode: "flexible"
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["57FD9C6E668C911A"]
+			icon: {
+				id: "simcreative:authority_port"
+			}
+			id: "55F1AF17948734B0"
+			min_width: 320
+			rewards: [
+				{
+					id: "6A61EAB1361070C1"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "4C7E457121DA5DC0"
+					item: {
+						count: 1
+						id: "simcreative:binding_card"
+					}
+					type: "item"
+				}
+				{
+					id: "6B84A1D161890A94"
+					item: {
+						count: 1
+						id: "simcreative:authority_port"
+					}
+					type: "item"
+				}
+				{
+					id: "7E90A8FF1D27AC6B"
+					item: {
+						count: 1
+						id: "simcreative:authority_drive"
+					}
+					type: "item"
+				}
+				{
+					id: "5A2EB1B245C68482"
+					item: {
+						count: 1
+						id: "simcreative:authority_terminal"
+					}
+					type: "item"
+				}
+				{
+					id: "06FBEE1DF3F3F59F"
+					item: {
+						count: 1
+						id: "simcreative:general_disk_1"
+					}
+					type: "item"
+				}
+				{
+					id: "72E88FA04EBB5690"
+					item: {
+						count: 1
+						id: "simcreative:ability_unit"
+					}
+					type: "item"
+				}
+				{
+					id: "643128381DA954B2"
+					item: {
+						count: 1
+						id: "simcreative:module_satiety"
+					}
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "384FC30B6E756363"
+				type: "checkmark"
+			}]
+			x: -8.25d
+			y: 0.0d
+		}
+		{
+			dependencies: ["55F1AF17948734B0"]
+			icon: {
+				id: "simcreative:authority_drive"
+			}
+			id: "542766CE4F81B392"
+			min_width: 320
+			rewards: [{
+				id: "707E6AD7CC748A9B"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "05F3A9C1D26654E9"
+					item: { count: 1, id: "simcreative:binding_card" }
+					type: "item"
+				}
+				{
+					id: "166F585886F86580"
+					item: { count: 1, id: "simcreative:authority_drive" }
+					type: "item"
+				}
+				{
+					id: "1C847C4CA729A657"
+					item: { count: 1, id: "simcreative:authority_terminal" }
+					type: "item"
+				}
+			]
+			x: -5.25d
+			y: -4.0d
+		}
+		{
+			dependencies: ["55F1AF17948734B0"]
+			icon: {
+				id: "simcreative:authority_port"
+			}
+			id: "73E73E6CBB1B9111"
+			rewards: [{
+				id: "2499F84E01212BC2"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [{
+				id: "36E68156F133F8C6"
+				item: { count: 1, id: "simcreative:authority_port" }
+				type: "item"
+			}]
+			x: -5.25d
+			y: -1.0d
+		}
+		{
+			dependencies: ["73E73E6CBB1B9111"]
+			icon: {
+				id: "simcreative:general_disk_5"
+			}
+			id: "3232F94999668F00"
+			min_width: 340
+			rewards: [{
+				id: "0395EC6DA45FD82A"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "gear"
+			size: 1.7d
+			tasks: [{
+				advancement: "simcreative:quest/activation_success"
+				criterion: "witness"
+				id: "48D7D17D74D7D4CD"
+				type: "advancement"
+			}]
+			x: -2.25d
+			y: -2.5d
+		}
+		{
+			dependencies: [
+				"3232F94999668F00"
+				"542766CE4F81B392"
+			]
+			icon: {
+				id: "simcreative:authority_terminal"
+			}
+			id: "20E138A168EEF2A0"
+			rewards: [{
+				id: "3DBCDA1293EB6806"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.7d
+			tasks: [{
+				advancement: "simcreative:quest/terminal_take"
+				criterion: "witness"
+				id: "4EAA757DB23D837E"
+				type: "advancement"
+			}]
+			x: 2.5d
+			y: -4.0d
+		}
+		{
+			dependencies: ["73E73E6CBB1B9111"]
+			icon: {
+				id: "simcreative:ability_unit"
+			}
+			id: "3DEC51661A1D67CF"
+			rewards: [{
+				id: "3795133D05777CD3"
+				type: "xp"
+				xp: 30
+			}]
+			shape: "gear"
+			size: 1.7d
+			tasks: [{
+				advancement: "simcreative:quest/ability_written"
+				criterion: "witness"
+				id: "4C4352C8BFEB1A37"
+				type: "advancement"
+			}]
+			x: -2.25d
+			y: 1.75d
+		}
+		{
+			dependencies: [
+				"73E73E6CBB1B9111"
+				"0FF0397BC76F0526"
+				"076A3D326C4756E3"
+				"1A0F67FCF9ABCFFC"
+			]
+			icon: {
+				id: "simcreative:general_disk_3"
+			}
+			id: "2683A7828863A163"
+			rewards: [{
+				id: "5CB322C14BF30857"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "6E4CB6BCDCA8CC68"
+					item: { count: 1, id: "simcreative:general_disk_1" }
+					type: "item"
+				}
+				{
+					id: "002D2A973BA46974"
+					item: { count: 1, id: "simcreative:general_disk_2" }
+					type: "item"
+				}
+				{
+					id: "3550D70F9CF790BA"
+					item: { count: 1, id: "simcreative:general_disk_3" }
+					type: "item"
+				}
+			]
+			x: -2.25d
+			y: -0.5d
+		}
+		{
+			dependencies: [
+				"2683A7828863A163"
+				"30FFBB91EC5EA993"
+			]
+			icon: {
+				id: "simcreative:general_disk_4"
+			}
+			id: "37AAB1C7629451AD"
+			rewards: [{
+				id: "536A14AB0616A91F"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [{
+				id: "2FA06EDC6C46156A"
+				item: { count: 1, id: "simcreative:general_disk_4" }
+				type: "item"
+			}]
+			x: 0.75d
+			y: -0.5d
+		}
+		{
+			dependencies: ["37AAB1C7629451AD"]
+			icon: {
+				id: "simcreative:general_disk_5"
+			}
+			id: "33A314D197A6F461"
+			rewards: [{
+				id: "33EF9AF7C2173B6D"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.7d
+			tasks: [{
+				id: "2B5C7AF6285AB3DB"
+				item: { count: 1, id: "simcreative:general_disk_5" }
+				type: "item"
+			}]
+			x: 3.75d
+			y: -0.5d
+		}
+		{
+			dependencies: ["55F1AF17948734B0"]
+			icon: {
+				id: "avaritia:sculk_crafting_table"
+			}
+			id: "703590F27BB03710"
+			rewards: [{
+				id: "6907C94B0C21EFCA"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "13AE350D4F51FC9D"
+					item: { count: 1, id: "avaritia:compressed_crafting_table" }
+					type: "item"
+				}
+				{
+					id: "6739D547FE7A1044"
+					item: { count: 1, id: "avaritia:double_compressed_crafting_table" }
+					type: "item"
+				}
+				{
+					id: "09010FAAE5B1A907"
+					item: { count: 1, id: "avaritia:sculk_crafting_table" }
+					type: "item"
+				}
+			]
+			x: -5.25d
+			y: 3.75d
+		}
+		{
+			dependencies: ["703590F27BB03710"]
+			icon: {
+				id: "avaritia:nether_crafting_table"
+			}
+			id: "53036DD05F6823D5"
+			rewards: [{
+				id: "64CC3F77261D90B2"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [{
+				id: "688767B0FF00E475"
+				item: { count: 1, id: "avaritia:nether_crafting_table" }
+				type: "item"
+			}]
+			x: -3.25d
+			y: 3.5d
+		}
+		{
+			dependencies: ["53036DD05F6823D5"]
+			icon: {
+				id: "avaritia:end_crafting_table"
+			}
+			id: "35B14F009B094F01"
+			rewards: [{
+				id: "6425409EAC49EEFF"
+				type: "xp"
+				xp: 20
+			}]
+			shape: "gear"
+			size: 1.6d
+			tasks: [{
+				id: "6104545A22F2D842"
+				item: { count: 1, id: "avaritia:end_crafting_table" }
+				type: "item"
+			}]
+			x: -1.25d
+			y: 3.5d
+		}
+		{
+			dependencies: ["703590F27BB03710"]
+			icon: {
+				id: "avaritia:crystal_matrix"
+			}
+			id: "772430C871F88CBA"
+			rewards: [{
+				id: "26797AF4168D5204"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "4704E823720D8CBB"
+					item: { count: 1, id: "avaritia:diamond_lattice" }
+					type: "item"
+				}
+				{
+					id: "17E25ED1365AB7C2"
+					item: { count: 1, id: "avaritia:crystal_matrix_ingot" }
+					type: "item"
+				}
+				{
+					id: "0ED756A10371601A"
+					item: { count: 1, id: "avaritia:crystal_matrix" }
+					type: "item"
+				}
+			]
+			x: -2.5d
+			y: 5.25d
+		}
+		{
+			dependencies: [
+				"35B14F009B094F01"
+				"772430C871F88CBA"
+			]
+			icon: {
+				id: "avaritia:extreme_crafting_table"
+			}
+			id: "50A6D205EED8B940"
+			rewards: [{
+				id: "068EF728506F678C"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "hexagon"
+			size: 2.0d
+			tasks: [{
+				id: "6985BA3E44F4049C"
+				item: { count: 1, id: "avaritia:extreme_crafting_table" }
+				type: "item"
+			}]
+			x: 1.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["50A6D205EED8B940"]
+			icon: {
+				id: "avaritia:neutron_ingot"
+			}
+			id: "5668767786C57F16"
+			rewards: [{
+				id: "3949114F97E25821"
+				type: "xp"
+				xp: 25
+			}]
+			shape: "gear"
+			size: 1.7d
+			tasks: [
+				{
+					id: "67EA38FEA0DA7A7B"
+					item: { count: 1, id: "avaritia:neutron_collector" }
+					type: "item"
+				}
+				{
+					id: "4ABA0E2216A73322"
+					item: { count: 1, id: "avaritia:neutron_pile" }
+					type: "item"
+				}
+				{
+					id: "1F87F59CD4D766B8"
+					item: { count: 1, id: "avaritia:neutron_nugget" }
+					type: "item"
+				}
+				{
+					id: "0C9E560AD8873F14"
+					item: { count: 1, id: "avaritia:neutron_ingot" }
+					type: "item"
+				}
+			]
+			x: 3.25d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5668767786C57F16"]
+			icon: {
+				id: "avaritia:neutron_compressor"
+			}
+			id: "7766E6B46F6A1566"
+			rewards: [{
+				id: "67E710E6F02612AD"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "7B4310061E03A47C"
+					item: { count: 1, id: "avaritia:neutron_compressor" }
+					type: "item"
+				}
+				{
+					id: "6BB36D5919095E04"
+					item: { count: 1, id: "avaritia:neutron_gear" }
+					type: "item"
+				}
+				{
+					id: "1F24B076CB88EA5A"
+					item: { count: 1, id: "avaritia:refined_coal" }
+					type: "item"
+				}
+				{
+					id: "4E96C7AFEB57A972"
+					item: { count: 1, id: "avaritia:cosmic_meatballs" }
+					type: "item"
+				}
+			]
+			x: 5.25d
+			y: 4.0d
+		}
+		{
+			dependencies: ["7766E6B46F6A1566"]
+			icon: {
+				id: "avaritia:densest_neutron_collector"
+			}
+			id: "426D022A3C87827C"
+			optional: true
+			rewards: [{
+				id: "251648D8108403F7"
+				type: "xp"
+				xp: 10
+			}]
+			tasks: [
+				{
+					id: "5C4023F1C3B72924"
+					item: { count: 1, id: "avaritia:dense_neutron_collector" }
+					type: "item"
+				}
+				{
+					id: "54F9BBD71DB07F34"
+					item: { count: 1, id: "avaritia:densest_neutron_collector" }
+					type: "item"
+				}
+				{
+					id: "7D66EA24DC222CFF"
+					item: { count: 1, id: "avaritia:dense_neutron_compressor" }
+					type: "item"
+				}
+				{
+					id: "253E1DFB5EAA1856"
+					item: { count: 1, id: "avaritia:densest_neutron_compressor" }
+					type: "item"
+				}
+			]
+			x: 5.25d
+			y: 5.75d
+		}
+		{
+			dependencies: ["7766E6B46F6A1566"]
+			icon: {
+				id: "avaritia:infinity_catalyst"
+			}
+			id: "7380F949A59C10E5"
+			rewards: [{
+				id: "10F48B1615CDE232"
+				type: "xp"
+				xp: 35
+			}]
+			shape: "gear"
+			size: 1.8d
+			tasks: [{
+				id: "698798580BCF33C2"
+				item: { count: 1, id: "avaritia:infinity_catalyst" }
+				type: "item"
+			}]
+			x: 7.25d
+			y: 4.0d
+		}
+		{
+			dependencies: [
+				"7380F949A59C10E5"
+				"33A314D197A6F461"
+				"20E138A168EEF2A0"
+				"3DEC51661A1D67CF"
+			]
+			icon: {
+				id: "avaritia:infinity_ingot"
+			}
+			id: "1759AAC8C682E1DC"
+			rewards: [{
+				id: "4150CB1ADA7ECA82"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "hexagon"
+			size: 2.2d
+			tasks: [{
+				id: "2BCBB51C8751D0E1"
+				item: { count: 1, id: "avaritia:infinity_ingot" }
+				type: "item"
+			}]
+			x: 8.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["55F1AF17948734B0"]
+			icon: {
+				id: "simcreative:authority_port"
+			}
+			id: "0A3003D31C0505D1"
+			optional: true
+			rewards: [{
+				id: "723494D1D329F5C4"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "7FEE8F3F54682604"
+				type: "checkmark"
+			}]
+			x: -8.25d
+			y: 2.25d
+		}
+		{
+			dependencies: ["3232F94999668F00"]
+			icon: {
+				id: "minecraft:cobblestone"
+			}
+			id: "12315274D99FDB4F"
+			optional: true
+			rewards: [
+				{
+					id: "2446454B428C529E"
+					type: "xp"
+					xp: 10
+				}
+				{
+					count: 64
+					id: "2713ABB4D0FB18E8"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+				}
+			]
+			shape: "circle"
+			tasks: [{
+				id: "439BDC1B940E0B19"
+				type: "checkmark"
+			}]
+			x: 0.75d
+			y: -2.75d
+		}
+		{
+			dependencies: ["3232F94999668F00"]
+			icon: {
+				id: "simcreative:general_disk_3"
+			}
+			id: "41E7169A57966A05"
+			optional: true
+			rewards: [{
+				id: "003834DF57F7D388"
+				type: "xp"
+				xp: 15
+			}]
+			shape: "circle"
+			tasks: [{
+				advancement: "simcreative:activation_reset"
+				criterion: "witness"
+				id: "29FF8BE740D6B580"
+				type: "advancement"
+			}]
+			x: -0.25d
+			y: -1.5d
+		}
+		{
+			dependencies: ["20E138A168EEF2A0"]
+			icon: {
+				id: "simcreative:authority_drive"
+			}
+			id: "0BE497530B343A21"
+			optional: true
+			rewards: [{
+				id: "28F526AA3FECE3B5"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "783C726CA6DDDD1B"
+				type: "checkmark"
+			}]
+			x: 4.75d
+			y: -4.0d
+		}
+		{
+			dependencies: ["3DEC51661A1D67CF"]
+			icon: {
+				id: "simcreative:module_satiety"
+			}
+			id: "57E5DDC369119293"
+			optional: true
+			rewards: [{
+				id: "6387F56BE8F82761"
+				type: "xp"
+				xp: 5
+			}]
+			shape: "circle"
+			tasks: [{
+				id: "2ABE1DFEA24C0599"
+				type: "checkmark"
+			}]
+			x: 0.5d
+			y: 2.0d
+		}
+	]
+}
