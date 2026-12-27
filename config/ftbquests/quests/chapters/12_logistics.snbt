@@ -1,0 +1,635 @@
+{
+  id: "7C2C32EE8EC0D064",
+  filename: "12_logistics",
+  title: "物流管网与调度",
+  icon: {
+    id: "curvy_pipes:medium_item_pipe"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 11,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "25CA5815957EC123",
+      title: "物流管网总览",
+      description: ["围绕不同介质与厂房尺度搭配四套各有所长的物流管网，能让全基地传输既清爽又高效：", "", "1、&b顶排·弯曲管道&r：自由曲线走线、单格叠多根，并支持直接输送植物魔法魔力与新生魔艺魔源；", "2、&e中上·工业管网&r：现代工业化同格三合一产线管、奥瑞物流能量管与跨区货运无人机；", "3、&6中下·气动物流&r：全向漏斗、物流框架与压力管物流模块；", "4、&d底排·魔法与ME&r：存储讲台、军团索引网络到奥术ME总线与P2P总网。"],
+      icon: {
+        id: "curvy_pipes:medium_item_pipe"
+      },
+      tasks: [
+        {
+          id: "28340E31F853ED1D",
+          type: "checkmark",
+          title: "了解"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6E591E86C3646C62"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 360,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "126D301B109F9794",
+      title: "弯曲管道起步",
+      description: ["&e拉管操作&r：手持管道对准起始容器右键起笔，移动准星右键沿途加弯折节点，最后对着目标容器右键收尾；按住&bShift&r或看屏幕提示可微调网格吸附与分叉。", "", "&a接口设置&r：铺好后空手右键管口节点即可打开配置界面——切换&e抽取（向外推）/拉取（向内吸）/被动&r，设置黑白名单、正则ID过滤、轮询间隔，还能填&b定额（Reg.）&r让目标容器始终精准保持指定数量。"],
+      icon: {
+        id: "curvy_pipes:small_item_pipe"
+      },
+      tasks: [
+        {
+          id: "4EB8DC9505EDB956",
+          type: "item",
+          item: "curvy_pipes:small_item_pipe",
+          title: "小型物品管道"
+        },
+        {
+          id: "4B6EC30C3A7F0F5C",
+          type: "item",
+          item: "curvy_pipes:small_fluid_pipe",
+          title: "小型流体管道"
+        },
+        {
+          id: "32372DA8B946CD9C",
+          type: "item",
+          item: "curvy_pipes:small_energy_pipe",
+          title: "小型能量管道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "59007B49F6C86E1C"
+        }
+      ],
+      x: -5.00,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["25CA5815957EC123"],
+      optional: true
+    },
+    {
+      id: "1EA03D065DC5F5B2",
+      title: "弯曲管道进阶技巧",
+      description: ["1、&b透明展示&r：拿着玻璃右键任意弯曲物品管，可切换透明/不透明，亲眼看到物资沿弧线飞驰；", "2、&e单格多管&r：只要管径不互相穿透，细管可以多根并排穿过同一个方块空隙，布线极其整洁；", "3、&d分叉与单段拆改&r：对着已铺好的管道中段节点右键可随时拉出分叉支线，破坏单段弧线也不会连带毁掉整条管网；若铺设ME网络干线，则需使用专用的&d奥术智能线缆&r与&d奥术致密智能线缆&r。"],
+      icon: {
+        id: "curvy_pipes:small_fluid_pipe"
+      },
+      tasks: [
+        {
+          id: "7F5E957927B2AAE5",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "722802B359A8E6A1"
+        }
+      ],
+      x: -5.00,
+      y: -5.50,
+      shape: "circle",
+      min_width: 340,
+      dependencies: ["126D301B109F9794"],
+      optional: true
+    },
+    {
+      id: "1EC273E9A0449EC9",
+      title: "弯曲红石线缆",
+      description: ["弯曲管道自带的信号线，沿着曲线传导弱充能红石信号且&e内部永不衰减&r（只有接入原版红石粉时才减1）。", "", "可以紧贴物品管和能量管走同一个拐角，给注魔祭坛、机器红石启停和定量报警拉线非常顺手。"],
+      icon: {
+        id: "curvy_pipes:redstone_cable"
+      },
+      tasks: [
+        {
+          id: "485DE426E1648432",
+          type: "item",
+          item: "curvy_pipes:redstone_cable",
+          title: "弯曲红石线缆"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0FD48903A4479F4C"
+        }
+      ],
+      x: -2.50,
+      y: -3.00,
+      min_width: 320,
+      dependencies: ["126D301B109F9794"],
+      optional: true
+    },
+    {
+      id: "6A77C9CE93772104",
+      title: "大口径高速管网",
+      description: ["所有弯曲管道都分为&e微型（Ø0.1）→小型（Ø0.2）→中型（Ø0.4）→大型（Ø0.8）→巨型（Ø1.6）&r五档，每升一档吞吐量翻10倍。", "", "4根低阶可无损合1根高阶，1根高阶也能随时拆回4根低阶；而且不同口径的同系管道之间可以直接分叉相连，干线用粗管、支线分细管。"],
+      icon: {
+        id: "curvy_pipes:medium_energy_pipe"
+      },
+      tasks: [
+        {
+          id: "4F35B21E6E4CCED4",
+          type: "item",
+          item: "curvy_pipes:medium_item_pipe",
+          title: "中型物品管道"
+        },
+        {
+          id: "475E25130EB11ED7",
+          type: "item",
+          item: "curvy_pipes:medium_fluid_pipe",
+          title: "中型流体管道"
+        },
+        {
+          id: "4667A5DC8A1A4252",
+          type: "item",
+          item: "curvy_pipes:medium_energy_pipe",
+          title: "中型能量管道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "65C2AA7189A2BF7B"
+        }
+      ],
+      x: 0.00,
+      y: -3.00,
+      min_width: 340,
+      dependencies: ["1EC273E9A0449EC9"],
+      optional: true
+    },
+    {
+      id: "59207F7F812B7DFD",
+      title: "弯曲魔力管道",
+      description: ["专用于传输植物魔法魔力的五档弯曲管道，支持4:1无损升阶（速率依次为100→500→2,500→10,000→50,000Mana/t），且严格隔离不会混入普通流体储罐。", "", "&b连接与供魔&r：把两端接上设备后，右键供应端（如产能花、魔力池、魔力发射器）设为&e抽取&r、接收端保持&e被动&r即可高速传魔；不仅兼容符文祭坛、泰拉凝聚板与功能花，还能直连&a星穹魔力输入仓、奥术ME控制器以及圆墩墩奶龙核心与肌肉奶龙核心&r稳定供魔！"],
+      icon: {
+        id: "curvy_pipes:medium_mana_pipe"
+      },
+      tasks: [
+        {
+          id: "6FABCABEF4061F50",
+          type: "item",
+          item: "curvy_pipes:small_mana_pipe",
+          title: "小型魔力管道"
+        },
+        {
+          id: "7690B2A4F9F7855F",
+          type: "item",
+          item: "curvy_pipes:medium_mana_pipe",
+          title: "中型魔力管道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "36C375ACF1C88E2D"
+        }
+      ],
+      x: 2.50,
+      y: -4.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["6A77C9CE93772104", "3A159F6427D1CE16"],
+      optional: true
+    },
+    {
+      id: "2674747FE869AB8A",
+      title: "弯曲魔源管道",
+      description: ["专用于传输新生魔艺魔源的五档弯曲管道，支持4:1无损升阶（速率依次为25→100→500→2,000→10,000Source/t），免去满屋架设中继光束的繁琐。", "", "&d连接与供源&r：将魔源罐、魔源通道或中转器一端设为&e抽取&r即可稳定直供灌注室与奥术设备，同样支持直接接入&d星穹魔源输入仓、奥术ME控制器以及圆墩墩奶龙核心与肌肉奶龙核心&r持续供源！"],
+      icon: {
+        id: "curvy_pipes:medium_source_pipe"
+      },
+      tasks: [
+        {
+          id: "7A33F17CFB6AF032",
+          type: "item",
+          item: "curvy_pipes:small_source_pipe",
+          title: "小型魔源管道"
+        },
+        {
+          id: "6A6975E482358996",
+          type: "item",
+          item: "curvy_pipes:medium_source_pipe",
+          title: "中型魔源管道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7571A85530488CD8"
+        }
+      ],
+      x: 2.50,
+      y: -2.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["6A77C9CE93772104", "63F4003439B26021"],
+      optional: true
+    },
+    {
+      id: "61111E61858632C7",
+      title: "MI 同格产线管",
+      description: ["现代工业化最精妙的紧凑物流：&e同一方块内可并存最多3根不同管道&r（例如1物品管+1流体管+1线缆，或不同颜色的同种管道）。", "", "&b扳手操作&r：用扳手右键接口可切输入/输出/双向，空手右键物品管接口可打开过滤白名单与优先级；给管道染色后不同颜色永不串接，非常适合高密度化工厂排管。"],
+      icon: {
+        id: "modern_industrialization:item_pipe"
+      },
+      tasks: [
+        {
+          id: "32FEC5275EE560BD",
+          type: "item",
+          item: "modern_industrialization:item_pipe",
+          title: "物品管道"
+        },
+        {
+          id: "58AECA2ED483B1D1",
+          type: "item",
+          item: "modern_industrialization:fluid_pipe",
+          title: "流体管道"
+        },
+        {
+          id: "1A7BBB119D4A21F0",
+          type: "item",
+          item: "modern_industrialization:wrench",
+          title: "扳手"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "284B6E77355150EF"
+        }
+      ],
+      x: -5.00,
+      y: -1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["25CA5815957EC123"],
+      optional: true
+    },
+    {
+      id: "0614D64151B936BE",
+      title: "奥瑞物流与能量管道",
+      description: ["奥瑞配套的轻量物品、流体与FE能量管线：物品管与流体管用扳手或空手潜行右键管口即可切换抽取端，并能加装马达与过滤模块提速分拣。", "", "&e能量管道&r单管可稳定传输高达&e32,768FE/t&r的电力，足以串联前中期整片加工厂与温室负载。"],
+      icon: {
+        id: "oritech:item_pipe"
+      },
+      tasks: [
+        {
+          id: "0F5A98E5871AB463",
+          type: "item",
+          item: "oritech:item_pipe",
+          title: "不透明物流管道"
+        },
+        {
+          id: "16086C19A292B36B",
+          type: "item",
+          item: "oritech:fluid_pipe",
+          title: "流体管道"
+        },
+        {
+          id: "7A20000000000008",
+          type: "item",
+          item: "oritech:energy_pipe",
+          title: "能量管道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6D8296CEAE7EE434"
+        }
+      ],
+      x: -2.50,
+      y: -1.00,
+      min_width: 320,
+      dependencies: ["61111E61858632C7", "2C8A3DB2AD29AB22"],
+      optional: true
+    },
+    {
+      id: "4FC119CBFCED848D",
+      title: "奥瑞无人机端口",
+      description: ["在两座相距甚远的矿场、温室或分基地各摆1座无人机端口，并用&e目标指示器&r绑定起终点坐标。", "", "通电后无人机自动按批次往返装卸大宗物品与流体，省去跨几百格拉管子或铺区块加载干线的麻烦。"],
+      icon: {
+        id: "oritech:drone_port_block"
+      },
+      tasks: [
+        {
+          id: "75787DA1C906655E",
+          type: "item",
+          item: "oritech:drone_port_block",
+          title: "无人机港"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "2ED1EFC82B7686CA"
+        }
+      ],
+      x: 0.00,
+      y: -1.00,
+      min_width: 320,
+      dependencies: ["0614D64151B936BE"],
+      optional: true
+    },
+    {
+      id: "6E3B7876527E25B8",
+      title: "全向漏斗与液体漏斗",
+      description: ["气动工艺最被低估的早期神器：&e无需通气即可工作&r，支持上下左右任意朝向输入与输出（用气动扳手旋转入口与出口方向）。", "", "打开界面可插&b速度升级&r做到每刻整组吞吐，插&a发射器升级&r还能直接往世界丢物品或抽地面水源，做魔力池投料和自动化产线极好用。"],
+      icon: {
+        id: "pneumaticcraft:omnidirectional_hopper"
+      },
+      tasks: [
+        {
+          id: "79DBEE9ADB079D31",
+          type: "item",
+          item: "pneumaticcraft:omnidirectional_hopper",
+          title: "全向漏斗"
+        },
+        {
+          id: "56D4AD185420A604",
+          type: "item",
+          item: "pneumaticcraft:liquid_hopper",
+          title: "流体漏斗"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "28186D7AF5319CFF"
+        }
+      ],
+      x: -5.00,
+      y: 1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["25CA5815957EC123"],
+      optional: true
+    },
+    {
+      id: "702767E4DD2B75E4",
+      title: "气动物流框架",
+      description: ["把不同颜色的物流框架直接贴在箱子、抽屉或储罐侧面，再用&b物流配置器&r右键框架设定物品/流体过滤与定量：", "", "·&c被动供应框架&r：供外部按需来取；&5主动供应框架&r：主动把存货清往存储箱；", "·&9请求框架&r：缺货时主动呼叫供应端补齐；&e存储框架&r：充当网络仓库。", "配好后只需放出物流无人机或接上物流管道模块，整套仓储便自动运转。"],
+      icon: {
+        id: "pneumaticcraft:logistics_frame_requester"
+      },
+      tasks: [
+        {
+          id: "53759F4F9D200D91",
+          type: "item",
+          item: "pneumaticcraft:logistics_configurator",
+          title: "物流配置器"
+        },
+        {
+          id: "35CC2C9E874FB3D0",
+          type: "item",
+          item: "pneumaticcraft:logistics_frame_passive_provider",
+          title: "物流被动供应框架"
+        },
+        {
+          id: "08EEBAF5F0C7D39F",
+          type: "item",
+          item: "pneumaticcraft:logistics_frame_requester",
+          title: "物流请求框架"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "643B1E17BD6DE2C3"
+        }
+      ],
+      x: -2.50,
+      y: 1.00,
+      min_width: 360,
+      dependencies: ["6E3B7876527E25B8"],
+      optional: true
+    },
+    {
+      id: "03491147DCD9C5AC",
+      title: "物流管道模块",
+      description: ["右键装在气动压力管上并贴紧容器，即可直接通过相连的压力管网络执行所有物流框架的物品与流体调度，无需无人机满屋子飞。", "", "用物流配置器右键管道模块可以切换不同颜色频道，同一根压力管网络里还能隔离多套独立物流。"],
+      icon: {
+        id: "pneumaticcraft:logistics_module"
+      },
+      tasks: [
+        {
+          id: "0E3FDE1FCBA537DA",
+          type: "item",
+          item: "pneumaticcraft:logistics_module",
+          title: "物流管道模块"
+        },
+        {
+          id: "4B4131809A6A24B0",
+          type: "item",
+          item: "pneumaticcraft:logistics_frame_storage",
+          title: "物流存储框架"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "02E4F101E22400D7"
+        }
+      ],
+      x: 0.00,
+      y: 1.00,
+      min_width: 340,
+      dependencies: ["702767E4DD2B75E4"],
+      optional: true
+    },
+    {
+      id: "66F21D93C542319A",
+      title: "存储讲台与折跃魔源中转",
+      description: ["憋出AE2之前最舒服的魔法中枢：", "", "1、&d存储讲台&r：对着讲台用书龙护符召唤书龙，再用支配之杖把讲台绑定到周边箱子/木桶，即可在一个带搜索栏与合成格的界面里统一存取整片仓库；", "2、&5折跃型魔源中转器&r：用支配之杖成对绑定后，可无视距离甚至跨维度点对点传输魔源（距离越远有少量损耗）。"],
+      icon: {
+        id: "ars_nouveau:storage_lectern"
+      },
+      tasks: [
+        {
+          id: "71A74D06CA17438C",
+          type: "item",
+          item: "ars_nouveau:storage_lectern",
+          title: "存储讲台"
+        },
+        {
+          id: "0F51F9FF78BC0184",
+          type: "item",
+          item: "ars_nouveau:relay_warp",
+          title: "魔源中转器：折跃型"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "5B47D56575495228"
+        }
+      ],
+      x: -5.00,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["25CA5815957EC123", "123FDBC4FC034978"],
+      optional: true
+    },
+    {
+      id: "3FC8DDF333833EF4",
+      title: "漏斗花与军团索引网络",
+      description: ["1、&a漏斗花&r：种在箱子旁即可自动拾取周围掉落物塞进紧邻容器（供魔后范围翻倍），往箱子上挂展示框即可当白名单/黑名单分拣机，用森林法杖右键切换过滤模式；", "", "2、&d军团网络&r：在主箱放1个主军团火花、其它箱子放普通军团火花（同色自动成网），旁边放一座&e军团索引&r——站在旁边聊天栏直接打「64铁锭」即可隔空把物品召唤到脚下。"],
+      icon: {
+        id: "botania:corporea_index"
+      },
+      tasks: [
+        {
+          id: "2C5D9B87914E004E",
+          type: "item",
+          item: "botania:hopperhock",
+          title: "漏斗花"
+        },
+        {
+          id: "75E94EEE7FFD7F99",
+          type: "item",
+          item: "botania:corporea_spark",
+          title: "多媒体火花"
+        },
+        {
+          id: "6694F10E5A03417C",
+          type: "item",
+          item: "botania:corporea_index",
+          title: "多媒体索引"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "367557479BFC339F"
+        }
+      ],
+      x: -2.50,
+      y: 3.00,
+      min_width: 360,
+      dependencies: ["66F21D93C542319A", "2830895AACB22EF6"],
+      optional: true
+    },
+    {
+      id: "4E4FE2454780B125",
+      title: "ME 总线与 P2P 汇流",
+      description: ["中后期全基地的数字物流骨架（使用&d奥术智能线缆&r与&d奥术致密智能线缆&r铺设组网）：", "", "·&b存储总线&r：贴在抽屉管理器、精妙存储控制器上，直接把整片外挂仓纳进奥术ME网络（记得调高优先级）；", "·&a输入/输出总线&r：对接机器自动收货与供料，插加速卡与容量卡大幅扩流；", "·&eME P2P通道&r：贴在奥术ME控制器侧面用记忆卡绑定远端输出口，1条频道即可打包传输32条频道，配合染色奥术致密智能线缆让全厂主干清晰有序。"],
+      icon: {
+        id: "ae2:me_p2p_tunnel"
+      },
+      tasks: [
+        {
+          id: "24CA8BBBD21C55B0",
+          type: "item",
+          item: "ae2:storage_bus",
+          title: "ME存储总线"
+        },
+        {
+          id: "2A01B642B3F66654",
+          type: "item",
+          item: "ae2:import_bus",
+          title: "ME输入总线"
+        },
+        {
+          id: "71B601F4AFEF0039",
+          type: "item",
+          item: "ae2:export_bus",
+          title: "ME输出总线"
+        },
+        {
+          id: "7B434AD92CC79209",
+          type: "item",
+          item: "ae2:me_p2p_tunnel",
+          title: "ME P2P通道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "03C3DFE13C6047A4"
+        }
+      ],
+      x: 0.00,
+      y: 3.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 360,
+      dependencies: ["3FC8DDF333833EF4", "4F6A8F6F36731455"],
+      optional: true
+    },
+    {
+      id: "7B12000000000210",
+      title: "五合一星穹输入总成",
+      description: ["借鉴工业总成设计打造的五合一复合输入端口，单格同时集成&e物品输入、流体输入、FE能量输入、新生魔艺魔源输入与植物魔法魔力输入&r五大通道：", "", "1、&b同格五管束线&r：弯曲管道天然支持同一方块空隙内并排穿行多根细管——将弯曲物品管、流体管、能量管、魔源管与魔力管汇入同一块&a星穹输入总成&r的接口面，即可在一格之内喂饱星穹温室、星穹双祭坛与微光育苗箱的全部输入需求；", "2、&d单格ME直连&r：搭配应用魔源学与植物学附属后，仅需在一个输入总成接口面贴上&bME输出总线&r或&bME样板供应器&r，即可由奥术ME网络向单格同步推送种子辅料、水源、魔源与魔力；", "3、&e四阶扩容与六面配置&r：提供小型、中型、大型、巨型四档规格，左上角齿轮页签一键统管全部五路通道的端口朝向与自动吸入。"],
+      icon: {
+        id: "cmnh:input_assembly"
+      },
+      tasks: [
+        {
+          id: "7B12000000000211",
+          type: "item",
+          item: "cmnh:input_assembly",
+          title: "小型星穹输入总成"
+        },
+        {
+          id: "7B12000000000212",
+          type: "item",
+          item: "cmnh:mv_input_assembly",
+          title: "中型星穹输入总成"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7B12000000000213"
+        }
+      ],
+      x: 5.50,
+      y: -3.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["59207F7F812B7DFD", "2674747FE869AB8A"],
+      optional: true
+    }
+  ]
+}

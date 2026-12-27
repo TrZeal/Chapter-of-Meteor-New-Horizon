@@ -8,8 +8,8 @@ neutron_sword_max_range = 64
 	#Recommended setting is 2000-8000
 	# Default: 8000
 	# Range: > 0
-	infinity_tnt_max_explosion_time = 8000
+	infinity_tnt_max_explosion_time = 1
 	#Hey,I don't recommend this value to be greater than 256
 	# Default: 128
 	# Range: 0 ~ 9223372036854775807
-	infinity_tnt_max_range = 128
+	infinity_tnt_max_range = 0

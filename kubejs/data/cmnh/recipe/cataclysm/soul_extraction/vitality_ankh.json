@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_wadjet"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:vitality_ankh"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_wadjet",
+    "souls": 3.0
+  }
+}

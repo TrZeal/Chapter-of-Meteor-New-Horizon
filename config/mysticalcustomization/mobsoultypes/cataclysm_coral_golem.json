@@ -1,0 +1,8 @@
+{
+  "name": "珊瑚傀儡",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:coral_golem"
+  ],
+  "color": "ffd166"
+}

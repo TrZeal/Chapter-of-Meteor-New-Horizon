@@ -1,0 +1,20 @@
+{
+  "name": "徘徊者",
+  "type": "mysticalagriculture:mob",
+  "tier": "mysticalagriculture:4",
+  "ingredient": {
+    "item": "mysticalagriculture:soul_jar",
+    "components": {
+      "mysticalagriculture:soul_jar": {
+        "type": "mysticalcustomization:cataclysm_the_prowler",
+        "souls": 6.0
+      }
+    }
+  },
+  "color": "8d99ae",
+  "recipes": {
+    "crafting": false,
+    "infusion": false,
+    "reprocessor": false
+  }
+}

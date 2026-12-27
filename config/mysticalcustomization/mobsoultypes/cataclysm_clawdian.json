@@ -1,0 +1,8 @@
+{
+  "name": "巨钳守卫",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:clawdian"
+  ],
+  "color": "2a9d8f"
+}

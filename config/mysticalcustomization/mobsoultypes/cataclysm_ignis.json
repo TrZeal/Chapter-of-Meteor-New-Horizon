@@ -1,0 +1,8 @@
+{
+  "name": "焰魔",
+  "souls": 4.0,
+  "entities": [
+    "cataclysm:ignis"
+  ],
+  "color": "ff6a00"
+}

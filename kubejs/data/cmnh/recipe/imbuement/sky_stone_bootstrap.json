@@ -1,0 +1,22 @@
+{
+  "type": "ars_nouveau:imbuement",
+  "input": {
+    "item": "minecraft:obsidian"
+  },
+  "output": {
+    "count": 2,
+    "id": "ae2:sky_stone_block"
+  },
+  "pedestalItems": [
+    {
+      "item": "ars_nouveau:source_gem"
+    },
+    {
+      "item": "minecraft:deepslate"
+    },
+    {
+      "item": "pneumaticcraft:ingot_iron_compressed"
+    }
+  ],
+  "source": 500
+}

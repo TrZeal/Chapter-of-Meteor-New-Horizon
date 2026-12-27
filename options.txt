@@ -1,4 +1,6 @@
 lang:zh_cn
+resourcePacks:["vanilla","fabric","mod_resources","neovitae_materials","file/Minecraft-Mod-Language-Modpack-Converted-1.21.1.zip","file/CMNH-汉化补充包-1.21.1.zip"]
+incompatibleResourcePacks:[]
 graphicsMode:1
 renderDistance:10
 simulationDistance:8

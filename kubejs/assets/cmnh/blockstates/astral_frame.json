@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": {
+      "model": "cmnh:block/astral_frame"
+    }
+  },
+  "athena:loader": "athena:ctm",
+  "ctm_textures": {
+    "center": "cmnh:block/astral_frame_ctm/center",
+    "empty": "cmnh:block/astral_frame_ctm/empty",
+    "horizontal": "cmnh:block/astral_frame_ctm/horizontal",
+    "vertical": "cmnh:block/astral_frame_ctm/vertical",
+    "particle": "cmnh:block/astral_frame_ctm/particle"
+  }
+}

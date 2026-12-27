@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=z": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create_connected"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "occultengineering:fan_enspirit_catalyst"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_connected:empty_fan_catalyst"
+  }
+}

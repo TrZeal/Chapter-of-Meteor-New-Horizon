@@ -1,0 +1,196 @@
+{
+  "variants": {
+    "active=false,axis=x,corner=bottom_left,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=bottom_left,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=bottom_left,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=bottom_left,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=bottom_right,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=bottom_right,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=bottom_right,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=bottom_right,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=top_left,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=top_left,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=top_left,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=top_left,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=top_right,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=top_right,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=top_right,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=x,corner=top_right,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=bottom_left,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=bottom_left,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=bottom_left,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=bottom_left,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=bottom_right,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=bottom_right,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=bottom_right,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=bottom_right,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=top_left,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=top_left,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=top_left,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=top_left,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=top_right,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=top_right,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=top_right,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=false,axis=z,corner=top_right,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=bottom_left,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=bottom_left,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=bottom_left,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=bottom_left,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=bottom_right,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=bottom_right,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=bottom_right,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=bottom_right,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=top_left,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=top_left,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=top_left,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=top_left,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=top_right,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=top_right,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=top_right,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=x,corner=top_right,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=bottom_left,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=bottom_left,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=bottom_left,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=bottom_left,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=bottom_right,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=bottom_right,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=bottom_right,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=bottom_right,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=top_left,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=top_left,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=top_left,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=top_left,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=top_right,facing=north": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=top_right,facing=east": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=top_right,facing=south": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    },
+    "active=true,axis=z,corner=top_right,facing=west": {
+      "model": "curvy_magic:block/wanji_portal_anchor"
+    }
+  }
+}

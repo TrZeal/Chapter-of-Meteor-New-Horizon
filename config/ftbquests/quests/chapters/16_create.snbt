@@ -1,0 +1,1245 @@
+{
+  id: "6A1C4E8091B2D301",
+  filename: "16_create",
+  title: "机械动力：齿轮与精酿产线",
+  icon: {
+    id: "create:mechanical_arm"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 12,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "6A1C4E8091B2D302",
+      title: "机械动力总览",
+      description: ["机械动力以应力（SU）与转速（RPM）驱动百变机械，从冶铁起步即可随时展开，涵盖纸箱快递、蛙港索道与工厂自动补货网络，同时也是打通&d植魔精酿×新生魔艺炼金产魔&r的关键引擎：", "", "1、&e顶排（动力学与发电）&r：护目镜与扳手→安山合金与水车→齿轮变速→风车→烈焰人燃烧室与黄铜→蒸汽锅炉万级应力→转速控制器；", "2、&a中上（加工与动态结构）&r：冲压/搅拌（含魔源果实低阶药水）→鼓风机四态洗涤熔炼→机械手（含星穹温室铜灯自动刮锈）→动力合成器→粉碎轮→旋转农场与掘进盾构；", "3、&d中下（魔法联动闭环）&r：电子管→精密构件（星穹祭坛3阶以上种子辅料）→序列装配三件套→14种植魔精酿装配线→分液池回瓶→炼金魔源通道1.8倍产魔闭环；", "4、&b底排（物流、快递与列车）&r：黄铜漏斗与过滤器→隧道与动力臂→纸板打包机→锁链索道与货物蛙港→仓储发报机→工厂仪表自动补产→铁路列车。", "", "&e思索快捷键&r：鼠标悬停任意机械动力物品长按&eW&r，即可播放交互式3D搭建与传动演示！"],
+      icon: {
+        id: "create:cogwheel"
+      },
+      tasks: [
+        {
+          id: "6A1C4E8091B2D303",
+          type: "checkmark",
+          title: "开启"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6A1C4E8091B2D304"
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 410,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "6C10000000000001",
+      title: "工程师护目镜与扳手",
+      description: ["玩转机械动力的两件必备随身工具，建议开局第一时间做出：", "", "1、&e工程师护目镜&r：戴在头盔槽或饰品栏后，准星瞄准任意机械动力机器即可实时显示当前网络&b总应力容量、已用应力、转速（RPM）&r以及储罐液量与蒸汽锅炉等级，排查超载停转一目了然；", "2、&b扳手&r：右键直接旋转齿轮箱、漏斗、管道与动力方向，&e潜行右键&r瞬间无损拆回机器进背包（连同已设定的过滤与配置一起保留）。"],
+      icon: {
+        id: "create:goggles"
+      },
+      tasks: [
+        {
+          id: "6C10000000000003",
+          type: "item",
+          item: "create:goggles",
+          title: "工程师护目镜"
+        },
+        {
+          id: "6C10000000000004",
+          type: "item",
+          item: "create:wrench",
+          title: "扳手"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6C10000000000002"
+        }
+      ],
+      x: -7.50,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D302"],
+      optional: true
+    },
+    {
+      id: "6A1C4E8091B2D305",
+      title: "安山合金与水车起步",
+      description: ["安山合金是整个安山时代的万能骨架，前期可用工作台合成，做出动力搅拌器与工作盆后改用搅拌合成能直接省一半原料：", "", "1、&b水车（256SU，8RPM）&r与&e大型水车（512SU，4RPM）&r：零燃料永动起步电源；只要让流动的水顺着叶片弧度擦过任意一面即可满速旋转（无需四面全包，一侧单流即可满效，逆流反而减速）；", "2、&a同轴叠应力&r：将多台水车或大型水车沿同一根传动杆串成一排，应力容量直接相加，转速不变，轻松撑起前期全套加工机。"],
+      icon: {
+        id: "create:large_water_wheel"
+      },
+      tasks: [
+        {
+          id: "6A1C4E8091B2D306",
+          type: "item",
+          item: "create:andesite_alloy",
+          title: "安山合金"
+        },
+        {
+          id: "6A1C4E8091B2D307",
+          type: "item",
+          item: "create:water_wheel",
+          title: "水车"
+        },
+        {
+          id: "6A1C4E8091B2D308",
+          type: "item",
+          item: "create:large_water_wheel",
+          title: "大型水车"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6A1C4E8091B2D309"
+        }
+      ],
+      x: -5.00,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C10000000000001"],
+      optional: true
+    },
+    {
+      id: "6C10000000000005",
+      title: "齿轮倍速、换向与离合控制",
+      description: ["理解应力与转速的换算铁律，就能随心搭建整齐不炸网的传动主干：", "", "1、&e大小齿轮倍速&r：&b大齿轮带动小齿轮&r转速×2，&b小齿轮带动大齿轮&r转速÷2；机器转速越快加工越快，但耗用应力同比例翻倍（上限256RPM），一旦总消耗超过总产能，整条传动链会立刻过载停转；", "2、&a换向与分发&r：&e十字齿轮箱/竖直十字齿轮箱&r负责90度水平或垂直拐弯；&b链式传动箱&r可并排贴合将同一轴动力无损分给一整排机器；", "3、&d红石控轴&r：&e离合器&r通红石即切断后端动力（方便做开关），&e反转齿轮箱&r通红石即令后端反转（用于电梯、双向传送带或往复装置）。"],
+      icon: {
+        id: "create:gearbox"
+      },
+      tasks: [
+        {
+          id: "6C10000000000007",
+          type: "item",
+          item: "create:cogwheel",
+          title: "齿轮"
+        },
+        {
+          id: "6C10000000000008",
+          type: "item",
+          item: "create:large_cogwheel",
+          title: "大齿轮"
+        },
+        {
+          id: "6C10000000000009",
+          type: "item",
+          item: "create:gearbox",
+          title: "十字齿轮箱"
+        },
+        {
+          id: "6C1000000000000A",
+          type: "item",
+          item: "create:encased_chain_drive",
+          title: "链式传动箱"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6C10000000000006"
+        }
+      ],
+      x: -2.50,
+      y: -4.50,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D305"],
+      optional: true
+    },
+    {
+      id: "6C1000000000000B",
+      title: "风车轴承与风帆阵列",
+      description: ["中期免燃料高应力方案，不用接水管也不挑高度，装好就能24小时满载旋转：", "", "1、&e启动门槛&r：往风车轴承正面贴上羊毛块或&b风帆&r，至少连成&e8块&r才可空手右键轴承启动（风帆彼此紧贴会自动黏合，无需强力胶；用普通块拼接则需涂强力胶）；", "2、&a阶梯增容&r：每增加8块风帆提升一档应力与转速，最多支持&e128块风帆&r——单座满配风车可稳定输出&b8,192SU（16RPM）&r，足够带动一整条早期精酿装配线与粉碎轮。"],
+      icon: {
+        id: "create:windmill_bearing"
+      },
+      tasks: [
+        {
+          id: "6C1000000000000D",
+          type: "item",
+          item: "create:windmill_bearing",
+          title: "风车轴承"
+        },
+        {
+          id: "6C1000000000000E",
+          type: "item",
+          item: "create:white_sail",
+          title: "风帆"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6C1000000000000C"
+        }
+      ],
+      x: 0.00,
+      y: -4.50,
+      min_width: 380,
+      dependencies: ["6C10000000000005"],
+      optional: true
+    },
+    {
+      id: "6C1000000000000F",
+      title: "烈焰人燃烧室与黄铜时代",
+      description: ["迈入黄铜智能物流与蒸汽动力的大门，关键是把工作盆下方的热源点亮：", "", "1、&6捕捉烈焰人&r：手持空烈焰人燃烧室前往下界，右键烈焰人或&e烈焰人刷怪笼&r即可装入烈焰人；", "2、&e两档加热&r：摆在工作盆正下方喂煤炭、木炭或岩浆桶进入&6普通加热&r（可把铜锭+锌锭搅成&e黄铜锭&r）；喂食&d烈焰蛋糕&r进入蓝色&b超级加热&r（用于高阶锅炉与烈焰级配方）；", "3、&a自动加料&r：用机械手或溜槽对着燃烧室自动投喂燃料或烈焰蛋糕，还能直接插吸管从管道泵入岩浆等液态燃料。"],
+      icon: {
+        id: "create:blaze_burner"
+      },
+      tasks: [
+        {
+          id: "6C10000000000011",
+          type: "item",
+          item: "create:blaze_burner",
+          title: "烈焰人燃烧室"
+        },
+        {
+          id: "6C10000000000012",
+          type: "item",
+          item: "create:brass_ingot",
+          title: "黄铜锭"
+        },
+        {
+          id: "6C10000000000013",
+          type: "item",
+          item: "create:blaze_cake",
+          title: "烈焰蛋糕"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C10000000000010"
+        }
+      ],
+      x: 2.50,
+      y: -4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C1000000000000B"],
+      optional: true
+    },
+    {
+      id: "6A1C4E8091B2D30F",
+      title: "蒸汽锅炉与蒸汽引擎",
+      description: ["机械动力的终极应力核心，单座满级锅炉可迸发近三十万应力，彻底解放全厂转速：", "", "1、&e锅炉搭建&r：用流体储罐拼出2×2或3×3底面、向上堆高形成封闭大罐，底面铺满&6烈焰人燃烧室&r，侧面用&b动力泵&r持续泵入无限水，罐侧贴上&e蒸汽引擎&r再装一根传动杆即可向外输出动力；", "2、&b等级短板法则&r：锅炉最终等级取&a罐体大小、供水量、热源等级&r三者中的最小值（戴护目镜看锅炉可直接读出三项绿条是否拉满）；", "3、&6参考档位&r：3×3底面9座普通燃烧室+36格罐体+充足供水即达&e9级锅炉（147,456SU）&r，每多装一台蒸汽引擎即可分走一份16,384SU输出，9台全挂直接拉满；喂烈焰蛋糕可冲上18级（294,912SU）！"],
+      icon: {
+        id: "create:steam_engine"
+      },
+      tasks: [
+        {
+          id: "6A1C4E8091B2D310",
+          type: "item",
+          item: "create:fluid_tank",
+          title: "流体储罐"
+        },
+        {
+          id: "6A1C4E8091B2D312",
+          type: "item",
+          item: "create:steam_engine",
+          title: "蒸汽引擎"
+        },
+        {
+          id: "6A1C4E8091B2D311",
+          type: "item",
+          item: "create:mechanical_pump",
+          title: "动力泵"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "6A1C4E8091B2D313"
+        }
+      ],
+      x: 5.00,
+      y: -4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C1000000000000F"],
+      optional: true
+    },
+    {
+      id: "6C10000000000014",
+      title: "转速控制器",
+      description: ["黄铜时代的传动神器，彻底告别一串大小齿轮搭积木的烦恼：", "", "1、&e摆法&r：在转速控制器正上方卡入一颗&b大齿轮&r，底面侧轴与顶面大齿轮即构成无级变速传动；", "2、&a精确调速&r：瞄准控制器侧面的数字槽按住右键上下拖动，可在&e-256RPM至+256RPM&r之间任意精准设定目标转速与转向——给搅拌器定30RPM起步、给粉碎轮拉256RPM极速全在一格内搞定！"],
+      icon: {
+        id: "create:rotation_speed_controller"
+      },
+      tasks: [
+        {
+          id: "6C10000000000016",
+          type: "item",
+          item: "create:rotation_speed_controller",
+          title: "转速控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C10000000000015"
+        }
+      ],
+      x: 7.50,
+      y: -4.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D30F"],
+      optional: true
+    },
+    {
+      id: "6A1C4E8091B2D30A",
+      title: "冲压、搅拌与魔源果实低阶药水",
+      description: ["基础加工双核心，均需悬空摆在&e置物台&r、&e传送带&r或&e工作盆&r正上方两格（中间留1格空隙）并从侧面接入齿轮动力：", "", "1、&e动力冲压机&r：对着置物台或传送带压制铜板、铁板、金板等金属板材，对着工作盆可完成打包塑形，同时也是序列装配线最后一步封口定型的核心设备；", "2、&b动力搅拌器&r：需至少&e30RPM&r转速才会启动搅拌，可无损耗合成安山合金、配合烈焰人燃烧室冶炼黄铜，或调配各类流体；", "3、&d前期产魔过渡&r：往工作盆投入&e4颗魔源果实+250mB清水&r搅拌即可产出低阶魔源药水流体，泵进储罐贴近&d炼金魔源通道&r，即可在搭起植魔产线前实现全自动微量产魔。"],
+      icon: {
+        id: "create:mechanical_mixer"
+      },
+      tasks: [
+        {
+          id: "6A1C4E8091B2D30B",
+          type: "item",
+          item: "create:mechanical_press",
+          title: "动力冲压机"
+        },
+        {
+          id: "6A1C4E8091B2D30C",
+          type: "item",
+          item: "create:mechanical_mixer",
+          title: "动力搅拌器"
+        },
+        {
+          id: "6A1C4E8091B2D30D",
+          type: "item",
+          item: "create:basin",
+          title: "工作盆"
+        },
+        {
+          id: "6C10000000000017",
+          type: "item",
+          item: "create:depot",
+          title: "置物台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6A1C4E8091B2D30E"
+        }
+      ],
+      x: -2.50,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D305"],
+      optional: true
+    },
+    {
+      id: "6C10000000000018",
+      title: "石磨与鼓风机四态批量加工",
+      description: ["完全不消耗任何煤炭燃料的批量处理神技，前期矿洞归来必搭一套：", "", "1、&e石磨&r：早期研磨小麦、骨头、圆石（出砂砾）与各类花朵染料；", "2、&b鼓风机四态吹风&r：给鼓风机接动力吹风，在出风口正前方1格放对应媒介，气流穿过媒介后即可同时吹整组掉落物或传送带上的物品（多台鼓风机从四周同吹一格还能叠加提速！）：", "·&6岩浆&r→批量熔炼（整组烧矿烧石头零燃料）；", "·&3水&r→批量洗涤（把粉碎粗矿洗成9粒主矿+高价值额外金属粒，洗砂砾出铁粒与燧石）；", "·&5灵魂火/灵魂营火&r→批量缠魂（沙子变灵魂沙、圆石变黑石、铁粒变黑曜石/灵魂系材料）；", "·&c普通火/营火&r→批量烟熏食物。"],
+      icon: {
+        id: "create:encased_fan"
+      },
+      tasks: [
+        {
+          id: "6C1000000000001A",
+          type: "item",
+          item: "create:millstone",
+          title: "石磨"
+        },
+        {
+          id: "6C1000000000001B",
+          type: "item",
+          item: "create:encased_fan",
+          title: "鼓风机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6C10000000000019"
+        }
+      ],
+      x: 0.00,
+      y: -1.50,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D30A"],
+      optional: true
+    },
+    {
+      id: "6C1000000000001C",
+      title: "机械手与星穹温室铜灯自动刮锈",
+      description: ["模拟玩家双手执行交互或攻击的万能机械臂，用&b扳手右键正面&r可在「使用（右键）」与「攻击（左键）」两种模式间切换，侧面过滤槽可锁定它只接收指定物品：", "", "1、&e常规用途&r：序列装配线装料核心、自动种植树苗与作物、自动给烈焰人燃烧室喂燃料或给动物喂食；", "2、&a星穹温室满效率联动&r：在星穹温室穹顶最顶端的铜灯侧面留1格空隙架设一台&e机械手&r（保持默认「使用」模式），往手心里塞一把任意材质&b斧头&r并接入慢速应力——一旦顶部铜灯自然氧化变斑驳，机械手会立刻自动挥斧刮锈，常年维持&a100%满效率&r绝不掉速！"],
+      icon: {
+        id: "create:deployer"
+      },
+      tasks: [
+        {
+          id: "6C1000000000001E",
+          type: "item",
+          item: "create:deployer",
+          title: "机械手"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6C1000000000001D"
+        }
+      ],
+      x: 5.00,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C10000000000018", "6C1000000000000F", "6C1000000000002F"],
+      optional: true
+    },
+    {
+      id: "6C1000000000001F",
+      title: "动力合成器",
+      description: ["用来合成超过3×3工作台尺寸的大型机械（如粉碎轮、马铃薯加农炮等），也支持常规配方的全自动机械合成：", "", "1、&e摆法与合流箭头&r：将多台动力合成器紧贴拼成一面墙（只需给其中任意一台侧面通齿轮，整面墙自动联动），手持&b扳手右键合成器正面&r旋转箭头，让所有格子的箭头最终汇向同一个出口格；", "2、&a省事技巧&r：若多台合成器需要放入同种材料，从背面用扳手把相邻合成器的连接槽连在一起即可共享一格入料；空余不放料的格子可用「合成槽盖板」封住防止触发前苦等。"],
+      icon: {
+        id: "create:mechanical_crafter"
+      },
+      tasks: [
+        {
+          id: "6C10000000000021",
+          type: "item",
+          item: "create:mechanical_crafter",
+          title: "动力合成器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C10000000000020"
+        }
+      ],
+      x: 7.50,
+      y: -1.50,
+      min_width: 380,
+      dependencies: ["6C1000000000001C"],
+      optional: true
+    },
+    {
+      id: "6C10000000000022",
+      title: "粉碎轮对",
+      description: ["在21格动力合成器墙上合成出一对&e粉碎轮&r，这是机械动力矿石处理与副产物压榨的王牌机器：", "", "1、&e反向对转摆法&r：两枚粉碎轮中间&c必须恰好留出1格空隙&r，并让两侧转向朝中间夹缝向内卷入（上方倒料、下方接成品；切忌同向旋转否则会把物品弹飞）；", "2、&a收益翻倍&r：粗矿或矿石掉入夹缝会被碾为粉碎粗矿并附带额外经验颗粒与副产石料，直接送进&b鼓风机水洗线&r，即可无燃料洗出高额主矿+额外副产金属粒！"],
+      icon: {
+        id: "create:crushing_wheel"
+      },
+      tasks: [
+        {
+          id: "6C10000000000024",
+          type: "item",
+          item: "create:crushing_wheel",
+          title: "粉碎轮"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C10000000000023"
+        }
+      ],
+      x: 10.00,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C1000000000001F"],
+      optional: true
+    },
+    {
+      id: "6C10000000000025",
+      title: "强力胶与旋转动态农场/锯木场",
+      description: ["机械动力最具魅力的「动态结构」玩法：把方块粘成整体后交由动力轴承带动整片旋转，沿途工具无需额外供能即可自动工作：", "", "1、&a强力胶框选黏合&r：手持强力胶右键起点、再右键终点即可拉出绿色透明框，将框内全部方块、箱子、动力收割机与动力锯牢牢粘成一个整体；", "2、&e自动农场与树场&r：底面摆&b动力轴承&r，上面横架一排&e动力收割机&r（收熟作物并自动补种）或&e动力锯&r（一刀连砍整棵大树，配合后方机械手自动补苗）+箱子，接极低转速即可零能耗全自动收割！"],
+      icon: {
+        id: "create:mechanical_bearing"
+      },
+      tasks: [
+        {
+          id: "6C10000000000027",
+          type: "item",
+          item: "create:super_glue",
+          title: "强力胶"
+        },
+        {
+          id: "6C10000000000028",
+          type: "item",
+          item: "create:mechanical_bearing",
+          title: "动力轴承"
+        },
+        {
+          id: "6C10000000000029",
+          type: "item",
+          item: "create:mechanical_harvester",
+          title: "动力收割机"
+        },
+        {
+          id: "6C1000000000002A",
+          type: "item",
+          item: "create:mechanical_saw",
+          title: "动力锯"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C10000000000026"
+        }
+      ],
+      x: 12.50,
+      y: -1.50,
+      min_width: 380,
+      dependencies: ["6C10000000000022"],
+      optional: true
+    },
+    {
+      id: "6C1000000000002B",
+      title: "移动式存储接口与掘进盾构",
+      description: ["动态结构旋转或行进时，箱子里的货物怎么自动卸出来？答案就是成对摆放的&b移动式存储接口&r：", "", "1、&e自动对接卸货&r：一个接口粘在旋转农场/矿车上，另一个固定在地面并接漏斗或管道，两接口正对间隔&e1至2格&r；每次动态结构转到接口正对面时会自动短暂停靠对接，由地面漏斗瞬间抽干箱子后再继续运转；", "2、&6矿车掘进盾构&r：把成排&e动力钻头&r、箱子、铺轨机械手粘在矿车装配器上，一键组装为矿车盾构，推下矿道即可一口气自动挖出平整隧道并把全部矿物收入囊中！"],
+      icon: {
+        id: "create:portable_storage_interface"
+      },
+      tasks: [
+        {
+          id: "6C1000000000002D",
+          type: "item",
+          item: "create:portable_storage_interface",
+          title: "移动式存储接口"
+        },
+        {
+          id: "6C1000000000002E",
+          type: "item",
+          item: "create:mechanical_drill",
+          title: "动力钻头"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "6C1000000000002C"
+        }
+      ],
+      x: 15.00,
+      y: -1.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["6C10000000000025"],
+      optional: true
+    },
+    {
+      id: "6C1000000000002F",
+      title: "磨制玫瑰石英与电子管",
+      description: ["黄铜高阶机械与精密物流元件的共同前置，步骤简洁明了：", "", "1、&d玫瑰石英打磨&r：用下界石英配红石合成玫瑰石英，左手持玫瑰石英、右手持砂纸右键打磨（或用机械手夹着砂纸自动打磨）即得&d磨制玫瑰石英&r；", "2、&e电子管&r：将磨制玫瑰石英与铁板合成为电子管，后续制作机械手（批量扩线）、转速控制器、动力臂、黄铜漏斗与仓储链接站都要用到它。"],
+      icon: {
+        id: "create:electron_tube"
+      },
+      tasks: [
+        {
+          id: "6C10000000000031",
+          type: "item",
+          item: "create:polished_rose_quartz",
+          title: "磨制玫瑰石英"
+        },
+        {
+          id: "6C10000000000032",
+          type: "item",
+          item: "create:electron_tube",
+          title: "电子管"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6C10000000000030"
+        }
+      ],
+      x: 2.50,
+      y: 1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D302"],
+      optional: true
+    },
+    {
+      id: "6C10000000000033",
+      title: "精密构件",
+      description: ["机械动力最具代表性的&e序列装配&r成品：将金板送上传送带，依次经三台机械手装入齿轮、大齿轮与铁粒并循环5圈即可出货（建议传送带末端用黄铜漏斗按属性过滤器分拣：未完成半成品回流起点，成品送入箱子，废件进回收箱）。", "", "&d跨模组关键辅料&r：精密构件不仅是转速控制器与动力臂的核心部件，同时也是&e星穹注魔祭坛3阶及以上神秘农业种子&r双环外圈的重要工业辅料，强烈建议早日拉出一条独立自动产线！"],
+      icon: {
+        id: "create:precision_mechanism"
+      },
+      tasks: [
+        {
+          id: "6C10000000000035",
+          type: "item",
+          item: "create:precision_mechanism",
+          title: "精密构件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C10000000000034"
+        }
+      ],
+      x: 7.50,
+      y: 1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C1000000000001C"],
+      optional: true
+    },
+    {
+      id: "6A1C4E8091B2D314",
+      title: "精酿序列装配线核心组件",
+      description: ["搭建植物魔法精酿全自动装配线前，先在传送带上方2格处（中间留1格空隙）依次排开这套标准三件套：", "", "1、&e传送带&r：由两根平行传动杆拉出，稳定承载瓶胚依次经过每道工序；", "2、&b机械手（×3台）&r：务必右键每台机械手侧面过滤槽锁死对应物料，防止上游补料错位导致整条产线卡死；", "3、&a注液器&r：通过流体管道与动力泵连通无限水源，半成品小瓶经过时精准注入250mB清水（精灵烧瓶注入500mB）。"],
+      icon: {
+        id: "create:spout"
+      },
+      tasks: [
+        {
+          id: "6A1C4E8091B2D315",
+          type: "item",
+          item: "create:belt_connector",
+          title: "传送带"
+        },
+        {
+          id: "6A1C4E8091B2D317",
+          type: "item",
+          item: "create:spout",
+          title: "注液器"
+        },
+        {
+          id: "6A1C4E8091B2D316",
+          type: "item",
+          item: "create:fluid_pipe",
+          title: "流体管道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6A1C4E8091B2D318"
+        }
+      ],
+      x: 10.00,
+      y: 1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C10000000000033"],
+      optional: true
+    },
+    {
+      id: "6A1C4E8091B2D319",
+      title: "14种植魔精酿序列装配产线",
+      description: ["全部14种核心植魔精酿均由&e五步单圈序列装配&r自动化灌装而成（支持魔法玻璃小瓶4剂与精灵玻璃烧瓶6剂双规格）：", "", "1、&e第1步（专属首料防撞车）&r：第1台机械手装入该精酿独一无二的首料（如迅捷用糖、力量用烈焰粉、过载用魔力钢锭），一旦装入即锁定品种绝不串单；", "2、&b第2步（注水）&r：注液器注入250mB（小瓶）或500mB（烧瓶）清水；", "3、&d第3步（植魔催化）&r：第2台机械手装入魔力粉（腥红之影/虚无空间用魔力珍珠，四重过载用魔力钻石）；", "4、&a第4步（辅料）&r：第3台机械手装入第二味辅料；", "5、&6第5步（压盖封口）&r：动力冲压机落锤成型，成品精酿直接出线（完整14种清单可在JEI查精酿小瓶）。"],
+      icon: {
+        id: "botania:alfglass_flask"
+      },
+      tasks: [
+        {
+          id: "6A1C4E8091B2D31A",
+          type: "item",
+          item: "botania:managlass_vial",
+          title: "魔法玻璃小瓶"
+        },
+        {
+          id: "6C10000000000036",
+          type: "item",
+          item: "botania:alfglass_flask",
+          title: "精灵玻璃烧瓶"
+        },
+        {
+          id: "6A1C4E8091B2D31B",
+          type: "item",
+          item: "botania:mana_powder",
+          title: "魔力粉"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6A1C4E8091B2D31C"
+        }
+      ],
+      x: 12.50,
+      y: 1.50,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D314", "63F199E22637ECA1"],
+      optional: true
+    },
+    {
+      id: "6A1C4E8091B2D31D",
+      title: "分液池与空瓶零损耗回流",
+      description: ["把传送带末端直接对准&b分液池&r，即可自动把成品精酿瓶倾倒为药水流体并回收空瓶胚：", "", "1、&a空瓶闭环复用&r：精酿瓶滑入分液池倾倒后，空魔法玻璃小瓶或精灵玻璃烧瓶会从分液池对侧自动吐出，用传送带或溜槽直接送回装配线起点，实现&e零玻璃损耗永动循环&r；", "2、&b药水流体泵送&r：分液池每倒空一瓶小瓶产出&e250mB&r、每倒空一瓶精灵烧瓶产出&e500mB&r携带真实色泽与植魔加成的药水流体，用动力泵经流体管道抽入储罐即可。"],
+      icon: {
+        id: "create:item_drain"
+      },
+      tasks: [
+        {
+          id: "6A1C4E8091B2D31E",
+          type: "item",
+          item: "create:item_drain",
+          title: "分液池"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6A1C4E8091B2D321"
+        }
+      ],
+      x: 15.00,
+      y: 1.50,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D319"],
+      optional: true
+    },
+    {
+      id: "6C10000000000037",
+      title: "1.8倍植魔炼金产魔终极闭环",
+      description: ["机械动力×植物魔法×新生魔艺三系合流的巅峰产魔方案，轻松喂饱奥术ME控制器与星穹双祭坛：", "", "1、&d储罐直连抽取&r：将分液池抽出的植魔药水流体打入&e机械动力流体储罐&r或&b通用机械流体储罐&r，再把新生魔艺的&d炼金魔源通道&r紧贴储罐或摆在储罐上方；", "2、&61.8倍产魔加成&r：炼金魔源通道会自动从储罐每次抽取100mB药水流体并触发&e1.8倍植魔酿造加成&r；若用四重效果的「过载」精酿驱动，单条精酿装配线即可化身永不枯竭的魔源核电站！"],
+      icon: {
+        id: "ars_nouveau:alchemical_sourcelink"
+      },
+      tasks: [
+        {
+          id: "6C10000000000039",
+          type: "item",
+          item: "ars_nouveau:alchemical_sourcelink",
+          title: "炼金魔源通道"
+        },
+        {
+          id: "6C1000000000003A",
+          type: "item",
+          item: "ars_nouveau:source_jar",
+          title: "魔源罐"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "6C10000000000038"
+        }
+      ],
+      x: 17.50,
+      y: 1.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D31D", "4368D4F2158807D0"],
+      optional: true
+    },
+    {
+      id: "6C1000000000003B",
+      title: "安山/黄铜漏斗、溜槽与过滤器",
+      description: ["让传送带与各类容器高效吞吐物品的基础接口组件，选对漏斗事半功倍：", "", "1、&e安山漏斗&r：每次仅抽放1个物品且无过滤槽，适合早期简单入料；", "2、&6黄铜漏斗与智能溜槽&r：一次可整组抽取最多64个物品，自带过滤槽可精准设定每次吐出数量，且支持通红石锁定启停；", "3、&b列表过滤器与属性过滤器&r：右键手持配置黑白名单或按标签/NBT/耐久/未完成半成品等条件筛选，塞进黄铜漏斗过滤槽即可轻松分拣复杂产线。"],
+      icon: {
+        id: "create:brass_funnel"
+      },
+      tasks: [
+        {
+          id: "6C1000000000003D",
+          type: "item",
+          item: "create:andesite_funnel",
+          title: "安山漏斗"
+        },
+        {
+          id: "6C1000000000003E",
+          type: "item",
+          item: "create:brass_funnel",
+          title: "黄铜漏斗"
+        },
+        {
+          id: "6C1000000000003F",
+          type: "item",
+          item: "create:smart_chute",
+          title: "智能溜槽"
+        },
+        {
+          id: "6C10000000000040",
+          type: "item",
+          item: "create:filter",
+          title: "列表过滤器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6C1000000000003C"
+        }
+      ],
+      x: 5.00,
+      y: 4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C1000000000002F"],
+      optional: true
+    },
+    {
+      id: "6C10000000000041",
+      title: "黄铜隧道与动力臂精密调度",
+      description: ["紧凑厂房里最优雅的两件多路分拣与投料利器：", "", "1、&e黄铜隧道&r：并排跨架在多条相邻传送带上，用扳手设定分配模式（轮询、强制轮询、均分、优先就近、随机），再在各出口槽塞过滤器即可一条主带精准拆成多条支线；", "2、&b动力臂&r：拿在手里先右键选取输入点（传送带/置物台/漏斗）、再双击右键选取输出点（工作盆/烈焰人燃烧室/精酿装配起点），最后摆下并接齿轮动力，一只臂就能丝滑伺候周围一整片机器！"],
+      icon: {
+        id: "create:mechanical_arm"
+      },
+      tasks: [
+        {
+          id: "6C10000000000043",
+          type: "item",
+          item: "create:brass_tunnel",
+          title: "黄铜隧道"
+        },
+        {
+          id: "6C10000000000044",
+          type: "item",
+          item: "create:mechanical_arm",
+          title: "动力臂"
+        },
+        {
+          id: "6C10000000000045",
+          type: "item",
+          item: "create:attribute_filter",
+          title: "属性过滤器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6C10000000000042"
+        }
+      ],
+      x: 10.00,
+      y: 4.50,
+      min_width: 380,
+      dependencies: ["6C1000000000003B", "6C10000000000033"],
+      optional: true
+    },
+    {
+      id: "6C10000000000046",
+      title: "纸板与打包机、理包机",
+      description: ["革命性的&e快递包裹物流体系&r——无需为几十种杂物各拉一根专管，全部打包贴上地址即可共线寄送：", "", "1、&e纸板&r：木浆压制而成，是所有快递纸箱的耗材（也可做成超轻纸板盔甲伪装潜行）；", "2、&b打包机&r：贴在箱子、保险库或机器旁，给它发红石脉冲或远程订单就会自动把货物打成带&e目的地地址&r的纸箱吐出；若纸箱送进另一台打包机则会自动拆箱把货物塞进目标容器；", "3、&a理包机&r：当同一份合成订单需要从多个不同仓库凑齐原料时，用理包机把零散小包裹重新拼成一个完整大包，再精准寄给动力合成器或工作盆，彻底杜绝混料卡机！"],
+      icon: {
+        id: "create:packager"
+      },
+      tasks: [
+        {
+          id: "6C10000000000048",
+          type: "item",
+          item: "create:cardboard",
+          title: "纸板"
+        },
+        {
+          id: "6C10000000000049",
+          type: "item",
+          item: "create:packager",
+          title: "打包机"
+        },
+        {
+          id: "6C1000000000004A",
+          type: "item",
+          item: "create:repackager",
+          title: "理包机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C10000000000047"
+        }
+      ],
+      x: 12.50,
+      y: 4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C10000000000041"],
+      optional: true
+    },
+    {
+      id: "6C1000000000004B",
+      title: "锁链传动轮与货物蛙港",
+      description: ["用极低成本把全基地各座厂房在半空织成一张四通八达的空中快递索道网：", "", "1、&e锁链传动轮&r：两座传动轮之间用原版铁链相连即可拉出任意角度的空中索道，不仅能远程传递旋转应力，还能悬吊运输快递纸箱（玩家对着铁链右键还能直接吊着滑索飞跃基地！）；", "2、&a货物蛙港&r：先用蛙港右键锁链传动轮绑定连接点，再摆在打包机上方或传送带上；给蛙港设置&b地址名&r（支持通配符如「精酿*」），地址匹配的包裹飞过头顶时，青蛙会伸舌一口精准抓下拆包，地址不符则继续沿索道飞往下个站点！"],
+      icon: {
+        id: "create:package_frogport"
+      },
+      tasks: [
+        {
+          id: "6C1000000000004D",
+          type: "item",
+          item: "create:chain_conveyor",
+          title: "锁链传动轮"
+        },
+        {
+          id: "6C1000000000004E",
+          type: "item",
+          item: "create:package_frogport",
+          title: "货物蛙港"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C1000000000004C"
+        }
+      ],
+      x: 15.00,
+      y: 4.50,
+      min_width: 380,
+      dependencies: ["6C10000000000046"],
+      optional: true
+    },
+    {
+      id: "6C1000000000004F",
+      title: "仓储链接站与仓储发报机",
+      description: ["在拥有AE2之前也能享受机械动力原汁原味的全厂统一仓储与远程点单体验：", "", "1、&e仓储链接站&r：贴在每台连接仓库的打包机上并绑定进同一仓储网络，即可实时上报整座仓库的全部库存；", "2、&b仓储发报机&r：旁边安排一只烈焰人燃烧室或坐凳上的生物当「仓库管理员」，右键管理员即可打开全网搜索界面——想拿什么直接点击下单填好目的蛙港地址，后台对应打包机立刻打包经锁链索道把快递精准送到你脚边！"],
+      icon: {
+        id: "create:stock_ticker"
+      },
+      tasks: [
+        {
+          id: "6C10000000000051",
+          type: "item",
+          item: "create:stock_link",
+          title: "仓储链接站"
+        },
+        {
+          id: "6C10000000000052",
+          type: "item",
+          item: "create:stock_ticker",
+          title: "仓储发报机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6C10000000000050"
+        }
+      ],
+      x: 17.50,
+      y: 4.50,
+      min_width: 380,
+      dependencies: ["6C1000000000004B"],
+      optional: true
+    },
+    {
+      id: "6C10000000000053",
+      title: "工厂仪表",
+      description: ["快递自动化体系的皇冠明珠——把整座基地变成一套按库存需求自动拉动生产的智能工厂：", "", "1、&e库存监控&r：先用工厂仪表右键仓储链接站绑定网络，再贴在墙面上组成一面中控仪表墙，设定某件商品的目标存量与发往地址；", "2、&a自动补货与多级联动&r：只要全网存量低于设定值，工厂仪表就会自动向原料仓库下发快递订单，经蛙港+理包机送往对应加工产线自动补产；仪表之间还能互相连线构成上下游依赖链，缺哪种中间料就自动追单造哪种！"],
+      icon: {
+        id: "create:factory_gauge"
+      },
+      tasks: [
+        {
+          id: "6C10000000000055",
+          type: "item",
+          item: "create:factory_gauge",
+          title: "工厂仪表"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "6C10000000000054"
+        }
+      ],
+      x: 20.00,
+      y: 4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C1000000000004F"],
+      optional: true
+    },
+    {
+      id: "6C10000000000056",
+      title: "铁路列车与跨区块自动货运",
+      description: ["长距离跨群系甚至穿下界传送门运送海量矿物与流体？修一条浪漫又硬核的机械动力大铁路吧：", "", "1、&e组装列车&r：铺好&b列车轨道&r并放上&e列车站点&r，在站点界面切换至「组装列车」模式，用列车机壳、车厢箱子/流体储罐、&b列车驾驶台&r（配座椅）与强力胶拼好车体后点击组装；", "2、&a无人自动调度&r：给&e列车时刻表&r写好停靠站点与装卸条件，右键交给坐在驾驶台上的烈焰人或生物当列车长，列车就能跨越未加载区块全自动往返货运，并在站点配合移动式存储接口与流体接口无缝装卸！"],
+      icon: {
+        id: "create:track"
+      },
+      tasks: [
+        {
+          id: "6C10000000000058",
+          type: "item",
+          item: "create:track",
+          title: "列车轨道"
+        },
+        {
+          id: "6C10000000000059",
+          type: "item",
+          item: "create:railway_casing",
+          title: "列车机壳"
+        },
+        {
+          id: "6C1000000000005A",
+          type: "item",
+          item: "create:track_station",
+          title: "列车站点"
+        },
+        {
+          id: "6C1000000000005B",
+          type: "item",
+          item: "create:controls",
+          title: "列车驾驶台"
+        },
+        {
+          id: "6C1000000000005C",
+          type: "item",
+          item: "create:schedule",
+          title: "列车时刻表"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "6C10000000000057"
+        }
+      ],
+      x: 22.50,
+      y: 4.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["6C10000000000053"],
+      optional: true
+    },
+    {
+      id: "7F16000000000001",
+      title: "齿轮终局汇流",
+      description: ["机械动力的精密与巨构工艺最终汇入终局合成体系：", "", "·由动力合成器阵列锻造的&e终极粉碎轮&r直接汇入9×9终焉工作台的&d无尽催化剂&r配方；", "·&6烈焰蛋糕&r则与精灵玻璃烧瓶、暴食符文一同在5×5炼狱工作台中铸入&e无饥&r权能卡。"],
+      icon: {
+        id: "avaritia_integration:extreme_crushing_wheel"
+      },
+      tasks: [
+        {
+          id: "7F16000000000002",
+          type: "item",
+          item: "avaritia_integration:extreme_crushing_wheel",
+          title: "终极粉碎轮"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7F16000000000003"
+        }
+      ],
+      x: 10.00,
+      y: -4.50,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 360,
+      dependencies: ["6C10000000000022", "12DB90DAB1BCCCD4", "6C46BD1DD06CBBB8"],
+      optional: true
+    },
+    {
+      id: "7C16000000000210",
+      title: "动力魔灵：注灵鼓风与异界护目镜",
+      description: ["&e动力魔灵工程&r为机械动力鼓风机与护目镜带来的两项超实用扩展：", "", "1、&d注灵鼓风催化器&r：摆在鼓风机出风口正前方，即可把紫色灵火固定为永不误踩、永不失误的&5批量灵火注灵风道&r——整组安山岩、橡木原木与钻石放在传送带上吹过即刻批量转化为异界石、异界原木与魔灵同调宝石；", "2、&b异界工程师护目镜&r：将机械动力工程师护目镜与神秘学异界眼镜合二为一，仅占1个头部饰品槽即可同时显示应力转速参数并常驻第三只眼识破异界矿木！"],
+      icon: {
+        id: "occultengineering:combined_goggles"
+      },
+      tasks: [
+        {
+          id: "7C16000000000211",
+          type: "item",
+          item: "occultengineering:fan_enspirit_catalyst",
+          title: "注灵鼓风催化器"
+        },
+        {
+          id: "7C16000000000212",
+          type: "item",
+          item: "occultengineering:combined_goggles",
+          title: "异界工程师护目镜"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C16000000000213"
+        }
+      ],
+      x: 2.50,
+      y: -1.50,
+      min_width: 380,
+      dependencies: ["6C10000000000018"],
+      optional: true
+    },
+    {
+      id: "7C16000000000220",
+      title: "货物燃素港跨维快递",
+      description: ["嫌锁链索道跨远距离或跨维度拉不过去？在快递打包机网络中加入&6货物燃素港&r吧：", "", "·以神秘学或血魔法炼金术台提炼出的&6燃素&r为驱动，两座&e货物燃素港&r无需架设物理锁链，即可按快递纸箱上的目标地址直接在远距厂房乃至不同维度之间无线闪送包裹，与仓储发报机和工厂仪表完全兼容！"],
+      icon: {
+        id: "occultengineering:phlogiport"
+      },
+      tasks: [
+        {
+          id: "7C16000000000221",
+          type: "item",
+          item: "occultengineering:phlogiston",
+          title: "燃素"
+        },
+        {
+          id: "7C16000000000222",
+          type: "item",
+          item: "occultengineering:phlogiport",
+          title: "货物燃素港"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C16000000000223"
+        }
+      ],
+      x: 15.00,
+      y: 7.00,
+      min_width: 370,
+      dependencies: ["6C1000000000004B"],
+      optional: true
+    },
+    {
+      id: "7C16000000000230",
+      title: "绯红命血秘药2.4倍产魔",
+      description: ["在1.8倍植魔精酿产魔线之上，再融入&c血魔法生命源质与恶魔意志&r冲击全包最高的&62.4倍炼金产魔闭环&r：", "", "·将血之祭坛导出的&c生命源质&r泵入架在烈焰人燃烧室上的加热工作盆，投入&d法师之花&r、&b魔力粉&r与&3原始恶魔意志&r高速搅拌，即可合成高能&c绯红命血秘药&r流体；直接泵入炼金魔源通道旁的大容量储罐抽取，单次产魔倍率飙升至&62.4倍&r！"],
+      icon: {
+        id: "neovitae:essentia_vitae_bucket"
+      },
+      tasks: [
+        {
+          id: "7C16000000000231",
+          type: "item",
+          item: "neovitae:essentia_vitae_bucket",
+          title: "生命源质桶"
+        },
+        {
+          id: "7C16000000000232",
+          type: "item",
+          item: "ars_nouveau:magebloom",
+          title: "法师之花"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C16000000000233"
+        }
+      ],
+      x: 20.00,
+      y: 1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["6C10000000000037"],
+      optional: true
+    },
+    {
+      id: "7C16000000000240",
+      title: "无尽机械动力极限机组",
+      description: ["跨入水晶矩阵与中子素阶段后，由&d无尽联动&r解锁的超规格机械动力毕业机组：", "", "1、&e终极烈焰人燃烧室&r：无需反复投喂烈焰蛋糕即可常驻提供顶级热源，轻松撑满18级蒸汽锅炉与超级加热搅拌；", "2、&b矩阵与中子高速机组&r：&b矩阵动力搅拌器&r与&7中子动力冲压机&r拥有远超安山原版机型的整组批处理与极速加工效率，终盘大宗产线一步到位。"],
+      icon: {
+        id: "avaritia_integration:extreme_blaze_burner"
+      },
+      tasks: [
+        {
+          id: "7C16000000000241",
+          type: "item",
+          item: "avaritia_integration:crystal_matrix_casing",
+          title: "水晶矩阵机壳"
+        },
+        {
+          id: "7C16000000000242",
+          type: "item",
+          item: "avaritia_integration:extreme_blaze_burner",
+          title: "终极烈焰人燃烧室"
+        },
+        {
+          id: "7C16000000000243",
+          type: "item",
+          item: "avaritia_integration:matrix_mechanical_mixer",
+          title: "矩阵动力搅拌器"
+        },
+        {
+          id: "7C16000000000244",
+          type: "item",
+          item: "avaritia_integration:neutron_mechanical_press",
+          title: "中子动力冲压机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7C16000000000245"
+        }
+      ],
+      x: 12.50,
+      y: -4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7F16000000000001"],
+      optional: true
+    }
+  ]
+}

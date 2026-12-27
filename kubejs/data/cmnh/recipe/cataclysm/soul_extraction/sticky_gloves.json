@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_cindaria"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:sticky_gloves"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_cindaria",
+    "souls": 4.0
+  }
+}

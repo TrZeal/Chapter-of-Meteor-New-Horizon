@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_the_harbinger"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AEA",
+    "EGE",
+    "AEA"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:cataclysm_the_harbinger_essence"
+    },
+    "G": {
+      "item": "mysticalagriculture:supremium_gemstone"
+    },
+    "A": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "id": "cataclysm:music_disc_the_harbinger",
+    "count": 1
+  }
+}

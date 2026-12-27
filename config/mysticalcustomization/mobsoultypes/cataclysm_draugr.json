@@ -1,0 +1,10 @@
+{
+  "name": "魂尸",
+  "souls": 8.0,
+  "entities": [
+    "cataclysm:draugr",
+    "cataclysm:elite_draugr",
+    "cataclysm:royal_draugr"
+  ],
+  "color": "415a77"
+}

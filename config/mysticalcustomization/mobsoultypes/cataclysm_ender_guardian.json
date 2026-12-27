@@ -1,0 +1,8 @@
+{
+  "name": "末影守卫",
+  "souls": 4.0,
+  "entities": [
+    "cataclysm:ender_guardian"
+  ],
+  "color": "a844ff"
+}

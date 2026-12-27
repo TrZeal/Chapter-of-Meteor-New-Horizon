@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ender_guardian"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:enderite_ingot"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_ender_guardian",
+    "souls": 1.5
+  }
+}

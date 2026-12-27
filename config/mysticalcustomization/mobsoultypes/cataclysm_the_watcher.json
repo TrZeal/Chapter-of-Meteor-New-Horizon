@@ -1,0 +1,8 @@
+{
+  "name": "观测者",
+  "souls": 10.0,
+  "entities": [
+    "cataclysm:the_watcher"
+  ],
+  "color": "adb5bd"
+}

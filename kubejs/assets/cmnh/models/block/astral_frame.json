@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "cmnh:block/astral_frame_ctm/particle"
+  }
+}

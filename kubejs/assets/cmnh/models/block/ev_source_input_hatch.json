@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "cmnh:block/iridium_casing",
+    "front": "cmnh:block/ev_source_input_front",
+    "side": "cmnh:block/iridium_casing",
+    "bottom": "cmnh:block/iridium_casing"
+  }
+}

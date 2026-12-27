@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_the_watcher"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    " G ",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:cataclysm_the_watcher_essence"
+    },
+    "G": {
+      "item": "mysticalagriculture:inferium_gemstone"
+    }
+  },
+  "result": {
+    "id": "minecraft:redstone",
+    "count": 8
+  }
+}

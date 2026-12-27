@@ -190,7 +190,7 @@
 	#Base explosion damage (modified by missile setup)
 	# Default: 1.0
 	# Range: 0.0 ~ Infinity
-	base_explosion_damage = 1.0
+	base_explosion_damage = 0.0
 	#Do micromissile explosions cause terrain damage? Note: when set to true, the 'tntExplosionDropDecay' gamerule is used to determine block drops.
 	damage_terrain = false
 	#Do micromissile explosions start fires?
@@ -244,11 +244,11 @@
 	#Explosive Ammo base percentage chance to cause an explosion
 	# Default: 50
 	# Range: > 0
-	explosive_ammo_explosion_chance = 50
+	explosive_ammo_explosion_chance = 1
 	#Minigun Explosive Ammo explosion power (ref: 2 = creeper, 4 = TNT
 	# Default: 1.5
 	# Range: 0.0 ~ Infinity
-	explosive_ammo_explosion_power = 1.5
+	explosive_ammo_explosion_power = 0.0
 	#Does Minigun Explosive Ammo damage terrain?
 	explosive_ammo_terrain_damage = false
 	#Freezing Ammo base percentage chance to form ice or snow on blocks which have been hit

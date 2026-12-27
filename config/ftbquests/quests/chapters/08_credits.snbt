@@ -1,0 +1,75 @@
+{
+  id: "7E20000000000001",
+  filename: "08_credits",
+  title: "鸣谢名单",
+  icon: {
+    id: "minecraft:nether_star"
+  },
+  group: "00D8BCA6BBC1F065",
+  order_index: 7,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  hide_quest_until_deps_complete: true,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7E20000000000002",
+      title: "星海同行·特别鸣谢",
+      description: ["&e「星辰不坠，只因总有人曾仰望并点燃微光。」&r", "", "恭喜你走完《星之篇章：新视野》的全部主线征程，亲手接过博士后证书，推开这扇只为通关旅人敞开的星海幕后之门。", "", "本鸣谢名单将随《星之篇章：新视野》后续更新持续扩充，以此铭记每一位曾为这段旅程留下星火的同行者。"],
+      icon: {
+        id: "simcreative:postdoc_certificate"
+      },
+      tasks: [
+        {
+          id: "7E20000000000003",
+          type: "checkmark",
+          title: "致敬"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E20000000000004",
+          type: "xp",
+          xp: 50
+        }
+      ],
+      x: -2.00,
+      y: 0.00,
+      shape: "pentagon",
+      size: 2.0,
+      min_width: 360,
+      dependencies: ["7D10000000000002"],
+      hide_until_deps_complete: true
+    },
+    {
+      id: "7E20000000000005",
+      title: "《秋寂_antu》",
+      description: ["&d「旧梦星穹起微澜，新视野里见余光。」&r", "", "特别鸣谢首位定榜成员——&e《秋寂_antu》&r。", "", "感谢那段最初点亮星海灵感的起点，让这场横跨工业、魔导与无尽权能的旅程得以延续至今。"],
+      icon: {
+        id: "avaritia:infinity_catalyst"
+      },
+      tasks: [
+        {
+          id: "7E20000000000006",
+          type: "checkmark",
+          title: "铭记"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E20000000000007",
+          type: "xp",
+          xp: 100
+        }
+      ],
+      x: 2.00,
+      y: 0.00,
+      shape: "gear",
+      size: 2.0,
+      min_width: 360,
+      dependencies: ["7D10000000000002"],
+      hide_until_deps_complete: true
+    }
+  ]
+}

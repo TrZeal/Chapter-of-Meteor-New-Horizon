@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Jdk = $(if ($env:JAVA_HOME) { $env:JAVA_HOME } else { 'C:\Program Files\Java\jdk-21.0.10' }),
     [string]$PackDir = ''
 )
@@ -29,25 +29,10 @@ $versionDir = Get-ChildItem -LiteralPath (Join-Path $PackDir 'versions') -Direct
     Select-Object -First 1
 if (-not $versionDir) { throw "Instance directory not found under $PackDir\versions." }
 $modsDir = Join-Path $versionDir.FullName 'mods'
-$ae2 = Get-ChildItem -LiteralPath $modsDir -Filter '*appliedenergistics2-*.jar' |
-    Where-Object { $_.Name -notmatch '(sources|javadoc)' } |
-    Select-Object -First 1
-if (-not $ae2) {
-    throw "AE2 jar not found in $modsDir."
-}
-$jade = Get-ChildItem -LiteralPath $modsDir -Filter '*.jar' |
-    Where-Object { $_.Name -like '*Jade-1.21.1-NeoForge-*' -and $_.Name -notlike '*JadeAddons*' } |
-    Select-Object -First 1
-if (-not $jade) {
-    throw "Jade 1.21.1 NeoForge jar not found in $modsDir (needed to compile the optional integration)."
-}
+
 $buildDir = Join-Path $project 'build'
-# The installed Jade file name starts with "[玉 🔍] ". On Windows, javac cannot
-# reliably consume that emoji in a command-line classpath, so compile against
-# an ASCII-path copy of the very same jar. It is a compile-time dependency only.
-$jadeCompileJar = Join-Path $buildDir 'jade-api.jar'
 New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
-Copy-Item -LiteralPath $jade.FullName -Destination $jadeCompileJar -Force
+
 $avaritia = Get-ChildItem -LiteralPath $modsDir -Filter '*Re-Avaritia-neoforge-*.jar' |
     Where-Object { $_.Name -notmatch '(sources|javadoc)' } |
     Select-Object -First 1
@@ -72,7 +57,7 @@ $extraJars = Get-ChildItem -LiteralPath $libraries -Recurse -Filter '*.jar' |
     } |
     ForEach-Object FullName
 
-$classpath = (($neoforgeJars + $extraJars + $ae2.FullName + $jadeCompileJar + $avaritiaCompileJar) -join ';')
+$classpath = (($neoforgeJars + $extraJars + $avaritiaCompileJar) -join ';')
 
 $build = $buildDir
 $classes = Join-Path $build 'classes'
@@ -93,7 +78,7 @@ $javacArgs = @(
     '-d', $classes
 ) + $javaFiles
 
-Write-Host "Compiling $($javaFiles.Count) Java files against NeoForge 21.1.268, $($ae2.Name) and $($jade.Name)..."
+Write-Host "Compiling $($javaFiles.Count) Java files against NeoForge 21.1.268 and $($avaritia.Name)..."
 $previousEap = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
 $compileOutput = & $javac @javacArgs 2>&1
@@ -115,6 +100,7 @@ Get-ChildItem -LiteralPath $libs -Filter 'CMNHcore-*.jar' -ErrorAction SilentlyC
 Get-ChildItem -LiteralPath $libs -Filter 'simcreative-*.jar' -ErrorAction SilentlyContinue | Remove-Item -Force
 $outJar = Join-Path $libs "CMNHcore-$version.jar"
 if (Test-Path -LiteralPath $outJar) { Remove-Item -LiteralPath $outJar -Force }
+
 Push-Location $build
 try {
     & $jar --create --file $outJar -C $classes .

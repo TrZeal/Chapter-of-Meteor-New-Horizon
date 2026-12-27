@@ -1,0 +1,82 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ignited_berserker"
+    }
+  ],
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "mysticalagriculture:soulium_seed_base"
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": [
+        "mysticalagriculture:soul_jar"
+      ],
+      "strict": false,
+      "components": {
+        "mysticalagriculture:soul_jar": {
+          "type": "mysticalcustomization:cataclysm_ignited_berserker",
+          "souls": 6.0
+        }
+      }
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "type": "neoforge:components",
+      "items": [
+        "mysticalagriculture:soul_jar"
+      ],
+      "strict": false,
+      "components": {
+        "mysticalagriculture:soul_jar": {
+          "type": "mysticalcustomization:cataclysm_ignited_berserker",
+          "souls": 6.0
+        }
+      }
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "type": "neoforge:components",
+      "items": [
+        "mysticalagriculture:soul_jar"
+      ],
+      "strict": false,
+      "components": {
+        "mysticalagriculture:soul_jar": {
+          "type": "mysticalcustomization:cataclysm_ignited_berserker",
+          "souls": 6.0
+        }
+      }
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    },
+    {
+      "type": "neoforge:components",
+      "items": [
+        "mysticalagriculture:soul_jar"
+      ],
+      "strict": false,
+      "components": {
+        "mysticalagriculture:soul_jar": {
+          "type": "mysticalcustomization:cataclysm_ignited_berserker",
+          "souls": 6.0
+        }
+      }
+    },
+    {
+      "item": "mysticalagriculture:imperium_essence"
+    }
+  ],
+  "result": {
+    "id": "mysticalagriculture:cataclysm_ignited_berserker_seeds",
+    "count": 1
+  }
+}

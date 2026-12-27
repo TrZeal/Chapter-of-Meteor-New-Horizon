@@ -1,0 +1,45 @@
+{
+  id: "7D10000000000001",
+  filename: "07_postdoc_certificate",
+  title: "博士后：终极授证",
+  icon: {
+    id: "simcreative:postdoc_certificate"
+  },
+  group: "00D8BCA6BBC1F065",
+  order_index: 6,
+  default_quest_shape: "hexagon",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7D10000000000002",
+      title: "博士后证书",
+      description: ["&d「十年寒窗炼星海，一纸霓虹证乾坤。」&r", "", "一路从荒野敲石、蓄能织网、跃迁量子工业，到集齐九重权能、亲手铸出通用创造单元——你终于站上了星之篇章的最高答辩席。", "", "现在，搭建一座9宽×4高的四角无框&e万机星穹传送门&r，将1枚&e通用创造单元&r投入拉开的光幕完成博士后出站答辩，即可原地蜕变获颁流光溢彩、无尽彩虹字体的&d&n博士后证书&r！", "", "&b授证特权&r：手持博士后证书&e右键&r即可随时自由切换生存模式与创造模式；取得证书后，左侧任务栏还将同步解锁最终隐藏章节&e鸣谢名单&r。"],
+      icon: {
+        id: "simcreative:postdoc_certificate"
+      },
+      tasks: [
+        {
+          id: "7D10000000000003",
+          type: "item",
+          item: "simcreative:postdoc_certificate",
+          title: "博士后证书"
+        }
+      ],
+      rewards: [
+        {
+          id: "7D10000000000005",
+          type: "xp_levels",
+          xp_levels: 100
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.5,
+      min_width: 380,
+      dependencies: ["35A91401AF8C8B41"]
+    }
+  ]
+}

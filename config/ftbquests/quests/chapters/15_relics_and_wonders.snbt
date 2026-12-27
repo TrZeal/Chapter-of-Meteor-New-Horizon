@@ -1,917 +1,757 @@
 {
-	default_hide_dependency_lines: false
-	default_quest_shape: "diamond"
-	filename: "15_relics_and_wonders"
-	group: "552D27335CDA8FE3"
-	icon: {
-		components: {
-			"relics:data": {
-				abilities: {
-					abilities: {
-						blink: {
-							stats: {
-								cooldown: {
-									initialQuality: 1
-								}
-								distance: {
-									initialQuality: 8
-								}
-								max_charge: {
-									initialQuality: 6
-								}
-							}
-						}
-					}
-					synergies: { }
-				}
-				leveling: { }
-				statistic: { }
-			}
-		}
-		id: "relics:chorus_staff"
-	}
-	id: "590D0D82A00CF8A8"
-	images: [ ]
-	order_index: 2
-	progression_mode: "flexible"
-	quest_links: [ ]
-	quests: [
-		{
-			dependencies: ["7C0560CE04C7CCBF"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								blink: {
-									stats: {
-										cooldown: {
-											initialQuality: 2
-										}
-										distance: {
-											initialQuality: 2
-										}
-										max_charge: {
-											initialQuality: 4
-										}
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:chorus_staff"
-			}
-			id: "1A8845F3539C1FCE"
-			optional: true
-			rewards: [{
-				id: "0FBDEEE9D1A98FC0"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "hexagon"
-			size: 1.8d
-			tasks: [{
-				id: "51E390F248D49DBF"
-				type: "checkmark"
-			}]
-			x: 0.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["1A8845F3539C1FCE"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								regeneration: {
-									stats: {
-										max_health: {
-											initialQuality: 9
-										}
-										regeneration: {
-											initialQuality: 6
-										}
-									}
-								}
-								shock: {
-									stats: {
-										bounces: {
-											initialQuality: 3
-										}
-										cooldown: {
-											initialQuality: 1
-										}
-										damage: {
-											initialQuality: 10
-										}
-										damage_modifier: {
-											initialQuality: 9
-										}
-										distance: {
-											initialQuality: 9
-										}
-										duration: {
-											initialQuality: 1
-										}
-										knockback: {
-											initialQuality: 9
-										}
-										paralysis: {
-											initialQuality: 4
-										}
-										radius: {
-											initialQuality: 9
-										}
-										rings: { }
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:jellyfish_necklace"
-			}
-			id: "6DC9A2980D0E250E"
-			optional: true
-			rewards: [{
-				id: "2281CAAC51A57DE2"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "0E5B6571ADE79045"
-				type: "checkmark"
-			}]
-			x: 2.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["6DC9A2980D0E250E"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								pack: {
-									stats: {
-										damage_modifier: {
-											initialQuality: 4
-										}
-										pet_radius: {
-											initialQuality: 2
-										}
-										resistance_per_pet: {
-											initialQuality: 8
-										}
-										revival_cost: {
-											initialQuality: 7
-										}
-									}
-								}
-								slots: {
-									stats: {
-										amount: {
-											initialQuality: 9
-										}
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:hunting_belt"
-			}
-			id: "01230EDE7C2AAF7B"
-			optional: true
-			rewards: [{
-				id: "1A13549C3BB8E896"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4355FC0A09E25BC5"
-				item: { components: { "relics:data": { abilities: { abilities: { pack: { stats: { damage_modifier: { initialQuality: 4 }, pet_radius: { initialQuality: 8 }, resistance_per_pet: { initialQuality: 3 }, revival_cost: { } } }, slots: { stats: { amount: { initialQuality: 4 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:hunting_belt" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: -2.25d
-		}
-		{
-			dependencies: ["01230EDE7C2AAF7B"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								gliding: {
-									stats: {
-										damage: {
-											initialQuality: 2
-										}
-										efficiency: {
-											initialQuality: 10
-										}
-										resistance: {
-											initialQuality: 2
-										}
-									}
-								}
-								slots: {
-									stats: {
-										amount: {
-											initialQuality: 9
-										}
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:kinetic_belt"
-			}
-			id: "7ACBCC0B9BED6AEF"
-			optional: true
-			rewards: [{
-				id: "3C982C181E22239B"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4ED059BB980D54F0"
-				item: { components: { "relics:data": { abilities: { abilities: { gliding: { stats: { damage: { initialQuality: 7 }, efficiency: { initialQuality: 3 }, resistance: { initialQuality: 7 } } }, slots: { stats: { amount: { initialQuality: 1 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:kinetic_belt" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: -2.25d
-		}
-		{
-			dependencies: ["6DC9A2980D0E250E"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								regeneration: {
-									stats: {
-										max_health: {
-											initialQuality: 5
-										}
-										regeneration: {
-											initialQuality: 10
-										}
-									}
-								}
-								shock: {
-									stats: {
-										bounces: {
-											initialQuality: 6
-										}
-										cooldown: {
-											initialQuality: 2
-										}
-										damage: {
-											initialQuality: 3
-										}
-										damage_modifier: {
-											initialQuality: 4
-										}
-										distance: {
-											initialQuality: 2
-										}
-										duration: {
-											initialQuality: 1
-										}
-										knockback: {
-											initialQuality: 4
-										}
-										paralysis: {
-											initialQuality: 3
-										}
-										radius: {
-											initialQuality: 4
-										}
-										rings: {
-											initialQuality: 3
-										}
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:jellyfish_necklace"
-			}
-			id: "5272041D37F4A8A7"
-			optional: true
-			rewards: [{
-				id: "6614DD55222B685F"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6DA029B7539F381D"
-				item: { components: { "relics:data": { abilities: { abilities: { regeneration: { stats: { max_health: { initialQuality: 2 }, regeneration: { initialQuality: 2 } } }, shock: { stats: { bounces: { }, cooldown: { initialQuality: 1 }, damage: { initialQuality: 2 }, damage_modifier: { }, distance: { initialQuality: 8 }, duration: { initialQuality: 1 }, knockback: { }, paralysis: { initialQuality: 4 }, radius: { initialQuality: 8 }, rings: { initialQuality: 2 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:jellyfish_necklace" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: -0.75d
-		}
-		{
-			dependencies: ["5272041D37F4A8A7"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								fog: {
-									stats: {
-										air_loss: {
-											initialQuality: 8
-										}
-										duration: { }
-										radius: {
-											initialQuality: 2
-										}
-										suffocation_damage: {
-											initialQuality: 5
-										}
-										tremor: {
-											initialQuality: 1
-										}
-									}
-								}
-								gaze: {
-									stats: {
-										charges: {
-											initialQuality: 7
-										}
-										damage: {
-											initialQuality: 10
-										}
-										range: { }
-										weakness: {
-											initialQuality: 3
-										}
-									}
-								}
-								spectral_escape: {
-									stats: {
-										cooldown: {
-											initialQuality: 5
-										}
-										damage: {
-											initialQuality: 1
-										}
-										duration: {
-											initialQuality: 7
-										}
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:ghostly_mantle"
-			}
-			id: "40F42AA04F17A780"
-			optional: true
-			rewards: [{
-				id: "65E1285451702B16"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "123DB6EEDA4AFD77"
-				item: { components: { "relics:data": { abilities: { abilities: { fog: { stats: { air_loss: { initialQuality: 1 }, duration: { initialQuality: 8 }, radius: { initialQuality: 6 }, suffocation_damage: { initialQuality: 2 }, tremor: { initialQuality: 5 } } }, gaze: { stats: { charges: { initialQuality: 1 }, damage: { initialQuality: 5 }, range: { initialQuality: 10 }, weakness: { initialQuality: 3 } } }, spectral_escape: { stats: { cooldown: { initialQuality: 4 }, damage: { }, duration: { initialQuality: 1 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:ghostly_mantle" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: -0.75d
-		}
-		{
-			dependencies: ["6DC9A2980D0E250E"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								blink: {
-									stats: {
-										cooldown: {
-											initialQuality: 8
-										}
-										distance: {
-											initialQuality: 8
-										}
-										max_charge: {
-											initialQuality: 10
-										}
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:chorus_staff"
-			}
-			id: "77C31E9374C59DB6"
-			optional: true
-			rewards: [{
-				id: "31BFD07CC44C755F"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "0B345949AB998D56"
-				item: { components: { "relics:data": { abilities: { abilities: { blink: { stats: { cooldown: { initialQuality: 3 }, distance: { initialQuality: 6 }, max_charge: { initialQuality: 8 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:chorus_staff" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: 0.75d
-		}
-		{
-			dependencies: ["77C31E9374C59DB6"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								barter: {
-									stats: {
-										items_count: {
-											initialQuality: 4
-										}
-										trades: {
-											initialQuality: 10
-										}
-									}
-								}
-								looting: {
-									stats: {
-										attack_damage: {
-											initialQuality: 5
-										}
-										attack_speed: {
-											initialQuality: 5
-										}
-										chance: {
-											initialQuality: 9
-										}
-										duration: {
-											initialQuality: 3
-										}
-										health: {
-											initialQuality: 9
-										}
-									}
-								}
-								neutrality: { }
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:piglin_mask"
-			}
-			id: "65AAC3076D6BDC12"
-			optional: true
-			rewards: [{
-				id: "469014CDD8191B09"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "2DAF248F50177EB1"
-				item: { components: { "relics:data": { abilities: { abilities: { barter: { stats: { items_count: { initialQuality: 8 }, trades: { initialQuality: 8 } } }, looting: { stats: { attack_damage: { initialQuality: 4 }, attack_speed: { initialQuality: 10 }, chance: { initialQuality: 4 }, duration: { initialQuality: 8 }, health: { initialQuality: 3 } } }, neutrality: { } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:piglin_mask" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: 0.75d
-		}
-		{
-			dependencies: ["6DC9A2980D0E250E"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								skating: {
-									stats: {
-										damage: {
-											initialQuality: 8
-										}
-										ignite: {
-											initialQuality: 6
-										}
-										resistance: {
-											initialQuality: 9
-										}
-										speed: {
-											initialQuality: 1
-										}
-										step_height: {
-											initialQuality: 5
-										}
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:roller_skate"
-			}
-			id: "6B02D0D020C6F58A"
-			optional: true
-			rewards: [{
-				id: "5646DD0E1EA4043D"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "18EEC5DBACA8E5D6"
-				item: { components: { "relics:data": { abilities: { abilities: { skating: { stats: { damage: { initialQuality: 4 }, ignite: { initialQuality: 8 }, resistance: { initialQuality: 8 }, speed: { initialQuality: 5 }, step_height: { initialQuality: 3 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:roller_skate" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: 2.25d
-		}
-		{
-			dependencies: ["6B02D0D020C6F58A"]
-			icon: {
-				components: {
-					"relics:data": {
-						abilities: {
-							abilities: {
-								retaliation: {
-									stats: {
-										cooldown: {
-											initialQuality: 5
-										}
-										extension: {
-											initialQuality: 2
-										}
-										miss_damage: {
-											initialQuality: 2
-										}
-										miss_duration: {
-											initialQuality: 5
-										}
-										projectile_damage: {
-											initialQuality: 1
-										}
-										stun: {
-											initialQuality: 9
-										}
-										stun_radius: {
-											initialQuality: 5
-										}
-										window: {
-											initialQuality: 5
-										}
-									}
-								}
-							}
-							synergies: { }
-						}
-						leveling: { }
-						statistic: { }
-					}
-				}
-				id: "relics:shield_of_retaliation"
-			}
-			id: "789D21A148EFBFBC"
-			optional: true
-			rewards: [{
-				id: "32D221331D3B3670"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "65F762EBD9893514"
-				item: { components: { "relics:data": { abilities: { abilities: { retaliation: { stats: { cooldown: { initialQuality: 9 }, extension: { initialQuality: 7 }, miss_damage: { initialQuality: 7 }, miss_duration: { initialQuality: 4 }, projectile_damage: { initialQuality: 7 }, stun: { initialQuality: 7 }, stun_radius: { initialQuality: 6 }, window: { initialQuality: 1 } } } }, synergies: { } }, leveling: { }, statistic: { } } }, count: 1, id: "relics:shield_of_retaliation" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: 2.25d
-		}
-		{
-			dependencies: ["1A8845F3539C1FCE"]
-			icon: {
-				id: "artifacts:crystal_heart"
-			}
-			id: "2CF10C53C4A2C548"
-			optional: true
-			rewards: [{
-				id: "0F96E6ECF463F6BA"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "2AE7402FA6C2C7C6"
-				type: "checkmark"
-			}]
-			x: -2.5d
-			y: -3.0d
-		}
-		{
-			dependencies: ["2CF10C53C4A2C548"]
-			icon: {
-				id: "artifacts:crystal_heart"
-			}
-			id: "050222D6409FA5E6"
-			optional: true
-			rewards: [{
-				id: "3D63B96B144BF929"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1D23A92BB8DC2D6A"
-				item: { count: 1, id: "artifacts:crystal_heart" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: -5.25d
-		}
-		{
-			dependencies: ["050222D6409FA5E6"]
-			icon: {
-				id: "artifacts:running_shoes"
-			}
-			id: "3CFD390647B6C1EC"
-			optional: true
-			rewards: [{
-				id: "601AC95E4098A7C5"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6AFB4DCCE2F75122"
-				item: { count: 1, id: "artifacts:running_shoes" }
-				type: "item"
-			}]
-			x: -6.25d
-			y: -5.25d
-		}
-		{
-			dependencies: ["2CF10C53C4A2C548"]
-			icon: {
-				id: "artifacts:night_vision_goggles"
-			}
-			id: "63AFDC4346B1CF7F"
-			optional: true
-			rewards: [{
-				id: "758878A59D24EB1A"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1CD840B0BF314560"
-				item: { count: 1, id: "artifacts:night_vision_goggles" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: -3.75d
-		}
-		{
-			dependencies: ["63AFDC4346B1CF7F"]
-			icon: {
-				id: "artifacts:cloud_in_a_bottle"
-			}
-			id: "677EE950EE259663"
-			optional: true
-			rewards: [{
-				id: "6393C1674C84F4EB"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1B4B0ABB1F9F145B"
-				item: { count: 1, id: "artifacts:cloud_in_a_bottle" }
-				type: "item"
-			}]
-			x: -6.25d
-			y: -3.75d
-		}
-		{
-			dependencies: ["2CF10C53C4A2C548"]
-			icon: {
-				id: "artifacts:fire_gauntlet"
-			}
-			id: "3EA1FEE936F468C4"
-			optional: true
-			rewards: [{
-				id: "4D2543640F345F6A"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "291B15309A2120FF"
-				item: { count: 1, id: "artifacts:fire_gauntlet" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: -2.25d
-		}
-		{
-			dependencies: ["3EA1FEE936F468C4"]
-			icon: {
-				id: "artifacts:warp_drive"
-			}
-			id: "1A95743EAEF2A30D"
-			optional: true
-			rewards: [{
-				id: "2CF264FB80C93B7B"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "696F789A7662F5A7"
-				item: { count: 1, id: "artifacts:warp_drive" }
-				type: "item"
-			}]
-			x: -6.25d
-			y: -2.25d
-		}
-		{
-			dependencies: ["2CF10C53C4A2C548"]
-			icon: {
-				id: "artifacts:chorus_totem"
-			}
-			id: "109B3FB2ACFEB23D"
-			optional: true
-			rewards: [{
-				id: "5181C28DD0AE557F"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "42D2C92BBD19E496"
-				item: { count: 1, id: "artifacts:chorus_totem" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: -0.75d
-		}
-		{
-			dependencies: ["1A8845F3539C1FCE"]
-			icon: {
-				id: "cataclysm:cursed_eye"
-			}
-			id: "04B43530BC60EAEA"
-			optional: true
-			rewards: [{
-				id: "11E4005DCFCEDC39"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "5DAC478662F027D4"
-				type: "checkmark"
-			}]
-			x: -2.5d
-			y: 3.0d
-		}
-		{
-			dependencies: ["04B43530BC60EAEA"]
-			icon: {
-				id: "cataclysm:cursed_eye"
-			}
-			id: "0ABA0FCF3C7751A5"
-			optional: true
-			rewards: [{
-				id: "4FEE815933F5B127"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "7516CB85FBA28BFB"
-				item: { count: 1, id: "cataclysm:cursed_eye" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: 0.75d
-		}
-		{
-			dependencies: ["04B43530BC60EAEA"]
-			icon: {
-				id: "cataclysm:flame_eye"
-			}
-			id: "231E49812A4B4F35"
-			optional: true
-			rewards: [{
-				id: "55E40DB062B9A490"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1DBDAC7F4BEF4555"
-				item: { count: 1, id: "cataclysm:flame_eye" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: 2.25d
-		}
-		{
-			dependencies: ["04B43530BC60EAEA"]
-			icon: {
-				id: "cataclysm:mech_eye"
-			}
-			id: "3AD7E9024286A6B6"
-			optional: true
-			rewards: [{
-				id: "458BB423657DB87F"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "0E342E110764715E"
-				item: { count: 1, id: "cataclysm:mech_eye" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: 3.75d
-		}
-		{
-			dependencies: ["04B43530BC60EAEA"]
-			icon: {
-				id: "cataclysm:abyss_eye"
-			}
-			id: "3804B05CF1AA1F7E"
-			optional: true
-			rewards: [{
-				id: "7DA4EE904ECF1EC8"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "0CDAE484300ECBC0"
-				item: { count: 1, id: "cataclysm:abyss_eye" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: 5.25d
-		}
-		{
-			dependencies: [
-				"0ABA0FCF3C7751A5"
-				"231E49812A4B4F35"
-				"3AD7E9024286A6B6"
-				"3804B05CF1AA1F7E"
-			]
-			icon: {
-				id: "cataclysm:void_core"
-			}
-			id: "7FE65346D60DCB97"
-			optional: true
-			rewards: [{
-				id: "002E1C7EA113A477"
-				type: "xp"
-				xp: 40
-			}]
-			shape: "hexagon"
-			size: 1.8d
-			tasks: [{
-				id: "2D13D01B7D55A92A"
-				item: { count: 1, id: "cataclysm:void_core" }
-				type: "item"
-			}]
-			x: -6.25d
-			y: 3.0d
-		}
-	]
+  id: "590D0D82A00CF8A8",
+  filename: "15_relics_and_wonders",
+  title: "星外奇物与遗迹探索",
+  icon: {
+    id: "relics:jellyfish_necklace"
+  },
+  group: "552D27335CDA8FE3",
+  order_index: 17,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "1A8845F3539C1FCE",
+      title: "遗迹探索与奇物指南",
+      description: ["本章汇总四条相互独立的野外探索与奇物收集路线，彼此不卡进度，拿到过一次即可点亮：", "", "1、&dRelics遗物&r：带独立技能树与星级品质的可升级神装；", "2、&bArtifacts饰品&r：即戴即用的强力被动饰品，装进饰品栏不占护甲位；", "3、&cCataclysm灾变首领&r：用寻路之眼定位巨型遗迹并讨伐首领（每位灾变首领击败后均&e必定掉落专属唱片&r，集齐即可合成外星唱片）；", "4、&6巨型地牢与战矛&r：遍布主世界地表、海洋与高空的宏伟地牢群落，以及兼具超长攻击距离的战矛武器。", "", "&a跑图贴士&r：搜寻特定地牢建筑可配合&e结构罗盘&r，寻找特定群系可配合&a自然罗盘&r。"],
+      icon: {
+        id: "relics:jellyfish_necklace"
+      },
+      tasks: [
+        {
+          id: "51E390F248D49DBF",
+          type: "checkmark",
+          title: "开启"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0FBDEEE9D1A98FC0"
+        }
+      ],
+      x: -8.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 360,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "6DC9A2980D0E250E",
+      title: "Relics 遗物养成教程",
+      description: ["Relics遗物多藏在各类地牢、神殿、沉船、堡垒和村庄宝箱里，装进&eCurios饰品栏&r生效。", "", "&a核心养成机制&r：", "1、&b解锁研究&r：刚开出的遗物部分能力处于锁定状态，放进&e研究台&r（或按物品提示右键打开详情页）消耗经验即可研究解锁；", "2、&e实战升级&r：穿戴使用遗物技能会自动攒技能经验，攒满后花经验等级升级，数值会成倍变强；", "3、&d重铸品质&r：在研究台还能花经验重骰或锁定提升各项属性的星级（最高5星），后期能养出极其离谱的毕业饰品。"],
+      icon: {
+        id: "relics:jellyfish_necklace"
+      },
+      tasks: [
+        {
+          id: "0E5B6571ADE79045",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "2281CAAC51A57DE2"
+        }
+      ],
+      x: -4.50,
+      y: -5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["1A8845F3539C1FCE"],
+      optional: true
+    },
+    {
+      id: "01230EDE7C2AAF7B",
+      title: "狩猎腰带",
+      description: ["畜牧与驯宠向遗物腰带（装在腰带饰品槽）。", "", "戴上后可以提升对被动动物的战利品产出，并强化已驯服伙伴（狼、猫等）的战斗属性；前期缺皮革、羽毛或想带着狼群探险时顺手戴着收益很不错。"],
+      icon: {
+        id: "relics:hunting_belt"
+      },
+      tasks: [
+        {
+          id: "4355FC0A09E25BC5",
+          type: "item",
+          item: "relics:hunting_belt",
+          title: "狩猎腰带"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "1A13549C3BB8E896"
+        }
+      ],
+      x: -1.50,
+      y: -8.00,
+      min_width: 320,
+      dependencies: ["6DC9A2980D0E250E"],
+      optional: true
+    },
+    {
+      id: "7ACBCC0B9BED6AEF",
+      title: "动能腰带",
+      description: ["高机动冲锋向遗物腰带：持续疾跑或移动时会不断积攒动能槽，升级技能后能将积蓄的动能转化为更快的冲刺与冲撞爆发。", "", "配合轮滑鞋或跑鞋这类提速饰品，跑图手感极其丝滑。"],
+      icon: {
+        id: "relics:kinetic_belt"
+      },
+      tasks: [
+        {
+          id: "4ED059BB980D54F0",
+          type: "item",
+          item: "relics:kinetic_belt",
+          title: "动能腰带"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3C982C181E22239B"
+        }
+      ],
+      x: 1.00,
+      y: -8.00,
+      min_width: 320,
+      dependencies: ["01230EDE7C2AAF7B"],
+      optional: true
+    },
+    {
+      id: "5272041D37F4A8A7",
+      title: "水母项链",
+      description: ["水下探索神级遗物（装在项链饰品槽），多在海底遗迹与沉船宝箱开出。", "", "入水后自动赋予高速游泳与水下优势，受到敌人攻击时还会放出电流麻痹并反伤周边目标；下海找深渊沉没之城时戴上它能省下大量水肺药水。"],
+      icon: {
+        id: "relics:jellyfish_necklace"
+      },
+      tasks: [
+        {
+          id: "6DA029B7539F381D",
+          type: "item",
+          item: "relics:jellyfish_necklace",
+          title: "水母项链"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6614DD55222B685F"
+        }
+      ],
+      x: -1.50,
+      y: -6.00,
+      min_width: 330,
+      dependencies: ["6DC9A2980D0E250E"],
+      optional: true
+    },
+    {
+      id: "40F42AA04F17A780",
+      title: "幽灵披风",
+      description: ["潜行隐身向遗物披风（装在背部饰品槽）：可触发短暂隐身并大幅降低被怪物发现的概率。", "", "前期装备还没成型、只想摸进危险地牢开宝箱搜刮物资时，开隐身绕开怪群非常好用。"],
+      icon: {
+        id: "relics:ghostly_mantle"
+      },
+      tasks: [
+        {
+          id: "123DB6EEDA4AFD77",
+          type: "item",
+          item: "relics:ghostly_mantle",
+          title: "幽灵披风"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "65E1285451702B16"
+        }
+      ],
+      x: 1.00,
+      y: -6.00,
+      min_width: 320,
+      dependencies: ["5272041D37F4A8A7"],
+      optional: true
+    },
+    {
+      id: "77C31E9374C59DB6",
+      title: "弹簧靴",
+      description: ["高机动弹跳向遗物靴子（装在足部饰品槽）：蓄力或跳跃时可弹出惊人高度并减免摔落伤害。", "", "升级弹跳高度与蓄力效率后，在复杂地形和巨型地牢里纵跃翻越非常顺手。"],
+      icon: {
+        id: "relics:springy_boot"
+      },
+      tasks: [
+        {
+          id: "0B345949AB998D56",
+          type: "item",
+          item: "relics:springy_boot",
+          title: "弹簧靴"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "31BFD07CC44C755F"
+        }
+      ],
+      x: -1.50,
+      y: -4.00,
+      min_width: 330,
+      dependencies: ["6DC9A2980D0E250E"],
+      optional: true
+    },
+    {
+      id: "65AAC3076D6BDC12",
+      title: "猪灵面具",
+      description: ["下界探索必备遗物（装在头部饰品槽）：戴上后下界猪灵默认对你保持中立，再也不用为了防仇恨特意穿一件脆弱的金甲。", "", "升级后还带与猪灵互动相关的额外增益，进下界堡垒掏箱子轻松很多。"],
+      icon: {
+        id: "relics:piglin_mask"
+      },
+      tasks: [
+        {
+          id: "2DAF248F50177EB1",
+          type: "item",
+          item: "relics:piglin_mask",
+          title: "猪灵面具"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "469014CDD8191B09"
+        }
+      ],
+      x: 1.00,
+      y: -4.00,
+      min_width: 320,
+      dependencies: ["77C31E9374C59DB6"],
+      optional: true
+    },
+    {
+      id: "6B02D0D020C6F58A",
+      title: "轮滑鞋",
+      description: ["装在足部饰品槽的加速遗物：只要持续奔跑就会不断叠加移速倍率，在平地和长桥上能滑出极高速度。", "", "&e使用提示&r：高速滑行时惯性较大，在悬崖边或下界岩浆湖附近记得提前松手刹车。"],
+      icon: {
+        id: "relics:roller_skate"
+      },
+      tasks: [
+        {
+          id: "18EEC5DBACA8E5D6",
+          type: "item",
+          item: "relics:roller_skate",
+          title: "轮滑鞋"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "5646DD0E1EA4043D"
+        }
+      ],
+      x: -1.50,
+      y: -2.00,
+      min_width: 320,
+      dependencies: ["6DC9A2980D0E250E"],
+      optional: true
+    },
+    {
+      id: "789D21A148EFBFBC",
+      title: "反击之盾",
+      description: ["副手举盾防反型遗物：成功格挡敌人攻击后会积蓄反击充能，松开或触发时能把蓄满的能量爆发射出重创周围敌人。", "", "打高攻灾变Boss或清理密集怪群时，配合升级后的格挡上限与反伤倍率容错极高。"],
+      icon: {
+        id: "relics:shield_of_retaliation"
+      },
+      tasks: [
+        {
+          id: "65F762EBD9893514",
+          type: "item",
+          item: "relics:shield_of_retaliation",
+          title: "反击之盾"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "32D221331D3B3670"
+        }
+      ],
+      x: 1.00,
+      y: -2.00,
+      min_width: 330,
+      dependencies: ["6B02D0D020C6F58A"],
+      optional: true
+    },
+    {
+      id: "2CF10C53C4A2C548",
+      title: "Artifacts 饰品寻宝教程",
+      description: ["Artifacts提供几十种风格迥异的实用饰品，同样装在&eCurios饰品栏&r里即戴即生效，且大多数饰品支持在背包里右键关闭/开启效果或隐藏外观。", "", "&e主要获取渠道&r：", "1、地下随机生成的&b地下露营地&r（有床、熔炉、矿车和宝箱，下矿听见奇特动静或看到木头结构可以挖过去）；", "2、&c警惕宝箱怪！&r营地里的箱子有一半是伪装的宝箱怪（靠得很近或右键打开就会扑过来咬人），但它血厚攻高、&a击败必掉1件Artifacts饰品&r；", "3、原版各类遗迹、村庄与地牢宝箱也有几率开出。"],
+      icon: {
+        id: "artifacts:crystal_heart"
+      },
+      tasks: [
+        {
+          id: "2AE7402FA6C2C7C6",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0F96E6ECF463F6BA"
+        }
+      ],
+      x: -4.50,
+      y: 3.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["1A8845F3539C1FCE"],
+      optional: true
+    },
+    {
+      id: "050222D6409FA5E6",
+      title: "生命水晶",
+      description: ["装进饰品栏直接常驻增加一大截最大生命上限，简单粗暴。", "", "前中期打灾变Boss或进高压地牢前戴上它，瞬间多出半排红心，性价比极高。"],
+      icon: {
+        id: "artifacts:crystal_heart"
+      },
+      tasks: [
+        {
+          id: "1D23A92BB8DC2D6A",
+          type: "item",
+          item: "artifacts:crystal_heart",
+          title: "生命水晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3D63B96B144BF929"
+        }
+      ],
+      x: -1.50,
+      y: 0.50,
+      min_width: 300,
+      dependencies: ["2CF10C53C4A2C548"],
+      optional: true
+    },
+    {
+      id: "3CFD390647B6C1EC",
+      title: "跑鞋",
+      description: ["装在足部饰品槽后显著提高疾跑速度，并附带&e自动迈上一格台阶&r（走台阶不用一直按空格跳）。", "", "前期没有飞行权能之前，跑鞋基本是戴上就不想摘下来的探索神器。"],
+      icon: {
+        id: "artifacts:running_shoes"
+      },
+      tasks: [
+        {
+          id: "6AFB4DCCE2F75122",
+          type: "item",
+          item: "artifacts:running_shoes",
+          title: "跑鞋"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "601AC95E4098A7C5"
+        }
+      ],
+      x: 1.00,
+      y: 0.50,
+      min_width: 320,
+      dependencies: ["050222D6409FA5E6"],
+      optional: true
+    },
+    {
+      id: "63AFDC4346B1CF7F",
+      title: "夜视仪",
+      description: ["装在头部饰品槽即可常驻夜视效果，下矿洞、探海底遗迹与逛黑暗地牢完全不用一路插火把。", "", "在物品栏对着夜视仪可切换开关，白天觉得太亮可以随手关掉。"],
+      icon: {
+        id: "artifacts:night_vision_goggles"
+      },
+      tasks: [
+        {
+          id: "1CD840B0BF314560",
+          type: "item",
+          item: "artifacts:night_vision_goggles",
+          title: "夜视仪"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "758878A59D24EB1A"
+        }
+      ],
+      x: -1.50,
+      y: 2.50,
+      min_width: 320,
+      dependencies: ["2CF10C53C4A2C548"],
+      optional: true
+    },
+    {
+      id: "677EE950EE259663",
+      title: "云朵瓶",
+      description: ["装在腰带/饰品槽后赋予一次&b空中二段跳&r：不仅能直接跳上三格高台，从高处坠落快落地前再按一下空格还能重置摔落距离，关键时刻保命。"],
+      icon: {
+        id: "artifacts:cloud_in_a_bottle"
+      },
+      tasks: [
+        {
+          id: "1B4B0ABB1F9F145B",
+          type: "item",
+          item: "artifacts:cloud_in_a_bottle",
+          title: "云朵瓶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6393C1674C84F4EB"
+        }
+      ],
+      x: 1.00,
+      y: 2.50,
+      min_width: 320,
+      dependencies: ["63AFDC4346B1CF7F"],
+      optional: true
+    },
+    {
+      id: "3EA1FEE936F468C4",
+      title: "烈火手套",
+      description: ["装在手部饰品槽后，你的所有近战攻击都会自动附带火焰灼烧效果。", "", "前期打动物能直接出熟肉，省去随身带熔炉烤肉的麻烦，打怪也能多蹭一截持续灼伤。"],
+      icon: {
+        id: "artifacts:fire_gauntlet"
+      },
+      tasks: [
+        {
+          id: "291B15309A2120FF",
+          type: "item",
+          item: "artifacts:fire_gauntlet",
+          title: "烈火手套"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4D2543640F345F6A"
+        }
+      ],
+      x: -1.50,
+      y: 4.50,
+      min_width: 320,
+      dependencies: ["2CF10C53C4A2C548"],
+      optional: true
+    },
+    {
+      id: "1A95743EAEF2A30D",
+      title: "传送腰带",
+      description: ["装在腰带饰品槽后，按住快捷键（或触发条件）即可消耗少量饥饿值向准星位置瞬移。", "", "遇到岩浆沟、悬崖或怪群包围时用来拉扯走位非常灵活，记得背包常备食物。"],
+      icon: {
+        id: "artifacts:warp_drive"
+      },
+      tasks: [
+        {
+          id: "696F789A7662F5A7",
+          type: "item",
+          item: "artifacts:warp_drive",
+          title: "传送腰带"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "2CF264FB80C93B7B"
+        }
+      ],
+      x: 1.00,
+      y: 4.50,
+      min_width: 320,
+      dependencies: ["3EA1FEE936F468C4"],
+      optional: true
+    },
+    {
+      id: "109B3FB2ACFEB23D",
+      title: "紫颂图腾",
+      description: ["被动保命饰品：受到致命伤害时有高概率免死并像吃紫颂果一样随机传送到附近安全位置。", "", "进灾变地牢或下界探险时占一个饰品格，能救下不少翻车瞬间。"],
+      icon: {
+        id: "artifacts:chorus_totem"
+      },
+      tasks: [
+        {
+          id: "42D2C92BBD19E496",
+          type: "item",
+          item: "artifacts:chorus_totem",
+          title: "紫颂图腾"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "5181C28DD0AE557F"
+        }
+      ],
+      x: -1.50,
+      y: 6.50,
+      min_width: 320,
+      dependencies: ["2CF10C53C4A2C548"],
+      optional: true
+    },
+    {
+      id: "04B43530BC60EAEA",
+      title: "灾变寻路与 Boss 攻略",
+      description: ["Cataclysm（灾变）在主世界、下界与末地分布着数座巨型首领建筑，用对应的&e寻路之眼&r右键抛出即可循着飞行轨迹锁定方位（寻路之眼不会碎裂，可反复使用）。", "", "&a唱片与灵魂培育&r：击败各座建筑中的灾变首领均&e100%必掉对应音乐唱片&r，集齐八大首领唱片与灾变远行者唱片即可在初中阶段合成「外星唱片」点化无瑕赛特斯母岩；此外，灾变旗下的29种地牢生物与全部8位首领均可使用&b离魂匕首或灵魂提取器抽魂&r，在&d星穹温室与神秘农业&r章节中点化种子并放入星穹温室培育，搭配各阶精华宝石即可定向合成专属金属、核心、唱片、头骨与神器。"],
+      icon: {
+        id: "cataclysm:cursed_eye"
+      },
+      tasks: [
+        {
+          id: "5DAC478662F027D4",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "11E4005DCFCEDC39"
+        }
+      ],
+      x: -4.50,
+      y: 9.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["1A8845F3539C1FCE"],
+      optional: true
+    },
+    {
+      id: "0ABA0FCF3C7751A5",
+      title: "诅咒之眼",
+      description: ["在主世界右键抛出，指引前往雪原群系的&b冰霜监狱&r。", "", "&eBoss攻略&r：监狱深处镇守着「咒翼灵骸」（Maledictus），擅长高速戟击、跃斩与冰霜范围技，建议备好护盾或闪避位移再入场；击败必掉对应唱片与诅咒系神兵素材。"],
+      icon: {
+        id: "cataclysm:cursed_eye"
+      },
+      tasks: [
+        {
+          id: "7516CB85FBA28BFB",
+          type: "item",
+          item: "cataclysm:cursed_eye",
+          title: "诅咒之眼"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4FEE815933F5B127"
+        }
+      ],
+      x: -1.50,
+      y: 8.50,
+      min_width: 340,
+      dependencies: ["04B43530BC60EAEA"],
+      optional: true
+    },
+    {
+      id: "231E49812A4B4F35",
+      title: "烈焰之眼",
+      description: ["在&c下界&r右键抛出，指引前往宏伟的&6烈焰竞技场&r。", "", "&e召唤方法&r：先击杀竞技场外围的焰魔守卫拿到&e燃烧灰烬&r，再带着燃烧灰烬右键竞技场中央的&c火焰祭坛&r即可召唤Boss「焰魔」（Ignis）。战斗中会施加减甲灼烧并切换二阶段，务必带足抗火药水与回血手段。"],
+      icon: {
+        id: "cataclysm:flame_eye"
+      },
+      tasks: [
+        {
+          id: "1DBDAC7F4BEF4555",
+          type: "item",
+          item: "cataclysm:flame_eye",
+          title: "烈焰之眼"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "55E40DB062B9A490"
+        }
+      ],
+      x: -1.50,
+      y: 10.50,
+      min_width: 350,
+      dependencies: ["04B43530BC60EAEA"],
+      optional: true
+    },
+    {
+      id: "3AD7E9024286A6B6",
+      title: "机械之眼",
+      description: ["在主世界右键抛出，指引前往深埋地底的&7古代工厂&r。", "", "&e召唤方法&r：清理工厂内部的自动机兵后，在深处房间会看到休眠中的钢铁巨兽「先驱者」（TheHarbinger）；手持&e1颗下界之星&r右键它即可唤醒开战。注意躲避它的死亡激光与追踪导弹，击败掉落凋灵合金装备素材。"],
+      icon: {
+        id: "cataclysm:mech_eye"
+      },
+      tasks: [
+        {
+          id: "0E342E110764715E",
+          type: "item",
+          item: "cataclysm:mech_eye",
+          title: "机械之眼"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "458BB423657DB87F"
+        }
+      ],
+      x: -1.50,
+      y: 12.50,
+      min_width: 350,
+      dependencies: ["04B43530BC60EAEA"],
+      optional: true
+    },
+    {
+      id: "3804B05CF1AA1F7E",
+      title: "深渊之眼",
+      description: ["在主世界海洋右键抛出，指引前往深海底部的&b沉没之城&r。", "", "&e召唤方法&r：进城前请一定戴好水母项链或水肺/夜视装备；探索建筑收集材料合出&d深渊献祭&r，右键放入深处的&b深渊祭坛&r即可召唤深海巨兽「利维坦」。二阶段会召唤吸入旋涡与深渊激光，记得保持水下机动。"],
+      icon: {
+        id: "cataclysm:abyss_eye"
+      },
+      tasks: [
+        {
+          id: "0CDAE484300ECBC0",
+          type: "item",
+          item: "cataclysm:abyss_eye",
+          title: "深渊之眼"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7DA4EE904ECF1EC8"
+        }
+      ],
+      x: -1.50,
+      y: 14.50,
+      min_width: 350,
+      dependencies: ["04B43530BC60EAEA"],
+      optional: true
+    },
+    {
+      id: "7FE65346D60DCB97",
+      title: "虚空核心",
+      description: ["在&d末地&r寻找「废墟要塞」（可用虚空之眼定位）并深入底层击败「末影守卫」（EnderGuardian）后掉落。", "", "虚空核心可用来锻造&d虚空锻造锤&r与&5守卫护手&r等灾变顶配神兵（右键能释放黑曜石震波或引力牵引），是探索线的强力战利品。"],
+      icon: {
+        id: "cataclysm:void_core"
+      },
+      tasks: [
+        {
+          id: "2D13D01B7D55A92A",
+          type: "item",
+          item: "cataclysm:void_core",
+          title: "虚空核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "002E1C7EA113A477"
+        }
+      ],
+      x: 1.50,
+      y: 11.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 350,
+      dependencies: ["0ABA0FCF3C7751A5", "231E49812A4B4F35", "3AD7E9024286A6B6", "3804B05CF1AA1F7E"],
+      optional: true
+    },
+    {
+      id: "7A30000000000020",
+      title: "巨型地牢与战矛探索",
+      description: ["主世界荒野、远海与高空云层之间耸立着「&6地牢浮现之时&r」的众多宏伟遗迹——从盘踞山脊的帝国堡垒、地下矿城到悬浮天际的巨型飞艇与神殿：", "", "1、&e结构罗盘精准寻址&r：手持&b结构罗盘&r搜索「地牢浮现之时」分类下的目标遗迹名称，即可跨越群系直奔大型宝库，多层战利品箱中蕴藏着丰厚的金属资源、附魔装备、Relics遗物与Artifacts饰品；", "2、&c长距战矛压制&r：面对地牢走廊内成群涌出的精英守卫与刷怪笼，锻造一柄拥有&e超长攻击距离的战矛&r即可隔着门框、栅栏或高低差在安全距离外精准突刺清怪，大幅降低前期攻坚战损。"],
+      icon: {
+        id: "explorerscompass:explorerscompass"
+      },
+      tasks: [
+        {
+          id: "7A30000000000021",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7A30000000000022"
+        }
+      ],
+      x: -4.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["1A8845F3539C1FCE"],
+      optional: true
+    },
+    {
+      id: "7C15000000000210",
+      title: "独立战利品箱与高阶战矛",
+      description: ["探索各类遗迹与「地牢浮现之时」宏伟建筑时的两项重要机制与进阶武装：", "", "1、&eLootr独立战利品箱&r：野外遗迹中的金色边框战利品箱、木桶与潜影盒按每位玩家&a独立生成专属掉落&r（开启前呈金色、你开启过后变为蓝色提示已搜刮），多人联机无需抢箱，切勿随手敲毁他人尚未开启的战利品箱；累计开启满100座不同战利品箱还将解锁&6百箱纪念奖杯&r！", "2、&b高阶战矛进阶&r：从早期铁矛一路锻造升级为&b钻石矛&r与&d下界合金矛&r，超长触及距离配合击退与穿刺附魔，在狭窄地牢甬道与空中飞艇甲板上清剿精锐怪物游刃有余。"],
+      icon: {
+        id: "spearcore:netherite_spear"
+      },
+      tasks: [
+        {
+          id: "7C15000000000211",
+          type: "item",
+          item: "spearcore:diamond_spear",
+          title: "钻石矛"
+        },
+        {
+          id: "7C15000000000212",
+          type: "item",
+          item: "spearcore:netherite_spear",
+          title: "下界合金矛"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C15000000000213"
+        }
+      ],
+      x: -4.50,
+      y: -2.50,
+      min_width: 370,
+      dependencies: ["7A30000000000020"],
+      optional: true
+    }
+  ]
 }

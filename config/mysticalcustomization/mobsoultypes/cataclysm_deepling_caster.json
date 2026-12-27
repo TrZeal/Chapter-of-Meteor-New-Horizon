@@ -1,0 +1,9 @@
+{
+  "name": "渊灵施法者",
+  "souls": 8.0,
+  "entities": [
+    "cataclysm:deepling_priest",
+    "cataclysm:deepling_warlock"
+  ],
+  "color": "5e60ce"
+}

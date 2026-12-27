@@ -1,0 +1,8 @@
+{
+  "name": "咒翼灵骸",
+  "souls": 4.0,
+  "entities": [
+    "cataclysm:maledictus"
+  ],
+  "color": "2ec4b6"
+}

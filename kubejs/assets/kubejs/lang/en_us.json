@@ -1,5 +1,12 @@
 {
   "item.kubejs.alien_music_disc": "Alien Music Disc",
   "jukebox_song.kubejs.deep_space_static": "逆星丿辰 - Deep-Space Static",
-  "subtitles.kubejs.deep_space_static": "Deep-Space Static plays"
+  "subtitles.kubejs.deep_space_static": "Deep-Space Static plays",
+  "item.kubejs.starlight_altar_core": "Starlight Altar Semi-Finished Core",
+  "item.kubejs.astral_igniter": "Astral Igniter",
+  "item.kubejs.fermented_poop_briquette": "Fermented Biogas Briquette",
+  "item.kubejs.naiwa_worker_figurine": "Worker Naiwa Figurine",
+  "item.kubejs.incomplete_analog_circuit": "Incomplete Analog Circuit",
+  "item.kubejs.incomplete_botania_vial": "Incomplete Botania Brew Vial",
+  "item.kubejs.incomplete_botania_flask": "Incomplete Botania Brew Flask"
 }

@@ -48,8 +48,30 @@ ServerEvents.recipes(event => {
     event.remove({ output: 'ae2:inscriber' })
     event.remove({ output: 'ae2:energy_acceptor' })
 
-    // 关闭应用气动的逆向装配配方，确保神秘方块只能由外星唱片右键无瑕母岩获得。
-    event.remove({ id: 'appliedpneumatics:assembly/not_so_mysterious_cube_to_mysterious_cube' })
+    // 关闭应用气动、现代工业化与奥瑞科技的 AE2 越级捷径配方：
+    // 1) 神秘方块只能由外星唱片右键无瑕母岩获得；
+    // 2) 印刷电路与三大处理器必须经过真实压印模板与压印器；
+    // 3) 充能赛特斯石英必须经过 AE2 充能器；
+    // 4) 禁止亚马龙平板直接用绿宝石购买 AE2 物资。
+    ;[
+        'appliedpneumatics:assembly/not_so_mysterious_cube_to_mysterious_cube',
+        'appliedpneumatics:assembly/certus_quartz_crystal_to_calculation_processor_print',
+        'appliedpneumatics:assembly/diamond_to_engineering_processor_print',
+        'appliedpneumatics:assembly/gold_ingot_to_logic_processor_print',
+        'appliedpneumatics:assembly/silicon_to_silicon_print',
+        'appliedpneumatics:amadron/emerald_to_air_cell_shell',
+        'appliedpneumatics:amadron/emerald_to_blank_pattern',
+        'appliedpneumatics:amadron/emerald_to_certus_quartz_crystal',
+        'appliedpneumatics:amadron/emerald_to_fluid_cell_housing',
+        'appliedpneumatics:amadron/emerald_to_fluix_crystal',
+        'appliedpneumatics:amadron/emerald_to_item_cell_housing',
+        'appliedpneumatics:amadron/emerald_to_sky_stone_block',
+        'modern_industrialization:compat/ae2/calculation_processor',
+        'modern_industrialization:compat/ae2/engineering_processor',
+        'modern_industrialization:compat/ae2/logic_processor',
+        'modern_industrialization:compat/ae2/electrolyzer/ae2_certus_quartz_crystal_to_ae2_charged_certus_quartz_crystal',
+        'oritech:laser/compat/ae2/chargedquartz'
+    ].forEach(rid => event.remove({ id: rid }))
 
     event.shaped('ae2:charger', [
         'ABA',
@@ -89,21 +111,24 @@ ServerEvents.recipes(event => {
     // ─────────────────────────────────────────────────────────────
     // 奥术 ME 网络（Arcane Grid）：
     // 原版 ME 控制器与普通 AE2 线缆已被 Arcane Grid 禁用，
-    // 改用需要「魔源 + 魔力 + >4.5 bar 气压」三能驱动的奥术 ME 控制器与奥术线缆。
+    // 改用需要「魔源 + 魔力 + >4.5 bar 气压 + 生命源质 + 附近魔灵」五维驱动的奥术 ME 控制器与奥术线缆。
     // ─────────────────────────────────────────────────────────────
     if (Platform.isLoaded('arcanegrid') && Platform.isLoaded('botania')) {
+        event.remove({ output: 'arcanegrid:controller' })
         event.shaped('arcanegrid:controller', [
-            'SPS',
-            'MEM',
+            'SPO',
+            'MEV',
             'FGF'
         ], {
             S: 'ars_nouveau:source_gem',
             P: PCB,
+            O: Platform.isLoaded('occultism') ? 'occultism:spirit_attuned_gem' : 'ars_nouveau:source_gem',
             M: 'botania:manasteel_ingot',
             E: 'ae2:engineering_processor',
+            V: Platform.isLoaded('neovitae') ? 'neovitae:tabula_rasa' : 'botania:manasteel_ingot',
             F: 'ae2:fluix_crystal',
             G: QUARTZ_GLASS
-        })
+        }).id('cmnh:arcanegrid_controller_fivefold')
 
         event.shaped('4x arcanegrid:arcane_smart_cable', [
             'CSC',
@@ -230,31 +255,26 @@ ServerEvents.recipes(event => {
         'ae2:charged_certus_quartz_crystal'
     ])
 
-    // 权能端口：石英玻璃 + 铁 + AE 核心件。
-    event.shaped('simcreative:authority_port', [
-        'QIQ',
-        'FCA',
-        'QIQ'
-    ], {
-        Q: QUARTZ_GLASS,
-        I: 'minecraft:iron_ingot',
-        F: 'ae2:formation_core',
-        C: 'ae2:calculation_processor',
-        A: 'ae2:annihilation_core'
-    })
+    // 奶豆核心（29×28×24 多方块主控，替代原单方块权能端口）：黄桃 + 奶藻 + 石英玻璃 + 魔源宝石块 + AE 核心硬件。
+    const NAIDOU_YELLOW_PEACH = Item.exists('cmnh:yellow_peach') ? 'cmnh:yellow_peach' : 'minecraft:yellow_concrete'
+    const NAIDOU_MILK_ALGAE = Item.exists('cmnh:milk_algae') ? 'cmnh:milk_algae' : 'minecraft:lime_concrete'
+    if (Item.exists('cmnh:naidou_controller')) {
+        event.shaped('cmnh:naidou_controller', [
+            'YGY',
+            'FCA',
+            'QSQ'
+        ], {
+            Y: NAIDOU_YELLOW_PEACH,
+            G: NAIDOU_MILK_ALGAE,
+            F: 'ae2:formation_core',
+            C: 'ae2:calculation_processor',
+            A: 'ae2:annihilation_core',
+            Q: QUARTZ_GLASS,
+            S: 'ars_nouveau:source_gem_block'
+        }).id('cmnh:naidou_controller')
+    }
 
-    // 权能驱动器：以原版 ME 驱动器为中心，外加四块石英玻璃、四个逻辑处理器。
-    event.shaped('simcreative:authority_drive', [
-        'QLQ',
-        'LDL',
-        'QLQ'
-    ], {
-        Q: QUARTZ_GLASS,
-        L: 'ae2:logic_processor',
-        D: 'ae2:drive'
-    })
-
-    // 权能终端：以原版 ME 终端为中心，外加两块石英玻璃与两颗福鲁伊克斯珍珠。
+    // 权能终端（便携无线终端）：以原版 ME 终端为中心，外加两块石英玻璃与两颗福鲁伊克斯珍珠。
     event.shaped('simcreative:authority_terminal', [
         ' Q ',
         'FTF',
@@ -265,8 +285,34 @@ ServerEvents.recipes(event => {
         T: 'ae2:terminal'
     })
 
+    // 罐装书龙与罐装魔灵（无序直合，或用新生魔艺空遏制罐现场装瓶）
+    if (Platform.isLoaded('ars_nouveau') && Item.exists('curvy_magic:jarred_bookwyrm')) {
+        event.shapeless('curvy_magic:jarred_bookwyrm', [
+            'ars_nouveau:mob_jar',
+            'ars_nouveau:bookwyrm_charm'
+        ]).id('cmnh:jarred_bookwyrm')
+    }
+    if (Platform.isLoaded('ars_nouveau') && Platform.isLoaded('occultism') && Item.exists('curvy_magic:jarred_spirit')) {
+        ;[
+            ['foliot', 'occultism:book_of_binding_bound_foliot'],
+            ['djinni', 'occultism:book_of_binding_bound_djinni'],
+            ['afrit', 'occultism:book_of_binding_bound_afrit'],
+            ['marid', 'occultism:book_of_binding_bound_marid']
+        ].forEach(pair => {
+            if (Item.exists(pair[1])) {
+                event.shapeless('curvy_magic:jarred_spirit', [
+                    'ars_nouveau:mob_jar',
+                    pair[1],
+                    'occultism:spirit_attuned_gem'
+                ]).id(`cmnh:jarred_spirit_${pair[0]}`)
+            }
+        })
+    }
+
+    // 双独立 1:1 体素奶龙多方块核心配方已上移至炼狱工作台（5×5，tier 2，见下方中后期/一级权能区段）
+
     // 空白权能单元：一颗下界之星 + 两颗福鲁伊克斯珍珠 + 两个逻辑处理器 + 四块石英玻璃。
-    // 空白单元制作出来后，仍需通过权能端口学习/写入一种能力才会生效。
+    // 空白单元制作出来后，仍需通过奶豆核心学习/写入一种能力才会生效。
     event.shaped('simcreative:ability_unit', [
         'QPQ',
         'FNF',
@@ -355,13 +401,70 @@ ServerEvents.recipes(event => {
         Object.keys(key).forEach(symbol => {
             jsonKey[symbol] = { item: key[symbol] }
         })
-        event.custom({
+        return event.custom({
             type: 'avaritia:shaped_table',
             tier: tier,
             pattern: pattern,
             key: jsonKey,
             result: { count: 1, id: result }
         })
+    }
+
+    // 双独立 1:1 体素奶龙多方块核心（炼狱工作台 5×5，tier 2，中后期 / 一级权能同期产物）
+    const NAILONG_CTRL_BASE = Platform.isLoaded('arcanegrid') ? 'arcanegrid:controller' : 'ars_nouveau:arcane_core'
+    const YELLOW_PEACH = Item.exists('cmnh:yellow_peach') ? 'cmnh:yellow_peach' : 'minecraft:yellow_concrete'
+    const EGG_WHITE = Item.exists('cmnh:egg_white') ? 'cmnh:egg_white' : 'minecraft:smooth_sandstone'
+    const BROWN_COCONUT = Item.exists('cmnh:brown_coconut') ? 'cmnh:brown_coconut' : 'minecraft:brown_terracotta'
+
+    if (Item.exists('cmnh:chubby_nailong_controller')) {
+        shapedTableTier(
+            2,
+            'cmnh:chubby_nailong_controller',
+            [
+                'YPBPY',
+                'PDNDP',
+                'BGCGB',
+                'PETEP',
+                'YWBWY'
+            ],
+            {
+                Y: YELLOW_PEACH,
+                W: EGG_WHITE,
+                P: PCB,
+                B: 'ars_nouveau:bookwyrm_charm',
+                D: MI_ELECTRONIC,
+                N: 'minecraft:nether_star',
+                G: 'simcreative:general_disk_1',
+                C: NAILONG_CTRL_BASE,
+                E: 'mekanism:alloy_reinforced',
+                T: 'botania:terrasteel_ingot'
+            }
+        ).id('cmnh:chubby_nailong_controller')
+    }
+    if (Item.exists('cmnh:muscular_nailong_controller')) {
+        shapedTableTier(
+            2,
+            'cmnh:muscular_nailong_controller',
+            [
+                'YPBPY',
+                'PDNDP',
+                'BUCUB',
+                'PATAP',
+                'YKBKY'
+            ],
+            {
+                Y: YELLOW_PEACH,
+                K: BROWN_COCONUT,
+                P: PCB,
+                B: 'ars_nouveau:bookwyrm_charm',
+                D: MI_DIGITAL,
+                N: 'minecraft:nether_star',
+                U: 'simcreative:ability_unit',
+                C: NAILONG_CTRL_BASE,
+                A: 'mekanism:alloy_atomic',
+                T: 'botania:terrasteel_block'
+            }
+        ).id('cmnh:muscular_nailong_controller')
     }
 
     // 炼狱工作台（tier 1 幽匿工作台 3×3 合成）：中心换为幽匿工作台
@@ -437,6 +540,52 @@ ServerEvents.recipes(event => {
     )
 
     // ─────────────────────────────────────────────────────────────
+    // 无尽催化剂九线大汇流（终焉工作台 9×9 无序合成，单次产 3 枚，封堵无尽精华跳关捷径）
+    // ─────────────────────────────────────────────────────────────
+    event.remove({ id: 'avaritia:infinity_catalyst' })
+    event.remove({ id: 'avaritia:infinity_catalyst_eternal' })
+    event.remove({ id: 'avaritia_integration:essence/infinity_catalyst' })
+    event.remove({ type: 'avaritia:infinity_catalyst' })
+    event.remove({ output: 'avaritia:infinity_catalyst' })
+
+    const catalystIngredients = [
+        { item: 'minecraft:bedrock' },
+        { item: 'avaritia:crystal_matrix_ingot' },
+        { item: 'avaritia:neutron_ingot' },
+        { item: 'avaritia:cosmic_meatballs' },
+        { item: 'avaritia:ultimate_stew' },
+        { item: 'avaritia:endest_pearl' },
+        { item: 'avaritia:record_fragment' },
+        { item: 'avaritia:eternal_singularity' },
+        { item: 'modern_industrialization:quantum_circuit' },
+        { item: 'mekanism:pellet_antimatter' },
+        { item: 'avaritia_integration:neutron_control_circuit' },
+        { item: 'oritech:machine_core_7' },
+        { item: 'oritech:superconductor' },
+        { item: 'avaritia_integration:extreme_crushing_wheel' },
+        { item: 'botania:gaia_ingot' },
+        { item: 'ars_nouveau:manipulation_essence' },
+        { item: 'pneumaticcraft:aerial_interface' },
+        { item: 'mysticalagradditions:insanium_ingot' }
+    ]
+    if (Platform.isLoaded('occultism')) {
+        catalystIngredients.push({ item: 'occultism:iesnium_ingot' })
+    }
+    if (Platform.isLoaded('neovitae')) {
+        catalystIngredients.push({ item: 'neovitae:ingot_hellforged' })
+    }
+
+    event.custom({
+        type: 'avaritia:shapeless_table',
+        tier: 4,
+        ingredients: catalystIngredients,
+        result: {
+            count: 3,
+            id: 'avaritia:infinity_catalyst'
+        }
+    }).id('cmnh:infinity_catalyst_convergence')
+
+    // ─────────────────────────────────────────────────────────────
     // 九张权能卡：按 OP 程度分为三大梯队，分别对应炼狱/终末/终焉工作台：
     //   第三梯队（炼狱工作台 5×5，tier 2，前期即可做）：御风、洞悉、无饥
     //   第二梯队（终末工作台 7×7，tier 3，中高阶）：踏虚、瞬掘、军械
@@ -475,9 +624,9 @@ ServerEvents.recipes(event => {
         F: f
     })
 
-    tier3Card('simcreative:module_flight', 'minecraft:feather', 'minecraft:phantom_membrane', 'minecraft:firework_rocket')
-    tier3Card('simcreative:module_insight', 'minecraft:glowstone', 'minecraft:ender_eye', 'minecraft:spyglass')
-    tier3Card('simcreative:module_satiety', 'minecraft:golden_carrot', 'minecraft:golden_apple', 'minecraft:cake')
+    tier3Card('simcreative:module_flight', 'botania:rune_of_air', 'botania:flugel_tiara', 'pneumaticcraft:elytra_upgrade')
+    tier3Card('simcreative:module_insight', 'ars_nouveau:source_gem', 'ars_nouveau:jar_of_light', 'pneumaticcraft:entity_tracker_upgrade')
+    tier3Card('simcreative:module_satiety', 'create:blaze_cake', 'botania:alfglass_flask', 'botania:rune_of_gluttony')
 
     // 第二梯队（终末工作台 7×7，tier 3）：水晶矩阵 + 钻石晶格 + MI 量子电路 + 主题核心
     const tier2Pattern = [
@@ -504,77 +653,78 @@ ServerEvents.recipes(event => {
 
     tier2Card(
         'simcreative:module_voidstep',
-        'minecraft:ender_eye',
+        'cataclysm:black_steel_ingot',
         'ae2:quantum_entangled_singularity',
-        'ae2:singularity',
-        'minecraft:netherite_boots'
+        'ars_nouveau:void_jar',
+        'mekanism:quantum_entangloporter'
     )
 
     tier2Card(
         'simcreative:module_instant_mine',
         'modern_industrialization:titanium_plate',
-        'ae2:engineering_processor',
-        'minecraft:beacon',
-        'minecraft:netherite_pickaxe'
+        'oritech:portable_laser',
+        'botania:terra_shatterer',
+        'mekanism:atomic_disassembler'
     )
 
     tier2Card(
         'simcreative:module_armament',
-        'minecraft:netherite_ingot',
+        'cataclysm:ancient_metal_ingot',
         'cataclysm:ignitium_ingot',
-        'minecraft:trident',
-        'minecraft:netherite_sword'
+        'oritech:exo_chestplate',
+        'ars_nouveau:enchanters_sword'
     )
 
-    // 第一梯队（终焉工作台 9×9，tier 4）：最顶级的无敌/免死/无垢三卡
-    // 完美八重对称（D4）八角星徽排版（69 格）：
-    // 外圈水晶矩阵 + 钻石晶格 + 4 极 MI 量子电路 → 中圈中子锭 + 4 角中子齿轮 → 内圈主题环 → 核心 4 无尽锭 + 4 主题圣物拱卫无尽催化剂
+    // 第一梯队（终焉工作台 9×9，tier 4）：无敌/免死/无垢三卡
+    // 除正中心 1 枚无尽催化剂外不含任何其他无尽贪婪材料，整体大幅降本
     const tier1Pattern = [
-        '  CCQCC  ',
-        ' CDNNNDC ',
-        'CDGTFTGDC',
-        'CNTEIETNC',
-        'QNFIXIFNQ',
-        'CNTEIETNC',
-        'CDGTFTGDC',
-        ' CDNNNDC ',
-        '  CCQCC  '
+        '   GPG   ',
+        '  GOSOG  ',
+        ' GOTFTOG ',
+        'GSFDEDFSG',
+        'POFEXEFOP',
+        'GSFDEDFSG',
+        ' GOTFTOG ',
+        '  GOSOG  ',
+        '   GPG   '
     ]
     const tier1Card = (result, theme, f, e) => shapedTableTier(4, result, tier1Pattern, {
-        C: 'avaritia:crystal_matrix_ingot',
-        D: 'avaritia:diamond_lattice',
-        N: 'avaritia:neutron_ingot',
-        G: 'avaritia:neutron_gear',
-        Q: MI_QUANTUM,
-        I: 'avaritia:infinity_ingot',
+        G: 'ae2:quartz_glass',
+        O: 'minecraft:obsidian',
+        S: 'modern_industrialization:steel_plate',
+        P: 'ae2:engineering_processor',
+        D: 'minecraft:diamond',
         X: 'avaritia:infinity_catalyst',
         T: theme,
         F: f,
         E: e
     })
 
-    tier1Card('simcreative:module_invulnerable', 'minecraft:netherite_ingot', 'minecraft:nether_star', 'cataclysm:witherite_ingot')
-    tier1Card('simcreative:module_revival', 'minecraft:golden_apple', 'minecraft:emerald_block', 'minecraft:totem_of_undying')
-    tier1Card('simcreative:module_purity', 'minecraft:ghast_tear', 'minecraft:diamond_block', 'cataclysm:cursium_ingot')
+    tier1Card('simcreative:module_invulnerable', 'mekanism:ingot_refined_obsidian', 'minecraft:iron_block', 'minecraft:netherite_ingot')
+    tier1Card('simcreative:module_revival', 'minecraft:totem_of_undying', 'botania:mana_pearl', Platform.isLoaded('neovitae') ? 'neovitae:tabula_aetherea' : 'minecraft:golden_apple')
+    tier1Card('simcreative:module_purity', 'ars_nouveau:abjuration_essence', 'ars_nouveau:source_gem', 'botania:mana_diamond')
 
     // 终局：在 Re-Avaritia 9×9 终焉工作台（tier 4）满格锻造「通用创造单元」。
     // 核心：全部 9 张权能卡 + 4 个创造资源单元 V + 2 个创造权能单元，
-    // 外加无尽锭 ×20、无尽催化剂 ×12、MI 量子电路 ×10、水晶矩阵块 ×8、中子齿轮 ×8、
+    // 外加无尽锭 ×20、无尽催化剂 ×12、MI 量子电路 ×8、永恒无尽控制电路 ×2、水晶矩阵块 ×8、中子齿轮 ×8、
     // 量子纠缠奇点 ×4、奥术 ME 控制器 ×2、量子机器外壳 ×2，共 81 格满格终焉合成。
     event.remove({ output: 'simcreative:creative_unit' })
     const FINALE_CTRL = Platform.isLoaded('arcanegrid')
         ? 'arcanegrid:controller'
         : 'modern_industrialization:quantum_machine_casing'
+    const INFINITY_CIRCUIT = Item.exists('avaritia_integration:infinity_control_circuit')
+        ? 'avaritia_integration:infinity_control_circuit'
+        : MI_QUANTUM
     cardTable(
         'simcreative:creative_unit',
         [
             'EYYCKCYYE',
             'YXGQYQGYX',
-            'YG5XQX5GY',
+            'YG5XZX5GY',
             'CQXFISXQC',
             'WYUMAPUYW',
             'CQXRNVXQC',
-            'YG5XQX5GY',
+            'YG5XZX5GY',
             'YXGQYQGYX',
             'EYYCKCYYE'
         ],
@@ -595,9 +745,42 @@ ServerEvents.recipes(event => {
             C: 'avaritia:crystal_matrix',
             G: 'avaritia:neutron_gear',
             Q: MI_QUANTUM,
+            Z: INFINITY_CIRCUIT,
             K: FINALE_CTRL,
             W: 'modern_industrialization:quantum_machine_casing',
             E: 'ae2:quantum_entangled_singularity'
         }
     )
+
+    // 修复无尽 ME 存储组件中心被禁用的原版 ME 控制器，改为奥术 ME 控制器
+    if (Item.exists('avaritia_integration:infinity_me_storage_component')) {
+        event.remove({ id: 'avaritia_integration:infinity_me_storage_component' })
+        event.remove({ output: 'avaritia_integration:infinity_me_storage_component' })
+        cardTable(
+            'avaritia_integration:infinity_me_storage_component',
+            [
+                '  rrrrr  ',
+                ' vesssev ',
+                'reafcfaer',
+                'rsfxzxfsr',
+                'rsczdzcsr',
+                'rsfxzxfsr',
+                'reafcfaer',
+                ' vesssev ',
+                '  rrrrr  '
+            ],
+            {
+                a: 'ae2:ender_dust',
+                c: 'ae2:singularity',
+                d: FINALE_CTRL,
+                e: 'avaritia:infinity_catalyst',
+                f: 'ae2:cell_component_256k',
+                r: 'avaritia:infinity_ingot',
+                s: 'ae2:sky_dust',
+                v: 'avaritia:neutron_gear',
+                x: 'ae2:matter_ball',
+                z: 'ae2:spatial_cell_component_128'
+            }
+        ).id('cmnh:infinity_me_storage_component')
+    }
 })

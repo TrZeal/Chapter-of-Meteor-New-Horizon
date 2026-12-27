@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_hippocamtus"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:azure_seastone"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_hippocamtus",
+    "souls": 0.5
+  }
+}

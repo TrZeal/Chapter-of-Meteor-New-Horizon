@@ -1,13 +1,81 @@
-# CMNHcore
+# 千机星穹（CMNHcore）
 
-《星之篇章：新视野》的权能拆分附属模组：把物品样本投入**权能端口**写入**创造资源单元**，把权能卡写入**创造权能单元**，再把单元放进 AE2 网络上的**权能驱动器**；玩家用绑定卡授权，通过装在 AE2 线缆上的**权能终端**取用受限物品、获得权能。
+《星之篇章：新视野》的独立权能拆分模组（`0.11.0` 起已彻底脱离 AE2）：把物品样本投入已成型的**奶豆核心**（`cmnh:naidou_controller`）写入**创造资源单元**，把权能卡写入**创造权能单元**，分别装入**圆墩墩奶龙核心**（承载资源与通用创造单元）与**肌肉奶龙核心**（承载创造权能单元）；玩家使用**权能绑定卡**授权，手持便携无线**权能终端**随时打开创造目录取用物品。
 
-- 版本：`0.10.15`
-- 环境：Minecraft `1.21.1`、NeoForge `21.1.268`、Applied Energistics 2 `19.2.20`、Re-Avaritia `1.4.5`；Jade `15.11.0` 为可选联动
+- 版本：`0.11.3`
+- 环境：Minecraft `1.21.1`、NeoForge `21.1.268`、Re-Avaritia `1.4.5`（已移除 AE2 强依赖）
 - 模组 ID：`simcreative`（命令、配置目录与资源命名空间不变）
-- 已打包文件：[build/libs/CMNHcore-0.10.15.jar](build/libs/CMNHcore-0.10.15.jar)
+- 已打包文件：[build/libs/CMNHcore-0.11.3.jar](build/libs/CMNHcore-0.11.3.jar)
 - 贴图预览：[docs/texture_preview.png](docs/texture_preview.png)
 - 玩家指南：[GUIDE.md](GUIDE.md)
+
+## 0.11.3 变更
+
+- **调整奶豆核心槽位布局为左 3×3 投料 + 右 1 格创造单元槽**：`AuthorityPortEngine` 将左侧样本与权能卡输入槽扩为 `9` 格（`3×3`），右侧创造单元槽精简为 `1` 格专属槽位，同步更新 GuideME 四页指南、`GUIDE.md` 与静态校验。
+
+## 0.11.2 变更
+
+- **退役单方块权能端口，升级为「奶豆」多方块写入架构（用户特例）**：
+  - 按用户要求退役并移除原 `1×1` 单方块 `simcreative:authority_port` 及其方块实体、菜单与方块资源（本模组现保留 19 个纯净注册物品）；新增可复用的服务端写入与激活引擎 `AuthorityPortEngine`，由外部 MBD2 多方块 **`cmnh:naidou_controller`（奶豆核心，29×28×24）** 在结构成型状态下直接调用驱动。
+  - 完整保留左 6 格投料、右 6 格单元、有数据元件自动归入右槽或退回、32 样本快速学习、0.5 秒停顿、每秒 20 个双层 `PityData` 激活判定、终层 30% 成功 / 70% 重置与 5 秒冷却、50% 权能卡写入、左键空左槽查看进度、32 格动作栏与音效反馈、自定义统计及隐藏任务见证进度。
+  - 同步更新 `root`、`master_creator`、`quest/activation_reset` 进度、GuideME 四页指南、中英文语言文件、`GUIDE.md` 及 `tools/validate_jar.py` 静态校验断言。
+
+## 0.11.1 变更
+
+- **九权归一进度、GuideME 指南与文档同步修正**：
+  - 修复 `seven_authorities` 进度漏检测 `module_insight`（洞悉）与 `module_voidstep`（踏虚）以及多条件 `requirements` 单列表误做“或”判定的问题，中英文标题与描述更新为**九权归一**（`Nine Authorities United`），并同步将 `resource_tier_v` 与 `master_creator` 修正为全条件“与”判定。
+  - 更新 GuideME `cards.md` 第 4 页文案（`在线权能驱动器` → `已激活的肌肉奶龙核心`）与 `full_creative` 进度描述。
+  - 同步更新 `GUIDE.md`、`README.md` 现行玩法章节及 `tools/validate_jar.py` 静态校验断言。
+
+## 0.11.0 变更
+
+- **彻底脱离 AE2，升级为独立权能核心体系**：
+  - 源码移除全部 `appeng.*` 引用，`neoforge.mods.toml` 移除 `ae2` 强依赖，退役并移除原 `simcreative:authority_drive`（现共 20 个注册物品）。
+  - **`simcreative:authority_port`（权能端口）完全独立化**：改为原生 `Block + EntityBlock + BlockEntity`，无需任何 AE2 频道或电力，通过 `RegisterCapabilitiesEvent` 暴露标准 `IItemHandler` 兼容漏斗/管道自动化；界面改为 `176×168` 独立 GTL 金属框 + 深色 CRT 暗屏 UI，保留全部 32 样本学习、0.5 秒停顿、两层 `PityData` 概率、5 秒冷却、左键空槽查看进度、统计与隐藏进度见证。
+  - **`simcreative:authority_terminal`（权能终端）改为便携无线终端**：使用独立 `16×16` 灰壳翠绿掌机像素贴图与 `item/generated` 模型，手持右键直连已激活且绑定该玩家的**圆墩墩奶龙核心**打开创造目录。
+  - **独立单元图标预览 Tooltip**：新增 `DiskTooltipComponent` + `ClientDiskTooltipComponent` 替代原 AE2 元件预览组件。
+  - **`AuthorityService` 外部奶龙节点注册桥**：公开 `ExternalNodeSnapshot`、`ExternalAuthoritySource`、`registerExternalSource`、`openCreativeTerminal`，严格区分圆墩墩（仅读资源/通用创造单元）与肌肉（仅读权能单元）；`GameplayConfig` 默认取物代价改为 `none`（兼容旧存档残留 `ae` 配置自动免费放行）。
+  - 同步更新 `/simcreative stats`、GuideME 四页指南、`master_creator` 进度、语言键与 `tools/validate_jar.py`。
+
+## 0.10.22 变更
+
+- **新增终局纪念物品「博士后证书」（`simcreative:postdoc_certificate`，用户特例）**：
+  - 配合整合包终局「博士后」任务（提交一份通用创造单元领取）注册独立纪念物品，上限 1、防火（`fireResistant`），加入「千机星穹」创造物品栏与 GuideME 指南索引（现共 21 个注册物品）。
+  - 物品名称与首行悬浮梗句（`「抱歉哈，本人博士后在读」`）直接调用 Re-Avaritia 原生 `TextUtils.makeFabulous` 渲染 100% 同款动态流动彩虹字；图标采用玩家指定原图无损等比居中生成的 `512×512` 透明底正方形 RGBA 贴图。
+  - 手持右键在服务端自动切换 **生存模式 (`GameType.SURVIVAL`) ↔ 创造模式 (`GameType.CREATIVE`)**，附带 5 tick 防误触冷却、音效与动作栏提示。
+  - 同步更新 `master_creator` 进度、GuideME 指南（横向多图标行）、中英文语言键与 `tools/validate_jar.py` 静态校验断言。
+
+## 0.10.21 变更
+
+- **移除自带多方块祭坛，改由 MMCR 统一实现**：按用户要求删除 `simcreative:grand_infusion_altar` 方块/实体/多方块结构/3D 虚影渲染/JEI 插件及对 Mystical Agriculture、Ars Nouveau、Botania、JEI 的强依赖；星穹注魔祭坛与星穹觉醒祭坛统一迁移至 MMCR 多方块系统（直接使用 MMCR 自带魔源输入接口与模块化输入魔力池）。恢复 20 个纯净核心注册物品。
+
+## 0.10.20 变更
+
+- **模组更名为“千机星穹”并更换通用创造单元图标**：
+  - 将模组显示名（`neoforge.mods.toml` 的 `displayName`）、创造物品栏页签标题、权能终端菜单标题、GuideME 指南标题及指令反馈中的旧名“模拟创造 / CMNHcore”统一改为**千机星穹**（`modId="simcreative"` 与数据命名空间不变，兼容旧存档）。
+  - 创造模式物品栏页签图标由权能绑定卡改为**通用创造单元**（`simcreative:creative_unit`），`simcreative_logo.png` 模组图标同步改用通用创造单元贴图峰值帧。
+
+## 0.10.19 变更
+
+- **修复启动时 Botania `mana_spark_attachable` 能力上下文类型冲突崩溃**：`ModRegistry` 原先用 `BlockCapability.createVoid(...)`（上下文为基本类型 `void.class`）静态提前注册了 `botania:mana_spark_attachable`，而 Botania 自身使用装箱类型 `Void.class`，导致启动阶段抛出 `void != class java.lang.Void`。现改为在 `registerCapabilities` 内统一按 `BlockCapability.create(..., Void.class)` 匹配 Botania 原版定义。
+
+## 0.10.18 变更
+
+- **新增星穹注魔祭坛 JEI 交互式 3D 多方块结构预览**：新增可选 [JeiCompat.java](src/main/java/dev/simcreative/JeiCompat.java)（`@JeiPlugin`），对 `simcreative:grand_infusion_altar` 按 `R` 或 `U`（以及对 11 种结构方块按 `U`）均可打开「星穹注魔祭坛 · 多方块结构」分页。视口内实时 3D 渲染全部 206 格方块，支持左键拖拽任意角度旋转、滚轮缩放、点击切层（全 / 1 / 2 / 3 / 顶）、暂停/继续旋转与一键重置，下方列出全部 12 项精确数量的可点击 JEI 槽位。
+- **接管神秘农业注魔 JEI 催化剂**：将 `simcreative:grand_infusion_altar` 注册为 `mysticalagriculture:infusion` 分类催化剂，在 JEI 对星穹注魔祭坛按 `U` 可直接查看全部神秘农业注魔配方。
+
+## 0.10.17 变更
+
+- **星穹注魔祭坛强绑定新生魔艺与植物魔法**：
+  - 3 层 15×15 圆形结构全面改为魔艺×植魔专属建材（205 格）：底层魔源石（32）+ 活石（56）+ 魔源石马赛克（8）；中层活石砖（28）+ 魔源石小砖（20）+ 框边活石砖（8）；顶层活石（24）+ 魔源宝石块十字（8）+ 活化水晶块（1）；8 座原版注魔基座 + 4 根活木原木（8）/ 微光活木原木（4）立柱。
+  - **魔源 + 魔力双驱动**：内建 `10,000 Source` 与 `100,000 Mana` 缓存，每次注魔需消耗 **`1,000 Source` + `10,000 Mana`**，能量不足禁止启动并动作栏明确提示；支持新生魔艺魔源中转器/支配之杖、周围 6 格魔源罐自动抽取、植物魔法魔力发射器直射、火花（`ManaSparkAttachable`）无线拉魔以及 `CurvyMagic` 弯曲魔源/魔力管道同时直连。
+  - Jade 面板同步显示魔源储量、魔力储量、结构成型度与注魔进度。
+
+## 0.10.16 变更
+
+- **新增星穹注魔祭坛（`simcreative:grand_infusion_altar`，用户特例）**：接管神秘农业全部 `mysticalagriculture:infusion` 配方并替代原版注魔祭坛。核心为 **3 层 15×15（半径 7，贴合单区块 16×16 边界、四向严格对称）圆形阶梯圣坛（共 205 格结构方块）**：底层（`dy=-3`）深板岩砖/磨制深板岩/雕纹深板岩外环、中层（`dy=-2`）深板岩瓦/雕纹石英基座、顶层（`dy=-1`）7×7 核心圆台 + 平滑石英十字 + 中心活化水晶块，配 8 座神秘农业原版注魔基座（`dy=-1` 环绕半径 ~4.1）与 4 根石英柱 + 海晶灯星光立柱。
+- **3D 虚影蓝图、自动化与联动**：内置 Cucumber `GHOST` 3D 缺失方块虚影预览，潜行+空手右键祭坛可切换虚影并汇报缺失方块与最近坐标，结构成型且配方匹配时也可直接启动注魔（同时兼容红石信号与神秘农业法杖 `IActivatable`）；暴露 `IItemHandler` 能力支持漏斗/管道自动化，80 tick（4 秒）完成凝炼并附带基座飞粒与星光立柱粒子特效；Jade 联动显示结构成型度与注魔进度。
+- **构建与验证**：`build.ps1` 自动引入 `mysticalagriculture-api.jar` 与 `cucumber-api.jar`；GuideME 指南、创造宗师成就、中英文语言键与 `tools/validate_jar.py` 同步更新至 21 个注册物品与 `0.10.16`。
 
 ## 0.10.15 变更
 
@@ -111,15 +179,17 @@
 
 ## 1. 方块、物品与玩法
 
-- **权能终端**：AE2 原版 `ItemTerminalPart` 子类，手持右键 AE2 线缆或可挂载面安装；在线时非扳手右键打开经典原版创造物品栏风格的目录（195×136、9×5 物品格、上下页签、滚动条、仅底部快捷栏为真实槽位）。模型、屏幕层与状态层均由 AE2 原版资源派生：灰壳、绿色屏幕。
-- **权能驱动器**：AE2 网络节点，10 个单元槽 + 1 个 AE2 原版升级槽面板中的绑定卡槽。单元槽接受创造资源单元、通用创造单元、创造权能单元；**不再接受权能卡**。槽内单元使用 AE2 原版槽内模型，并由 `AuthorityDriveRenderer` 调用 `CellLedRenderer` 显示在线灯光。
-- **权能端口**：AE2 原版 IO 端口的模型与显示变换，灰壳绿色强调。左侧 6 格投入任意物品；右侧 6 格接受创造资源单元或创造权能单元。投入后先快速累计学习样本；某物品第 32 个样本完成、刚进入待激活时会立即停止本批并停顿 0.5 秒，随后无需再次编辑或投入左槽，剩余堆叠会自动按每秒 20 个（每服务器 tick 1 个）继续判定。待激活物品每次先按“触发激活”概率判定（默认首次 0.01%，每次未触发 +0.02 个百分点，最高 5%），未触发则保留待激活；触发后才进行最后层 30% 成功 / 70% 重置的判定。点击空左槽可查看学习/待激活/已激活进度。失败重置后同一物品 ID 5 秒内不能再次尝试。
+- **权能终端**：便携无线手持终端物品。手持右键即可随时无线打开已绑定且激活的**圆墩墩奶龙核心**创造物品目录（195×136、9×5 物品格、上下页签、滚动条、仅底部快捷栏为真实槽位）。贴图为灰壳翠绿屏幕掌机样式。
+- **双奶龙多方块核心**（由整合包 `CurvyMagic` + MBD2 驱动并接入 `AuthorityService`）：
+  - **圆墩墩奶龙核心**：内置 10 个创造资源单元槽（接受创造资源单元 I–V 与通用创造单元）+ 1 个权能绑定卡槽，主控界面自带“打开创造目录”按钮。
+  - **肌肉奶龙核心**：内置 9 个创造权能单元槽（接受已写入权能的创造权能单元，可同时承载全部九大权能）+ 1 个权能绑定卡槽，独立为已绑定玩家授予权能。
+- **权能端口**：独立工作台方块，无需接入任何电网或频道，放下即用，兼容漏斗与管道自动化。左侧 6 格投入普通物品、权能卡或空白单元；右侧 6 格接受创造资源单元或创造权能单元。投入后先快速累计学习样本；某物品第 32 个样本完成、刚进入待激活时会立即停止本批并停顿 0.5 秒，随后剩余堆叠按每秒 20 个（每服务器 tick 1 个）继续判定。待激活物品每次先按“触发激活”概率判定（默认首次 0.01%，每次未触发 +0.02 个百分点，最高 5%），触发后才进入最后层 30% 成功 / 70% 重置判定。左键点击空左槽可查看学习/待激活/已激活进度。失败重置后同一物品 ID 5 秒内不能再次尝试。
 - **权能绑定卡**：手持右键把自己加入绑定名单。默认消耗 30 级经验；已绑定玩家不重复扣费；不同玩家可依次绑定同一张卡。提示显示绑定人数、玩家名和当前配置的经验代价。
-- **创造资源单元 I–V**：记录具体物品 ID，容量 2/4/8/16/32；已激活与待激活条目共同占容量。每个新物品先学习默认 32 个样本，学完后待激活（终端中灰色背景、提示“需要激活”、不可拿取）；停顿 0.5 秒后自动消耗剩余投入，按每秒 20 个的速度先掷 0.01% 起、每次未触发 +0.02 个百分点、最高 5% 的“触发激活”概率，触发后再按 30% 成功 / 70% 重置判定。
-- **通用创造单元**：全物品通用单元。放进任一已授权网络的在线驱动器后，终端显示全部原版创造模式页签与物品；仍可受取物代价限制。
+- **创造资源单元 I–V**：记录具体物品 ID，容量 2/4/8/16/32；已激活与待激活条目共同占容量。每个新物品先学习默认 32 个样本，学完后待激活（终端中灰色背景、提示“需要激活”、不可拿取）；激活成功后即可在终端无限取用。
+- **通用创造单元**：全物品通用单元。放进已授权且激活的圆墩墩奶龙核心后，终端显示全部创造模式页签与物品。
 - **创造权能单元**：保存一张权能卡对应的权能，容量 1。权能卡写入前需要空白的权能单元。
 - **九张权能卡**：`module_flight` 御风、`module_invulnerable` 不朽、`module_satiety` 无饥、`module_instant_mine` 瞬掘、`module_armament` 军械、`module_purity` 无垢、`module_revival` 复苏、`module_insight` 洞悉、`module_voidstep` 踏虚。它们只能通过权能端口写入创造权能单元；默认 50% 成功，成功/失败均消耗投入的 1 张卡。
-- 全部物品无合成配方。
+- **博士后证书**：终局纪念物品，手持右键在生存模式与创造模式之间切换。
 
 ### 1.1 权能端口：学习与激活
 
@@ -133,27 +203,23 @@
    - `< 成功率`（默认 30%）：移除待激活并加入已激活条目；终端可领取。
    - `成功率 ≤ x < 成功率 + 重置率`（默认到 100%）：移除待激活并清零该单元中该 ID 的学习进度；需要重新学习。
    - 其余：失败但保持待激活（只有成功与重置合计 <100% 时存在）。
-6. 每次找到目标并处理，无论结果都消耗 1 个输入。处理结果向 32 格内玩家发送动作栏提示并播放音效。完成学习后若仍有未处理的剩余堆叠，先停顿 0.5 秒再自动继续；剩余暂停 tick 写入方块实体 NBT，重新加载区块后会从剩余暂停自动继续。
+6. 每次找到目标并处理，无论结果都消耗 1 个输入。处理结果向 32 格内玩家发送动作栏提示并播放音效。剩余暂停 tick 写入方块实体 NBT，重新加载区块后会从剩余暂停自动继续。
 
-### 1.2 驱动器授权与共享
+### 1.2 奶龙核心授权与分工
 
-- 权限按 **AE2 电网（IGrid）** 聚合：`AuthorityService.networkBindings()` 遍历所有已加载且在线的驱动器，收集各驱动器绑定卡的 player UUID；同一网格内只要有驱动器携带绑定你的有效绑定卡，该网格内所有在线驱动器的单元槽内容就会合并为你授权。
-- 单元内容仍只按驱动器自己的槽位读取，不扫描 ME 存储。不同 AE2 网格不共享绑定或单元。
-- 权限来源：创造资源单元已激活条目、待激活条目（仅灰显）、通用创造单元（全部物品）、创造权能单元记录的权能。直接放在驱动器里的权能卡不再生效。
-- 驱动器掉线、断电、失去频道、区块卸载或被拆，或者提供绑定/单元的物品被取走时，对应权限立即刷新失效。
+- 权限按外部注册的**双奶龙多方块核心**节点（`ExternalAuthoritySource`）聚合：某座已激活奶龙核心的绑定卡槽包含你的 UUID 时，该核心内的单元即为你生效。
+- **圆墩墩奶龙核心**（`resourceNode = true`）仅提供创造资源单元已激活条目、待激活条目（灰显）与通用创造单元（全部物品）。
+- **肌肉奶龙核心**（`resourceNode = false`）仅提供已写入权能的创造权能单元效果。
+- 核心失活、缺少四维奥术供能、区块卸载或单元/绑定卡被取走时，对应权限立即刷新失效。
 
 ### 1.3 权能终端与取物代价
 
-- 终端用原版创造模式页签的显示名、图标与物品归属；只显示包含已激活或待激活物品的页签（拥有通用创造单元时显示全部页签和全部物品）。
+- 终端直接使用原版与模组创造模式页签的显示名、图标与物品归属；只显示包含已激活或待激活物品的页签（拥有通用创造单元时显示全部页签和全部物品）。
 - 左键取一组，右键或 Shift+左键取 1 个；堆叠数量按 `maxStackSize`。
-- 每次发放前 `AuthorityService.chargeWithdrawal(player, 实际数量)` 从已授权网络/玩家收取代价：
-  - `ae`：按 `amount × 数量` 从已授权网格的 AE 能量服务抽取。
-  - `xp_levels`：按 `ceil(amount × 数量)` 扣除玩家经验等级。
-  - `me_item`：从已授权网络的 ME 存储抽取 `count × 数量` 个指定物品。
-- 默认只有一项 `ae` 代价 100/个。所有配置代价必须由同一个已授权网格/玩家支付成功才发放物品；不足时提示并拒绝领取。`withdraw_costs` 为空数组表示免费。
+- 默认 `withdraw_costs` 为空数组 `[]`（免费无限取物）；如配置了 `xp_levels` 等代价，`AuthorityService.chargeWithdrawal` 会在发放前校验并扣除。
 - 取物后 `ModStats.ITEMS_TAKEN` 按实际数量累计玩家统计。
 
-### 1.4 七种权能
+### 1.4 九种权能
 
 | 权能 | 效果 |
 | --- | --- |
@@ -164,14 +230,16 @@
 | 军械 `armament` | 修复背包内可损坏装备；弓不耗箭、弩返还弹药、投掷三叉戟返回 |
 | 无垢 `purity` | 免疫摔落/火焰/溺水/冰冻/闪电及多种环境伤害，清除有害状态效果 |
 | 复苏 `revival` | 致命伤免死回满，5 分钟冷却；持有时每秒恢复 2 点生命 |
+| 洞悉 `insight` | 持续夜视，并高亮周围 32 格内除自己外的存活生物 |
+| 踏虚 `voidstep` | 可在水面和岩浆表面行走；潜行时正常下沉 |
 
-权能只来自网络内已授权驱动器的创造权能单元。
+权能只来自已授权且激活的肌肉奶龙核心内的创造权能单元。
 
 ### 1.5 成就与统计
 
-- 8 个进度（`data/simcreative/advancement/`）：获得权能端口、获得绑定卡、获得创造资源单元、同时持有 I–V、集齐七张权能卡、获得创造权能单元、获得通用创造单元、同时持有全部 20 个 CMNHcore 物品。全部由原版 `minecraft:inventory_changed` 触发，显示在原版进度界面。
-- 8 个原版自定义统计（`ModStats`，写入 `Stats.CUSTOM`，可在原版统计信息界面的“常规”页看到）：完成学习、成功激活、失败重置、激活失败（含第一层未触发与最后层失败保留）、成功写入权能、写入权能失败、从终端取出的物品、绑定次数。
-- 管理员可用 `/simcreative stats` 查看已加载驱动器、在线数、绑定玩家数、已激活/待激活条目数、权能单元数、通用创造单元数。
+- 8 个进度（`data/simcreative/advancement/`）：获得权能端口、获得绑定卡、获得创造资源单元、同时持有 I–V、集齐九张权能卡（九权归一）、获得创造权能单元、获得通用创造单元、同时持有全部 20 个千机星穹物品（创造宗师）。另有 4 个供整合包任务读取的隐藏行为见证（`quest/*`）。
+- 8 个原版自定义统计（`ModStats`，写入 `Stats.CUSTOM`）：完成学习、成功激活、失败重置、激活失败、成功写入权能、写入权能失败、从终端取出的物品、绑定次数。
+- 管理员可用 `/simcreative stats` 查看已注册奶龙核心总数、已激活数、绑定玩家数、已激活/待激活条目数、已写入权能数与通用创造单元数。
 
 ---
 
@@ -179,12 +247,12 @@
 
 ```text
 /simcreative reload  重新读取 unit_tiers.json 与 gameplay.json，并刷新在线权限（OP 等级 2）
-/simcreative stats   显示当前已加载驱动器的统计（OP 等级 2）
+/simcreative stats   显示当前奶龙核心与权能网络概况（OP 等级 2）
 ```
 
 ## 3. 配置文件
 
-均位于实例 `config/simulated_creative/` 下（版本隔离实例在 `versions/Chapter Of Meteor：New Horizon/config/simulated_creative/`），首次启动生成默认文件；修改后 `/simcreative reload` 或重启。
+均位于实例 `config/simulated_creative/` 下，首次启动生成默认文件；修改后 `/simcreative reload` 或重启。
 
 ### 3.1 `gameplay.json`
 
@@ -198,19 +266,16 @@
   "activation_reset_percent": 70.0,
   "ability_card_success_percent": 50.0,
   "binding_cost_experience_levels": 30,
-  "withdraw_costs": [
-    { "type": "ae", "amount": 100.0, "item": "", "count": 1 }
-  ]
+  "withdraw_costs": []
 }
 ```
 
 - `learning_required`：学习样本数，最小 1。
-- `activation_trigger_start_percent` / `activation_trigger_step_percent` / `activation_trigger_max_percent`：第一层“触发激活”概率的起始值（默认 0.01%）、每次未触发后的增量（默认 +0.02 个百分点）与上限（默认 5%）。按物品 ID 全服共享累进计数；第一层触发时计数清零。旧配置缺少这些键时自动补默认值并写回。
+- `activation_trigger_start_percent` / `activation_trigger_step_percent` / `activation_trigger_max_percent`：第一层“触发激活”概率的起始值（默认 0.01%）、每次未触发后的增量（默认 +0.02 个百分点）与上限（默认 5%）。按物品 ID 全服共享累进计数；第一层触发时计数清零。
 - `activation_success_percent` / `activation_reset_percent`：0–100；两者之和超过 100 时重置率会被限制为 `100 - 成功率`。
 - `ability_card_success_percent`：权能卡写入成功率，0–100。
 - `binding_cost_experience_levels`：每名玩家绑定消耗的经验等级，最小 0。
-- `withdraw_costs`：每取 1 个物品的代价列表。`type` 可为 `ae`、`xp_levels`、`me_item`；`amount` 为每单位消耗量（负数会被归零），`me_item` 使用 `item` 物品 ID 与 `count` 每次数量。未知类型或无效物品会被忽略并记日志。空列表 = 免费。
-- 无效 JSON 会记录错误并在本次运行回退到默认值（同时保留 `gameplay.invalid.json` 备份）。
+- `withdraw_costs`：每取 1 个物品的代价列表，默认为空数组 `[]`（免费取物）；支持 `xp_levels` 等代价配置。
 
 ### 3.2 `unit_tiers.json`：创造资源单元最低阶
 
@@ -227,7 +292,6 @@
 
 - 默认所有物品最低阶为 1（创造资源单元 I），`rules` 可为空。
 - `match` 支持完整 ID、`namespace:*`、`*`、通配符、`#命名空间:标签`；多条匹配取最高 `minTier`（限制 1–5）。
-- `minTier` 只限制写入时所需单元阶位，不改变终端页签。旧 `categories.json` 不再读取。
 
 ---
 
@@ -235,13 +299,13 @@
 
 ### 安装
 
-把 [build/libs/CMNHcore-0.10.15.jar](build/libs/CMNHcore-0.10.15.jar) 复制到实例 `mods` 目录（先完全退出游戏并删除旧的 `CMNHcore-*.jar`，只保留新版本）：
+把 [build/libs/CMNHcore-0.11.1.jar](build/libs/CMNHcore-0.11.1.jar) 复制到实例 `mods` 目录（先完全退出游戏并删除旧的 `CMNHcore-*.jar`，只保留新版本）：
 
 ```text
 D:\MC\串子服务器\Chapter Of Meteor：New Horizon\versions\Chapter Of Meteor：New Horizon\mods
 ```
 
-依赖：`ae2` ≥ 19.2.20、NeoForge ≥ 21.1.169、Re-Avaritia ≥ 1.4.5（必需，基于其 `avaritia:cosmic` 渲染流程）；Jade / GuideME 为整合包内的可选集成。
+依赖：NeoForge ≥ 21.1.169、Re-Avaritia ≥ 1.4.5（必需，基于其 `avaritia:cosmic` 渲染流程）；GuideME 为整合包内的可选集成。
 
 ### 构建与校验
 
@@ -250,28 +314,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File build.ps1
 python tools\validate_jar.py
 ```
 
-- 源码：`src/main/java/dev/simcreative/`（30 个 Java 文件，含 `GameplayConfig.java`、`PityData.java`、`ModStats.java`、`CosmicTintModelLoader.java`）。
-- 资源：`src/main/resources/`（TOML、模型、贴图、语言、20 个物品模型、8 个进度、4 页精简 GuideME 指南与界面样式）。
-- 贴图生成：`tools/generate_textures.py`（从 AE2 原版贴图重着色灰壳/绿色；17 张物品贴图，其中 7 个宇宙单元为 16 帧 16×256 彩色底图动画，9 张权能卡为 16 帧呼吸灯、绑定卡为静态图；另有 7 张同相位 16 帧宇宙遮罩和终端/端口/驱动器的 AE2 派生资源）。宇宙单元与权能卡的呼吸灯均为每帧 4 tick 并启用插值（`frametime: 4`、`interpolate: true`，16 帧、3.2 秒）；无垢图标居中、去针脚。
-- 静态验证：`tools/validate_jar.py`（jar 结构、20 物品、9 种权能、9 张权能卡、5 级创造资源单元容量 2/4/8/16/32、语言、8 个进度、8 个自定义统计、`gameplay.json` 默认值、两层激活概率与 `PityData` 持久化、共享绑定与取物代价源码守卫、7 个宇宙单元的 `simcreative:cosmic_tint` 加载器/注册/颜色恢复与呼吸动画哈希/元数据/峰谷帧位断言、4 页精简指南与横向多图标行断言、已删除功能无残留断言）。
-
-### 实现速览（0.10.14）
-
-- `GameplayConfig`：读写 `simulated_creative/gameplay.json`，带范围校验、默认值与 `/simcreative reload` 重读；百分比对外提供 0–1 概率。
-- `AuthorityPortBlockEntity.processOne`：学习进度来自 `DiskData.learningProgress/setLearningProgress`；学满后 `addLearned` 并清零进度，同时设 `activationPauseTicks=LEARNING_COMPLETE_PAUSE_TICKS`（10 tick = 0.5 秒）并立即结束当前批次。`serverTick` 在暂停期间每 tick 递减（用 `super.setChanged()` 持久化剩余 tick），归零后无需编辑输入槽便自动继续；暂停剩余 tick 存入 NBT `ActivationPauseTicks`，加载时夹在 0–10。`processOne` 返回处理类型，`serverTick` 遇到 `ACTIVATION` 立即结束本 tick，所以待激活阶段每个服务器 tick 最多消耗 1 个输入（每秒 20 个）；新物品学习仍在一个 tick 内批量累计。待激活后先取 `PityData.get(serverLevel).attempts(inputId)` 并以 `GameplayConfig.activationTriggerChance(previousAttempts)` 掷第一层：未触发则 `setAttempts(nextAttempts)` 并保留待激活；触发则 `setAttempts(inputId, 0)`，再使用 `activationSuccessChance()/activationResetChance()` 做最后层判定。成功 `removeLearned+addEntry`，重置 `removeLearned+setLearningProgress(...,0)`，剩余不修改；`ModStats` 与动作栏、音效反馈一并发生。
-- `PityData`：`SavedData`（主世界 `simcreative_pity`，`SCHEMA=3`），按物品 ID 保存第一层连续未触发次数，`attempts/setAttempts` 与 `setDirty()` 持久化；加载时 schema 不匹配的旧档自动丢弃。它是按物品 ID 全服共享的累进计数，不是保底保触发，也不替代最后层 30% / 70% 判定。
-- `DiskData`：`GENERAL_CAPACITY = {2,4,8,16,32}`；新增 `removeLearned`、`setLearningProgress`；绑定卡存储改为 `bound_players` 列表并兼容迁移旧 `bound_uuid`/`bound_name`；`addBinding` 去重返回是否新增。
-- `AuthorityService`：`networkBindings()` / `authorizedGrids()` 按电网共享；`bindCard` 支持追加多个绑定并扣配置经验；`chargeWithdrawal` 与 `canPayFromGrid` 校验/扣除 AE、经验、ME 物品；`takeCreativeItem` 扣除成功后发放并累计统计。
-- `AuthorityDriveMenu`：用匿名 `BaseInternalInventory` 适配原版 `Container` 后传入 AE2 `AppEngSlot`，保留读取驱动器自身槽位的授权规则。
-- `ModItems`：`GeneralDiskItem` 最高阶支持 5，名称“创造资源单元”；`ModuleItem.appendHoverText` 显示缩短后的权能效果与用法；`BindingCardItem` 显示全部绑定玩家（超过 `TOOLTIP_LIMIT` 时以“还有 N 人”折叠）及当前经验代价。
-- `ModStats`：注册 8 个 `Registries.CUSTOM_STAT` ResourceLocation，使用 `Stats.CUSTOM.get(id)` 计入原版统计并在统计界面按本地化键显示。
-- `CosmicTintModelLoader`：`simcreative:cosmic_tint` 几何加载器先按 Avaritia 相同步骤移除 `cosmic` 对象并烘焙基础 `BlockModel`，再返回 `CosmicBakeModel` 子类；仅重写 `renderCosmicLayer`，用 `RenderSystem.setShaderColor` 给该宇宙层乘上按物品区分的 RGB 色并 `finally` 还原旧颜色。
-- 资源：7 个宇宙单元模型使用 `simcreative:cosmic_tint`；0.10.0 新增 `module_insight`/`module_voidstep` 模型贴图。生成器可重建 17 张物品贴图（7 个宇宙单元底图为 16 帧竖条）、7 张宇宙遮罩（同为 16 帧竖条）与 AE2 派生资源；`creative_unit` 模型引用生成后的 `simcreative:item/creative_unit`。
-
 ## 5. 当前限制与排错
 
-- **实机验证**：已通过离线 javac 编译（30 个 Java 文件）与静态校验；安装前确认游戏已退出，避免旧 jar 被占用。
-- 终端右键只提示离线/没有页签：检查终端所在 AE2 线缆是否加载、有电、有频道；同一 AE2 电网里至少有一台在线驱动器的绑定卡包含你；网络内在线驱动器单元里要有对应条目或通用创造单元。待激活物品灰显不可领取，需继续投入直到成功激活。
-- 取物失败：默认每取 1 个消耗 100 AE；若配置了 `me_item` / `xp_levels`，检查网络 ME 存储/你的经验等级。携带通用创造单元虽解锁全部物品，但仍受取物代价限制（`withdraw_costs: []` 可关闭）。
-- 端口不处理：右侧没有对应写入目标；新物品学习完还需要一次成功激活；失败重置后要重新学习；权能卡不能再直接放进驱动器。
-- 指南：GuideME 需由整合包启用；全部 20 个物品在指南索引里，悬停物品按 G 打开四页精简指南（精简教程/方块与物品/机制/权能卡），图标横向多列陈列。
+- **实机验证**：已通过离线 javac 编译与静态校验；安装前确认游戏已退出，避免旧 jar 被占用。
+- 终端右键提示未连接：检查你的权能绑定卡是否已绑定自己并放入已成型且激活的**圆墩墩奶龙核心**（满足魔源、魔力、>4.5 bar 气压及至少 2 只书龙/罐装书龙）；待激活物品灰显不可领取，需继续在权能端口投入直到激活成功。
+- 端口不处理：右侧没有对应写入目标；新物品学习完还需要成功激活；失败重置后有 5 秒冷却且需重新学习；权能卡必须经权能端口写入创造权能单元后再放入**肌肉奶龙核心**。
+- 指南：全部 20 个物品在 GuideME 指南索引里，悬停物品按 G 打开四页精简指南（精简教程/方块与物品/机制/九种权能），图标横向多列陈列。

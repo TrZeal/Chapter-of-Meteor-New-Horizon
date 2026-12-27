@@ -1,0 +1,8 @@
+{
+  "name": "骸龙",
+  "souls": 8.0,
+  "entities": [
+    "cataclysm:koboleton"
+  ],
+  "color": "ddb892"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "远古遗魂",
+  "souls": 4.0,
+  "entities": [
+    "cataclysm:ancient_remnant",
+    "cataclysm:modern_remnant"
+  ],
+  "color": "d8b467"
+}

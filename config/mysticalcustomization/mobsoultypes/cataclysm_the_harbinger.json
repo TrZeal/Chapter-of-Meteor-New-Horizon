@@ -1,0 +1,8 @@
+{
+  "name": "先驱者",
+  "souls": 4.0,
+  "entities": [
+    "cataclysm:the_harbinger"
+  ],
+  "color": "b81d24"
+}

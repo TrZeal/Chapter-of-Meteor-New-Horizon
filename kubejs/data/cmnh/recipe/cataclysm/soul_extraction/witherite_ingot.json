@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_the_harbinger"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:witherite_ingot"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_the_harbinger",
+    "souls": 1.0
+  }
+}

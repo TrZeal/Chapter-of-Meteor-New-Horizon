@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_the_watcher"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:void_scatter_arrow"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_the_watcher",
+    "souls": 0.5
+  }
+}

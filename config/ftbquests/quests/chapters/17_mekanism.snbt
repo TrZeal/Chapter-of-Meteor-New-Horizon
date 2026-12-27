@@ -1,0 +1,1650 @@
+{
+  id: "7B2D5F91A2C3E401",
+  filename: "17_mekanism",
+  title: "通用机械：化工、倍矿与核电",
+  icon: {
+    id: "mekanism:metallurgic_infuser"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 13,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7B2D5F91A2C3E402",
+      title: "通用机械分阶总览",
+      description: ["通用机械按工业电力与电路阶位循序展开，从早期生活便捷物件一路延伸至五倍矿化工与核聚变工程：", "", "·&a起步阶段（钢机器外壳与模拟电路）&r：即可制作纸箱、复合工具与盾牌、私人箱柜、配置工具与基础管线，并以&b冶金灌注机&r配&6热力发电机&r生产基础控制电路、灌注合金、基础流体/化学品储罐及自由助跑器；", "·&b中压阶段（奥术ME与铝工业）&r：合铸&e钢质机壳&r与&b高级控制电路&r，全面开放富集仓、粉碎机、二至三倍矿线、锇压缩机、热力蒸馏塔、工厂安装器与升级，以及风力/太阳能/生物能/乙烯燃气发电；", "·&d高压阶段（数字电路与钛板）&r：合成&d精英控制电路&r，开启四倍矿压射、精英工厂与数字型采矿机；", "·&6量子阶段（量子电路与核能）&r：合成&6终极控制电路&r，开启五倍矿结晶、同位素离心机、裂变与聚变反应堆、QIO存储、超临界移相器与MekaSuit机械装甲。", "", "1、&e顶排&r：锇矿与冶金灌注→钢质机壳与富集省料→三阶合金与四阶电路→工厂安装器与升级→管网与量子传送；", "2、&a中上&r：二倍富集→三倍提纯→热力蒸馏→四倍氯化氢→硫酸化工→五倍溶解清洗结晶；", "3、&b中下&r：纸箱与私人存储→储罐联动炼金产魔→锇压缩机与强化黑曜石神装→数字型采矿机→感应矩阵→QIO存储→通用粪便；", "4、&d底排&r：热力与风力生物质发电→乙烯燃气发电→裂变与涡轮→钋钚后处理→激光聚变→超临界移相器→MekaSuit。"],
+      icon: {
+        id: "mekanism:atomic_disassembler"
+      },
+      tasks: [
+        {
+          id: "7B2D5F91A2C3E403",
+          type: "checkmark",
+          title: "开启"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7B2D5F91A2C3E404"
+        }
+      ],
+      x: -12.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 410,
+      dependencies: ["0FF0397BC76F0526"],
+      optional: true
+    },
+    {
+      id: "7C20000000000001",
+      title: "前期入门：锇矿与冶金灌注",
+      description: ["下矿时留心浅蓝灰色的&b锇矿石&r——它是通用机械全套物件与电路的基石。", "", "1、&e前期唯一入门台&r：小学阶段炼出MI钢机器外壳与LV模拟电路后，即可合成&b冶金灌注机&r，再贴一台烧煤或浇岩浆被动发电的&6热力发电机&r即可驱动；", "2、&a前期实用小物件&r：用红石灌注铁得&c灌注合金&r、灌注锇得&a基础控制电路&r，即可做出前期极其顺手的&b基础流体/化学品储罐&r（装精酿药水直喂新生魔艺炼金产魔）、&e基础箱柜、基础物流管道、配置工具、纸箱与自由助跑器&r；", "3、&7阶段提示&r：其余正式加工机器群均依赖后期的&e钢质机壳&r，请留待跨入中压铝工业后再全面铺开。"],
+      icon: {
+        id: "mekanism:metallurgic_infuser"
+      },
+      tasks: [
+        {
+          id: "7C20000000000003",
+          type: "item",
+          item: "mekanism:ingot_osmium",
+          title: "锇锭"
+        },
+        {
+          id: "7B2D5F91A2C3E406",
+          type: "item",
+          item: "mekanism:metallurgic_infuser",
+          title: "冶金灌注机"
+        },
+        {
+          id: "7B2D5F91A2C3E407",
+          type: "item",
+          item: "mekanism:basic_control_circuit",
+          title: "基础控制电路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7C20000000000002"
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E402"],
+      optional: true
+    },
+    {
+      id: "7B2D5F91A2C3E405",
+      title: "后期启幕：钢质机壳与富集省料",
+      description: ["打通初中奥术ME网络（石英玻璃与逻辑处理器）与高中MV铝板、电子电路后，通用机械正式步入重工机器群时代：", "", "1、&e核心骨架解锁&r：以MI钢机器外壳、铝板、锇锭与石英玻璃合铸&b钢质机壳&r，同步解锁&c高级控制电路&r与全部常规加工机器；", "2、&a8倍省料铁律&r：第一时间造出&b富集仓&r！千万别再把原始红石、煤炭、钻石或强化黑曜石粉直接塞进冶金灌注机左侧槽，过一遍富集仓压成&e富集红石、富集碳、富集钻石与富集强化黑曜石&r后，单份灌注量直接从&c10mB跃升至80mB&r，立省8倍材料；", "3、&b自动化布局&r：红石、碳、钻石、强化黑曜石四种介质互不相容，后期建议直接并排布置&e四台专用冶金灌注机&r分别锁死介质并对接AE2自动样板。"],
+      icon: {
+        id: "mekanism:steel_casing"
+      },
+      tasks: [
+        {
+          id: "7B2D5F91A2C3E408",
+          type: "item",
+          item: "mekanism:steel_casing",
+          title: "钢质机壳"
+        },
+        {
+          id: "7C20000000000004",
+          type: "item",
+          item: "mekanism:enriched_redstone",
+          title: "富集红石"
+        },
+        {
+          id: "7C20000000000005",
+          type: "item",
+          item: "mekanism:enriched_carbon",
+          title: "富集碳"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7B2D5F91A2C3E409"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["7C20000000000001", "604CC6740A5711AE"],
+      optional: true
+    },
+    {
+      id: "7C20000000000006",
+      title: "三阶合金与高级电路",
+      description: ["以冶金灌注机层层递进炼出三阶核心合金，并率先在铝工业阶段贯通高级控制电路：", "", "·&e三阶合金路线&r：红石灌注铁得&c灌注合金&r→&b富集钻石&r灌注为&b强化合金&r→&d富集强化黑曜石&r灌注为&d原子合金&r；", "·&c高级控制电路&r：由现代工业化电子电路、AE2逻辑处理器、灌注合金与基础控制电路合制而成，直接解锁常规化工机器、二至三倍矿线以及基础/高级工厂安装器。", "", "&d跨模组辅料用途&r：&c灌注合金、强化合金与原子合金&r同时也是&e星穹注魔祭坛3至5阶神秘农业种子&r双环外圈的关键工业材料，及早实现自动化灌注可一举两得！"],
+      icon: {
+        id: "mekanism:advanced_control_circuit"
+      },
+      tasks: [
+        {
+          id: "7C20000000000008",
+          type: "item",
+          item: "mekanism:alloy_infused",
+          title: "灌注合金"
+        },
+        {
+          id: "7C20000000000009",
+          type: "item",
+          item: "mekanism:alloy_reinforced",
+          title: "强化合金"
+        },
+        {
+          id: "7C2000000000000A",
+          type: "item",
+          item: "mekanism:alloy_atomic",
+          title: "原子合金"
+        },
+        {
+          id: "7C2000000000000B",
+          type: "item",
+          item: "mekanism:enriched_diamond",
+          title: "富集钻石"
+        },
+        {
+          id: "7A20000000000009",
+          type: "item",
+          item: "mekanism:advanced_control_circuit",
+          title: "高级控制电路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C20000000000007"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E405"],
+      optional: true
+    },
+    {
+      id: "7A20000000000010",
+      title: "精英与终极控制电路",
+      description: ["随高压数字工业与量子工业逐步解锁的高阶算力核心，以及对应的7槽/9槽高阶工厂安装器：", "", "·&b精英控制电路&r：以现代工业化数字电路、AE2运算处理器、强化合金与高级控制电路合成，解锁&b精英工厂安装器（7槽并行）&r、数字型采矿机与高阶管线扩容；", "·&d终极控制电路&r：以现代工业化量子电路、AE2工程处理器、原子合金与精英控制电路合成，全面解锁&d终极工厂安装器（9槽并行）&r、量子传送装置、QIO量子存储、核电聚变、超临界移相器与MekaSuit机械装甲。"],
+      icon: {
+        id: "mekanism:ultimate_control_circuit"
+      },
+      tasks: [
+        {
+          id: "7A20000000000011",
+          type: "item",
+          item: "mekanism:elite_control_circuit",
+          title: "精英控制电路"
+        },
+        {
+          id: "7A20000000000012",
+          type: "item",
+          item: "mekanism:ultimate_control_circuit",
+          title: "终极控制电路"
+        },
+        {
+          id: "7A20000000000013",
+          type: "item",
+          item: "mekanism:elite_tier_installer",
+          title: "精英工厂安装器"
+        },
+        {
+          id: "7A20000000000014",
+          type: "item",
+          item: "mekanism:ultimate_tier_installer",
+          title: "终极工厂安装器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7A20000000000015"
+        }
+      ],
+      x: 5.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7C20000000000006", "6A4A1B2874A0F773", "2CDD5AB817032A34"],
+      optional: true
+    },
+    {
+      id: "7C2000000000000E",
+      title: "基础与高级工厂安装器",
+      description: ["嫌单槽熔炼、富集、粉碎或灌注太慢？无需拆机器重做，直接手持&e工厂安装器&r对着已摆好的机器右键即可原地无损升阶：", "", "·&a基础工厂安装器&r（扩为3槽并行）→&c高级工厂安装器&r（扩为5槽并行），跨入中压阶段即可第一时间普及，后期更可继续升至7槽精英与9槽终极工厂！", "", "&e必开开关&r：升级后打开工厂界面，务必点亮左侧的&b自动分摊&r按钮——工厂会自动把投入的整组原料均匀拆到各个槽位同时开工，单台吞吐成倍跃升！"],
+      icon: {
+        id: "mekanism:advanced_tier_installer"
+      },
+      tasks: [
+        {
+          id: "7C20000000000010",
+          type: "item",
+          item: "mekanism:basic_tier_installer",
+          title: "基础工厂安装器"
+        },
+        {
+          id: "7C20000000000011",
+          type: "item",
+          item: "mekanism:advanced_tier_installer",
+          title: "高级工厂安装器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C2000000000000F"
+        }
+      ],
+      x: -2.50,
+      y: -2.00,
+      min_width: 380,
+      dependencies: ["7C20000000000006"],
+      optional: true
+    },
+    {
+      id: "7C20000000000014",
+      title: "机器升级组件",
+      description: ["点击任意通用机械机器右上角的升级页签，可插入以下功能升级（大多上限8张）：", "", "1、&e速度升级&r与&b能量升级（必须成对插！）&r：8张速度升级可提速10倍，但单次耗电也会暴涨100倍；必须同步插满&e8张能量升级&r把耗电倍率压回原样并把内部电槽扩容10倍，否则机器瞬间停电罢工！", "2、&d化学品升级&r：提纯仓、化学压射室等耗气机器必插满8张，可把氧气/氯化氢等次级气体消耗砍到极低；", "3、&a降噪升级&r（最多4张让吵闹机器彻底静音）、&6锚升级&r（让单台机器自动强加载所在区块）。"],
+      icon: {
+        id: "mekanism:upgrade_speed"
+      },
+      tasks: [
+        {
+          id: "7C20000000000016",
+          type: "item",
+          item: "mekanism:upgrade_speed",
+          title: "速度升级"
+        },
+        {
+          id: "7C20000000000017",
+          type: "item",
+          item: "mekanism:upgrade_energy",
+          title: "能量升级"
+        },
+        {
+          id: "7C20000000000018",
+          type: "item",
+          item: "mekanism:upgrade_chemical",
+          title: "化学品升级"
+        },
+        {
+          id: "7C20000000000019",
+          type: "item",
+          item: "mekanism:upgrade_muffling",
+          title: "降噪升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C20000000000015"
+        }
+      ],
+      x: 0.00,
+      y: -2.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7C2000000000000E"],
+      optional: true
+    },
+    {
+      id: "7C2000000000001A",
+      title: "配置工具、侧面配置与五大管线",
+      description: ["通用机械的物流与接口高度直观，掌握两招即可告别接错线：", "", "1、&e五大专用管线&r：&a通用线缆&r（传输FE电力，兼容各系用电机器）、&b机械管道&r（流体）、&d加压管道&r（化学品/气体/浆液）、&6物流管道&r（物品，可按颜色染标分流）、&c热导线缆&r（热能）；全部支持升至终极档拉满速率；", "2、&b配置工具操作&r：潜行滚轮切换模式；对准管线接口&e潜行右键&r即可在「正常→推送→拉取→断开」间循环切换（拉取口变宽如喇叭）；", "3、&a机器侧面配置&r：机器界面左上角齿轮可按物品/流体/化学品/能量分门别类指定六面输入（红）、输出（蓝）并点亮右上角&e自动弹出&r，连贴机器无需拉管直接传料！"],
+      icon: {
+        id: "mekanism:configurator"
+      },
+      tasks: [
+        {
+          id: "7C2000000000001C",
+          type: "item",
+          item: "mekanism:configurator",
+          title: "配置工具"
+        },
+        {
+          id: "7C2000000000001D",
+          type: "item",
+          item: "mekanism:basic_universal_cable",
+          title: "基础通用线缆"
+        },
+        {
+          id: "7C2000000000001E",
+          type: "item",
+          item: "mekanism:basic_mechanical_pipe",
+          title: "基础机械管道"
+        },
+        {
+          id: "7C2000000000001F",
+          type: "item",
+          item: "mekanism:basic_pressurized_tube",
+          title: "基础加压管道"
+        },
+        {
+          id: "7C20000000000020",
+          type: "item",
+          item: "mekanism:basic_logistical_transporter",
+          title: "基础物流管道"
+        },
+        {
+          id: "7C20000000000021",
+          type: "item",
+          item: "mekanism:basic_thermodynamic_conductor",
+          title: "基础热导线缆"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C2000000000001B"
+        }
+      ],
+      x: 2.50,
+      y: -2.00,
+      min_width: 380,
+      dependencies: ["7C20000000000014"],
+      optional: true
+    },
+    {
+      id: "7C20000000000022",
+      title: "量子传送装置",
+      description: ["中后期彻底消灭跨基地长距离管道的无线神器：", "", "1、&e一机五传&r：单台量子传送装置可同时无线传输&a物品、流体、化学品（气体/浆液）、热能与FE电力&r；", "2、&b频道绑定&r：两台装置设为同一频道名（个人或公开），发送端侧面配置设为输入、接收端设为输出并开启自动弹出，即可无视距离甚至&d跨主世界/下界/末地&r秒级零损耗直连（把采矿机与核电站建在远方维度必备）！"],
+      icon: {
+        id: "mekanism:quantum_entangloporter"
+      },
+      tasks: [
+        {
+          id: "7C20000000000024",
+          type: "item",
+          item: "mekanism:quantum_entangloporter",
+          title: "量子传送装置"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C20000000000023"
+        }
+      ],
+      x: 7.50,
+      y: -2.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["7C2000000000001A", "7A20000000000010", "7A20000000000030"],
+      optional: true
+    },
+    {
+      id: "7B2D5F91A2C3E40A",
+      title: "二倍矿线：富集仓与电力熔炼炉",
+      description: ["通用机械招牌倍矿体系的第一步，投入极低、收益立竿见影：", "", "1、&e流程&r：将&b3个粗矿&r送入&e富集仓&r直接产出&a4份矿粉&r（原矿石直接1变2），再经侧面自动弹出送进紧邻的&6电力熔炼炉&r烧成金属锭；", "2、&b提速&r：两台机器尽早用工厂安装器升为精英/终极工厂并配对插满速度与能量升级，前中期矿物瞬间不再吃紧。"],
+      icon: {
+        id: "mekanism:enrichment_chamber"
+      },
+      tasks: [
+        {
+          id: "7B2D5F91A2C3E40B",
+          type: "item",
+          item: "mekanism:enrichment_chamber",
+          title: "富集仓"
+        },
+        {
+          id: "7B2D5F91A2C3E40C",
+          type: "item",
+          item: "mekanism:energized_smelter",
+          title: "电力熔炼炉"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7B2D5F91A2C3E40E"
+        }
+      ],
+      x: -5.00,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E405"],
+      optional: true
+    },
+    {
+      id: "7C20000000000025",
+      title: "三倍矿线：电解分离器与提纯仓",
+      description: ["引入第一道气体化工，把&e1个粗矿稳定放大为2份碎块（原矿石1变3）&r：", "", "1、&b电解产氧&r：用电动泵向&e电解分离器&r持续泵水，电解出左槽&b氢气&r与右槽&a氧气&r；&c防堵死关键&r：务必把多余不用的氢气槽按钮切到&e「排空过量（DumpingExcess）」&r，否则左槽一满整台电解机立刻停摆！", "2、&a完整链路&r：粗矿+氧气进&e提纯仓&r（强烈建议插满8张化学品升级省氧）→产出金属碎块→进&6粉碎机&r得污浊粉→进&b富集仓&r洗净→进熔炼炉烧锭！"],
+      icon: {
+        id: "mekanism:purification_chamber"
+      },
+      tasks: [
+        {
+          id: "7C20000000000027",
+          type: "item",
+          item: "mekanism:electrolytic_separator",
+          title: "电解分离器"
+        },
+        {
+          id: "7B2D5F91A2C3E40D",
+          type: "item",
+          item: "mekanism:purification_chamber",
+          title: "提纯仓"
+        },
+        {
+          id: "7C20000000000028",
+          type: "item",
+          item: "mekanism:crusher",
+          title: "粉碎机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C20000000000026"
+        }
+      ],
+      x: -2.50,
+      y: 3.00,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E40A"],
+      optional: true
+    },
+    {
+      id: "7C20000000000029",
+      title: "热力蒸馏塔",
+      description: ["四倍矿产氯化氢以及后期聚变堆产锂都离不开这座空心多方块蒸馏塔：", "", "1、&e结构搭法&r：底面固定4×4实心热力蒸馏方块，向上砌中空方塔（最低3层、最高18层，层数越高转化越快），外墙嵌1块&e热力蒸馏控制器&r与至少2个&b热力蒸馏阀门&r（一进水、一出盐水），其余墙面可用结构玻璃透视；", "2、&6升温诀窍&r：塔顶四角放高级太阳能发电机可白天免费加热，或直接往其中一只阀门贴一台&c电阻型加热器&r通电设定发热功率，全天候满速把水蒸成&e盐水&r（把盐水再送进第二座蒸馏塔即可蒸出聚变用的液态锂！）。"],
+      icon: {
+        id: "mekanism:thermal_evaporation_controller"
+      },
+      tasks: [
+        {
+          id: "7C2000000000002B",
+          type: "item",
+          item: "mekanism:thermal_evaporation_controller",
+          title: "热力蒸馏控制器"
+        },
+        {
+          id: "7C2000000000002C",
+          type: "item",
+          item: "mekanism:thermal_evaporation_block",
+          title: "热力蒸馏方块"
+        },
+        {
+          id: "7C2000000000002D",
+          type: "item",
+          item: "mekanism:thermal_evaporation_valve",
+          title: "热力蒸馏阀门"
+        },
+        {
+          id: "7C2000000000002E",
+          type: "item",
+          item: "mekanism:resistive_heater",
+          title: "电阻型加热器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C2000000000002A"
+        }
+      ],
+      x: 0.00,
+      y: 3.00,
+      min_width: 380,
+      dependencies: ["7C20000000000025"],
+      optional: true
+    },
+    {
+      id: "7C2000000000002F",
+      title: "四倍矿线：氯化氢与化学压射室",
+      description: ["借助盐水制出强酸气体&e氯化氢&r，将粗矿增产推上四倍阶梯（3粗矿→8碎片，原矿石1变4）：", "", "1、&b制氯化氢&r：将热力蒸馏塔产出的盐水送入&e电解分离器&r（或经&b回旋式气液转换机&r转换辅助），电解得&a氯气&r与钠（钠槽设排空过量或留作核电钠冷）；再用&e化学灌注器&r把氯气与电解水得到的氢气化合为&d氯化氢&r；", "2、&a接入三倍线&r：粗矿+氯化氢进&e化学压射室&r（记得插满8张化学品升级）压出金属碎片→直接接入后方的&b提纯仓→粉碎机→富集仓→熔炼炉&r！"],
+      icon: {
+        id: "mekanism:chemical_injection_chamber"
+      },
+      tasks: [
+        {
+          id: "7C20000000000031",
+          type: "item",
+          item: "mekanism:rotary_condensentrator",
+          title: "回旋式气液转换机"
+        },
+        {
+          id: "7C20000000000032",
+          type: "item",
+          item: "mekanism:chemical_infuser",
+          title: "化学灌注器"
+        },
+        {
+          id: "7C20000000000033",
+          type: "item",
+          item: "mekanism:chemical_injection_chamber",
+          title: "化学压射室"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C20000000000030"
+        }
+      ],
+      x: 2.50,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7C20000000000029"],
+      optional: true
+    },
+    {
+      id: "7C20000000000034",
+      title: "五倍矿前置：硫酸工业制备链",
+      description: ["五倍矿压榨与后期裂变燃料制氢氟酸都高度依赖&e硫酸&r，建议独立搭成一套常驻化工模块：", "", "1、&e第一步（二氧化硫）&r：准备硫粉（可用火药配氯化氢进化学压射室量产，或煤炭加工副产），送入&b化学氧化机&r氧化为二氧化硫；", "2、&a第二步（三氧化硫）&r：二氧化硫+电解水得到的氧气送入&e化学灌注器&r合成三氧化硫；", "3、&d第三步（硫酸）&r：用&b回旋式气液转换机&r（切换至「反凝结」模式）把液态水转为水蒸气，再与三氧化硫在第二台&e化学灌注器&r中化合即得源源不断的&6硫酸&r！"],
+      icon: {
+        id: "mekanism:chemical_oxidizer"
+      },
+      tasks: [
+        {
+          id: "7C20000000000036",
+          type: "item",
+          item: "mekanism:chemical_oxidizer",
+          title: "化学氧化机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C20000000000035"
+        }
+      ],
+      x: 5.00,
+      y: 3.00,
+      min_width: 380,
+      dependencies: ["7C2000000000002F"],
+      optional: true
+    },
+    {
+      id: "7C20000000000037",
+      title: "五倍矿核心：化学溶解与化学清洗",
+      description: ["把固体粗矿彻底溶解为浆液再精细洗去杂质，是五倍矿最壮观的两道液态化工：", "", "1、&6化学溶解室&r：输入粗矿（或原矿石）与上一步制得的&e硫酸&r，将矿石溶解为对应金属的&c污浊矿浆&r（记得插满化学品升级大幅省硫酸）；", "2、&b化学清洗机&r：用加压管道把污浊矿浆导入化学清洗机，同时接入大流量&b清水&r，洗净杂质后产出高纯度的&a纯净矿浆&r。"],
+      icon: {
+        id: "mekanism:chemical_dissolution_chamber"
+      },
+      tasks: [
+        {
+          id: "7C20000000000039",
+          type: "item",
+          item: "mekanism:chemical_dissolution_chamber",
+          title: "化学溶解室"
+        },
+        {
+          id: "7C2000000000003A",
+          type: "item",
+          item: "mekanism:chemical_washer",
+          title: "化学清洗机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C20000000000038"
+        }
+      ],
+      x: 7.50,
+      y: 3.00,
+      min_width: 380,
+      dependencies: ["7C20000000000034"],
+      optional: true
+    },
+    {
+      id: "7C2000000000003B",
+      title: "五倍矿终章：化学结晶器全线贯通",
+      description: ["五倍化工产线的画龙点睛之笔，将高纯矿浆重新析出成耀眼的金属晶体：", "", "1、&d结晶收官&r：纯净矿浆通入&e化学结晶器&r，每200mB矿浆凝结出1枚金属晶体（3个粗矿最终产出10枚晶体，原矿石直达&e5倍恐怖增产&r！）；", "2、&a全线闭环&r：金属晶体直接送入&b化学压射室→提纯仓→粉碎机→富集仓→熔炼炉&r——&c防卡浆小贴士&r：溶解室与清洗机同时只认一种矿浆，务必让同一批粗矿凑足3的倍数再统一入料，避免管道里残留半份矿浆卡死下一批矿！"],
+      icon: {
+        id: "mekanism:chemical_crystallizer"
+      },
+      tasks: [
+        {
+          id: "7C2000000000003D",
+          type: "item",
+          item: "mekanism:chemical_crystallizer",
+          title: "化学结晶器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7C2000000000003C"
+        }
+      ],
+      x: 10.00,
+      y: 3.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["7C20000000000037"],
+      optional: true
+    },
+    {
+      id: "7C2000000000003E",
+      title: "纸箱无损搬运与私人存储",
+      description: ["前期无需机器即可随手制作、从头用到尾的实用生活神器：", "", "1、&e纸箱&r：既可用4份锯木木屑合成，也可用&b4张机械动力纸板&r按2×2直接拼合；对着满载物品的箱子、存满数据的机器甚至&d地牢刷怪笼&r右键套上纸箱，空手一敲就能连带全部内部数据完整带走，摆到新家潜行右键即可拆箱还原；", "2、&b私人箱子与私人桶&r：自带安全权限锁，支持设置私有或信任名单防误拿误拆。"],
+      icon: {
+        id: "mekanism:cardboard_box"
+      },
+      tasks: [
+        {
+          id: "7C20000000000040",
+          type: "item",
+          item: "mekanism:cardboard_box",
+          title: "纸箱"
+        },
+        {
+          id: "7C20000000000041",
+          type: "item",
+          item: "mekanism:personal_chest",
+          title: "私人箱子"
+        },
+        {
+          id: "7C20000000000042",
+          type: "item",
+          item: "mekanism:personal_barrel",
+          title: "私人桶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7C2000000000003F"
+        }
+      ],
+      x: -10.00,
+      y: -6.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E402"],
+      optional: true
+    },
+    {
+      id: "7B2D5F91A2C3E40F",
+      title: "流体/化学品储罐与炼金产魔联动",
+      description: ["通用机械的流体储罐与化学品储罐均支持基础→高级→精英→终极四阶扩容，敲掉后内部液体/气体完整保留，且对着空气右键即可直接用桶切换抽放模式：", "", "&d跨系产魔联动&r：通用机械流体储罐完全适配新生魔艺&e炼金魔源通道&r！把机械动力分液池抽出的植物魔法药水流体打进&b终极流体储罐&r（单罐容积海量），紧贴或垫在炼金魔源通道下方即可持续抽取并触发&e1.8倍植魔产魔加成&r！"],
+      icon: {
+        id: "mekanism:ultimate_fluid_tank"
+      },
+      tasks: [
+        {
+          id: "7B2D5F91A2C3E410",
+          type: "item",
+          item: "mekanism:basic_fluid_tank",
+          title: "基础流体储罐"
+        },
+        {
+          id: "7B2D5F91A2C3E411",
+          type: "item",
+          item: "mekanism:ultimate_fluid_tank",
+          title: "终极流体储罐"
+        },
+        {
+          id: "7C20000000000043",
+          type: "item",
+          item: "mekanism:basic_chemical_tank",
+          title: "基础化学品储罐"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7B2D5F91A2C3E412"
+        }
+      ],
+      x: -5.00,
+      y: -6.50,
+      min_width: 380,
+      dependencies: ["7C2000000000003E"],
+      optional: true
+    },
+    {
+      id: "7A20000000000030",
+      title: "锇压缩机与强化黑曜石锭",
+      description: ["把稀有矿粉与液态锇高压熔铸为顶级金属锭的关键设备：", "", "1、&d强化黑曜石粉制备&r：将黑曜石粉碎得到黑曜石粉，送入装有&b富集钻石&r的冶金灌注机灌注为强化黑曜石粉；", "2、&e锇压缩成型&r：在&b锇压缩机&r底槽放入锇锭（或锇块），上槽投入强化黑曜石粉或萤石粉，即可压铸出坚不可摧的&d强化黑曜石锭&r与&6萤石锭&r——不仅是强化黑曜石神装、传送核心与量子传送装置的必备主材，更直接参与终局&d不朽&r权能卡的锻造！"],
+      icon: {
+        id: "mekanism:osmium_compressor"
+      },
+      tasks: [
+        {
+          id: "7A20000000000031",
+          type: "item",
+          item: "mekanism:osmium_compressor",
+          title: "锇压缩机"
+        },
+        {
+          id: "7A20000000000032",
+          type: "item",
+          item: "mekanism:ingot_refined_obsidian",
+          title: "强化黑曜石锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7A20000000000033"
+        }
+      ],
+      x: -2.50,
+      y: -4.00,
+      min_width: 380,
+      dependencies: ["7C20000000000006"],
+      optional: true
+    },
+    {
+      id: "7C20000000000044",
+      title: "通用机械工具：强化黑曜石神装",
+      description: ["强力中前期过渡武器、护甲与全能镐尖斧（集镐、斧、锹三合一）：", "", "1、&e性价比之王&r：由&d强化黑曜石锭&r锻造出的&d强化黑曜石镐尖斧与护甲&r，耐久、护甲值与挖掘速度均远超钻石装备甚至媲美下界合金，迎战灾变首领非常扎实；", "2、&a早期备选&r：刚炼出钢或锇锭时也可先做一把&b钢镐尖斧或锇镐尖斧&r解放快捷栏。"],
+      icon: {
+        id: "mekanismtools:refined_obsidian_paxel"
+      },
+      tasks: [
+        {
+          id: "7C20000000000046",
+          type: "item",
+          item: "mekanismtools:refined_obsidian_paxel",
+          title: "强化黑曜石镐尖斧"
+        },
+        {
+          id: "7C20000000000047",
+          type: "item",
+          item: "mekanismtools:refined_obsidian_chestplate",
+          title: "强化黑曜石胸甲"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7C20000000000045"
+        }
+      ],
+      x: 0.00,
+      y: -6.50,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E40F", "7A20000000000030"],
+      optional: true
+    },
+    {
+      id: "7B2D5F91A2C3E413",
+      title: "数字型采矿机与原子分解机",
+      description: ["踏入高中HV高压工业后解锁的自动挖矿与全能采集双宝：", "", "1、&e数字型采矿机&r：属后期第二阶重型设备，需&d精英控制电路与MI钛板&r方可锻造；在配置界面筛选器新建「标签」规则填&b*ores*&r或&bc:ores&r，设定半径（最大32格）与Y轴范围（下界挖远古残骸直接设Y8~22），开启&a精准采集&r（精准模式耗电更高，务必配满能量升级与备用电源）并指定原石作替换方块即可无痕扫空地下全矿；", "2、&b原子分解机&r：电动多功能工具，潜行右键可实时切换挖掘档位（慢速、常规、高速、矿脉连锁等），一把顶全套。"],
+      icon: {
+        id: "mekanism:digital_miner"
+      },
+      tasks: [
+        {
+          id: "7B2D5F91A2C3E414",
+          type: "item",
+          item: "mekanism:digital_miner",
+          title: "数字型采矿机"
+        },
+        {
+          id: "7B2D5F91A2C3E415",
+          type: "item",
+          item: "mekanism:atomic_disassembler",
+          title: "原子分解机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7B2D5F91A2C3E416"
+        }
+      ],
+      x: 2.50,
+      y: -6.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7C20000000000044", "6A4A1B2874A0F773", "590B6887F719C98C"],
+      optional: true
+    },
+    {
+      id: "7C20000000000048",
+      title: "感应矩阵",
+      description: ["基地用电上了核电级别后，单块能量立方早已捉襟见肘，快建一座可自由扩容的&e感应矩阵&r当全基地中央稳压电容：", "", "1、&e结构规则&r：外框12条棱必须是&b感应外壳&r（3×3×3起至18×18×18），六面墙体可用外壳、结构玻璃或&e感应端口&r（用配置工具潜行右键端口切换输入绿/输出红）；", "2、&a内部填料&r：空心内部自由塞入&a感应元件&r（决定总储电量）与&6感应供应器&r（决定最大输入/输出速率），无需填满即可成型，后期缺电容或吞吐再拆面往里加高阶模块就行！"],
+      icon: {
+        id: "mekanism:induction_casing"
+      },
+      tasks: [
+        {
+          id: "7C2000000000004A",
+          type: "item",
+          item: "mekanism:induction_casing",
+          title: "感应外壳"
+        },
+        {
+          id: "7C2000000000004B",
+          type: "item",
+          item: "mekanism:induction_port",
+          title: "感应端口"
+        },
+        {
+          id: "7C2000000000004C",
+          type: "item",
+          item: "mekanism:basic_induction_cell",
+          title: "基础感应元件"
+        },
+        {
+          id: "7C2000000000004D",
+          type: "item",
+          item: "mekanism:basic_induction_provider",
+          title: "基础感应供应器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C20000000000049"
+        }
+      ],
+      x: 5.00,
+      y: -6.50,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E413"],
+      optional: true
+    },
+    {
+      id: "7C2000000000004E",
+      title: "QIO 量子物品存储阵列与驱动器",
+      description: ["踏入钋球时代后解锁的通用机械原生态跨维度超大规模数字存储（不占AE2频道、免线缆同频直连）：", "", "1、&dQIO驱动器阵列&r：放入1至12枚&eQIO驱动器&r并设定频道即可立刻建库；", "2、&b恐怖容量&r：驱动器分四阶，最高阶的&d超质量QIO驱动器&r单枚就能存下&e160亿个物品与8,192种类型&r，配合AE2外部存储总线挂接还能把整座QIO巨库并入奥术ME网络！"],
+      icon: {
+        id: "mekanism:qio_drive_array"
+      },
+      tasks: [
+        {
+          id: "7C20000000000050",
+          type: "item",
+          item: "mekanism:qio_drive_array",
+          title: "QIO驱动器阵列"
+        },
+        {
+          id: "7C20000000000051",
+          type: "item",
+          item: "mekanism:qio_drive_base",
+          title: "QIO 驱动器"
+        },
+        {
+          id: "7C20000000000052",
+          type: "item",
+          item: "mekanism:qio_drive_supermassive",
+          title: "超质量 QIO 驱动器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C2000000000004F"
+        }
+      ],
+      x: 17.50,
+      y: -1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7C20000000000048", "7C2000000000006D", "7A20000000000010"],
+      optional: true
+    },
+    {
+      id: "7C20000000000053",
+      title: "QIO 仪表板、输入输出口与便携终端",
+      description: ["将QIO巨库真正融入日常合成与跨维度自动化的整套交互配件：", "", "1、&eQIO仪表板&r与&d便携式QIO仪表板&r：自带3组可切换合成格与搜索栏，便携版支持无视距离、&a全维度随时随地无线存取与合成&r（记得保证阵列所在区块已强加载）；", "2、&bQIO输入端口/输出端口/红石适配器&r：直接贴在箱子、抽屉或农场出口上同频无线收发货物，红石适配器可在某物品存量达标时输出红石信号控制产线启停。"],
+      icon: {
+        id: "mekanism:portable_qio_dashboard"
+      },
+      tasks: [
+        {
+          id: "7C20000000000055",
+          type: "item",
+          item: "mekanism:qio_dashboard",
+          title: "QIO仪表板"
+        },
+        {
+          id: "7C20000000000056",
+          type: "item",
+          item: "mekanism:qio_importer",
+          title: "QIO输入端口"
+        },
+        {
+          id: "7C20000000000057",
+          type: "item",
+          item: "mekanism:qio_exporter",
+          title: "QIO输出端口"
+        },
+        {
+          id: "7C20000000000058",
+          type: "item",
+          item: "mekanism:qio_redstone_adapter",
+          title: "QIO红石适配器"
+        },
+        {
+          id: "7C20000000000059",
+          type: "item",
+          item: "mekanism:portable_qio_dashboard",
+          title: "便携式QIO仪表板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C20000000000054"
+        }
+      ],
+      x: 20.00,
+      y: -1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7C2000000000004E"],
+      optional: true
+    },
+    {
+      id: "7C2000000000005A",
+      title: "趣味彩蛋：通用粪便",
+      description: ["荒诞又严谨的另类化工支线——既可借万机星穹传送门换得的大便在窑炉或高炉中抢先烧铸&e粪便锭&r，也能送进通用机械反应设备深加工：", "", "1、&6全套粪便化工与装备线&r：一路提炼出沼气、气态粪水、灌注粪便、粪变燃料与废料，冶炼成&e粪便锭&r、&d强化粪便锭&r以及数值亮眼的&6强化粪便镐&r与全套工具护甲；", "2、&aMekaSuit专属单元&r：还能做出&e食粪单元&r装在MekaSuit头盔上，耗电常驻食粪者增益——有兴趣不妨在JEI搜索「粪便」一探究竟！"],
+      icon: {
+        id: "mekanismpoop:poop_ingot"
+      },
+      tasks: [
+        {
+          id: "7C2000000000005C",
+          type: "item",
+          item: "mekanismpoop:poop_ingot",
+          title: "粪便锭"
+        },
+        {
+          id: "7C2000000000005D",
+          type: "item",
+          item: "mekanismpoop:refined_poop_ingot",
+          title: "强化粪便锭"
+        },
+        {
+          id: "7C17000000000201",
+          type: "item",
+          item: "mekanismpoop:refined_poop_pickaxe",
+          title: "强化粪便镐"
+        },
+        {
+          id: "7C2000000000005E",
+          type: "item",
+          item: "mekanismpoop:poop_eater_unit",
+          title: "食粪单元"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7C2000000000005B"
+        }
+      ],
+      x: 22.50,
+      y: -1.00,
+      shape: "circle",
+      min_width: 380,
+      dependencies: ["7C20000000000053"],
+      optional: true
+    },
+    {
+      id: "7C2000000000005F",
+      title: "前期热力发电",
+      description: ["起步阶段即可建造的免维护入门FE电源（产出标准FE，可与奥瑞科技及现代工业化用电机器互通）：", "", "·&6主动与被动双模式&r：既能塞入煤炭、木炭或木板主动燃烧发电，也能将岩浆浇在机身四周进入&e被动模式&r永久免费滴流产电，无需任何燃料补给即可稳稳带动前期冶金灌注机。"],
+      icon: {
+        id: "mekanismgenerators:heat_generator"
+      },
+      tasks: [
+        {
+          id: "7B2D5F91A2C3E418",
+          type: "item",
+          item: "mekanismgenerators:heat_generator",
+          title: "热力发电机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7C20000000000060"
+        }
+      ],
+      x: -10.00,
+      y: 6.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7B2D5F91A2C3E402"],
+      optional: true
+    },
+    {
+      id: "7A20000000000020",
+      title: "风力与生物质发电",
+      description: ["合铸&e钢质机壳&r与&b高级控制电路&r后开放的两款中压清洁电源：", "", "1、&b风力发电机&r：露天架设即可零燃料全天稳定产电，且&a摆放位置的Y轴海拔越高单机发电量越强&r；", "2、&a生物能发电机&r：把富余农作物、树苗或植物碎料送入粉碎机压成生物燃料投入燃烧，发电效率远高于烧煤，正好为下一步乙烯燃气产线铺路。"],
+      icon: {
+        id: "mekanismgenerators:wind_generator"
+      },
+      tasks: [
+        {
+          id: "7A20000000000021",
+          type: "item",
+          item: "mekanismgenerators:wind_generator",
+          title: "风力发电机"
+        },
+        {
+          id: "7A20000000000022",
+          type: "item",
+          item: "mekanismgenerators:bio_generator",
+          title: "生物能发电机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7A20000000000023"
+        }
+      ],
+      x: -7.50,
+      y: 3.50,
+      min_width: 360,
+      dependencies: ["7C2000000000005F", "7B2D5F91A2C3E405"],
+      optional: true
+    },
+    {
+      id: "7B2D5F91A2C3E417",
+      title: "乙烯燃气神机与高密度聚乙烯",
+      description: ["中期性价比封神的绿电闭环，一台就能顶几十台风力机，还顺带攒出后期塑料：", "", "1、&e乙烯产线&r：作物进&b粉碎机&r得生物燃料→送入&e加压反应室（PRC）&r同时通入水与电解水得到的氢气→产出&d乙烯&r气体与副产基片；", "2、&a暴走发电&r：把乙烯通入&6燃气发电机&r燃烧，单机功率飙升且仅靠一座小农场就能永动；", "3、&b顺手攒塑料&r：把副产基片配液态乙烯与氧气再进一台加压反应室得高密度聚乙烯丸，进富集仓压成&e高密度聚乙烯片&r，后期合成MekaSuit与核电部件大量用到！"],
+      icon: {
+        id: "mekanismgenerators:gas_burning_generator"
+      },
+      tasks: [
+        {
+          id: "7C20000000000062",
+          type: "item",
+          item: "mekanism:pressurized_reaction_chamber",
+          title: "加压反应室"
+        },
+        {
+          id: "7B2D5F91A2C3E41A",
+          type: "item",
+          item: "mekanismgenerators:gas_burning_generator",
+          title: "燃气发电机"
+        },
+        {
+          id: "7C20000000000063",
+          type: "item",
+          item: "mekanism:hdpe_sheet",
+          title: "高密度聚乙烯片"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7B2D5F91A2C3E41B"
+        }
+      ],
+      x: -5.00,
+      y: 6.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7C2000000000005F", "7B2D5F91A2C3E405"],
+      optional: true
+    },
+    {
+      id: "7C20000000000064",
+      title: "核裂变燃料全化工制备链",
+      description: ["点燃裂变反应堆前，先把四步核燃料流水线完整打通（所有步骤均为全自动无损化工）：", "", "1、&a第一步（氧化铀）&r：粗铀或铀锭进&b富集仓&r制成&e铀黄饼&r，再送进&b化学氧化机&r氧化成氧化铀气体；", "2、&b第二步（氢氟酸）&r：将&e萤石&r与五倍矿线准备好的&6硫酸&r一同送入&e化学溶解室&r，反应制出氢氟酸；", "3、&d第三步（六氟化铀）&r：把氧化铀与氢氟酸通入&e化学灌注器&r化合为六氟化铀；", "4、&6第四步（裂变燃料）&r：六氟化铀送进&e同位素离心机&r，离心提纯即得核堆口粮——&c裂变燃料&r！"],
+      icon: {
+        id: "mekanism:yellow_cake_uranium"
+      },
+      tasks: [
+        {
+          id: "7C20000000000066",
+          type: "item",
+          item: "mekanism:yellow_cake_uranium",
+          title: "铀黄饼"
+        },
+        {
+          id: "7C20000000000067",
+          type: "item",
+          item: "mekanism:isotopic_centrifuge",
+          title: "同位素离心机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C20000000000065"
+        }
+      ],
+      x: 10.00,
+      y: 6.00,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E417", "7C20000000000037"],
+      optional: true
+    },
+    {
+      id: "7B2D5F91A2C3E41C",
+      title: "裂变反应堆、工业涡轮与防炸堆保命",
+      description: ["通用机械核能时代的核心组合，产电更产钋钚，搭建与运行务必牢记&c三条保命红线&r：", "", "1、&e堆芯摆法&r：外框用裂变外壳（最小3×4×3，墙面可嵌裂变玻璃与4个端口：进水、进燃料、出蒸汽、出废料），内部竖着叠&b裂变燃料组件&r（呈棋盘交错留空散热），每根燃料柱顶端必须盖1块&e控制棒组件&r（顶层与外壳之间留空）；", "2、&b工业涡轮闭环回水&r：把高压蒸汽通入&e工业涡轮&r推动叶片海量发电，涡轮顶部铺满&b饱和冷凝器&r即可把蒸汽100%还原为清水泵回裂变堆，形成永不干锅的水循环（高阶也可用钠冷配&e热力锅炉&r提上限）；", "3、&c防炸堆红线&r：墙上嵌两块&c裂变反应堆逻辑适配器&r（一块设「温度过高/冷却不足输出红石」，用红石线连向另一块设「激活/红石停堆」的适配器）实现自动紧急跳闸！&c核废料管道严禁直接敲断&r，作业时穿全套&e防辐射服&r以防辐射泄漏。"],
+      icon: {
+        id: "mekanismgenerators:fission_reactor_casing"
+      },
+      tasks: [
+        {
+          id: "7B2D5F91A2C3E41D",
+          type: "item",
+          item: "mekanismgenerators:fission_reactor_casing",
+          title: "裂变反应堆外壳"
+        },
+        {
+          id: "7C20000000000068",
+          type: "item",
+          item: "mekanismgenerators:fission_fuel_assembly",
+          title: "裂变燃料组件"
+        },
+        {
+          id: "7C20000000000069",
+          type: "item",
+          item: "mekanismgenerators:control_rod_assembly",
+          title: "控制棒组件"
+        },
+        {
+          id: "7C2000000000006A",
+          type: "item",
+          item: "mekanismgenerators:fission_reactor_logic_adapter",
+          title: "裂变反应堆逻辑适配器"
+        },
+        {
+          id: "7B2D5F91A2C3E41E",
+          type: "item",
+          item: "mekanismgenerators:turbine_casing",
+          title: "涡轮外壳"
+        },
+        {
+          id: "7C2000000000006B",
+          type: "item",
+          item: "mekanismgenerators:saturating_condenser",
+          title: "饱和冷凝器"
+        },
+        {
+          id: "7C2000000000006C",
+          type: "item",
+          item: "mekanism:hazmat_gown",
+          title: "防辐射外衣"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7B2D5F91A2C3E41F"
+        }
+      ],
+      x: 12.50,
+      y: 6.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 410,
+      dependencies: ["7C20000000000064"],
+      optional: true
+    },
+    {
+      id: "7C2000000000006D",
+      title: "核废料后处理：钋球、钚球与安全衰减",
+      description: ["裂变堆排出的放射性核废料绝非垃圾，而是通往QIO、聚变堆、反物质与MekaSuit的终极原料：", "", "1、&b钋路线&r：核废料用加压管道直连露天见阳光的&e太阳能中子活化器&r（顶部不能被不透明方块遮挡）转化为&b钋气&r；", "2、&a钚路线&r：核废料送入&e同位素离心机&r转化为&a钚气&r；", "3、&d压球与废料处置&r：将钋气或钚气配水与萤石粉送进&e加压反应室&r即得&b钋球&r与&a钚球&r；反应副产的「废核废料」无法再加工，务必用加压管道通进&c放射性废料桶&r静置自然衰减，切记不要手痒敲掉装满废料的桶或管！"],
+      icon: {
+        id: "mekanism:pellet_polonium"
+      },
+      tasks: [
+        {
+          id: "7C2000000000006F",
+          type: "item",
+          item: "mekanism:solar_neutron_activator",
+          title: "太阳能中子活化器"
+        },
+        {
+          id: "7C20000000000070",
+          type: "item",
+          item: "mekanism:pellet_polonium",
+          title: "钋球"
+        },
+        {
+          id: "7C20000000000071",
+          type: "item",
+          item: "mekanism:pellet_plutonium",
+          title: "钚球"
+        },
+        {
+          id: "7C20000000000072",
+          type: "item",
+          item: "mekanism:radioactive_waste_barrel",
+          title: "放射性废料桶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7C2000000000006E"
+        }
+      ],
+      x: 15.00,
+      y: 6.00,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E41C"],
+      optional: true
+    },
+    {
+      id: "7C20000000000073",
+      title: "聚变燃料制备与激光点火阵列",
+      description: ["人造太阳的「火柴」与「燃料」需要提前备齐两套产线：", "", "1、&b氘与氚燃料&r：给&e电动泵&r插上&b过滤升级&r抽无限水即可直出重水，进电解分离器得&b氘&r；把两级热力蒸馏塔蒸出的液态锂经回旋转换机气化后，送入露天太阳能中子活化器得&d氚&r（二者既可各自直注聚变堆，也可先合成为氘氚燃料爆发极限功率）；", "2、&c激光点火阵&r：把多台&c激光发射器&r同时射向一台&e激光增幅器&r，在增幅器界面把红石控制切为「高电平发射」让它蓄能至至少&e400MFE&r，随后一次性对准聚变堆侧面的&b激光聚焦矩阵&r发射即可瞬间点火！"],
+      icon: {
+        id: "mekanism:laser_amplifier"
+      },
+      tasks: [
+        {
+          id: "7C20000000000075",
+          type: "item",
+          item: "mekanism:electric_pump",
+          title: "电动泵"
+        },
+        {
+          id: "7C20000000000076",
+          type: "item",
+          item: "mekanism:upgrade_filter",
+          title: "过滤升级"
+        },
+        {
+          id: "7C20000000000077",
+          type: "item",
+          item: "mekanism:laser",
+          title: "激光发射器"
+        },
+        {
+          id: "7C20000000000078",
+          type: "item",
+          item: "mekanism:laser_amplifier",
+          title: "激光增幅器"
+        },
+        {
+          id: "7C20000000000079",
+          type: "item",
+          item: "mekanismgenerators:hohlraum",
+          title: "黑体辐射腔"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7C20000000000074"
+        }
+      ],
+      x: 17.50,
+      y: 6.00,
+      min_width: 380,
+      dependencies: ["7C2000000000006D"],
+      optional: true
+    },
+    {
+      id: "7B2D5F91A2C3E420",
+      title: "氘氚聚变反应堆",
+      description: ["零辐射、无熔毁风险、绝不炸基地的清洁人造太阳，一次点火便可长年稳吐千万级FE电力：", "", "1、&e搭建要点&r：用聚变反应堆框架搭出5×5×5切角中空球体，顶部正中央放&d聚变反应堆控制器&r，一面中心嵌&b激光聚焦矩阵&r，另嵌若干聚变端口分别接氘、氚与输出电力（也可通水走水冷配工业涡轮榨出更高上限）；", "2、&6点火启动&r：先用化学灌注器往&e黑体辐射腔&r灌满氘氚燃料并塞进控制器中心槽，确保氘、氚管道已接通并调好注入速率（起步设2即可自持，稳燃后再往上拉），随后触发激光增幅器轰击聚焦矩阵，光芒绽放即永不熄灭！"],
+      icon: {
+        id: "mekanismgenerators:fusion_reactor_controller"
+      },
+      tasks: [
+        {
+          id: "7B2D5F91A2C3E421",
+          type: "item",
+          item: "mekanismgenerators:fusion_reactor_controller",
+          title: "聚变反应堆控制器"
+        },
+        {
+          id: "7C2000000000007A",
+          type: "item",
+          item: "mekanismgenerators:fusion_reactor_frame",
+          title: "聚变反应堆框架"
+        },
+        {
+          id: "7C2000000000007B",
+          type: "item",
+          item: "mekanismgenerators:laser_focus_matrix",
+          title: "激光聚焦矩阵"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7B2D5F91A2C3E422"
+        }
+      ],
+      x: 20.00,
+      y: 6.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7C20000000000073"],
+      optional: true
+    },
+    {
+      id: "7C2000000000007C",
+      title: "超临界移相器与反物质球",
+      description: ["聚变堆动辄千万级电力去哪花？全砸进这座通体紫光的&d超临界移相器&r里轰击出反物质吧：", "", "1、&dSPS结构&r：7×7×7切角空心球体（外框用超临界移相器外壳，面可用结构玻璃），在墙面嵌&e超临界移相器端口&r——其中接电端口的内侧必须紧贴1块&b增压线圈&r（可装多组端口+线圈分摊高额供电），另留一端口进钋气、一端口出反物质气；", "2、&e凝结与核合成&r：将反物质气通入&b化学结晶器&r凝结成&d反物质球&r；除锻造MekaSuit与终局件外，还可搭一台&e反质子核合成器&r把低廉材料凭空嬗变为稀有宝物！"],
+      icon: {
+        id: "mekanism:pellet_antimatter"
+      },
+      tasks: [
+        {
+          id: "7C2000000000007E",
+          type: "item",
+          item: "mekanism:sps_casing",
+          title: "超临界移相器外壳"
+        },
+        {
+          id: "7C2000000000007F",
+          type: "item",
+          item: "mekanism:sps_port",
+          title: "超临界移相器端口"
+        },
+        {
+          id: "7C20000000000080",
+          type: "item",
+          item: "mekanism:supercharged_coil",
+          title: "增压线圈"
+        },
+        {
+          id: "7C20000000000081",
+          type: "item",
+          item: "mekanism:pellet_antimatter",
+          title: "反物质球"
+        },
+        {
+          id: "7C20000000000082",
+          type: "item",
+          item: "mekanism:antiprotonic_nucleosynthesizer",
+          title: "反质子核合成器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7C2000000000007D"
+        }
+      ],
+      x: 22.50,
+      y: 6.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7B2D5F91A2C3E420"],
+      optional: true
+    },
+    {
+      id: "7B2D5F91A2C3E423",
+      title: "MekaSuit 机械装甲、Meka工具与改造站",
+      description: ["通用机械的终极毕业装备，以海量电能构筑近乎绝对的肉身防线：", "", "1、&d全伤吸收&r：穿齐&dMekaSuit四件套&r并充入电能后，常规物理、火焰、爆炸、跌落乃至核辐射伤害几乎全由电量抵消（配合无线充电更是铜墙铁壁）；", "2、&e改造站自由插模块&r：在&b改造站&r里为头盔、胸甲、护腿、靴子与&eMeka工具&r装入神级模块——推荐必装&a重力调节单元（创造式悬停飞行）、辐射屏蔽单元（4件全装免疫核辐射）、营养注射单元（自动喂食营养膏永不挨饿）、视觉增强/磁吸/范围挖掘与瞬移单元&r，随时按快捷键呼出配置面板开关调档！"],
+      icon: {
+        id: "mekanism:mekasuit_bodyarmor"
+      },
+      tasks: [
+        {
+          id: "7C20000000000083",
+          type: "item",
+          item: "mekanism:modification_station",
+          title: "改造站"
+        },
+        {
+          id: "7C20000000000084",
+          type: "item",
+          item: "mekanism:mekasuit_helmet",
+          title: "MekaSuit头盔"
+        },
+        {
+          id: "7B2D5F91A2C3E424",
+          type: "item",
+          item: "mekanism:mekasuit_bodyarmor",
+          title: "MekaSuit胸甲"
+        },
+        {
+          id: "7C20000000000085",
+          type: "item",
+          item: "mekanism:mekasuit_pants",
+          title: "MekaSuit护腿"
+        },
+        {
+          id: "7C20000000000086",
+          type: "item",
+          item: "mekanism:mekasuit_boots",
+          title: "MekaSuit靴子"
+        },
+        {
+          id: "7C20000000000087",
+          type: "item",
+          item: "mekanism:meka_tool",
+          title: "Meka工具"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7B2D5F91A2C3E425"
+        }
+      ],
+      x: 25.00,
+      y: 6.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 410,
+      dependencies: ["7C2000000000007C"],
+      optional: true
+    },
+    {
+      id: "7F17000000000001",
+      title: "核能终局汇流",
+      description: ["通用机械的反物质与核能电路直通终局核心合成：", "", "·&d反物质球&r与&e中子素控制电路&r共同汇入9×9终焉工作台的&d无尽催化剂&r配方，且&e中子素控制电路&r可进一步升阶为&d永恒无尽控制电路&r，铸入最终的&d通用创造单元&r；", "·&b量子传送装置、原子分解机与强化黑曜石锭&r则分别铸入&b踏虚&r、&b瞬掘&r与&d不朽&r三张权能卡。"],
+      icon: {
+        id: "avaritia_integration:neutron_control_circuit"
+      },
+      tasks: [
+        {
+          id: "7F17000000000002",
+          type: "item",
+          item: "avaritia_integration:neutron_control_circuit",
+          title: "中子素控制电路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7F17000000000003"
+        }
+      ],
+      x: 25.00,
+      y: 2.50,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 360,
+      dependencies: ["6C46BD1DD06CBBB8", "7C2000000000007C", "7C2000000000004E"],
+      optional: true
+    },
+    {
+      id: "7C17000000000210",
+      title: "多材质镐尖斧开荒利器",
+      description: ["&e通用机械工具&r在造出锇压缩机之前就能全程护航开荒——将同材质的镐、斧、锹合成为一把&b三合一镐尖斧&r，省下两个快捷栏格子且耐久叠加：", "", "1、&6青铜与锇镐尖斧&r：下矿挖到锡铜与浅层锇矿后无需任何电力机器即可手搓，锇镐尖斧拥有超高基础耐久；", "2、&e强化萤石装备&r：做出锇压缩机后压制出的&e强化萤石镐尖斧&r挖掘速度极快，护甲在黑暗矿洞中还自带柔和发光效果。"],
+      icon: {
+        id: "mekanismtools:osmium_paxel"
+      },
+      tasks: [
+        {
+          id: "7C17000000000211",
+          type: "item",
+          item: "mekanismtools:bronze_paxel",
+          title: "青铜镐尖斧"
+        },
+        {
+          id: "7C17000000000212",
+          type: "item",
+          item: "mekanismtools:osmium_paxel",
+          title: "锇镐尖斧"
+        },
+        {
+          id: "7C17000000000213",
+          type: "item",
+          item: "mekanismtools:refined_glowstone_paxel",
+          title: "强化萤石镐尖斧"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7C17000000000214"
+        }
+      ],
+      x: -7.50,
+      y: -6.50,
+      min_width: 370,
+      dependencies: ["7C2000000000003E"],
+      optional: true
+    },
+    {
+      id: "7C17000000000220",
+      title: "应用通用机械：ME化学品入网",
+      description: ["五倍矿线、硫酸氢氟酸与核燃料化工最怕加压管道纵横交错？用&d应用通用机械&r把所有气体、灌注质、颜料与矿浆统一收进奥术ME网络：", "", "1、&bME化学品存储元件&r：从1k至256k海量收纳氧气、氢气、氯化氢、硫酸、乙烯、六氟化铀乃至非放射性矿浆（注：带放射性的核废料与钋钚气体仍须走专用加压管道，不可存入ME元件）；", "2、&a总线自动配气与化学品P2P&r：标准ME输入/输出总线与样板供应器可直接对通用机械机器自动抽送化学品、编写气固混合自动合成样板，配合&d化学品P2P通道&r更可高速点对点直传气体！"],
+      icon: {
+        id: "appmek:chemical_storage_cell_16k"
+      },
+      tasks: [
+        {
+          id: "7C17000000000221",
+          type: "item",
+          item: "appmek:chemical_cell_housing",
+          title: "ME化学品元件外壳"
+        },
+        {
+          id: "7C17000000000222",
+          type: "item",
+          item: "appmek:chemical_storage_cell_16k",
+          title: "16k ME化学品存储元件"
+        },
+        {
+          id: "7C17000000000223",
+          type: "item",
+          item: "appmek:chemical_p2p_tunnel",
+          title: "化学品P2P通道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C17000000000224"
+        }
+      ],
+      x: -2.50,
+      y: -6.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7B2D5F91A2C3E40F", "4050860D660D26CD"],
+      optional: true
+    },
+    {
+      id: "7C17000000000230",
+      title: "高级太阳能与无尽光能阵列",
+      description: ["从常规光伏阵列一路攀升至终盘免维护的&d无尽联动&r极限光能与随身电池：", "", "1、&b高级太阳能发电机&r：既可露天零耗材产电，也可直接架在热力蒸馏塔顶四角免费为蒸馏塔升温；", "2、&d中子与无尽太阳能板&r：跨入中子素与无尽阶段后合铸的超规格光伏机组，单台即可在日照下持续爆发海量FE电力，搭配随身无限供电的&d无尽能量板&r，让MekaSuit与全部随身电动神装彻底告别电量焦虑。"],
+      icon: {
+        id: "avaritia_integration:infinity_solar_panel"
+      },
+      tasks: [
+        {
+          id: "7C17000000000231",
+          type: "item",
+          item: "mekanismgenerators:advanced_solar_generator",
+          title: "高级太阳能发电机"
+        },
+        {
+          id: "7C17000000000232",
+          type: "item",
+          item: "avaritia_integration:neutron_solar_panel",
+          title: "中子太阳能板"
+        },
+        {
+          id: "7C17000000000233",
+          type: "item",
+          item: "avaritia_integration:infinity_solar_panel",
+          title: "无尽太阳能板"
+        },
+        {
+          id: "7C17000000000234",
+          type: "item",
+          item: "avaritia_integration:infinity_energy_tablet",
+          title: "无尽能量板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7C17000000000235"
+        }
+      ],
+      x: 22.50,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7F17000000000001"],
+      optional: true
+    }
+  ]
+}

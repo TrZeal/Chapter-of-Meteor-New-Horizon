@@ -1,0 +1,8 @@
+{
+  "name": "末影傀儡",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:ender_golem"
+  ],
+  "color": "7b2cbf"
+}

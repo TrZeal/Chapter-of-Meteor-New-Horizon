@@ -1,0 +1,8 @@
+{
+  "name": "瓦吉特",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:wadjet"
+  ],
+  "color": "e09f3e"
+}

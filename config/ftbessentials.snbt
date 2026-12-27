@@ -238,7 +238,7 @@
 		# Allows admins to jump (teleport) to the focused block
 		jump: {
 			# Default: true
-			enabled: true
+			enabled: false
 		}
 		playerspawn: {
 			# Cooldown between /playerspawn commands (in seconds)

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_endermaptera"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:void_shard"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_endermaptera",
+    "souls": 1.0
+  }
+}

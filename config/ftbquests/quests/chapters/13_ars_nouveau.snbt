@@ -1,290 +1,1049 @@
 {
-	default_hide_dependency_lines: false
-	default_quest_shape: "diamond"
-	filename: "13_ars_nouveau"
-	group: "552D27335CDA8FE3"
-	icon: {
-		id: "ars_nouveau:archmage_spell_book"
-	}
-	id: "54BAC4177E466F7C"
-	images: [ ]
-	order_index: 0
-	progression_mode: "flexible"
-	quest_links: [ ]
-	quests: [
-		{
-			dependencies: ["4368D4F2158807D0"]
-			icon: {
-				id: "ars_nouveau:arcane_core"
-			}
-			id: "22BF8AAA1B4A7576"
-			optional: true
-			rewards: [{
-				id: "0FAF3A309CE47B9A"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "hexagon"
-			size: 1.7d
-			tasks: [{
-				id: "682A14B436C1104D"
-				type: "checkmark"
-			}]
-			x: -5.25d
-			y: 0.0d
-		}
-		{
-			dependencies: ["22BF8AAA1B4A7576"]
-			icon: {
-				id: "ars_nouveau:arcane_core"
-			}
-			id: "216BB283DE47D56C"
-			optional: true
-			rewards: [{
-				id: "1C157550A1D8FD1C"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "06E520CDED5B3AE6"
-				item: { count: 1, id: "ars_nouveau:arcane_core" }
-				type: "item"
-			}]
-			x: -3.5d
-			y: 0.5d
-		}
-		{
-			dependencies: ["216BB283DE47D56C"]
-			icon: {
-				id: "ars_nouveau:arcane_pedestal"
-			}
-			id: "671233A35F6DAF82"
-			optional: true
-			rewards: [{
-				id: "7059B95B890B582B"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "0B18FB96277397D8"
-				item: { count: 1, id: "ars_nouveau:arcane_pedestal" }
-				type: "item"
-			}]
-			x: -1.75d
-			y: 0.5d
-		}
-		{
-			dependencies: ["671233A35F6DAF82"]
-			icon: {
-				id: "ars_nouveau:enchanting_apparatus"
-			}
-			id: "3639FE1CC35A7D0D"
-			optional: true
-			rewards: [{
-				id: "15C69542F01CE6FC"
-				type: "xp"
-				xp: 15
-			}]
-			shape: "gear"
-			size: 1.6d
-			tasks: [{
-				id: "4BCCDD2AEC77A9EE"
-				item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["3639FE1CC35A7D0D"]
-			icon: {
-				id: "ars_nouveau:magebloom"
-			}
-			id: "177C7C3A32CBE275"
-			optional: true
-			rewards: [{
-				id: "765EC422664E979F"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "2243C9CD489AD7D4"
-				item: { count: 1, id: "ars_nouveau:magebloom" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: -1.0d
-		}
-		{
-			dependencies: ["671233A35F6DAF82"]
-			icon: {
-				id: "ars_nouveau:ritual_brazier"
-			}
-			id: "0A5FEEA099807BB8"
-			optional: true
-			rewards: [{
-				id: "6DB0DBBEA48CA023"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "521BA7DCB11624D9"
-				item: { count: 1, id: "ars_nouveau:ritual_brazier" }
-				type: "item"
-			}]
-			x: 3.0d
-			y: 3.0d
-		}
-		{
-			dependencies: ["22BF8AAA1B4A7576"]
-			icon: {
-				id: "ars_nouveau:novice_spell_book"
-			}
-			id: "63FD0FF82EF56222"
-			optional: true
-			rewards: [{
-				id: "0ED9305C59BA5C3E"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "73B6F8F586700FF8"
-				item: { count: 1, id: "ars_nouveau:novice_spell_book" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: -2.5d
-		}
-		{
-			dependencies: ["63FD0FF82EF56222"]
-			icon: {
-				id: "ars_nouveau:apprentice_spell_book"
-			}
-			id: "7E6AD133E7047E0D"
-			optional: true
-			rewards: [{
-				id: "096D86D330A03FFF"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6ABBA2D2F1690FAD"
-				item: { count: 1, id: "ars_nouveau:apprentice_spell_book" }
-				type: "item"
-			}]
-			x: 0.0d
-			y: -2.5d
-		}
-		{
-			dependencies: ["7E6AD133E7047E0D"]
-			icon: {
-				id: "ars_nouveau:archmage_spell_book"
-			}
-			id: "115CCCFF54150799"
-			optional: true
-			rewards: [{
-				id: "2D1C09E37B647365"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "2647E2B52A805D18"
-				item: { count: 1, id: "ars_nouveau:archmage_spell_book" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: -2.5d
-		}
-		{
-			dependencies: ["3639FE1CC35A7D0D"]
-			icon: {
-				id: "ars_nouveau:starbuncle_charm"
-			}
-			id: "609C5357FC525480"
-			optional: true
-			rewards: [{
-				id: "23296712B03EA69B"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4FEE9142919F4FE2"
-				item: { count: 1, id: "ars_nouveau:starbuncle_charm" }
-				type: "item"
-			}]
-			x: 1.5d
-			y: 0.5d
-		}
-		{
-			dependencies: ["609C5357FC525480"]
-			icon: {
-				id: "ars_nouveau:drygmy_charm"
-			}
-			id: "2A219442B7686DA0"
-			optional: true
-			rewards: [{
-				id: "4B79298FA31A1A65"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1245D9D680C49046"
-				item: { count: 1, id: "ars_nouveau:drygmy_charm" }
-				type: "item"
-			}]
-			x: 3.0d
-			y: 0.5d
-		}
-		{
-			dependencies: ["2A219442B7686DA0"]
-			icon: {
-				id: "ars_nouveau:whirlisprig_charm"
-			}
-			id: "045411937AEEDDF2"
-			optional: true
-			rewards: [{
-				id: "6F8E51A1A09FE9C3"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6315D4B8EC9BFBC7"
-				item: { count: 1, id: "ars_nouveau:whirlisprig_charm" }
-				type: "item"
-			}]
-			x: 4.5d
-			y: 0.5d
-		}
-		{
-			dependencies: [
-				"177C7C3A32CBE275"
-				"115CCCFF54150799"
-				"0A5FEEA099807BB8"
-				"045411937AEEDDF2"
-			]
-			icon: {
-				id: "ars_nouveau:enchanters_sword"
-			}
-			id: "0CD4B0A81A30583C"
-			optional: true
-			rewards: [{
-				id: "10F500CACC2B71B8"
-				type: "xp"
-				xp: 30
-			}]
-			shape: "hexagon"
-			size: 1.8d
-			tasks: [{
-				id: "0D6F614E922F689F"
-				item: { count: 1, id: "ars_nouveau:enchanters_sword" }
-				type: "item"
-			}]
-			x: 6.5d
-			y: 0.0d
-		}
-	]
+  id: "54BAC4177E466F7C",
+  filename: "13_ars_nouveau",
+  title: "新生魔艺：进阶施法",
+  icon: {
+    id: "ars_nouveau:archmage_spell_book"
+  },
+  group: "552D27335CDA8FE3",
+  order_index: 15,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "22BF8AAA1B4A7576",
+      title: "新生魔艺完全教程",
+      description: ["初中阶段已经造出灌注室、魔源宝石与魔源罐；本章把新生魔艺完整拆成五条互相独立的实操教程线：", "", "1、&e施法与法术书（顶排）&r：抄写台学魔符、编法规则、三阶法术书与巫师剑/杖/弓/镜；", "2、&d魔源产供与炮塔（中上）&r：炼金魔源通道产魔闭环、四类进阶中转器、自动法术炮塔与跨维传送门；", "3、&b附魔装置与法师套装（中轴）&r：核心+基座摆法、定制附魔、法师之花、三系护甲改衣台与节魔饰品；", "4、&a六大魔法仆从与仓储（中下）&r：星宝石兽、德格米、风转草、薇克精、紫晶傀儡与书龙存储讲台；", "5、&6仪式与魔艺酿药（底排）&r：仪式火盆、可重复喝的混合药水烧瓶与光/湮灭实用瓶。", "", "&b管网贴士&r：搬运魔源除了中转器，还能用「物流管网」章的&d弯曲魔源管道&r直连魔源罐与机器。"],
+      icon: {
+        id: "ars_nouveau:worn_notebook"
+      },
+      tasks: [
+        {
+          id: "682A14B436C1104D",
+          type: "checkmark",
+          title: "开启"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0FAF3A309CE47B9A"
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 380,
+      dependencies: ["4368D4F2158807D0"],
+      optional: true
+    },
+    {
+      id: "23D5001C52C744F2",
+      title: "抄写台",
+      description: ["新生魔艺一切法术的起点，占2格宽，兼顾&e制造新魔符&r与&b给道具刻录法术&r两项功能：", "", "&a学习新魔符步骤&r：", "1、直接空手右键抄写台（或在背包备齐法术书与经验）打开魔符图鉴，点击想解锁的魔符；", "2、台面会浮现所需材料虚影，把材料丢到台上或右键放上去，经验会自动扣除并掉出魔符物品；", "3、手持魔符&e右键使用&r即可永久学会，解锁记录绑定玩家且升级法术书不会丢失。", "", "&b刻录法术步骤&r：把空白羊皮纸、巫师之剑/杖/弓/镜右键平放到台上，选中法术书里的目标法术，&e潜行右键抄写台&r即完成刻录。"],
+      icon: {
+        id: "ars_nouveau:scribes_table"
+      },
+      tasks: [
+        {
+          id: "3B5C211809A445D0",
+          type: "item",
+          item: "ars_nouveau:scribes_table",
+          title: "抄写台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4FDAD883014881E5"
+        }
+      ],
+      x: -7.50,
+      y: -5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["22BF8AAA1B4A7576"],
+      optional: true
+    },
+    {
+      id: "63FD0FF82EF56222",
+      title: "初学者法术书",
+      description: ["一阶施法书，手持按&eC&r打开编法界面，按&eV&r呼出轮盘切换10个法术槽。", "", "&e编法铁律（顺序决定一切）&r：", "1、第1格必须放&b形态&r（自身/接触/弹射物，一条法术只能有一个初始形态）；", "2、后面接&a效果&r（如破坏、照明、伤害、治疗、跃迁、采集等）；", "3、&d强化&r（加速、放大、范围、穿透、精准、幸运、延长等）必须&e紧跟在它要强化的效果后面&r，只作用于前面那一个效果。", "", "&b前期神技示例&r：", "·远距挖矿：弹射物→破坏→范围→穿透（或幸运/精准）；", "·随身插火把：弹射物→照明（零火把照亮矿洞）；", "·救急回血：自身→治疗→放大。"],
+      icon: {
+        id: "ars_nouveau:novice_spell_book"
+      },
+      tasks: [
+        {
+          id: "73B6F8F586700FF8",
+          type: "item",
+          item: "ars_nouveau:novice_spell_book",
+          title: "初学者法术书"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0ED9305C59BA5C3E"
+        }
+      ],
+      x: -5.00,
+      y: -5.00,
+      min_width: 380,
+      dependencies: ["23D5001C52C744F2"],
+      optional: true
+    },
+    {
+      id: "7E6AD133E7047E0D",
+      title: "法师法术书",
+      description: ["二阶法术书，升级后完整继承之前学会的全部魔符与编好的10个法术槽，并提高最大法力与回蓝速度。", "", "&e解锁二阶核心魔符&r：粉碎（石头变砂砾变沙）、融炼（边挖边烧成锭）、收割、成长、重力、风爆、延长时间、范围扩大与二阶放大。", "", "&a实用组合&r：「弹射物→破坏→融炼→幸运」挖矿直接出多倍熟锭，矿洞不用背熔炉。"],
+      icon: {
+        id: "ars_nouveau:apprentice_spell_book"
+      },
+      tasks: [
+        {
+          id: "6ABBA2D2F1690FAD",
+          type: "item",
+          item: "ars_nouveau:apprentice_spell_book",
+          title: "法师法术书"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "096D86D330A03FFF"
+        }
+      ],
+      x: -2.50,
+      y: -5.00,
+      min_width: 360,
+      dependencies: ["63FD0FF82EF56222"],
+      optional: true
+    },
+    {
+      id: "115CCCFF54150799",
+      title: "大法师法术书",
+      description: ["三阶毕业法术书，解锁全部&d三阶魔符&r并把基础法力池与回蓝推到顶档。", "", "&e三阶代表魔符&r：闪现（短距瞬移，配合折跃卷轴放副手还能定点传回家）、闪电、陨石、凋零、裂解、灵体穿墙与连环传播。", "", "配合改衣台满配法师套装与高等节魔之戒，高频连发高耗蓝三阶法术也游刃有余。"],
+      icon: {
+        id: "ars_nouveau:archmage_spell_book"
+      },
+      tasks: [
+        {
+          id: "2647E2B52A805D18",
+          type: "item",
+          item: "ars_nouveau:archmage_spell_book",
+          title: "大法师法术书"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "2D1C09E37B647365"
+        }
+      ],
+      x: 0.00,
+      y: -5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7E6AD133E7047E0D"],
+      optional: true
+    },
+    {
+      id: "23FE818011F46997",
+      title: "巫师之杖、巫师之弓与巫师之镜",
+      description: ["三件各带专属加成的免形态法术载体，都在&e抄写台&r上刻录（编法时&c不要加第1格形态&r，道具会自动补上自带形态）：", "", "1、&b巫师之杖&r：自带「弹射物+加速」，右键瞬发且额外省蓝；", "2、&e巫师之弓&r：自带「弹射物」，没箭也能射出魔力箭矢，命中立刻触发内嵌法术，拉满伤害超高；", "3、&a巫师之镜&r：自带「自身」，对着自己施放增益/治疗/护盾/跃迁法术时&e大幅减免蓝耗并延长持续时间&r，自Buff神器。"],
+      icon: {
+        id: "ars_nouveau:wand"
+      },
+      tasks: [
+        {
+          id: "2C02A0D6F4254E9A",
+          type: "item",
+          item: "ars_nouveau:wand",
+          title: "巫师之杖"
+        },
+        {
+          id: "771907D1B5B54159",
+          type: "item",
+          item: "ars_nouveau:spell_bow",
+          title: "巫师之弓"
+        },
+        {
+          id: "0E31154071510455",
+          type: "item",
+          item: "ars_nouveau:enchanters_mirror",
+          title: "巫师之镜"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "614A4690158DB4AA"
+        }
+      ],
+      x: 2.50,
+      y: -5.00,
+      min_width: 380,
+      dependencies: ["115CCCFF54150799"],
+      optional: true
+    },
+    {
+      id: "0CD4B0A81A30583C",
+      title: "巫师之剑",
+      description: ["把近战高攻与法术连招合一的毕业武器，&e刻录步骤&r：", "", "1、将巫师之剑右键平放到&b抄写台&r；", "2、在法术书里编一条&c不带形态&r的攻击法术（例如伤害→放大→放大→点火→寒冷，或伤害→放大→虚弱→吸血），长剑会自动在最前面补上「接触」形态；", "3、手持法术书&a潜行右键抄写台&r完成写入。", "", "此后每次挥砍命中敌人都会同步释放该法术，并附带额外法术伤害加成（不占法术书槽位，可随时重新覆盖刻录）。"],
+      icon: {
+        id: "ars_nouveau:enchanters_sword"
+      },
+      tasks: [
+        {
+          id: "0D6F614E922F689F",
+          type: "item",
+          item: "ars_nouveau:enchanters_sword",
+          title: "巫师之剑"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "10F500CACC2B71B8"
+        }
+      ],
+      x: 5.00,
+      y: -5.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["23FE818011F46997"],
+      optional: true
+    },
+    {
+      id: "4181E069073CE752",
+      title: "炼金魔源通道",
+      description: ["新生魔艺的魔源生产由&d炼金魔源通道&r统一承载，贯穿前、中、后期三档递增产魔路线（产出的魔源自动灌入周围5格内的魔源罐）：", "", "1、&a前期微量产源（魔源果实）&r：直接手持&e魔源果实&r右键喂给炼金魔源通道，或在旁边/下方摆箱子自动供果，每颗稳定产出少量魔源；搭起机械动力后，也可在工作盆里用动力搅拌器把魔源果实与水搅成低阶药水流体，泵入储罐自动供给；", "2、&b中期通用储罐抽药&r：炼金魔源通道不仅识别原版药水罐，还能直接从紧邻或下方的&e机械动力流体储罐、通用机械流体储罐&r等任意流体容器抽取药水流体；效果越强、持续越久、种类越多，单次抽液产魔越高；", "3、&d后期高产闭环（植魔精酿×机械动力）&r：通过「机械动力」序列装配线产出植物魔法精酿小瓶或精灵烧瓶，再经&e分液池&r转为药水流体导入储罐，炼金魔源通道抽取时额外享受&e1.8倍产魔加成&r（四重混合的「过载」精酿产率尤为可观）。"],
+      icon: {
+        id: "ars_nouveau:alchemical_sourcelink"
+      },
+      tasks: [
+        {
+          id: "7B5CA2A5E914860E",
+          type: "item",
+          item: "ars_nouveau:alchemical_sourcelink",
+          title: "炼金魔源通道"
+        },
+        {
+          id: "1CF9DA7A800D71A0",
+          type: "item",
+          item: "ars_nouveau:sourceberry_bush",
+          title: "魔源果实"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "1B94BF2D949730D6"
+        }
+      ],
+      x: -7.50,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["22BF8AAA1B4A7576"],
+      optional: true
+    },
+    {
+      id: "05B459143C61559A",
+      title: "进阶魔源中转器",
+      description: ["用&e支配之杖&r「先右键起点、再右键终点」即可远程无线连线传魔源（普通中转器一对一、上限30格），经附魔装置升级的四款进阶中转器各自解决不同场景：", "", "1、&a收集型&r：自动抽取周围5格内所有魔源罐的魔源并转发出去，不用逐个绑罐；", "2、&b存放型&r：自动把收到的魔源灌进周围5格内所有魔源罐，适合魔源蓄水池；", "3、&e分流型&r：支持&a多进多出&r，一只就能把魔源同时分给奥术控制器、附魔装置、火盆和炮塔；", "4、&d折跃型&r：&e无视距离、支持跨维度&r传送魔源（超长距离会有少量损耗）。", "", "&b管网贴士&r：不想拉中转线时，直接用「物流管网」章的&d弯曲魔源管道&r也能在同维高速直连魔源罐。"],
+      icon: {
+        id: "ars_nouveau:relay_splitter"
+      },
+      tasks: [
+        {
+          id: "7E844AC13BA4C846",
+          type: "item",
+          item: "ars_nouveau:relay_collector",
+          title: "魔源中转器：收集型"
+        },
+        {
+          id: "557EA2416C090446",
+          type: "item",
+          item: "ars_nouveau:relay_deposit",
+          title: "魔源中转器：存放型"
+        },
+        {
+          id: "35BA62E99820772E",
+          type: "item",
+          item: "ars_nouveau:relay_splitter",
+          title: "魔源中转器：分流型"
+        },
+        {
+          id: "0B4D07BE9EB31F7A",
+          type: "item",
+          item: "ars_nouveau:relay_warp",
+          title: "魔源中转器：折跃型"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "42C0B3D173F4E290"
+        }
+      ],
+      x: 0.00,
+      y: -3.00,
+      min_width: 390,
+      dependencies: ["4181E069073CE752", "3639FE1CC35A7D0D"],
+      optional: true
+    },
+    {
+      id: "0529BE63563E2D2E",
+      title: "法术炮塔与法术棱镜",
+      description: ["用红石或定时器自动替你放法术（从附近魔源罐扣魔源，不扣玩家法力）：", "", "1、&e写入法术&r：先在抄写台把法术刻到&b法术羊皮纸&r上（必须带形态，通常选弹射物或接触），再拿羊皮纸右键炮塔即可；", "2、&a三种炮塔区别&r：基础炮塔给红石脉冲发射一次；&d附魔法术炮塔&r耗魔源减半；&b定时法术炮塔&r右键可调间隔自动连发（空手右键加时间，潜行右键减时间）；", "3、&e法术棱镜&r：法术打中棱镜后会沿其箭头朝向折射转弯（用支配之杖旋转方向），可用来把一束法术引到刷石机、农田或防御拐角。"],
+      icon: {
+        id: "ars_nouveau:spell_turret"
+      },
+      tasks: [
+        {
+          id: "04344EC79FBE2F13",
+          type: "item",
+          item: "ars_nouveau:basic_spell_turret",
+          title: "基础法术炮塔"
+        },
+        {
+          id: "279E6837CB0CA8B1",
+          type: "item",
+          item: "ars_nouveau:spell_turret",
+          title: "附魔法术炮塔"
+        },
+        {
+          id: "4635CDE202C24FFA",
+          type: "item",
+          item: "ars_nouveau:timer_spell_turret",
+          title: "定时法术炮塔"
+        },
+        {
+          id: "7A013A63A9640096",
+          type: "item",
+          item: "ars_nouveau:spell_prism",
+          title: "法术棱镜"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7D7BE0A9B0FFB5AB"
+        }
+      ],
+      x: 2.50,
+      y: -3.00,
+      min_width: 390,
+      dependencies: ["05B459143C61559A"],
+      optional: true
+    },
+    {
+      id: "4FB401D624880669",
+      title: "折跃卷轴与永久折跃传送门",
+      description: ["魔艺版定点传送与跨维度传送门，&e搭建步骤&r：", "", "1、在目的地手持&e折跃卷轴&r（或稳定化折跃卷轴）&a潜行右键&r记录坐标与维度；普通卷轴直接右键即可单次传回，稳定化卷轴可反复使用；", "2、在家里用&d魔源宝石块&r搭一圈矩形门框（横竖皆可，最小内空1×2，最大21×21）；", "3、在门框旁放一罐满魔源的&b魔源罐&r，把记录好坐标的卷轴&e按Q丢进门框内&r，门框瞬间燃起紫色传送门——从此穿门直达目标点（支持跨维与传送实体）。"],
+      icon: {
+        id: "ars_nouveau:stable_warp_scroll"
+      },
+      tasks: [
+        {
+          id: "2FABA680A7FF0BBF",
+          type: "item",
+          item: "ars_nouveau:warp_scroll",
+          title: "折跃卷轴"
+        },
+        {
+          id: "531AED86D892BAD5",
+          type: "item",
+          item: "ars_nouveau:stable_warp_scroll",
+          title: "稳定化折跃卷轴"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "5F8CA1A5773A2C7A"
+        }
+      ],
+      x: 5.00,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["0529BE63563E2D2E"],
+      optional: true
+    },
+    {
+      id: "216BB283DE47D56C",
+      title: "奥术核心",
+      description: ["附魔装置多方块仪式的底座供能核心，&e必须摆在附魔装置正下方紧挨的一格&r。", "", "摆放后无需连线，只要周围6格内有装满魔源的魔源罐，上方附魔装置启动时就会经由它自动吸魔源。"],
+      icon: {
+        id: "ars_nouveau:arcane_core"
+      },
+      tasks: [
+        {
+          id: "06E520CDED5B3AE6",
+          type: "item",
+          item: "ars_nouveau:arcane_core",
+          title: "奥术核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "1C157550A1D8FD1C"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 330,
+      dependencies: ["22BF8AAA1B4A7576"],
+      optional: true
+    },
+    {
+      id: "671233A35F6DAF82",
+      title: "奥术基座",
+      description: ["围绕奥术核心&e水平3格以内&r（以核心为中心的7×7区域，高度与核心平齐或上下1格内皆可）任意摆放，建议直接做&e8个&r围成一圈。", "", "右键放材料、空手右键取回，也支持漏斗与管道自动化上下料；基座之间无先后顺序要求。此外它还是合成仪式火盆的前置部件。"],
+      icon: {
+        id: "ars_nouveau:arcane_pedestal"
+      },
+      tasks: [
+        {
+          id: "0B18FB96277397D8",
+          type: "item",
+          item: "ars_nouveau:arcane_pedestal",
+          title: "奥术基座"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7059B95B890B582B"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      min_width: 350,
+      dependencies: ["216BB283DE47D56C"],
+      optional: true
+    },
+    {
+      id: "3639FE1CC35A7D0D",
+      title: "附魔装置",
+      description: ["紧贴摆在&e奥术核心正上方&r，附近6格内放一罐魔源罐即可开用，承担两大功能：", "", "1、&a高阶合成&r：副材料摆满四周奥术基座，手持主材料右键中央附魔装置即刻启动（护符、法术装备、戒指、折跃中转器都靠它）；", "2、&d精准附魔（不用赌附魔台）&r：按JEI查好目标附魔书/等级所需材料摆上基座，把待附魔的武器、工具或护甲右键放进中央附魔装置，消耗魔源直接打上指定附魔（连高阶时运、经验修补、魔力再生都能手搓）。"],
+      icon: {
+        id: "ars_nouveau:enchanting_apparatus"
+      },
+      tasks: [
+        {
+          id: "4BCCDD2AEC77A9EE",
+          type: "item",
+          item: "ars_nouveau:enchanting_apparatus",
+          title: "附魔装置"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "15C69542F01CE6FC"
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["671233A35F6DAF82"],
+      optional: true
+    },
+    {
+      id: "177C7C3A32CBE275",
+      title: "法师之花与纤维",
+      description: ["在附魔装置凝出&d法师之花种子&r，像小麦一样种在耕地上收割花朵，再在工作台织成&e法师之花纤维&r。", "", "法师之花纤维是全部三系法师护甲、空白纤维以及众多高阶饰品的基础布料，建议配合风转草或收割法术炮塔种上一小片长期备货。"],
+      icon: {
+        id: "ars_nouveau:magebloom"
+      },
+      tasks: [
+        {
+          id: "2243C9CD489AD7D4",
+          type: "item",
+          item: "ars_nouveau:magebloom_crop",
+          title: "法师之花种子"
+        },
+        {
+          id: "61CDB1F5C307EC8C",
+          type: "item",
+          item: "ars_nouveau:magebloom",
+          title: "法师之花"
+        },
+        {
+          id: "0A906E042C4105F1",
+          type: "item",
+          item: "ars_nouveau:magebloom_fiber",
+          title: "法师之花纤维"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "765EC422664E979F"
+        }
+      ],
+      x: 0.00,
+      y: -1.00,
+      min_width: 350,
+      dependencies: ["3639FE1CC35A7D0D"],
+      optional: true
+    },
+    {
+      id: "5F40D570F2CF8938",
+      title: "三系法师护甲与改衣台",
+      description: ["新生魔艺护甲自带&b法力上限+回蓝+自动用魔力修耐久&r，并且分三套定位：", "·&d术士套（Sorcerer）&r：最高法力与回蓝，偏纯法爷；", "·&b秘术师套（Arcanist）&r：防御与法力均衡，综合最顺手；", "·&c战法师套（Battlemage）&r：高护甲韧性，偏近战法剑。", "", "&e护甲升阶与改衣台插槽教程&r：", "1、穿在身上的护甲可放进附魔装置用高阶材料升阶（1阶→2阶→3阶），每次升阶都会解锁更高级的&a纤维槽位&r；", "2、把护甲右键放到&e改衣台&r上，右侧会露出3个槽位，把做好的各种&d魔法纤维&r（如修复、羽落、滑翔、高步、不死、法术强度、魔法容量等）右键插进槽位即可立即生效，随时可拆换！"],
+      icon: {
+        id: "ars_nouveau:alteration_table"
+      },
+      tasks: [
+        {
+          id: "7F1E9100ADD188E1",
+          type: "item",
+          item: "ars_nouveau:alteration_table",
+          title: "改衣台"
+        },
+        {
+          id: "7177BF83EF5C2544",
+          type: "item",
+          item: "ars_nouveau:blank_thread",
+          title: "空白纤维"
+        },
+        {
+          id: "3275BE9ADA22751B",
+          type: "item",
+          item: "ars_nouveau:arcanist_robes",
+          title: "秘术师长袍"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "0D6C4852A1D7706C"
+        }
+      ],
+      x: 2.50,
+      y: -1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["177C7C3A32CBE275"],
+      optional: true
+    },
+    {
+      id: "0F19D9A3586103D6",
+      title: "节魔之戒与魔力护身符",
+      description: ["装进&eCurios饰品栏&r立刻生效的法师核心配饰：", "", "1、&b初等/高等节魔之戒&r：直接按固定值削减每次施法的法力消耗（两只戒指槽还能叠戴！），放高频小法术几乎零消耗；", "2、&d魔力提升护身符&r：大幅拉高最大法力上限，避免长链三阶法术蓝条不够放不出来；", "3、&a魔力再生护身符&r：直接拉高回蓝速度，挂机或连续战斗时体验极佳。"],
+      icon: {
+        id: "ars_nouveau:ring_of_greater_discount"
+      },
+      tasks: [
+        {
+          id: "032F7E86767FD225",
+          type: "item",
+          item: "ars_nouveau:ring_of_lesser_discount",
+          title: "初等节魔之戒"
+        },
+        {
+          id: "7BB93AF525120367",
+          type: "item",
+          item: "ars_nouveau:ring_of_greater_discount",
+          title: "高等节魔之戒"
+        },
+        {
+          id: "00BEC583CA7BFE09",
+          type: "item",
+          item: "ars_nouveau:amulet_of_mana_boost",
+          title: "魔力提升护身符"
+        },
+        {
+          id: "47151CB42FD96A4C",
+          type: "item",
+          item: "ars_nouveau:amulet_of_mana_regen",
+          title: "魔力再生护身符"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "27BA6983B67DC18B"
+        }
+      ],
+      x: 5.00,
+      y: -1.00,
+      min_width: 360,
+      dependencies: ["5F40D570F2CF8938"],
+      optional: true
+    },
+    {
+      id: "609C5357FC525480",
+      title: "星宝石兽",
+      description: ["右键地面召唤星宝石兽，它是新生魔艺里最可爱的无线物流搬运工与掉落物拾取器：", "", "&e绑定步骤（支配之杖）&r：", "1、先右键&a起点箱子&r，再右键星宝石兽→设为「从这里取物」（可绑定多个起点）；", "2、先右键星宝石兽，再右键&b终点箱子&r→设为「送到这里」（同样支持多终点）；", "3、&d精准过滤&r：把「允许/禁止」物品卷轴放到抄写台，右键放入要过滤的样本物品，再把卷轴右键贴到星宝石兽身上即可只搬/禁搬指定物品。", "", "&a小技巧&r：拿金粒喂星宝石兽或给它盖床，能帮它整理归位；潜行空手右键可回收成护符。"],
+      icon: {
+        id: "ars_nouveau:starbuncle_charm"
+      },
+      tasks: [
+        {
+          id: "4FEE9142919F4FE2",
+          type: "item",
+          item: "ars_nouveau:starbuncle_charm",
+          title: "星宝石兽护符"
+        },
+        {
+          id: "068DAD8D501FEFB7",
+          type: "item",
+          item: "ars_nouveau:allow_scroll",
+          title: "物品卷轴：允许"
+        },
+        {
+          id: "5E2779E10631B8DE",
+          type: "item",
+          item: "ars_nouveau:deny_scroll",
+          title: "物品卷轴：禁止"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "23296712B03EA69B"
+        }
+      ],
+      x: 0.00,
+      y: 1.00,
+      min_width: 380,
+      dependencies: ["3639FE1CC35A7D0D"],
+      optional: true
+    },
+    {
+      id: "2A219442B7686DA0",
+      title: "德格米与收容罐",
+      description: ["无需击杀生物即可持续收集各类生物战利品的生态牧场，&e搭建步骤&r：", "", "1、把&e德格米护符&r右键用到1块&a苔石&r上，苔石会变成「德格米石阵」；", "2、在石阵附近摆1个&b箱子&r（收战利品）与1罐&d魔源罐&r（供魔源）；", "3、&e用收容罐装怪（推荐）&r：在目标生物旁摆1座仪式火盆和1个空的&b收容罐&r，放入「收容」仪式石板并点燃，即可把生物完整装进罐子带回家整齐摆放在石阵10格内；", "4、&a增产秘诀&r：周围&e不同种类的生物越多&r，德格米幸福度越高、单轮掉落越丰厚；对着同一座石阵再右键更多德格米护符，还能让多只德格米一起加快产率；此外空收容罐还可直接右键活体书龙或魔灵装成&b罐装书龙&r与&d罐装魔灵&r，分别用于双奶龙核心与奥术ME控制器驻留。", "&c首领限制&r：灾变八大首领、盖亚守护者及凋灵、末影龙等首领生物无法被收容入罐，亦不会产出德格米战利品。"],
+      icon: {
+        id: "ars_nouveau:drygmy_charm"
+      },
+      tasks: [
+        {
+          id: "1245D9D680C49046",
+          type: "item",
+          item: "ars_nouveau:drygmy_charm",
+          title: "德格米护符"
+        },
+        {
+          id: "081FFAEF82D82664",
+          type: "item",
+          item: "ars_nouveau:ritual_containment",
+          title: "收容"
+        },
+        {
+          id: "61C631FBC4E7741A",
+          type: "item",
+          item: "ars_nouveau:mob_jar",
+          title: "收容罐"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "4B79298FA31A1A65"
+        }
+      ],
+      x: 2.50,
+      y: 1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["609C5357FC525480"],
+      optional: true
+    },
+    {
+      id: "045411937AEEDDF2",
+      title: "风转草",
+      description: ["把护符右键用到任意一朵&e花&r上，即可把它转化为「风转草之花」并召唤风转草精灵：", "", "1、在旁边10格内摆1个&b箱子&r和1罐&d魔源罐&r；", "2、在它周围10格范围里种上你想量产的原木、树叶、作物、蘑菇、法师之花、下界疣、紫颂花或珍稀花草；", "3、&a幸福度机制&r：周围&e植物与自然方块的种类越多样&r（每种摆1~3个就够，堆太多同一种反而降分），风转草越开心，复制速度与单次产量大幅提高。"],
+      icon: {
+        id: "ars_nouveau:whirlisprig_charm"
+      },
+      tasks: [
+        {
+          id: "6315D4B8EC9BFBC7",
+          type: "item",
+          item: "ars_nouveau:whirlisprig_charm",
+          title: "风转草护符"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6F8E51A1A09FE9C3"
+        }
+      ],
+      x: 5.00,
+      y: 1.00,
+      min_width: 370,
+      dependencies: ["2A219442B7686DA0"],
+      optional: true
+    },
+    {
+      id: "16C03E7E8AB89D82",
+      title: "薇克精",
+      description: ["把护符右键用到1口&e原版炼药锅&r上，会变成「薇克精坩埚」，一只顶两台自动机：", "", "1、&a自动合成&r：手持你想合成的成品右键坩埚设定配方，旁边摆好魔源罐与装原料的箱子，薇克精会自动从附近箱子抓料合成成品；", "2、&d自动酿药&r：对坩埚设定药水配方并接上药水罐，她会自动把水瓶或药水罐里的药水酿成各种高阶药水，再配合炼金魔源通道还能构成自循环产源！"],
+      icon: {
+        id: "ars_nouveau:wixie_charm"
+      },
+      tasks: [
+        {
+          id: "33ACA5C443BE7119",
+          type: "item",
+          item: "ars_nouveau:wixie_charm",
+          title: "薇克精护符"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "306CD3BC6C977EE7"
+        }
+      ],
+      x: 7.50,
+      y: 1.00,
+      min_width: 370,
+      dependencies: ["045411937AEEDDF2"],
+      optional: true
+    },
+    {
+      id: "11063C994E90E2A4",
+      title: "紫晶傀儡",
+      description: ["用&e唤醒仪式&r（或直接合出护符）召唤的紫晶小帮手，彻底解放魔源宝石原料：", "", "1、先用&e支配之杖&r把紫晶傀儡绑定到一个作为「家」的箱子；", "2、傀儡会自动把周围的普通紫水晶块转化为&d紫水晶母岩&r、主动催熟紫水晶簇，等长满后敲碎并把所有紫水晶碎片乖乖收进绑定的箱子里。"],
+      icon: {
+        id: "ars_nouveau:amethyst_golem_charm"
+      },
+      tasks: [
+        {
+          id: "07C00E946E308F03",
+          type: "item",
+          item: "ars_nouveau:amethyst_golem_charm",
+          title: "紫晶傀儡护符"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "71DBC58CC7AE8F0E"
+        }
+      ],
+      x: 10.00,
+      y: 1.00,
+      min_width: 360,
+      dependencies: ["16C03E7E8AB89D82"],
+      optional: true
+    },
+    {
+      id: "123FDBC4FC034978",
+      title: "书龙与存储讲台",
+      description: ["新生魔艺自带的「前期版魔法AE终端」，不耗电也不占频道：", "", "&e搭建步骤&r：", "1、把&e存储讲台&r摆出来，用&a书龙护符&r右键讲台召唤一只书龙（每只书龙可管理8个容器，可多招几只叠加上限）；", "2、手持&b支配之杖&r，先右键周围的箱子、抽屉管理器或「仓库」方块，再右键存储讲台完成绑定；", "3、右键讲台即可在一个带搜索栏、分类排序和内置合成格的界面里统一存取全部绑定容器！用&d展示框&r贴在箱子上还能给该箱设过滤优先级。", "", "&e大学阶段联动&r：用空收容罐加书龙护符无序合成（或手持空收容罐直接右键活体书龙）可得&b罐装书龙&r，摆在圆墩墩奶龙或肌肉奶龙腹腔内每罐计作1只驻留书龙，安稳省心不会乱跑。"],
+      icon: {
+        id: "ars_nouveau:storage_lectern"
+      },
+      tasks: [
+        {
+          id: "0273155BBC7652D8",
+          type: "item",
+          item: "ars_nouveau:bookwyrm_charm",
+          title: "书龙护符"
+        },
+        {
+          id: "13A32086DD54449C",
+          type: "item",
+          item: "ars_nouveau:storage_lectern",
+          title: "存储讲台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "29BCADD5B78159EE"
+        }
+      ],
+      x: 12.50,
+      y: 1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["11063C994E90E2A4"],
+      optional: true
+    },
+    {
+      id: "0A5FEEA099807BB8",
+      title: "仪式火盆",
+      description: ["用来释放世界级大型魔法的祭坛，旁边放一罐魔源罐即可使用：", "", "&e启动流程&r：", "1、手持&e仪式石板&r右键火盆，石板会悬浮转动；", "2、部分仪式支持&b投入额外强化物&r改变效果（例如天气仪式丢青金石下雨/丢火药雷暴、挖掘仪式丢青金石变精准/丢红石变时运），具体在宝典查；", "3、最后&a空手右键火盆&r即可消耗魔源点燃仪式。", "", "&a必试仪式推荐&r：收容（抓怪装罐）、飞翔（范围内赋予创造飞行，耗魔源维持）、日出/月落、盛开（催化花草）、挑战（刷远古奇美拉Boss）。"],
+      icon: {
+        id: "ars_nouveau:ritual_brazier"
+      },
+      tasks: [
+        {
+          id: "521BA7DCB11624D9",
+          type: "item",
+          item: "ars_nouveau:ritual_brazier",
+          title: "仪式火盆"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6DB0DBBEA48CA023"
+        }
+      ],
+      x: -5.00,
+      y: 3.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["671233A35F6DAF82"],
+      optional: true
+    },
+    {
+      id: "11AEE0696D8BE0D2",
+      title: "药水罐、混合器、烧瓶与散布器",
+      description: ["新生魔艺把原版一次性的药水改造成可反复喝、可混合、可范围自动上Buff的神级体系：", "", "1、&b药水罐&r：单罐存&e100瓶&r同种药水（手持药水右键倒进去，空瓶右键盛出来）；", "2、&d药水混合器&r：用支配之杖把2个不同药水罐绑进混合器、再绑出1个目标药水罐（需魔源），可以把两种药水合成&e一瓶同时生效的复合药水&r；", "3、&e药水烧瓶&r：对着药水罐右键灌满，可连喝&e8口&r不耗玻璃瓶，还有「强化」「延长时效」两款进阶烧瓶；", "4、&a药水散布器&r：贴在药水罐上方，消耗魔源自动给附近玩家持续施加罐内药水效果，家里常驻力量/迅捷/抗火极爽。"],
+      icon: {
+        id: "ars_nouveau:potion_flask"
+      },
+      tasks: [
+        {
+          id: "439CA8B7011879E5",
+          type: "item",
+          item: "ars_nouveau:potion_jar",
+          title: "药水罐"
+        },
+        {
+          id: "5FE709383D49D0D1",
+          type: "item",
+          item: "ars_nouveau:potion_melder",
+          title: "药水混合器"
+        },
+        {
+          id: "78CEBBE7A9942A8F",
+          type: "item",
+          item: "ars_nouveau:potion_flask",
+          title: "药水烧瓶"
+        },
+        {
+          id: "1D8AA7BD9ADD2011",
+          type: "item",
+          item: "ars_nouveau:potion_diffuser",
+          title: "药水散布器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "18DB40C4BBB5F6E7"
+        }
+      ],
+      x: -2.50,
+      y: 3.50,
+      min_width: 390,
+      dependencies: ["0A5FEEA099807BB8"],
+      optional: true
+    },
+    {
+      id: "763986BF0D8FAE18",
+      title: "光之瓶与湮灭之瓶",
+      description: ["两只放在背包或副手就能省去无数麻烦的随身魔瓶：", "", "1、&e光之瓶&r：手持右键即可原地召唤一颗悬浮光球跟着你照明，下矿、探深海再也不怕黑；", "2、&d湮灭之瓶&r：在副手或背包右键开启后，把不想要的圆石、泥土、杂物放进过滤清单（在抄写台或直接右键配置），捡起时会自动销毁并&a直接转化成你的个人法力回复&r！"],
+      icon: {
+        id: "ars_nouveau:void_jar"
+      },
+      tasks: [
+        {
+          id: "6FCF095B96FD0916",
+          type: "item",
+          item: "ars_nouveau:jar_of_light",
+          title: "光之瓶"
+        },
+        {
+          id: "18FD417F344DA4C1",
+          type: "item",
+          item: "ars_nouveau:void_jar",
+          title: "湮灭之瓶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4CCB8C88D4B6336B"
+        }
+      ],
+      x: 0.00,
+      y: 3.50,
+      min_width: 370,
+      dependencies: ["11AEE0696D8BE0D2", "3639FE1CC35A7D0D"],
+      optional: true
+    },
+    {
+      id: "7F13000000000001",
+      title: "魔艺终局汇流",
+      description: ["新生魔艺的精粹与法器全面汇入主线无尽与权能终局：", "", "·&e操纵之精华&r直入&d无尽催化剂&r的万象汇流配方；", "·&b光之瓶、湮灭之瓶、巫师之剑与防护之精华&r分别铸入&e洞悉&r、&b踏虚&r、&b军械&r与&d无垢&r四张权能卡。"],
+      icon: {
+        id: "ars_nouveau:manipulation_essence"
+      },
+      tasks: [
+        {
+          id: "7F13000000000002",
+          type: "item",
+          item: "ars_nouveau:manipulation_essence",
+          title: "操纵之精华"
+        },
+        {
+          id: "7F13000000000003",
+          type: "item",
+          item: "ars_nouveau:abjuration_essence",
+          title: "防护之精华"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7F13000000000004"
+        }
+      ],
+      x: 2.50,
+      y: 3.50,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 360,
+      dependencies: ["763986BF0D8FAE18"],
+      optional: true
+    },
+    {
+      id: "7C13000000000210",
+      title: "命血源质与绯红秘药产魔",
+      description: ["将血魔法祭坛流体与新生魔艺&d炼金魔源通道&r结合，开启超越传统精酿的高倍率产魔支线：", "", "1、&c祭坛流体直抽&r：将血魔法祭坛产出的&c生命源质&r、&b活化恶魔意志液&r或血魂苏生&4反生命流体&r泵入紧邻炼金魔源通道的流体储罐，每抽取100mB即可分别直接转化&e220、420与360点魔源&r；", "2、&d绯红命血秘药2.4倍加成&r：在机械动力加热工作盆中将生命源质、法师之花、植物魔法魔力粉与原始恶魔意志调制成&c绯红命血秘药&r导入储罐，炼金魔源通道抽取时可触发高达&62.4倍&r的四系交融产魔倍率！"],
+      icon: {
+        id: "neovitae:essentia_vitae_bucket"
+      },
+      tasks: [
+        {
+          id: "7C13000000000211",
+          type: "item",
+          item: "neovitae:essentia_vitae_bucket",
+          title: "生命源质桶"
+        },
+        {
+          id: "7C13000000000212",
+          type: "item",
+          item: "ars_nouveau:alchemical_sourcelink",
+          title: "炼金魔源通道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C13000000000213"
+        }
+      ],
+      x: -5.00,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["4181E069073CE752"],
+      optional: true
+    },
+    {
+      id: "7C13000000000220",
+      title: "魔源星网：魔源罐与法术P2P",
+      description: ["借助&d应用魔源学&r将新生魔艺魔源全面纳入奥术ME数字网络集中存调：", "", "1、&d魔源入网与数字存储&r：在驱动器中装入&eME魔源存储元件&r，把炼金魔源通道产出的魔源导入&b魔源接收器&r直接存入ME网络，再在灌注室、附魔装置或双奶龙核心旁摆放连网的&dME魔源罐&r实时按需供源；", "2、&b总线直推与双P2P&r：ME输出总线与样板供应器可直接向&a星穹魔源输入仓&r及&a星穹输入总成&r注入魔源；更有&d魔源P2P通道&r与神奇的&e法术P2P通道&r，让法术炮塔发射的法术弹穿网折跃直抵远端出口！"],
+      icon: {
+        id: "arseng:me_source_jar"
+      },
+      tasks: [
+        {
+          id: "7C13000000000221",
+          type: "item",
+          item: "arseng:me_source_jar",
+          title: "ME魔源罐"
+        },
+        {
+          id: "7C13000000000222",
+          type: "item",
+          item: "arseng:source_acceptor",
+          title: "魔源接收器"
+        },
+        {
+          id: "7C13000000000223",
+          type: "item",
+          item: "arseng:source_storage_cell_1k",
+          title: "1k ME魔源存储元件"
+        },
+        {
+          id: "7C13000000000224",
+          type: "item",
+          item: "arseng:source_p2p_tunnel",
+          title: "魔源P2P通道"
+        },
+        {
+          id: "7C13000000000225",
+          type: "item",
+          item: "arseng:spell_p2p_tunnel",
+          title: "法术P2P通道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C13000000000226"
+        }
+      ],
+      x: -2.50,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["4181E069073CE752", "4050860D660D26CD"],
+      optional: true
+    }
+  ]
 }

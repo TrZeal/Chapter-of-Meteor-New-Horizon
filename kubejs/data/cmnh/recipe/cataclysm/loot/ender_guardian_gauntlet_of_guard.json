@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ender_guardian"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EEE",
+    "EGE",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:cataclysm_ender_guardian_essence"
+    },
+    "G": {
+      "item": "mysticalagradditions:insanium_gemstone"
+    }
+  },
+  "result": {
+    "id": "cataclysm:gauntlet_of_guard",
+    "count": 1
+  }
+}

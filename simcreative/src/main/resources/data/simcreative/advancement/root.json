@@ -2,7 +2,7 @@
   "display": {
     "icon": {
       "count": 1,
-      "id": "simcreative:authority_port"
+      "id": "simcreative:binding_card"
     },
     "title": {
       "translate": "advancement.simcreative.root.title"
@@ -14,12 +14,12 @@
     "frame": "task"
   },
   "criteria": {
-    "has_port": {
+    "has_binding_card": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "items": "simcreative:authority_port"
+            "items": "simcreative:binding_card"
           }
         ]
       }
@@ -27,7 +27,7 @@
   },
   "requirements": [
     [
-      "has_port"
+      "has_binding_card"
     ]
   ],
   "sends_telemetry_event": true

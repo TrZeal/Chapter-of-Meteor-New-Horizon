@@ -1,795 +1,1310 @@
 {
-	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
-	filename: "12_oritech"
-	group: "48E17BA57CB27ADB"
-	icon: {
-		id: "oritech:assembler_block"
-	}
-	id: "69F894675B7C7E2B"
-	images: [ ]
-	order_index: 2
-	progression_mode: "flexible"
-	quest_links: [ ]
-	quests: [
-		{
-			dependencies: ["17BBD5B8A7AED270"]
-			icon: {
-				id: "oritech:raw_nickel"
-			}
-			id: "5D5D977A3E3DF51A"
-			optional: true
-			rewards: [{
-				id: "7402F71C843DB06C"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.6d
-			tasks: [{
-				id: "752DEF513F3D5ACD"
-				item: { count: 1, id: "oritech:raw_nickel" }
-				type: "item"
-			}]
-			x: -9.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["5D5D977A3E3DF51A"]
-			icon: {
-				id: "oritech:nickel_ingot"
-			}
-			id: "2C8A3DB2AD29AB22"
-			optional: true
-			rewards: [{
-				id: "10FFB6E54CA39E30"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "2B5303E7CEC15ABB"
-				item: { count: 1, id: "oritech:nickel_ingot" }
-				type: "item"
-			}]
-			x: -7.5d
-			y: 1.0d
-		}
-		{
-			dependencies: ["5D5D977A3E3DF51A"]
-			icon: {
-				id: "oritech:raw_platinum"
-			}
-			id: "0444055E30D68B0F"
-			optional: true
-			rewards: [{
-				id: "0A6E88B3D1107A1F"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "14D8C924AF251438"
-				item: { count: 1, id: "oritech:raw_platinum" }
-				type: "item"
-			}]
-			x: -7.5d
-			y: -2.25d
-		}
-		{
-			dependencies: ["0444055E30D68B0F"]
-			icon: {
-				id: "oritech:platinum_ingot"
-			}
-			id: "73FABB7066397C35"
-			optional: true
-			rewards: [{
-				id: "40A4AB1755696DE5"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1A3958C05CCAA178"
-				item: { count: 1, id: "oritech:platinum_ingot" }
-				type: "item"
-			}]
-			x: -5.75d
-			y: -2.25d
-		}
-		{
-			dependencies: ["5D5D977A3E3DF51A"]
-			icon: {
-				id: "oritech:raw_uranium"
-			}
-			id: "7BD4C1CEE4B315E8"
-			optional: true
-			rewards: [{
-				id: "7EE42A2429823598"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "5A3C38F47A20A8E5"
-				item: { count: 1, id: "oritech:raw_uranium" }
-				type: "item"
-			}]
-			x: -9.5d
-			y: -3.75d
-		}
-		{
-			dependencies: ["7BD4C1CEE4B315E8"]
-			icon: {
-				id: "oritech:uranium_crystal"
-			}
-			id: "12F053BCCD38502C"
-			optional: true
-			rewards: [{
-				id: "7A1D7FDFF7B45B86"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "0EB3E11350F1A1F9"
-				item: { count: 1, id: "oritech:uranium_crystal" }
-				type: "item"
-			}]
-			x: -7.75d
-			y: -3.75d
-		}
-		{
-			dependencies: ["5D5D977A3E3DF51A"]
-			icon: {
-				id: "oritech:raw_silicon"
-			}
-			id: "4CCAF40F0E4EAF15"
-			optional: true
-			rewards: [{
-				id: "5B2E3198D1971C9A"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "0C62B1ABFC5F58CC"
-				item: { count: 1, id: "oritech:raw_silicon" }
-				type: "item"
-			}]
-			x: -6.75d
-			y: -1.0d
-		}
-		{
-			dependencies: ["2C8A3DB2AD29AB22"]
-			icon: {
-				id: "oritech:machine_core_1"
-			}
-			id: "5033F5555018E377"
-			optional: true
-			rewards: [{
-				id: "594AF7E99EDF9843"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6056B6C4072617A0"
-				item: { count: 1, id: "oritech:machine_core_1" }
-				type: "item"
-			}]
-			x: -5.75d
-			y: 0.0d
-		}
-		{
-			dependencies: ["2C8A3DB2AD29AB22"]
-			icon: {
-				id: "oritech:motor"
-			}
-			id: "735ADA2B2765337D"
-			optional: true
-			rewards: [{
-				id: "2DC140B7A398B06F"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.6d
-			tasks: [{
-				id: "5AC23760380FE473"
-				item: { count: 1, id: "oritech:motor" }
-				type: "item"
-			}]
-			x: -5.75d
-			y: 1.75d
-		}
-		{
-			dependencies: ["2C8A3DB2AD29AB22"]
-			icon: {
-				id: "oritech:basic_generator_block"
-			}
-			id: "0C362B5FF7A7C087"
-			optional: true
-			rewards: [{
-				id: "42742DABF8D39F61"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "03DF061D1F14437E"
-				item: { count: 1, id: "oritech:basic_generator_block" }
-				type: "item"
-			}]
-			x: -6.5d
-			y: 3.75d
-		}
-		{
-			dependencies: ["0C362B5FF7A7C087"]
-			icon: {
-				id: "oritech:energy_pipe"
-			}
-			id: "6398FAACD41CDCA9"
-			optional: true
-			rewards: [{
-				id: "36FE80997017EAAD"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "412DE99973A7597C"
-				item: { count: 1, id: "oritech:energy_pipe" }
-				type: "item"
-			}]
-			x: -4.5d
-			y: 3.75d
-		}
-		{
-			dependencies: ["6398FAACD41CDCA9"]
-			icon: {
-				id: "oritech:steam_engine_block"
-			}
-			id: "4B97AC29142E4A9C"
-			optional: true
-			rewards: [{
-				id: "5ECFBAB9818A9BCE"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "3BFFFADBCB9BD1B1"
-				item: { count: 1, id: "oritech:steam_engine_block" }
-				type: "item"
-			}]
-			x: -2.25d
-			y: 3.25d
-		}
-		{
-			dependencies: ["6398FAACD41CDCA9"]
-			icon: {
-				id: "oritech:small_storage_block"
-			}
-			id: "2C74E44EA0BB992A"
-			optional: true
-			rewards: [{
-				id: "7B1B76D9F157F415"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6EB8DFA1DEB2E5BD"
-				item: { count: 1, id: "oritech:small_storage_block" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: 4.75d
-		}
-		{
-			dependencies: [
-				"735ADA2B2765337D"
-				"5033F5555018E377"
-			]
-			icon: {
-				id: "oritech:pulverizer_block"
-			}
-			id: "56C31A4B226B5409"
-			optional: true
-			rewards: [{
-				id: "1C4FC75FD2EFE897"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4F28BE432EEC18DB"
-				item: { count: 1, id: "oritech:pulverizer_block" }
-				type: "item"
-			}]
-			x: -3.75d
-			y: 0.0d
-		}
-		{
-			dependencies: [
-				"73FABB7066397C35"
-				"4CCAF40F0E4EAF15"
-			]
-			icon: {
-				id: "oritech:powered_furnace_block"
-			}
-			id: "1DE2A928DC2D2CBB"
-			optional: true
-			rewards: [{
-				id: "7C7CF47F2637BBB5"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "15BD18A34C97797B"
-				item: { count: 1, id: "oritech:powered_furnace_block" }
-				type: "item"
-			}]
-			x: -3.25d
-			y: -1.75d
-		}
-		{
-			dependencies: [
-				"735ADA2B2765337D"
-				"5033F5555018E377"
-			]
-			icon: {
-				id: "oritech:foundry_block"
-			}
-			id: "3ED36FF2C5FC4FFC"
-			optional: true
-			rewards: [{
-				id: "58779033E719B8AF"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1438BF08F5E68D8A"
-				item: { count: 1, id: "oritech:foundry_block" }
-				type: "item"
-			}]
-			x: -3.75d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"56C31A4B226B5409"
-				"3ED36FF2C5FC4FFC"
-			]
-			icon: {
-				id: "oritech:assembler_block"
-			}
-			id: "5FE5CB7EBBDA372B"
-			optional: true
-			rewards: [{
-				id: "1BFBC69C1F55807B"
-				type: "xp"
-				xp: 20
-			}]
-			shape: "gear"
-			size: 1.7d
-			tasks: [{
-				id: "0428AC768C78714B"
-				item: { count: 1, id: "oritech:assembler_block" }
-				type: "item"
-			}]
-			x: -1.75d
-			y: 1.0d
-		}
-		{
-			dependencies: [
-				"5FE5CB7EBBDA372B"
-				"1DE2A928DC2D2CBB"
-				"4B97AC29142E4A9C"
-			]
-			icon: {
-				id: "oritech:processing_unit"
-			}
-			id: "5FA610C0397A88D1"
-			optional: true
-			rewards: [{
-				id: "0906AFD0FDD06976"
-				type: "xp"
-				xp: 20
-			}]
-			shape: "gear"
-			size: 1.6d
-			tasks: [{
-				id: "53E0A37CC7DDEE8F"
-				item: { count: 1, id: "oritech:processing_unit" }
-				type: "item"
-			}]
-			x: 0.25d
-			y: 1.0d
-		}
-		{
-			dependencies: ["5FA610C0397A88D1"]
-			icon: {
-				id: "oritech:centrifuge_block"
-			}
-			id: "6FCCB262E5967932"
-			optional: true
-			rewards: [{
-				id: "213B043C631E359B"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "66F18A67BE3E4B2A"
-				item: { count: 1, id: "oritech:centrifuge_block" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: -2.25d
-		}
-		{
-			dependencies: ["6FCCB262E5967932"]
-			icon: {
-				id: "oritech:silicon_wafer"
-			}
-			id: "7E2B5E19A1C62B86"
-			optional: true
-			rewards: [{
-				id: "15A23C70EEA45537"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "160DEA6E98C26606"
-				item: { count: 1, id: "oritech:silicon_wafer" }
-				type: "item"
-			}]
-			x: 4.0d
-			y: -2.25d
-		}
-		{
-			dependencies: ["5FA610C0397A88D1"]
-			icon: {
-				id: "oritech:refinery_block"
-			}
-			id: "7D341FCB43DFBBEB"
-			optional: true
-			rewards: [{
-				id: "7EB294A294B7C9F2"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "59D574F4B740B7E2"
-				item: { count: 1, id: "oritech:refinery_block" }
-				type: "item"
-			}]
-			x: 1.75d
-			y: -3.75d
-		}
-		{
-			dependencies: ["7D341FCB43DFBBEB"]
-			icon: {
-				id: "oritech:fuel_generator_block"
-			}
-			id: "44312494677062BA"
-			optional: true
-			rewards: [{
-				id: "798913258929E0CA"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "5FE192D0B46FB89F"
-				item: { count: 1, id: "oritech:fuel_generator_block" }
-				type: "item"
-			}]
-			x: 3.5d
-			y: -3.75d
-		}
-		{
-			dependencies: ["5FA610C0397A88D1"]
-			icon: {
-				id: "oritech:big_solar_panel_block"
-			}
-			id: "63799D0F0C9B079A"
-			optional: true
-			rewards: [{
-				id: "0C5C3DDD91FBF9A2"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "028C5027610B53D0"
-				item: { count: 1, id: "oritech:big_solar_panel_block" }
-				type: "item"
-			}]
-			x: 0.25d
-			y: -3.75d
-		}
-		{
-			dependencies: ["5FA610C0397A88D1"]
-			icon: {
-				id: "oritech:large_storage_block"
-			}
-			id: "01A37CCBB7E85D8A"
-			optional: true
-			rewards: [{
-				id: "30EC4747A1F20174"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4FD67E962F78463B"
-				item: { count: 1, id: "oritech:large_storage_block" }
-				type: "item"
-			}]
-			x: 3.25d
-			y: 5.0d
-		}
-		{
-			dependencies: ["5FA610C0397A88D1"]
-			icon: {
-				id: "oritech:machine_core_3"
-			}
-			id: "4F0B0CD2BB2EC22E"
-			optional: true
-			rewards: [{
-				id: "44FE4E0443CA0BB6"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "17506C44D600DFA6"
-				item: { count: 1, id: "oritech:machine_core_3" }
-				type: "item"
-			}]
-			x: 2.75d
-			y: -0.75d
-		}
-		{
-			dependencies: [
-				"4F0B0CD2BB2EC22E"
-				"7E2B5E19A1C62B86"
-			]
-			icon: {
-				id: "oritech:machine_core_5"
-			}
-			id: "5C150B2E1FC1D8A4"
-			optional: true
-			rewards: [{
-				id: "6BBB10C15481C53E"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "01351C6DA8DC9277"
-				item: { count: 1, id: "oritech:machine_core_5" }
-				type: "item"
-			}]
-			x: 5.25d
-			y: -1.5d
-		}
-		{
-			dependencies: ["5FA610C0397A88D1"]
-			icon: {
-				id: "oritech:machine_speed_addon"
-			}
-			id: "2268C1FB19881892"
-			optional: true
-			rewards: [{
-				id: "168528837C69BFB5"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "17A6A0290D3A7D17"
-				item: { count: 1, id: "oritech:machine_speed_addon" }
-				type: "item"
-			}]
-			x: 3.25d
-			y: 0.5d
-		}
-		{
-			dependencies: ["5FA610C0397A88D1"]
-			icon: {
-				id: "oritech:machine_efficiency_addon"
-			}
-			id: "68A9366A6DF8EBF4"
-			optional: true
-			rewards: [{
-				id: "5A4FDDE6D6A021FB"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "533DCF3734DF009E"
-				item: { count: 1, id: "oritech:machine_efficiency_addon" }
-				type: "item"
-			}]
-			x: 3.25d
-			y: 2.0d
-		}
-		{
-			dependencies: ["5FA610C0397A88D1"]
-			icon: {
-				id: "oritech:machine_yield_addon"
-			}
-			id: "28E7C58AFD984C0D"
-			optional: true
-			rewards: [{
-				id: "3E1E483537A391A8"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "713FDC2062174470"
-				item: { count: 1, id: "oritech:machine_yield_addon" }
-				type: "item"
-			}]
-			x: 3.25d
-			y: 3.5d
-		}
-		{
-			dependencies: [
-				"5C150B2E1FC1D8A4"
-				"2268C1FB19881892"
-				"68A9366A6DF8EBF4"
-				"28E7C58AFD984C0D"
-				"01A37CCBB7E85D8A"
-			]
-			icon: {
-				id: "oritech:superconductor"
-			}
-			id: "40F23D289ED07151"
-			optional: true
-			rewards: [{
-				id: "3B1A06F9CD277D8E"
-				type: "xp"
-				xp: 30
-			}]
-			shape: "gear"
-			size: 1.8d
-			tasks: [{
-				id: "3EB77B44CFBD3AC0"
-				item: { count: 1, id: "oritech:superconductor" }
-				type: "item"
-			}]
-			x: 6.75d
-			y: 1.0d
-		}
-		{
-			dependencies: ["40F23D289ED07151"]
-			icon: {
-				id: "oritech:machine_core_7"
-			}
-			id: "2462F5B4191D57C0"
-			optional: true
-			rewards: [{
-				id: "219A9A18ECBB627F"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "2C1D1227046BB109"
-				item: { count: 1, id: "oritech:machine_core_7" }
-				type: "item"
-			}]
-			x: 9.0d
-			y: -1.75d
-		}
-		{
-			dependencies: ["40F23D289ED07151"]
-			icon: {
-				id: "oritech:reactor_controller"
-			}
-			id: "68B0EA671F7D6144"
-			optional: true
-			rewards: [{
-				id: "0E82DC2D8420FD07"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "06F9B29852BA3B24"
-				item: { count: 1, id: "oritech:reactor_controller" }
-				type: "item"
-			}]
-			x: 9.0d
-			y: -0.25d
-		}
-		{
-			dependencies: ["68B0EA671F7D6144"]
-			icon: {
-				id: "oritech:reactor_wall"
-			}
-			id: "3B07C9AF33645327"
-			optional: true
-			rewards: [{
-				id: "0376B6DD08CA543D"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "781AC0D7C875846F"
-				item: { count: 1, id: "oritech:reactor_wall" }
-				type: "item"
-			}]
-			x: 10.75d
-			y: -0.25d
-		}
-		{
-			dependencies: ["3B07C9AF33645327"]
-			icon: {
-				id: "oritech:reactor_rod"
-			}
-			id: "35E5F87FA908DD7F"
-			optional: true
-			rewards: [{
-				id: "42F1C9FDFDE94E84"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "29575DE66FE2F2AD"
-				item: { count: 1, id: "oritech:reactor_rod" }
-				type: "item"
-			}]
-			x: 12.5d
-			y: -0.25d
-		}
-		{
-			dependencies: ["40F23D289ED07151"]
-			icon: {
-				id: "oritech:exo_chestplate"
-			}
-			id: "1CAEFB84C8C42CD0"
-			optional: true
-			rewards: [{
-				id: "1200698020F8B8F9"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4EB2A1DF1E892909"
-				item: { count: 1, id: "oritech:exo_chestplate" }
-				type: "item"
-			}]
-			x: 9.0d
-			y: 1.75d
-		}
-		{
-			dependencies: ["1CAEFB84C8C42CD0"]
-			icon: {
-				id: "oritech:exo_jetpack"
-			}
-			id: "0C3B6FD99792D5D6"
-			optional: true
-			rewards: [{
-				id: "1DF3BCAC34696BD8"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1078D9BA804EA041"
-				item: { count: 1, id: "oritech:exo_jetpack" }
-				type: "item"
-			}]
-			x: 10.75d
-			y: 1.75d
-		}
-		{
-			dependencies: ["40F23D289ED07151"]
-			icon: {
-				id: "oritech:portable_laser"
-			}
-			id: "7433F3379C2147FB"
-			optional: true
-			rewards: [{
-				id: "0120D7B745D16D5D"
-				type: "xp"
-				xp: 25
-			}]
-			shape: "gear"
-			size: 1.6d
-			tasks: [{
-				id: "01F4A6486E753CB9"
-				item: { count: 1, id: "oritech:portable_laser" }
-				type: "item"
-			}]
-			x: 9.0d
-			y: 3.5d
-		}
-	]
+  id: "69F894675B7C7E2B",
+  filename: "12_oritech",
+  title: "Oritech：另一条工业线",
+  icon: {
+    id: "oritech:assembler_block"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 10,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "5D5D977A3E3DF51A",
+      title: "粗镍",
+      description: ["奥瑞科技前期用量最大的基础金属矿，在主世界浅层至深层矿洞均能挖到。", "", "&e入门须知&r：奥瑞的绝大多数机器都是&b多方块结构&r——摆下机器主体方块后，周围会出现半透明虚影，只需往虚影位置塞入对应数量的「机器核心」即可成型。"],
+      icon: {
+        id: "oritech:raw_nickel"
+      },
+      tasks: [
+        {
+          id: "752DEF513F3D5ACD",
+          type: "item",
+          item: "oritech:raw_nickel",
+          title: "粗镍"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7402F71C843DB06C"
+        }
+      ],
+      x: -12.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 340,
+      dependencies: ["77DCC2DA529F2111"],
+      optional: true
+    },
+    {
+      id: "2C8A3DB2AD29AB22",
+      title: "镍锭",
+      description: ["粗镍直接烧炼获得，用来造第一批基础发电机、马达和原始机器核心。", "", "等磨粉机做好后，把粗矿先丢进磨粉机再烧炼即可实现矿石增产并收获额外副产物。"],
+      icon: {
+        id: "oritech:nickel_ingot"
+      },
+      tasks: [
+        {
+          id: "2B5303E7CEC15ABB",
+          type: "item",
+          item: "oritech:nickel_ingot",
+          title: "镍锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "10FFB6E54CA39E30"
+        }
+      ],
+      x: -10.00,
+      y: 2.50,
+      min_width: 300,
+      dependencies: ["5D5D977A3E3DF51A"],
+      optional: true
+    },
+    {
+      id: "0444055E30D68B0F",
+      title: "粗铂",
+      description: ["主要分布在深板岩层的稀有贵金属，也可作为部分高阶矿石粉碎时的副产物取得。", "", "前期攒几组粗铂，用来做电炉和后续高级合金。"],
+      icon: {
+        id: "oritech:raw_platinum"
+      },
+      tasks: [
+        {
+          id: "14D8C924AF251438",
+          type: "item",
+          item: "oritech:raw_platinum",
+          title: "粗铂"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0A6E88B3D1107A1F"
+        }
+      ],
+      x: -9.50,
+      y: -3.00,
+      min_width: 300,
+      dependencies: ["5D5D977A3E3DF51A"],
+      optional: true
+    },
+    {
+      id: "73FABB7066397C35",
+      title: "铂锭",
+      description: ["粗铂烧炼或粉碎处理得到的铂锭，制作电炉、精良机器核心和核反应堆组件都要用到。"],
+      icon: {
+        id: "oritech:platinum_ingot"
+      },
+      tasks: [
+        {
+          id: "1A3958C05CCAA178",
+          type: "item",
+          item: "oritech:platinum_ingot",
+          title: "铂锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "40A4AB1755696DE5"
+        }
+      ],
+      x: -7.00,
+      y: -3.00,
+      min_width: 300,
+      dependencies: ["0444055E30D68B0F"],
+      optional: true
+    },
+    {
+      id: "7BD4C1CEE4B315E8",
+      title: "粗铀",
+      description: ["同样埋藏在深板岩层的放射性矿石，前期挖到记得先留好，后期走奥瑞核反应堆发巨量电力全靠它。"],
+      icon: {
+        id: "oritech:raw_uranium"
+      },
+      tasks: [
+        {
+          id: "5A3C38F47A20A8E5",
+          type: "item",
+          item: "oritech:raw_uranium",
+          title: "粗铀"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7EE42A2429823598"
+        }
+      ],
+      x: -9.50,
+      y: -5.00,
+      min_width: 300,
+      dependencies: ["5D5D977A3E3DF51A"],
+      optional: true
+    },
+    {
+      id: "12F053BCCD38502C",
+      title: "铀晶体",
+      description: ["粗铀经磨粉与进一步精炼得到的浓缩铀晶体，用来合成反应堆燃料粒与燃料棒。"],
+      icon: {
+        id: "oritech:uranium_crystal"
+      },
+      tasks: [
+        {
+          id: "0EB3E11350F1A1F9",
+          type: "item",
+          item: "oritech:uranium_crystal",
+          title: "铀晶体"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7A1D7FDFF7B45B86"
+        }
+      ],
+      x: -7.00,
+      y: -5.00,
+      min_width: 300,
+      dependencies: ["7BD4C1CEE4B315E8"],
+      optional: true
+    },
+    {
+      id: "4CCAF40F0E4EAF15",
+      title: "粗硅",
+      description: ["奥瑞的电子工业基础原料，做电炉、初级储能以及后期离心机加工硅晶圆都离不开它。"],
+      icon: {
+        id: "oritech:raw_silicon"
+      },
+      tasks: [
+        {
+          id: "0C62B1ABFC5F58CC",
+          type: "item",
+          item: "oritech:raw_silicon",
+          title: "粗硅"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "5B2E3198D1971C9A"
+        }
+      ],
+      x: -7.00,
+      y: -1.00,
+      min_width: 300,
+      dependencies: ["5D5D977A3E3DF51A"],
+      optional: true
+    },
+    {
+      id: "5033F5555018E377",
+      title: "原始机器核心",
+      description: ["&e建机教程&r：摆下磨粉机、铸造器等奥瑞机器后，右键机器查看需要几块核心，或者直接拿着核心对准主体方块右键，就会自动帮你填进虚影位置成型！", "", "&b原地升级&r：机器核心共有1→7阶，后期做出高阶核心后，直接拆换掉结构里的低阶核心就能在不拆主体的情况下提升整机速度与插件兼容。"],
+      icon: {
+        id: "oritech:machine_core_1"
+      },
+      tasks: [
+        {
+          id: "6056B6C4072617A0",
+          type: "item",
+          item: "oritech:machine_core_1",
+          title: "原始机器核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "594AF7E99EDF9843"
+        }
+      ],
+      x: -7.50,
+      y: 1.00,
+      min_width: 340,
+      dependencies: ["2C8A3DB2AD29AB22"],
+      optional: true
+    },
+    {
+      id: "735ADA2B2765337D",
+      title: "马达",
+      description: ["驱动奥瑞机械臂、磨盘与离心转鼓的通用动力部件；磨粉机、铸造器、装配器和离心机都需要它，建议一次性多备半组。"],
+      icon: {
+        id: "oritech:motor"
+      },
+      tasks: [
+        {
+          id: "5AC23760380FE473",
+          type: "item",
+          item: "oritech:motor",
+          title: "马达"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "2DC140B7A398B06F"
+        }
+      ],
+      x: -7.50,
+      y: 3.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 300,
+      dependencies: ["2C8A3DB2AD29AB22"],
+      optional: true
+    },
+    {
+      id: "0C362B5FF7A7C087",
+      title: "基础发电机",
+      description: ["投入煤炭、木炭或烈焰棒等固体燃料即可直接产出FE电力，单机发电功率可达&e96FE/t&r。", "", "既能轻松带动起步阶段的磨粉与铸造产线，也是后续升级蒸汽机和燃料发电机的基础底座。"],
+      icon: {
+        id: "oritech:basic_generator_block"
+      },
+      tasks: [
+        {
+          id: "03DF061D1F14437E",
+          type: "item",
+          item: "oritech:basic_generator_block",
+          title: "基础发电机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "42742DABF8D39F61"
+        }
+      ],
+      x: -7.50,
+      y: 6.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["2C8A3DB2AD29AB22"],
+      optional: true
+    },
+    {
+      id: "6398FAACD41CDCA9",
+      title: "能量线缆",
+      description: ["用来串联奥瑞发电机、储能方块与各类用电器，并兼容能源接收器、星穹温室能量仓等所有FE用电设备。", "", "普通能量线缆单管传输上限高达&e32,768FE/t&r，前中期主干供电绰绰有余；迈入核电阶段后再换装超导体干线即可。"],
+      icon: {
+        id: "oritech:energy_pipe"
+      },
+      tasks: [
+        {
+          id: "412DE99973A7597C",
+          type: "item",
+          item: "oritech:energy_pipe",
+          title: "能量线缆"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "36FE80997017EAAD"
+        }
+      ],
+      x: -4.50,
+      y: 6.50,
+      min_width: 320,
+      dependencies: ["0C362B5FF7A7C087"],
+      optional: true
+    },
+    {
+      id: "4B97AC29142E4A9C",
+      title: "蒸汽机",
+      description: ["由基础发电机升级而成的多方块涡轮发电机，接入蒸汽（可由奥瑞蒸汽锅炉烧水供应，也可直接通入现代工业化锅炉产出的蒸汽）即可稳定高功率发电。", "", "拥有极高的蒸汽电能转化率，用来给星穹温室、奥术ME网络与中阶奥瑞产线集中供电性价比极高。"],
+      icon: {
+        id: "oritech:steam_engine_block"
+      },
+      tasks: [
+        {
+          id: "3BFFFADBCB9BD1B1",
+          type: "item",
+          item: "oritech:steam_engine_block",
+          title: "蒸汽机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "5ECFBAB9818A9BCE"
+        }
+      ],
+      x: -1.50,
+      y: 5.00,
+      min_width: 320,
+      dependencies: ["6398FAACD41CDCA9"],
+      optional: true
+    },
+    {
+      id: "2C74E44EA0BB992A",
+      title: "便携能量存储",
+      description: ["前期好用的电池缓冲箱，放在发电机和机器之间可削峰填谷，防止多台机器同时启动瞬间断电。", "", "破坏后内部电量会保留在物品上，还能带出去临时给野外设备供电。"],
+      icon: {
+        id: "oritech:small_storage_block"
+      },
+      tasks: [
+        {
+          id: "6EB8DFA1DEB2E5BD",
+          type: "item",
+          item: "oritech:small_storage_block",
+          title: "便携能量存储"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7B1B76D9F157F415"
+        }
+      ],
+      x: -1.50,
+      y: 7.50,
+      min_width: 300,
+      dependencies: ["6398FAACD41CDCA9"],
+      optional: true
+    },
+    {
+      id: "56C31A4B226B5409",
+      title: "磨粉机",
+      description: ["第一台必造的奥瑞加工多方块：把粗矿石粉碎成双倍矿粉，并附带各种副产物粉（如铁粉附带镍、铜粉附带金等）。", "", "&e自动物流提示&r：奥瑞多方块成型后，机器任意一个外壳核心方块都能作为物品/能量接口，直接贴漏斗或管道就能收发。"],
+      icon: {
+        id: "oritech:pulverizer_block"
+      },
+      tasks: [
+        {
+          id: "4F28BE432EEC18DB",
+          type: "item",
+          item: "oritech:pulverizer_block",
+          title: "磨粉机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "1C4FC75FD2EFE897"
+        }
+      ],
+      x: -5.50,
+      y: 2.00,
+      min_width: 340,
+      dependencies: ["735ADA2B2765337D", "5033F5555018E377"],
+      optional: true
+    },
+    {
+      id: "1DE2A928DC2D2CBB",
+      title: "电炉",
+      description: ["纯烧FE电力的多方块熔炉，烧炼速度远高于原版熔炉，且能接速度与效率插件。", "", "紧贴磨粉机摆好后用物品管串起来，就组成了一套干净利落的自动双倍炼矿线。"],
+      icon: {
+        id: "oritech:powered_furnace_block"
+      },
+      tasks: [
+        {
+          id: "15BD18A34C97797B",
+          type: "item",
+          item: "oritech:powered_furnace_block",
+          title: "电炉"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7C7CF47F2637BBB5"
+        }
+      ],
+      x: -2.00,
+      y: -2.00,
+      min_width: 300,
+      dependencies: ["73FABB7066397C35", "4CCAF40F0E4EAF15"],
+      optional: true
+    },
+    {
+      id: "3ED36FF2C5FC4FFC",
+      title: "铸造器",
+      description: ["奥瑞的合金熔炉：同时投入两种金属锭或粉，熔炼出琥珀金、精金、耐久钢、生物钢等奥瑞专属合金。", "", "所有中后期机器外壳、电路和超导体都要靠它先炼好合金。"],
+      icon: {
+        id: "oritech:foundry_block"
+      },
+      tasks: [
+        {
+          id: "1438BF08F5E68D8A",
+          type: "item",
+          item: "oritech:foundry_block",
+          title: "铸造器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "58779033E719B8AF"
+        }
+      ],
+      x: -3.50,
+      y: 2.00,
+      min_width: 300,
+      dependencies: ["56C31A4B226B5409"],
+      optional: true
+    },
+    {
+      id: "5FE5CB7EBBDA372B",
+      title: "装配器",
+      description: ["奥瑞最核心的部件制造机，自带4格输入槽，用来自动压制处理器、磁力线圈、高级马达与各类插件模块。", "", "&e扩展技巧&r：机器侧面带方形凹槽的面就是&b插件口&r，把速度/效率/产量插件紧贴凹槽摆放（甚至可用插件扩展器串联多个）即可生效。"],
+      icon: {
+        id: "oritech:assembler_block"
+      },
+      tasks: [
+        {
+          id: "0428AC768C78714B",
+          type: "item",
+          item: "oritech:assembler_block",
+          title: "装配器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "1BFBC69C1F55807B"
+        }
+      ],
+      x: -1.50,
+      y: 2.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["3ED36FF2C5FC4FFC"],
+      optional: true
+    },
+    {
+      id: "5FA610C0397A88D1",
+      title: "处理器",
+      description: ["在装配器里造出的中阶电子核心，拿到它就正式进入奥瑞中后期。", "", "由此同步解锁：&b离心机与硅晶圆&r、&6精炼厂与液体发电&r、&e大型光伏与大容量储能&r，以及整套&a升级插件&r。"],
+      icon: {
+        id: "oritech:processing_unit"
+      },
+      tasks: [
+        {
+          id: "53E0A37CC7DDEE8F",
+          type: "item",
+          item: "oritech:processing_unit",
+          title: "处理器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "0906AFD0FDD06976"
+        }
+      ],
+      x: 0.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 320,
+      dependencies: ["5FE5CB7EBBDA372B", "1DE2A928DC2D2CBB", "4B97AC29142E4A9C"],
+      optional: true
+    },
+    {
+      id: "6FCCB262E5967932",
+      title: "离心机",
+      description: ["既能把混合矿粉、泥块、下界残渣高速分离提纯，在插件口装上&b流体插件&r后还能进行液固混合离心。", "", "后期做硅晶圆、塑料与高级化工原料都离不开它，建议直接给它配一个流体插件。"],
+      icon: {
+        id: "oritech:centrifuge_block"
+      },
+      tasks: [
+        {
+          id: "66F18A67BE3E4B2A",
+          type: "item",
+          item: "oritech:centrifuge_block",
+          title: "离心机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "213B043C631E359B"
+        }
+      ],
+      x: 4.50,
+      y: -2.50,
+      min_width: 320,
+      dependencies: ["5FA610C0397A88D1"],
+      optional: true
+    },
+    {
+      id: "7E2B5E19A1C62B86",
+      title: "硅晶圆",
+      description: ["精密半导体基板，经离心或原子锻炉工艺产出，是制作精良机器核心、高级算力元件与大型光伏板的关键料。"],
+      icon: {
+        id: "oritech:silicon_wafer"
+      },
+      tasks: [
+        {
+          id: "160DEA6E98C26606",
+          type: "item",
+          item: "oritech:silicon_wafer",
+          title: "硅晶圆"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "15A23C70EEA45537"
+        }
+      ],
+      x: 7.00,
+      y: -2.50,
+      min_width: 300,
+      dependencies: ["6FCCB262E5967932"],
+      optional: true
+    },
+    {
+      id: "7D341FCB43DFBBEB",
+      title: "精炼厂",
+      description: ["多方块化工分馏塔，可以把原油或生物质原料裂解分馏成柴油、涡轮燃料等高热值液体燃料。", "", "&e搭塔提示&r：精炼厂往上叠加分馏模块层后能同时分离出多种产物，记得把副产物液体接罐或接终极垃圾桶防堵。"],
+      icon: {
+        id: "oritech:refinery_block"
+      },
+      tasks: [
+        {
+          id: "59D574F4B740B7E2",
+          type: "item",
+          item: "oritech:refinery_block",
+          title: "精炼厂"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7EB294A294B7C9F2"
+        }
+      ],
+      x: 4.50,
+      y: -4.50,
+      min_width: 320,
+      dependencies: ["5FA610C0397A88D1"],
+      optional: true
+    },
+    {
+      id: "44312494677062BA",
+      title: "燃料发电机",
+      description: ["燃烧精炼厂分馏出的柴油或涡轮燃料产出高功率FE电力，单台发电量即可顶替多台蒸汽机。", "", "同样支持在插件口外挂速度与效率插件，进一步提升输出功率与燃油利用率。"],
+      icon: {
+        id: "oritech:fuel_generator_block"
+      },
+      tasks: [
+        {
+          id: "5FE192D0B46FB89F",
+          type: "item",
+          item: "oritech:fuel_generator_block",
+          title: "燃料发电机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "798913258929E0CA"
+        }
+      ],
+      x: 7.00,
+      y: -4.50,
+      min_width: 320,
+      dependencies: ["7D341FCB43DFBBEB"],
+      optional: true
+    },
+    {
+      id: "63799D0F0C9B079A",
+      title: "大型太阳能电池板",
+      description: ["铺在露天平地上的大型多方块光伏阵列，白天自动持续输出稳定FE，完全零耗材、零维护。", "", "配合大型能量存储一起用，夜晚靠存电过渡，非常适合给独立分基地或星穹温室供电。"],
+      icon: {
+        id: "oritech:big_solar_panel_block"
+      },
+      tasks: [
+        {
+          id: "028C5027610B53D0",
+          type: "item",
+          item: "oritech:big_solar_panel_block",
+          title: "大型太阳能电池板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0C5C3DDD91FBF9A2"
+        }
+      ],
+      x: 4.50,
+      y: -6.50,
+      min_width: 320,
+      dependencies: ["5FA610C0397A88D1"],
+      optional: true
+    },
+    {
+      id: "01A37CCBB7E85D8A",
+      title: "大型能量存储",
+      description: ["多方块高压储电库，单座容量与充放电速率远高于便携储能，能轻松接住高阶发电机和核反应堆的爆发输出。", "", "在主电网干线上串一座大型储能，随时一眼掌握全基地电力盈亏。"],
+      icon: {
+        id: "oritech:large_storage_block"
+      },
+      tasks: [
+        {
+          id: "4FD67E962F78463B",
+          type: "item",
+          item: "oritech:large_storage_block",
+          title: "大型能量存储"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "30EC4747A1F20174"
+        }
+      ],
+      x: 7.00,
+      y: 1.00,
+      min_width: 320,
+      dependencies: ["5FA610C0397A88D1"],
+      optional: true
+    },
+    {
+      id: "4F0B0CD2BB2EC22E",
+      title: "中级机器核心",
+      description: ["将多方块里的1阶原始核心替换成3阶中级核心，可立刻提高机器的基础处理速度并开放更多插件连接上限。", "", "注意：整台机器的规格以内部&e最低阶的核心&r为准，升级时记得把同一台机器里的核心全部换齐。"],
+      icon: {
+        id: "oritech:machine_core_3"
+      },
+      tasks: [
+        {
+          id: "17506C44D600DFA6",
+          type: "item",
+          item: "oritech:machine_core_3",
+          title: "中级机器核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "44FE4E0443CA0BB6"
+        }
+      ],
+      x: 4.50,
+      y: -0.50,
+      min_width: 320,
+      dependencies: ["5FA610C0397A88D1"],
+      optional: true
+    },
+    {
+      id: "5C150B2E1FC1D8A4",
+      title: "精良机器核心",
+      description: ["中后期主力核心规格，大幅压缩单次加工耗时，并支持在插件链上串联大量速度与产量插件。"],
+      icon: {
+        id: "oritech:machine_core_5"
+      },
+      tasks: [
+        {
+          id: "01351C6DA8DC9277",
+          type: "item",
+          item: "oritech:machine_core_5",
+          title: "精良机器核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6BBB10C15481C53E"
+        }
+      ],
+      x: 9.50,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 300,
+      dependencies: ["4F0B0CD2BB2EC22E", "7E2B5E19A1C62B86"],
+      optional: true
+    },
+    {
+      id: "2268C1FB19881892",
+      title: "速度升级插件",
+      description: ["直接摆在奥瑞机器的插件口方块旁边即可生效（不需要打开UI塞槽位），加快机器运转速度，但也会同步增加单次耗电。", "", "如果插件口不够用，可以用&b插件扩展器&r向外拉一条扩展链挂十几个插件。"],
+      icon: {
+        id: "oritech:machine_speed_addon"
+      },
+      tasks: [
+        {
+          id: "17A6A0290D3A7D17",
+          type: "item",
+          item: "oritech:machine_speed_addon",
+          title: "速度升级插件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "168528837C69BFB5"
+        }
+      ],
+      x: 4.50,
+      y: 3.00,
+      min_width: 320,
+      dependencies: ["5FA610C0397A88D1"],
+      optional: true
+    },
+    {
+      id: "68A9366A6DF8EBF4",
+      title: "效率升级插件",
+      description: ["显著降低机器单次加工的FE消耗，并且可以和速度插件混挂在同一台机器上互相抵消高耗电。", "", "挂在燃料发电机或蒸汽机上还能降低燃料消耗，变相提升总发电量。"],
+      icon: {
+        id: "oritech:machine_efficiency_addon"
+      },
+      tasks: [
+        {
+          id: "533DCF3734DF009E",
+          type: "item",
+          item: "oritech:machine_efficiency_addon",
+          title: "效率升级插件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "5A4FDDE6D6A021FB"
+        }
+      ],
+      x: 4.50,
+      y: 5.00,
+      min_width: 320,
+      dependencies: ["5FA610C0397A88D1"],
+      optional: true
+    },
+    {
+      id: "28E7C58AFD984C0D",
+      title: "产量升级插件",
+      description: ["提高磨粉机、粉碎机与部分化工配方的额外产出和副产物触发率。", "", "优先给负责处理稀有矿石（铂、铀、铱等）的磨粉机装上，收益立竿见影。"],
+      icon: {
+        id: "oritech:machine_yield_addon"
+      },
+      tasks: [
+        {
+          id: "713FDC2062174470",
+          type: "item",
+          item: "oritech:machine_yield_addon",
+          title: "产量升级插件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3E1E483537A391A8"
+        }
+      ],
+      x: 4.50,
+      y: 7.00,
+      min_width: 300,
+      dependencies: ["5FA610C0397A88D1"],
+      optional: true
+    },
+    {
+      id: "7A20000000000001",
+      title: "高阶插件与框架铺设器",
+      description: ["高密度厂房进阶利器，省去冗长的一阶插件扩展链与逐格手搭框架：", "", "1、&e二至九阶升级插件&r：速度、效率、电容、接收与处理等插件均支持从II阶一路向上压缩升阶至IX阶，单块高阶插件即可顶替整排基础插件；", "2、&b框架铺设器&r：手持对准破坏器、激光臂等需要龙门架的机器一键规划并自动铺齐整圈机器框架，建厂效率倍增。"],
+      icon: {
+        id: "oritechthings:addon_block_speed_tier_2"
+      },
+      tasks: [
+        {
+          id: "7A20000000000002",
+          type: "item",
+          item: "oritechthings:addon_block_speed_tier_2",
+          title: "二阶速度插件"
+        },
+        {
+          id: "7A20000000000003",
+          type: "item",
+          item: "oritechthings:addon_block_efficiency_tier_2",
+          title: "二阶效率插件"
+        },
+        {
+          id: "7A20000000000004",
+          type: "item",
+          item: "oritechthings:frame_placer",
+          title: "框架铺设器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7A20000000000005"
+        }
+      ],
+      x: 7.00,
+      y: 5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["2268C1FB19881892", "68A9366A6DF8EBF4", "28E7C58AFD984C0D"],
+      optional: true
+    },
+    {
+      id: "40F23D289ED07151",
+      title: "超导体",
+      description: ["奥瑞终阶核心材料，同时本身也是&b零电阻超高通量电力线缆&r，轻松承载核电级别的巨额FE。", "", "做出超导体后，即可向终极机器核心、核反应堆与外骨骼动力套装四路毕业冲刺。"],
+      icon: {
+        id: "oritech:superconductor"
+      },
+      tasks: [
+        {
+          id: "3EB77B44CFBD3AC0",
+          type: "item",
+          item: "oritech:superconductor",
+          title: "超导体"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "3B1A06F9CD277D8E"
+        }
+      ],
+      x: 12.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 320,
+      dependencies: ["5C150B2E1FC1D8A4", "7A20000000000001", "01A37CCBB7E85D8A"],
+      optional: true
+    },
+    {
+      id: "2462F5B4191D57C0",
+      title: "终极机器核心",
+      description: ["奥瑞最高规格的7阶机器核心，把多方块机器的基础倍率与插件容量上限推到极限，整条产线瞬间飞起。"],
+      icon: {
+        id: "oritech:machine_core_7"
+      },
+      tasks: [
+        {
+          id: "2C1D1227046BB109",
+          type: "item",
+          item: "oritech:machine_core_7",
+          title: "终极机器核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "219A9A18ECBB627F"
+        }
+      ],
+      x: 14.50,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 300,
+      dependencies: ["40F23D289ED07151"],
+      optional: true
+    },
+    {
+      id: "3B07C9AF33645327",
+      title: "反应堆墙",
+      description: ["用来把反应堆堆芯完全封闭成矩形外壳的防辐射壁（正面可换反应堆玻璃观察内部），也是合成核反应堆控制器的前置基材。", "", "控制器、能量输出口和燃料输入口均嵌在墙面上；尺寸可在允许范围内自由做大，空间越大越容易排布多组燃料棒与冷却阵。"],
+      icon: {
+        id: "oritech:reactor_wall"
+      },
+      tasks: [
+        {
+          id: "781AC0D7C875846F",
+          type: "item",
+          item: "oritech:reactor_wall",
+          title: "反应堆墙"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0376B6DD08CA543D"
+        }
+      ],
+      x: 14.50,
+      y: -1.00,
+      min_width: 320,
+      dependencies: ["40F23D289ED07151"],
+      optional: true
+    },
+    {
+      id: "68B0EA671F7D6144",
+      title: "核反应堆控制器",
+      description: ["奥瑞大型多方块核反应堆的总控核心，嵌入反应堆墙外壳后即可统筹整座裂变堆并发出海量FE电力。", "", "&c安全须知&r：反应堆内部热量过高会导致熔毁爆炸！堆芯内一定要在燃料棒周围配齐&b吸热器、热交换通风口与冷却元件&r，并在控制器中盯着温度曲线稳步加装燃料棒。"],
+      icon: {
+        id: "oritech:reactor_controller"
+      },
+      tasks: [
+        {
+          id: "06F9B29852BA3B24",
+          type: "item",
+          item: "oritech:reactor_controller",
+          title: "核反应堆控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0E82DC2D8420FD07"
+        }
+      ],
+      x: 17.00,
+      y: -1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["3B07C9AF33645327"],
+      optional: true
+    },
+    {
+      id: "35E5F87FA908DD7F",
+      title: "单反应堆棒",
+      description: ["放进反应堆内部空间，并往里面通入铀燃料粒即可点火发电；紧邻摆放的多根燃料棒会互相产生中子脉冲增幅，发电量暴涨的同时发热量也会激增。", "", "新手建议先插单根配满冷却测试稳态温度，再逐步加双联或四联燃料棒。"],
+      icon: {
+        id: "oritech:reactor_rod"
+      },
+      tasks: [
+        {
+          id: "29575DE66FE2F2AD",
+          type: "item",
+          item: "oritech:reactor_rod",
+          title: "单反应堆棒"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "42F1C9FDFDE94E84"
+        }
+      ],
+      x: 19.50,
+      y: -1.00,
+      min_width: 340,
+      dependencies: ["68B0EA671F7D6144"],
+      optional: true
+    },
+    {
+      id: "1CAEFB84C8C42CD0",
+      title: "外骨骼胸甲",
+      description: ["充入FE电力即可提供超高护甲与减伤的动力胸甲，电耗尽前耐久不会损坏，可直接放在奥瑞储能方块上快速充电。"],
+      icon: {
+        id: "oritech:exo_chestplate"
+      },
+      tasks: [
+        {
+          id: "4EB2A1DF1E892909",
+          type: "item",
+          item: "oritech:exo_chestplate",
+          title: "外骨骼胸甲"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "1200698020F8B8F9"
+        }
+      ],
+      x: 14.50,
+      y: 1.00,
+      min_width: 300,
+      dependencies: ["40F23D289ED07151"],
+      optional: true
+    },
+    {
+      id: "0C3B6FD99792D5D6",
+      title: "外骨骼喷气背包",
+      description: ["在外骨骼胸甲背部整合大推力喷气推进器，消耗护甲能源提供强劲的垂直升空与高速推进机动能力。", "", "推进过程依靠喷气反冲推力而非创造模式定格悬停，高空作业或长途冲刺时请留意电量余量并适时点喷缓冲降落。"],
+      icon: {
+        id: "oritech:exo_jetpack"
+      },
+      tasks: [
+        {
+          id: "1078D9BA804EA041",
+          type: "item",
+          item: "oritech:exo_jetpack",
+          title: "外骨骼喷气背包"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "1DF3BCAC34696BD8"
+        }
+      ],
+      x: 17.00,
+      y: 1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["1CAEFB84C8C42CD0"],
+      optional: true
+    },
+    {
+      id: "7433F3379C2147FB",
+      title: "末影电磁炮",
+      description: ["充能即可远程发射高能激光束的终局多功能工具，既能瞬掘远处的矿脉与障碍物，也能远距离输出高额伤害。", "", "无需弹药，只需定期在储能方块里补电即可无限复用。"],
+      icon: {
+        id: "oritech:portable_laser"
+      },
+      tasks: [
+        {
+          id: "01F4A6486E753CB9",
+          type: "item",
+          item: "oritech:portable_laser",
+          title: "末影电磁炮"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "0120D7B745D16D5D"
+        }
+      ],
+      x: 14.50,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 300,
+      dependencies: ["40F23D289ED07151"],
+      optional: true
+    },
+    {
+      id: "7F12000000000001",
+      title: "奥瑞终局汇流",
+      description: ["奥瑞科技的尖端构件直接汇入终局合成体系：", "", "·&e终极机器核心与超导体&r共同汇入9×9终焉工作台的&d无尽催化剂&r配方；", "·&b末影电磁炮与外骨骼胸甲&r则分别在7×7终末工作台中铸入&b瞬掘&r与&b军械&r两张权能卡。"],
+      icon: {
+        id: "oritech:superconductor"
+      },
+      tasks: [
+        {
+          id: "7F12000000000002",
+          type: "item",
+          item: "oritech:superconductor",
+          title: "超导体"
+        },
+        {
+          id: "7F12000000000003",
+          type: "item",
+          item: "oritech:machine_core_7",
+          title: "终极机器核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7F12000000000004"
+        }
+      ],
+      x: 17.00,
+      y: -3.00,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 360,
+      dependencies: ["2462F5B4191D57C0"],
+      optional: true
+    },
+    {
+      id: "7C12000000000201",
+      title: "奥瑞星网：扩展坞与内嵌样板",
+      description: ["通过&b应用奥瑞科技&r将奥瑞多方块机器无缝并入奥术ME网络，省去机器四周密密麻麻的外部总线与样板供应器：", "", "1、&eME扩展坞&r：安装到奥瑞机器的插件接口后接入奥术智能线缆，即可为整台多方块提供原生ME网络接入点；", "2、&b内嵌样板与接口插件&r：直接在插件链上挂接&aME样板供应器插件&r或&bME接口插件&r，下发合成订单时原料直接走插件口注入装配器、铸造器与离心机，成品自动回传奥术ME网络。"],
+      icon: {
+        id: "applied_oritech:me_dock"
+      },
+      tasks: [
+        {
+          id: "7C12000000000202",
+          type: "item",
+          item: "applied_oritech:me_dock",
+          title: "ME扩展坞"
+        },
+        {
+          id: "7C12000000000203",
+          type: "item",
+          item: "applied_oritech:me_pattern_provider_addon",
+          title: "ME样板供应器插件"
+        },
+        {
+          id: "7C12000000000204",
+          type: "item",
+          item: "applied_oritech:me_interface_addon",
+          title: "ME接口插件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C12000000000205"
+        }
+      ],
+      x: 1.50,
+      y: 5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["5FA610C0397A88D1", "4050860D660D26CD"],
+      optional: true
+    },
+    {
+      id: "7C12000000000210",
+      title: "五阶复合插件与处理阵列",
+      description: ["&e奥瑞杂物&r附属提供的中高阶复合插件体系，单块即可兼顾高速、低耗与多倍并行：", "", "1、&a节能速度插件&r：将同阶速度插件与效率插件合二为一，大幅提速的同时抑制电量激增；", "2、&b多倍处理插件&r：让单台磨粉机、铸造器、离心机或装配器一次并行处理多组原料，搭配5阶精良机器核心即可把单机产能推上主力工厂水准。"],
+      icon: {
+        id: "oritechthings:addon_block_processing_tier_5"
+      },
+      tasks: [
+        {
+          id: "7C12000000000211",
+          type: "item",
+          item: "oritechthings:addon_block_speed_tier_5",
+          title: "五阶速度插件"
+        },
+        {
+          id: "7C12000000000212",
+          type: "item",
+          item: "oritechthings:addon_block_efficient_speed_tier_5",
+          title: "五阶节能速度插件"
+        },
+        {
+          id: "7C12000000000213",
+          type: "item",
+          item: "oritechthings:addon_block_processing_tier_5",
+          title: "五阶处理插件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C12000000000214"
+        }
+      ],
+      x: 9.50,
+      y: 5.00,
+      min_width: 360,
+      dependencies: ["7A20000000000001"],
+      optional: true
+    },
+    {
+      id: "7C12000000000220",
+      title: "九阶极限插件与跨维度桥接",
+      description: ["将升级插件一路压缩至最高&dIX阶&r，并解锁跨维度远距控制能力：", "", "1、&d九阶极限插件&r：配合7阶终极机器核心释放单格最高倍率的速度、效率、电容与并行处理加成；", "2、&5跨维度插件与高级目标指示器&r：融合血魔法传送焦点与量子纠缠奇点装配而成的&b跨维度插件&r，可让无人机港与末影激光突破维度壁垒，借&e高级目标指示器&r在下界、末地与主世界之间精准定位跨维传输。"],
+      icon: {
+        id: "oritechthings:addon_block_cross_dimensional"
+      },
+      tasks: [
+        {
+          id: "7C12000000000221",
+          type: "item",
+          item: "oritechthings:addon_block_speed_tier_9",
+          title: "九阶速度插件"
+        },
+        {
+          id: "7C12000000000222",
+          type: "item",
+          item: "oritechthings:addon_block_cross_dimensional",
+          title: "跨维度插件"
+        },
+        {
+          id: "7C12000000000223",
+          type: "item",
+          item: "oritechthings:advanced_target_designator",
+          title: "高级目标指示器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7C12000000000224"
+        }
+      ],
+      x: 12.00,
+      y: 5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["7C12000000000210", "40F23D289ED07151"],
+      optional: true
+    },
+    {
+      id: "7C12000000000230",
+      title: "粒子加速器磁场与测速传感",
+      description: ["高能粒子对撞工程的两项精密辅助设施：", "", "1、&b加速器磁场发生器&r：部署在粒子加速器环道周围，利用超导强磁场辅助约束高能粒子过弯，无需铺设超大脑洞半径的巨环也能稳定冲刺高对撞速度；", "2、&e粒子加速器速度传感器&r：实时检测环内粒子束速度并输出对应强度的红石信号，精准控制对撞投料时机与安全断电。"],
+      icon: {
+        id: "oritechthings:accelerator_magnetic_field"
+      },
+      tasks: [
+        {
+          id: "7C12000000000231",
+          type: "item",
+          item: "oritechthings:accelerator_magnetic_field",
+          title: "加速器磁场发生器"
+        },
+        {
+          id: "7C12000000000232",
+          type: "item",
+          item: "oritechthings:particle_accelerator_speed_sensor",
+          title: "粒子加速器速度传感器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C12000000000233"
+        }
+      ],
+      x: 14.50,
+      y: 5.00,
+      min_width: 360,
+      dependencies: ["40F23D289ED07151"],
+      optional: true
+    }
+  ]
 }

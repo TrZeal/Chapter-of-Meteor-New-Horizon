@@ -1,0 +1,9 @@
+{
+  "name": "利维坦",
+  "souls": 4.0,
+  "entities": [
+    "cataclysm:the_leviathan",
+    "cataclysm:the_baby_leviathan"
+  ],
+  "color": "4b2e83"
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/nailong_arcane_side",
+    "north": "cmnh:block/chubby_nailong_front",
+    "south": "cmnh:block/nailong_arcane_back",
+    "east": "cmnh:block/nailong_arcane_side",
+    "west": "cmnh:block/nailong_arcane_side",
+    "up": "cmnh:block/chubby_nailong_top",
+    "down": "cmnh:block/nailong_arcane_bottom"
+  }
+}

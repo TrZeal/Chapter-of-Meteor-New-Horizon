@@ -61,15 +61,15 @@
 	#Blocks, dropped items and mobs swallowed before the black hole evaporates. One block, item or mob counts as one.
 	# Default: 256
 	# Range: 1 ~ 4096
-	endest_pearl_absorption_limit = 256
+	endest_pearl_absorption_limit = 1
 	#Spherical radius for pulling mobs and dropped items, in blocks.
 	# Default: 8
 	# Range: 1 ~ 32
-	endest_pearl_entity_radius = 8
+	endest_pearl_entity_radius = 1
 	#Spherical radius for tearing away eligible blocks. Set to zero to disable block suction.
 	# Default: 8
 	# Range: 0 ~ 12
-	endest_pearl_block_radius = 8
+	endest_pearl_block_radius = 0
 	#Black hole pull and debris flight speed, in percent.
 	# Default: 160
 	# Range: 25 ~ 300

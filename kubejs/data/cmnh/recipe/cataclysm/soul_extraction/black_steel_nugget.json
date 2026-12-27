@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_draugr"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:black_steel_nugget"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_draugr",
+    "souls": 0.25
+  }
+}

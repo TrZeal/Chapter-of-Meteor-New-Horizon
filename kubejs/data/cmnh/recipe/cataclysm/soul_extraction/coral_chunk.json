@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_coralssus"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:coral_chunk"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_coralssus",
+    "souls": 3.0
+  }
+}

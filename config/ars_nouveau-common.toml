@@ -87,7 +87,7 @@
 	#The max potion level the enchanted flask can grant. This isnt needed unless you have an infinite potion leveling exploit.
 	# Default: 255
 	# Range: > 2
-	enchantedFlaskCap = 255
+	enchantedFlaskCap = 4
 
 #Debug
 [debug]

@@ -1,0 +1,614 @@
+{
+  id: "55A18A040D42FDC5",
+  filename: "03_high_quantum_industry",
+  title: "高中：电力与量子工业",
+  icon: {
+    id: "modern_industrialization:quantum_circuit"
+  },
+  group: "00D8BCA6BBC1F065",
+  order_index: 2,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "77DCC2DA529F2111",
+      title: "低压电力",
+      description: ["以压缩铁与模拟电路合出基础机器机壳后，将钢锅炉产出的蒸汽接入低压蒸汽涡轮机即可输出LV电力，布线时注意核对进汽口、电缆输出面与LV电缆等级。"],
+      icon: {
+        id: "modern_industrialization:lv_steam_turbine"
+      },
+      tasks: [
+        {
+          id: "69990CB00C5F23CA",
+          type: "item",
+          item: "modern_industrialization:lv_steam_turbine",
+          title: "低压蒸汽涡轮机"
+        },
+        {
+          id: "1C06D52AFF0A457D",
+          type: "item",
+          item: "modern_industrialization:electric_furnace",
+          title: "电炉"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "17ADD0AF27A581DA"
+        }
+      ],
+      x: -12.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      dependencies: ["2D7F1A79F084BC7E", "7E0100000000000D"]
+    },
+    {
+      id: "0B8DD6C43FAC9EAD",
+      title: "LV 电动加工线",
+      description: ["研磨、压缩、线材轧机、切割与搅拌全部升级为电动机器，贴上AE2样板供应器即可自动化批量加工板材、金属线、杆、齿轮与合金粉。"],
+      icon: {
+        id: "modern_industrialization:electric_wiremill"
+      },
+      tasks: [
+        {
+          id: "6A6E1CEE89339EBE",
+          type: "item",
+          item: "modern_industrialization:electric_macerator",
+          title: "电动研磨机"
+        },
+        {
+          id: "43D22BC371225DFB",
+          type: "item",
+          item: "modern_industrialization:electric_compressor",
+          title: "电动压缩机"
+        },
+        {
+          id: "7DDEE82679061797",
+          type: "item",
+          item: "modern_industrialization:electric_wiremill",
+          title: "电动线材轧机"
+        },
+        {
+          id: "33FC867CAD307239",
+          type: "item",
+          item: "modern_industrialization:electric_cutting_machine",
+          title: "电动切割机"
+        },
+        {
+          id: "0EB7743BD64DFD21",
+          type: "item",
+          item: "modern_industrialization:electric_mixer",
+          title: "电动搅拌机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "71EB87698D2873DF"
+        }
+      ],
+      x: -10.00,
+      y: -2.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["77DCC2DA529F2111"]
+    },
+    {
+      id: "6258247EEF12708C",
+      title: "电动打包与拆包机",
+      description: ["打包机自动压合双层锭、金属块与各类组合零件，拆包机可将金属块与压缩件拆回散料。"],
+      icon: {
+        id: "modern_industrialization:electric_packer"
+      },
+      tasks: [
+        {
+          id: "5E51BC55C1ED9142",
+          type: "item",
+          item: "modern_industrialization:electric_packer",
+          title: "电动打包机"
+        },
+        {
+          id: "3B1F447169FE9137",
+          type: "item",
+          item: "modern_industrialization:electric_unpacker",
+          title: "电动拆包机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7DA27CAEAC70FDC8"
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      dependencies: ["77DCC2DA529F2111"]
+    },
+    {
+      id: "7A10000000000001",
+      title: "电动装配机",
+      description: ["自动化精密组装的核心机器：各级电路板、电动机、机械臂、活塞与高阶机器外壳都可在装配机中高效封装，配合AE2处理样板即可省去繁琐手工步骤。"],
+      icon: {
+        id: "modern_industrialization:assembler"
+      },
+      tasks: [
+        {
+          id: "7A10000000000102",
+          type: "item",
+          item: "modern_industrialization:assembler",
+          title: "装配机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7A10000000000103"
+        }
+      ],
+      x: -10.00,
+      y: 2.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["77DCC2DA529F2111"]
+    },
+    {
+      id: "035C08A0EA941146",
+      title: "电力高炉",
+      description: ["多方块高温电炉：在LV阶段装上&e白铜线圈&r即可烧炼出首批&b铝锭&r与&7硅锭&r，叩开中压电子工业的大门；升至高压电网并换装康铜线圈与对应能源仓后，还可继续冶炼&a钛金属&r与高阶合金。"],
+      icon: {
+        id: "modern_industrialization:electric_blast_furnace"
+      },
+      tasks: [
+        {
+          id: "6E9AA020158FF41C",
+          type: "item",
+          item: "modern_industrialization:electric_blast_furnace",
+          title: "电力高炉"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "5914898FEFBB6287"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["0B8DD6C43FAC9EAD", "6258247EEF12708C", "7A10000000000001"]
+    },
+    {
+      id: "4780B95A89B19E48",
+      title: "电力高炉持续供电",
+      description: ["&7电力高炉冶炼铝、硅以及后期钛金属时持续耗电较高，运行中途若电力断供会导致当前配方进度回退；建议配足发电机与蓄电缓冲后再批量投料。"],
+      icon: {
+        id: "ftbquests:book"
+      },
+      tasks: [
+        {
+          id: "5849BF1D0743BD0C",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "23BAF555AF01C6A5"
+        }
+      ],
+      x: -7.50,
+      y: -2.50,
+      shape: "circle",
+      dependencies: ["035C08A0EA941146"],
+      optional: true
+    },
+    {
+      id: "604CC6740A5711AE",
+      title: "MV 电子电路",
+      description: ["以电力高炉初炼的铝材、硅片与二极管等电子元件组装而成的第二代MV电路板，是迈入中压电网、制作圆墩墩奶龙核心以及大学《权能纪元》&b创造资源单元II&r的关键核心。"],
+      icon: {
+        id: "modern_industrialization:electronic_circuit"
+      },
+      tasks: [
+        {
+          id: "26BA210E63E94180",
+          type: "item",
+          item: "modern_industrialization:electronic_circuit",
+          title: "电子电路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7C8388D70BD447C5"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["035C08A0EA941146"]
+    },
+    {
+      id: "05A298890DACEAAC",
+      title: "中压电网",
+      description: ["以铝板与MV电子电路打造&b进阶机器外壳&r并部署中压蒸汽涡轮机，输出MV电力驱动石化与电解设备；接线上网时记得同步换装MV电缆或通过变压器分压。"],
+      icon: {
+        id: "modern_industrialization:mv_steam_turbine"
+      },
+      tasks: [
+        {
+          id: "25B33EADADA790D8",
+          type: "item",
+          item: "modern_industrialization:mv_steam_turbine",
+          title: "中压蒸汽涡轮机"
+        },
+        {
+          id: "36537EBCB898715C",
+          type: "item",
+          item: "modern_industrialization:advanced_machine_hull",
+          title: "进阶机器外壳"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "1E71BEC7CF93D9AE"
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      dependencies: ["604CC6740A5711AE"]
+    },
+    {
+      id: "229D9857E666EB54",
+      title: "电压等级隔离",
+      description: ["&7现代工业化的LV、MV、HV、EV电缆与能源仓按电压等级严格隔离，不能直接混接；升压改造时请更换同级电缆或串联对应等级的变压器。"],
+      icon: {
+        id: "ftbquests:book"
+      },
+      tasks: [
+        {
+          id: "0B8D864E495B5009",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "1D52F9D180B07D1B"
+        }
+      ],
+      x: -2.50,
+      y: -2.50,
+      shape: "circle",
+      dependencies: ["05A298890DACEAAC"],
+      optional: true
+    },
+    {
+      id: "70E3203E8F5383B5",
+      title: "蒸馏室与柴油发电",
+      description: ["用蒸馏室分馏原油提炼柴油与各类石化馏分，既是合成聚乙烯塑料与有机化工品的必经起点，也能接入柴油发电机提供远高于初期蒸汽涡轮的电力。"],
+      icon: {
+        id: "modern_industrialization:distillery"
+      },
+      tasks: [
+        {
+          id: "6B0AB6CB4CF584E0",
+          type: "item",
+          item: "modern_industrialization:distillery",
+          title: "蒸馏室"
+        },
+        {
+          id: "41A54492235DCDF2",
+          type: "item",
+          item: "modern_industrialization:diesel_bucket",
+          title: "柴油桶"
+        },
+        {
+          id: "3851C2ADDFB4C4EC",
+          type: "item",
+          item: "modern_industrialization:lv_diesel_generator",
+          title: "低压柴油发电机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "5F2BB45E292C59C9"
+        }
+      ],
+      x: -2.50,
+      y: 2.50,
+      dependencies: ["05A298890DACEAAC"]
+    },
+    {
+      id: "19C6C9940CD6E2FC",
+      title: "化学反应釜与电解机",
+      description: ["中压化工的两大支柱：聚合聚乙烯塑料、调配硫酸与盐酸、制备四氯化钛等冶钛前体，以及批量电解铝土矿、水与盐水产出铝、氢、氧、氯。"],
+      icon: {
+        id: "modern_industrialization:chemical_reactor"
+      },
+      tasks: [
+        {
+          id: "4C0BE8B99F434AEF",
+          type: "item",
+          item: "modern_industrialization:chemical_reactor",
+          title: "化学反应釜"
+        },
+        {
+          id: "4CCBD3226708BF13",
+          type: "item",
+          item: "modern_industrialization:electrolyzer",
+          title: "电解机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "26D6F65AC1965757"
+        }
+      ],
+      x: 0.00,
+      y: -1.50,
+      dependencies: ["70E3203E8F5383B5"]
+    },
+    {
+      id: "6A4A1B2874A0F773",
+      title: "HV 数字电路",
+      description: ["依托聚乙烯塑料基板与精密逻辑门封装而成的第三代HV电路板，用于升级高压电网、锻造肌肉奶龙核心以及制作大学《权能纪元》的&b创造资源单元III&r。"],
+      icon: {
+        id: "modern_industrialization:digital_circuit"
+      },
+      tasks: [
+        {
+          id: "6598FCF58D45B93C",
+          type: "item",
+          item: "modern_industrialization:digital_circuit",
+          title: "数字电路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "189D68968E2AB118"
+        }
+      ],
+      x: 0.00,
+      y: 1.50,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["70E3203E8F5383B5"]
+    },
+    {
+      id: "6162CAF329894856",
+      title: "高压电网",
+      description: ["以不锈钢和HV数字电路铸造&6涡轮机器外壳&r并架设高压蒸汽涡轮机或高压柴油发电机，同时为电力高炉换装康铜线圈与HV能源仓以解锁钛金属冶炼。"],
+      icon: {
+        id: "modern_industrialization:hv_steam_turbine"
+      },
+      tasks: [
+        {
+          id: "1697B1EC0F18B4A8",
+          type: "item",
+          item: "modern_industrialization:hv_steam_turbine",
+          title: "高压蒸汽涡轮机"
+        },
+        {
+          id: "08148A358024831B",
+          type: "item",
+          item: "modern_industrialization:turbo_machine_hull",
+          title: "涡轮机器外壳"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "45A71ACAEC4A4A79"
+        }
+      ],
+      x: 2.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      dependencies: ["19C6C9940CD6E2FC", "6A4A1B2874A0F773"]
+    },
+    {
+      id: "590B6887F719C98C",
+      title: "钛锭与钛板",
+      description: ["经四氯化钛还原并在高压电力高炉中淬炼成型的轻质高强金属，是制造EV级超高压机壳、瞬掘权能卡与终局精密装备的骨干材料。"],
+      icon: {
+        id: "modern_industrialization:titanium_ingot"
+      },
+      tasks: [
+        {
+          id: "3894254F97C9CDF4",
+          type: "item",
+          item: "modern_industrialization:titanium_ingot",
+          title: "钛锭"
+        },
+        {
+          id: "6F01BF9111B4C98C",
+          type: "item",
+          item: "modern_industrialization:titanium_plate",
+          title: "钛板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "3CA6186681F7EFBE"
+        }
+      ],
+      x: 5.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["6162CAF329894856"]
+    },
+    {
+      id: "7A10000000000010",
+      title: "超高压处理器与机壳",
+      description: ["将数字电路进一步集成为第四代EV级&d处理单元&r，并结合钛材装配出&d高度进阶机器外壳&r，正式跨入内爆压缩、核裂变反应堆与超高压工业阶段。"],
+      icon: {
+        id: "modern_industrialization:processing_unit"
+      },
+      tasks: [
+        {
+          id: "7A10000000000104",
+          type: "item",
+          item: "modern_industrialization:processing_unit",
+          title: "处理单元"
+        },
+        {
+          id: "7A10000000000105",
+          type: "item",
+          item: "modern_industrialization:highly_advanced_machine_hull",
+          title: "高度进阶机器外壳"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7A10000000000106"
+        }
+      ],
+      x: 7.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["590B6887F719C98C"]
+    },
+    {
+      id: "06B98DFA62387667",
+      title: "内爆压缩机",
+      description: ["消耗工业TNT在瞬时冲击波下压合钨、铱与混合铱块等超高密度材料，是铸造量子机器外壳的必经重器。"],
+      icon: {
+        id: "modern_industrialization:implosion_compressor"
+      },
+      tasks: [
+        {
+          id: "5D075A9FE9DB648B",
+          type: "item",
+          item: "modern_industrialization:implosion_compressor",
+          title: "内爆压缩机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "74F6606C09F51BE2"
+        }
+      ],
+      x: 10.00,
+      y: -1.50,
+      dependencies: ["7A10000000000010"]
+    },
+    {
+      id: "194A56B854F0A46E",
+      title: "核反应堆",
+      description: ["多方块核裂变反应堆，既能产出澎湃蒸汽支撑超高压电网，也是辐照制备钚等量子级核材料的核心设施；放置燃料棒前请先规划好冷却液与导热布局。"],
+      icon: {
+        id: "modern_industrialization:nuclear_reactor"
+      },
+      tasks: [
+        {
+          id: "3E8864A4B70C183D",
+          type: "item",
+          item: "modern_industrialization:nuclear_reactor",
+          title: "核反应堆"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "79F38027C469C077"
+        }
+      ],
+      x: 10.00,
+      y: 1.50,
+      dependencies: ["7A10000000000010"]
+    },
+    {
+      id: "1A04A1E730250E49",
+      title: "量子机器外壳",
+      description: ["融汇铱材与核能科技铸就的顶级机壳，可承载极端高能粒子与超导算力，标志着工业产线正式迈入量子纪元。"],
+      icon: {
+        id: "modern_industrialization:quantum_machine_casing"
+      },
+      tasks: [
+        {
+          id: "365F4FA3C232CCC0",
+          type: "item",
+          item: "modern_industrialization:quantum_machine_casing",
+          title: "量子机器外壳"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "26B25EB5156CB090"
+        }
+      ],
+      x: 12.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.75,
+      dependencies: ["06B98DFA62387667", "194A56B854F0A46E"]
+    },
+    {
+      id: "2CDD5AB817032A34",
+      title: "量子电路",
+      description: ["现代工业化的算力巅峰。", "", "无论是大学的高阶创造资源单元IV与V、研究生的无尽催化剂，还是博士的进阶权能卡与通用创造单元都会大量需求它，建议尽早接入AE2自动合成产线。"],
+      icon: {
+        id: "modern_industrialization:quantum_circuit"
+      },
+      tasks: [
+        {
+          id: "091C2DAF6965A9D4",
+          type: "item",
+          item: "modern_industrialization:quantum_circuit",
+          title: "量子电路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "60B2143655BAC779"
+        }
+      ],
+      x: 15.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      dependencies: ["1A04A1E730250E49"]
+    }
+  ]
+}

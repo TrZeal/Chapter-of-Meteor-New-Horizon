@@ -1,0 +1,10 @@
+{
+  "name": "沧溟共生体",
+  "souls": 10.0,
+  "entities": [
+    "cataclysm:urchinkin",
+    "cataclysm:symbiocto",
+    "cataclysm:drowned_host"
+  ],
+  "color": "0077b6"
+}

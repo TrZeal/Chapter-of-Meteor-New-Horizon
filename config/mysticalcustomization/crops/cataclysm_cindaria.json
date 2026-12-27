@@ -1,0 +1,20 @@
+{
+  "name": "水母莉亚",
+  "type": "mysticalagriculture:mob",
+  "tier": "mysticalagriculture:3",
+  "ingredient": {
+    "item": "mysticalagriculture:soul_jar",
+    "components": {
+      "mysticalagriculture:soul_jar": {
+        "type": "mysticalcustomization:cataclysm_cindaria",
+        "souls": 8.0
+      }
+    }
+  },
+  "color": "90e0ef",
+  "recipes": {
+    "crafting": false,
+    "infusion": false,
+    "reprocessor": false
+  }
+}

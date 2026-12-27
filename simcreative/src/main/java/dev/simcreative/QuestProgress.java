@@ -15,6 +15,8 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 public final class QuestProgress {
     public static final ResourceLocation ACTIVATION_SUCCESS =
             advancement("quest/activation_success");
+    public static final ResourceLocation ACTIVATION_RESET =
+            advancement("quest/activation_reset");
     public static final ResourceLocation ABILITY_WRITTEN =
             advancement("quest/ability_written");
     public static final ResourceLocation TERMINAL_TAKE =
@@ -40,6 +42,10 @@ public final class QuestProgress {
     /** The port has no owner, so the nearest player in its 32-block feedback radius receives the witness. */
     public static void activationSucceeded(ServerLevel level, BlockPos pos) {
         awardNearest(level, pos, ACTIVATION_SUCCESS);
+    }
+
+    public static void activationReset(ServerLevel level, BlockPos pos) {
+        awardNearest(level, pos, ACTIVATION_RESET);
     }
 
     public static void abilityWritten(ServerLevel level, BlockPos pos) {

@@ -1,0 +1,1487 @@
+{
+  id: "7B0423B090CBB136",
+  filename: "02_middle_road_to_ae",
+  title: "初中：蓄能与奥术星网",
+  icon: {
+    id: "arcanegrid:controller"
+  },
+  group: "00D8BCA6BBC1F065",
+  order_index: 1,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "0661F98A87EEFD6B",
+      title: "憋 AE 前置清单",
+      description: ["六条路线可以并行推进，最终一同汇向&d奥术ME控制器&r：", "", "•&d魔源线&r：魔源宝石、魔源罐、中转器与支配之杖，为控制器持续输送魔源", "•&a魔力线&r：白雏菊、火红莲、发射器与魔力池，凝练魔力钢并持续发射魔力光束", "•&5神秘学线&r：魔鬼之梦灵火炼出魔灵同调宝石，画白粉笔五芒星阵在控制器旁召唤常驻魔精", "•&c命血术线&r：命血祭坛嬗变空白石板，并抽取生命源质流体接入控制器供能", "•&e气动线&r：压缩铁、安全阀、压力室与PCB，把气压稳稳托在4.5bar以上", "•&b灾变线&r：讨伐八位首领集齐九张唱片，锻出外星唱片并唤出神秘方块"],
+      icon: {
+        id: "kubejs:alien_music_disc"
+      },
+      tasks: [
+        {
+          id: "6E141AA9EA0C24C9",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "3E8FF35AA75F528D"
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 340,
+      dependencies: ["7C0560CE04C7CCBF"]
+    },
+    {
+      id: "63F4003439B26021",
+      title: "灌注室与魔源宝石",
+      description: ["放入青金石或紫水晶碎片即可自动凝结&d魔源宝石&r；无魔源时可慢速运行，紧邻摆放存有魔源的魔源罐则会大幅提速。", "", "&bAE2起步材料灌注&r：在灌注室周围摆好奥术基座并备足500魔源，将&e下界石英&r配&d魔源宝石、紫水晶碎片、青金石&r可灌注出首批&b赛特斯石英水晶&r；将&e黑曜石&r配&d魔源宝石、深板岩、压缩铁锭&r可灌注出首批&8陨石&r。拿到首批样品后，均可合成为神秘农业种子放入&a星穹温室&r持续量产。"],
+      icon: {
+        id: "ars_nouveau:source_gem"
+      },
+      tasks: [
+        {
+          id: "4B762FEDD5652C65",
+          type: "item",
+          item: "ars_nouveau:imbuement_chamber",
+          title: "灌注室"
+        },
+        {
+          id: "63709676E7B27A89",
+          type: "item",
+          item: "ars_nouveau:source_gem",
+          title: "魔源宝石"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "15C52493AF874EE0"
+        }
+      ],
+      x: -5.00,
+      y: -2.00,
+      dependencies: ["0661F98A87EEFD6B"]
+    },
+    {
+      id: "4368D4F2158807D0",
+      title: "魔源罐与炼金魔源通道",
+      description: ["魔源罐单罐容量10,000魔源；新生魔艺依靠&d炼金魔源通道&r汲取果浆与药水精华化作魔源：", "", "1、&a前期起步&r：手持&e魔源果实&r直接右键喂给通道，或在紧邻与下方摆箱子自动供果，即可稳定产出基础魔源；造出机械动力后，也能把魔源果实加水搅拌为低阶药水流体抽入储罐产魔；", "2、&b中后期高速产魔&r：炼金魔源通道可直接从紧邻或下方的任意流体储罐抽取药水流体；接入机械动力序列装配并分液得到的&d植物魔法精酿药水流体&r，还能触发&e1.8倍产魔加成&r。"],
+      icon: {
+        id: "ars_nouveau:alchemical_sourcelink"
+      },
+      tasks: [
+        {
+          id: "6C875F42EC13C6FE",
+          type: "item",
+          item: "ars_nouveau:source_jar",
+          title: "魔源罐"
+        },
+        {
+          id: "20FF70B37AD5FA1E",
+          type: "item",
+          item: "ars_nouveau:alchemical_sourcelink",
+          title: "炼金魔源通道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "6BCA4D89115D2C47"
+        }
+      ],
+      x: -2.50,
+      y: -2.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["63F4003439B26021"]
+    },
+    {
+      id: "30918CE1054A9513",
+      title: "魔源中转器与支配之杖",
+      description: ["中转器负责远距离无线转发魔源；用&d支配之杖&r先右键魔源罐或中转器、再右键奥术ME控制器即可持续补给魔源（控制器缓存10,000，消耗1/t），也可直接用&d弯曲魔源管道&r将魔源罐与控制器相连。"],
+      icon: {
+        id: "ars_nouveau:dominion_wand"
+      },
+      tasks: [
+        {
+          id: "3E713802257A77F0",
+          type: "item",
+          item: "ars_nouveau:relay",
+          title: "魔源中转器"
+        },
+        {
+          id: "41009A154D96B5A3",
+          type: "item",
+          item: "ars_nouveau:dominion_wand",
+          title: "支配之杖"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3897F23F07AA461E"
+        }
+      ],
+      x: 0.00,
+      y: -2.00,
+      dependencies: ["4368D4F2158807D0"]
+    },
+    {
+      id: "7A6231844B99F58F",
+      title: "花药台与白雏菊",
+      description: ["花药台注水酿出白雏菊；将原木或石头紧贴它围成一圈，静候片刻便会蜕变为活木与活石。"],
+      icon: {
+        id: "botania:pure_daisy"
+      },
+      tasks: [
+        {
+          id: "4AB76FDBA2793E9C",
+          type: "item",
+          item: "botania:petal_apothecary",
+          title: "花药台"
+        },
+        {
+          id: "024AAE2CF30908DB",
+          type: "item",
+          item: "botania:pure_daisy",
+          title: "白雏菊"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4DD79EB5E8255043"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      dependencies: ["0661F98A87EEFD6B"]
+    },
+    {
+      id: "548448F38848C404",
+      title: "森林法杖、火红莲与发射器",
+      description: ["森林法杖潜行右键切换「绑定模式/功能模式」；火红莲吞食掉落的煤炭或木炭产魔（每次消耗1个，可用花格箱加木压力板自动定量投料）。", "", "绑定模式下先潜行右键魔力发射器，再潜行右键魔力池或奥术ME控制器（光束路径不可遮挡，控制器缓存10,000，消耗1/t），也可直接用&a弯曲魔力管道&r将魔力池接入控制器。"],
+      icon: {
+        id: "botania:wand_of_the_forest"
+      },
+      tasks: [
+        {
+          id: "6594D1FB572E4599",
+          type: "item",
+          item: "botania:wand_of_the_forest",
+          title: "森林法杖"
+        },
+        {
+          id: "33E3EF333CEF8AF9",
+          type: "item",
+          item: "botania:endoflame",
+          title: "火红莲"
+        },
+        {
+          id: "768E948B814BE447",
+          type: "item",
+          item: "botania:mana_spreader",
+          title: "魔力发射器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3FEE88216A5A34FC"
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      dependencies: ["7A6231844B99F58F"]
+    },
+    {
+      id: "3A159F6427D1CE16",
+      title: "魔力池与魔力钢锭",
+      description: ["把铁锭丢进存有魔力的魔力池得到&b魔力钢锭&r，合成奥术ME控制器与所有奥术线缆都要用到它。"],
+      icon: {
+        id: "botania:manasteel_ingot"
+      },
+      tasks: [
+        {
+          id: "26F9DD027256C94E",
+          type: "item",
+          item: "botania:mana_pool",
+          title: "魔力池"
+        },
+        {
+          id: "5A932DD444463889",
+          type: "item",
+          item: "botania:manasteel_ingot",
+          title: "魔力钢锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "0E7F40177969F579"
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["548448F38848C404"]
+    },
+    {
+      id: "26850FEA75839CBC",
+      title: "压缩铁与压力管道",
+      description: ["把铁丢在地上以爆炸锤炼成压缩铁（略有损耗，建好压力室后即可无损压制），再借助钢机器外壳拉出第一代压力管道（耐压上限5.0bar）。"],
+      icon: {
+        id: "pneumaticcraft:pressure_tube"
+      },
+      tasks: [
+        {
+          id: "00324A1AA454BF15",
+          type: "item",
+          item: "pneumaticcraft:compressed_iron_block",
+          title: "压缩铁块"
+        },
+        {
+          id: "448131D80577AD3F",
+          type: "item",
+          item: "pneumaticcraft:pressure_tube",
+          title: "压力管道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4E8D4EFD4CD6D910"
+        }
+      ],
+      x: -7.50,
+      y: 1.00,
+      dependencies: ["0661F98A87EEFD6B"]
+    },
+    {
+      id: "0F9E3A94F625B3E4",
+      title: "空气压缩机与安全阀",
+      description: ["空气压缩机烧固体燃料打气（过热掉效，可用散热片降温）。", "", "&e安全阀管道模块&r在4.9bar时自动泄压防炸；给奥术ME控制器供气（>4.5bar开机、>5.0bar会炸）时务必装上它或压力调节器。"],
+      icon: {
+        id: "pneumaticcraft:air_compressor"
+      },
+      tasks: [
+        {
+          id: "1214D3C487B88EEA",
+          type: "item",
+          item: "pneumaticcraft:air_compressor",
+          title: "空气压缩机"
+        },
+        {
+          id: "659FF8A3CBF60D6D",
+          type: "item",
+          item: "pneumaticcraft:safety_tube_module",
+          title: "安全阀管道模块"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "2395F92590832B87"
+        }
+      ],
+      x: -5.00,
+      y: 2.00,
+      dependencies: ["26850FEA75839CBC"]
+    },
+    {
+      id: "7E760EF28EB1D31A",
+      title: "压力室结构",
+      description: ["至少3×3×3空心立方体，八条棱必须用墙壁；六个面中心可装玻璃、气阀（接压力管充气）与一对接口（一进一出，注意朝向）。"],
+      icon: {
+        id: "pneumaticcraft:pressure_chamber_valve"
+      },
+      tasks: [
+        {
+          id: "2E5C1417BB9606FA",
+          type: "item",
+          item: "pneumaticcraft:pressure_chamber_wall",
+          title: "压力室墙壁"
+        },
+        {
+          id: "2A31D428FBA1458D",
+          type: "item",
+          item: "pneumaticcraft:pressure_chamber_glass",
+          title: "压力室玻璃"
+        },
+        {
+          id: "11885B880BB88857",
+          type: "item",
+          item: "pneumaticcraft:pressure_chamber_valve",
+          title: "压力室气阀"
+        },
+        {
+          id: "5E00AA6D33ED57A7",
+          type: "item",
+          item: "pneumaticcraft:pressure_chamber_interface",
+          title: "压力室接口"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0C41473B86DEB41D"
+        }
+      ],
+      x: -2.50,
+      y: 2.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["0F9E3A94F625B3E4"]
+    },
+    {
+      id: "6D3AA93FEAE5B36E",
+      title: "空板、紫外曝光与蚀刻",
+      description: ["在压力室压出空印刷电路板、电容与晶体管；空板放进&e紫外灯箱&r曝光到高成功率后，送进装有蚀刻酸的&e蚀刻器&r（加热蚀刻更快）得到未组装电路板。"],
+      icon: {
+        id: "pneumaticcraft:etching_tank"
+      },
+      tasks: [
+        {
+          id: "5E2C879689C3DB40",
+          type: "item",
+          item: "pneumaticcraft:empty_pcb",
+          title: "空印刷电路板"
+        },
+        {
+          id: "7D9B716C134E3702",
+          type: "item",
+          item: "pneumaticcraft:uv_light_box",
+          title: "紫外线灯箱"
+        },
+        {
+          id: "11F153D2E798200D",
+          type: "item",
+          item: "pneumaticcraft:etching_tank",
+          title: "蚀刻器"
+        },
+        {
+          id: "283BE2048568D5A5",
+          type: "item",
+          item: "pneumaticcraft:capacitor",
+          title: "电容"
+        },
+        {
+          id: "2DF9746303EEF018",
+          type: "item",
+          item: "pneumaticcraft:transistor",
+          title: "晶体管"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "49D6F1DEF6C8CF6A"
+        }
+      ],
+      x: 0.00,
+      y: 2.00,
+      dependencies: ["7E760EF28EB1D31A"]
+    },
+    {
+      id: "55361809224F0CAB",
+      title: "印刷电路板",
+      description: ["装配完成的&e印刷电路板&r是点亮高级电子设备与奥术中枢的精密核心。无人机与装配台等玩法见支线《气动进阶》。"],
+      icon: {
+        id: "pneumaticcraft:printed_circuit_board"
+      },
+      tasks: [
+        {
+          id: "7498C8F0201D6A98",
+          type: "item",
+          item: "pneumaticcraft:printed_circuit_board",
+          title: "组装好的印刷电路板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "5ECC2AC3796545A1"
+        }
+      ],
+      x: 2.50,
+      y: 2.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["6D3AA93FEAE5B36E"]
+    },
+    {
+      id: "350BCF5E1DF157D8",
+      title: "灾变首领唱片 · 一",
+      description: ["分别讨伐沙漠诅咒金字塔「远古遗魂」、末地废墟要塞「末影守卫」、冰霜监狱「咒翼灵骸」与古代工厂「先驱者」。", "", "每位灾变首领被击败后都会&a100%必定掉落&r专属唱片；寻迹可借助结构罗盘或灾变寻路之眼。"],
+      icon: {
+        id: "cataclysm:music_disc_the_harbinger"
+      },
+      tasks: [
+        {
+          id: "0EBBA031FB40AA5F",
+          type: "item",
+          item: "cataclysm:music_disc_ancient_remnant",
+          title: "音乐唱片·远古遗魂"
+        },
+        {
+          id: "0ABB4377418FA208",
+          type: "item",
+          item: "cataclysm:music_disc_ender_guardian",
+          title: "音乐唱片·末影守卫"
+        },
+        {
+          id: "02031ABD39BECF0E",
+          type: "item",
+          item: "cataclysm:music_disc_maledictus",
+          title: "音乐唱片·咒翼灵骸"
+        },
+        {
+          id: "5F47F5BE4513585C",
+          type: "item",
+          item: "cataclysm:music_disc_the_harbinger",
+          title: "音乐唱片·先驱者"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3975D94C5576AEE2"
+        }
+      ],
+      x: -5.00,
+      y: 5.00,
+      dependencies: ["0661F98A87EEFD6B"]
+    },
+    {
+      id: "16634D683D9BFF4C",
+      title: "灾变首领唱片 · 二",
+      description: ["分别击败下界烈焰竞技场「焰魔」、下界灵魂锻炉「下界合金巨兽」、风暴神殿「斯库拉」、沉没之城「利维坦」，同样&a100%必掉&r。"],
+      icon: {
+        id: "cataclysm:music_disc_ignis"
+      },
+      tasks: [
+        {
+          id: "3AB22B037750F073",
+          type: "item",
+          item: "cataclysm:music_disc_ignis",
+          title: "音乐唱片·焰魔"
+        },
+        {
+          id: "4DC50E7ACA3CD714",
+          type: "item",
+          item: "cataclysm:music_disc_netherite_monstrosity",
+          title: "音乐唱片·下界合金巨兽"
+        },
+        {
+          id: "15F37D20CFFC8B4A",
+          type: "item",
+          item: "cataclysm:music_disc_scylla",
+          title: "音乐唱片·斯库拉"
+        },
+        {
+          id: "6FDBB5688FF4907E",
+          type: "item",
+          item: "cataclysm:music_disc_the_leviathan",
+          title: "音乐唱片·利维坦"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "1DA3C2B3C6E0B54B"
+        }
+      ],
+      x: -5.00,
+      y: 7.00,
+      dependencies: ["0661F98A87EEFD6B"]
+    },
+    {
+      id: "7382EA0D51400FFB",
+      title: "第九张：灾变远航者",
+      description: ["亲手击败全部八位灾变首领后自动获赠的第九张纪念唱片（背包已满时会掉落在脚下）。", "", "&a可再生复刻&r：在&a星穹温室&r中培育八种灾变首领种子收获首领精华，既可重复合成全部八张首领音乐唱片，也能用&e8种首领精华围绕1枚终极精华宝石&r再次合出&d灾变远航者唱片&r，随时无限复刻外星唱片。"],
+      icon: {
+        id: "cataclysm:music_disc_the_cataclysmfarer"
+      },
+      tasks: [
+        {
+          id: "5662DB6C29AC867D",
+          type: "item",
+          item: "cataclysm:music_disc_the_cataclysmfarer",
+          title: "音乐唱片·灾变远航者"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "3D561F1D2B0978E4"
+        }
+      ],
+      x: -2.50,
+      y: 6.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["350BCF5E1DF157D8", "16634D683D9BFF4C"]
+    },
+    {
+      id: "1AAD4710FD61FD9F",
+      title: "外星唱片",
+      description: ["九首灾变乐章融铸而成的&d&n外星唱片&r，放入点唱机可聆听《逆星丿辰·深空静电》。", "", "1、合成AE2充能器、压印器与能源接收器时，外星唱片完好保留在合成格内；", "2、手持它右键已放置的&b无瑕的赛特斯石英母岩&r：&c25%概率&r消耗1张唱片将其转化为&d神秘方块&r，&a75%概率&r崩碎母岩且不消耗唱片；", "3、在&a星穹温室&r培育八大灾变首领种子，即可复刻全部八张首领唱片与第九张&e灾变远航者唱片&r（8种首领精华围1枚终极精华宝石），按需随时再次合出外星唱片。"],
+      icon: {
+        id: "kubejs:alien_music_disc"
+      },
+      tasks: [
+        {
+          id: "211121B1C8CEB30E",
+          type: "item",
+          item: "kubejs:alien_music_disc",
+          title: "外星唱片"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "3B4D06883F379009"
+        }
+      ],
+      x: 0.00,
+      y: 6.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 320,
+      dependencies: ["7382EA0D51400FFB"]
+    },
+    {
+      id: "079EB9E6192B732D",
+      title: "AE2 起步三机",
+      description: ["充能器、压印器与能源接收器借外星唱片共鸣与气动印刷电路板成型（合成后外星唱片保留在工作台中）。", "", "所需的首批&b赛特斯石英水晶&r（下界石英配魔源宝石、紫水晶碎片与青金石，耗500魔源）与&8陨石&r（黑曜石配魔源宝石、深板岩与压缩铁锭，耗500魔源）均可在新生魔艺&d灌注室&r炼得，随后制成神秘农业种子送入&a星穹温室&r即可批量收获。"],
+      icon: {
+        id: "ae2:inscriber"
+      },
+      tasks: [
+        {
+          id: "24642CD864530D08",
+          type: "item",
+          item: "ae2:charger",
+          title: "充能器"
+        },
+        {
+          id: "5358FBE35897BCF0",
+          type: "item",
+          item: "ae2:inscriber",
+          title: "压印器"
+        },
+        {
+          id: "5F2EBD4B1DF3C0E6",
+          type: "item",
+          item: "ae2:energy_acceptor",
+          title: "能源接收器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "4D51A751159BD219"
+        }
+      ],
+      x: 5.00,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["1AAD4710FD61FD9F", "55361809224F0CAB"]
+    },
+    {
+      id: "2F03B50E1B3E4092",
+      title: "神秘方块",
+      description: ["将充能赛特斯石英水晶与石英块一同投入水中凝聚再生出&b有瑕的赛特斯石英母岩&r，集齐&e64个有瑕的赛特斯石英母岩&r后经气动工艺&6装配激光&r即可升级为&b1个无瑕的赛特斯石英母岩&r。", "", "摆下无瑕母岩并手持&d外星唱片&r右键：&c25%概率&r消耗1张外星唱片转化为&d神秘方块&r，&a75%概率&r震碎母岩且不消耗唱片。用普通镐挖掘神秘方块即可一次集齐全部4种压印模板与AE2指南（精准采集则带走方块本身）。"],
+      icon: {
+        id: "ae2:mysterious_cube"
+      },
+      tasks: [
+        {
+          id: "7BC7D835685F82A4",
+          type: "item",
+          item: "ae2:mysterious_cube",
+          title: "神秘方块"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "5C4D112130649DFB"
+        }
+      ],
+      x: 5.00,
+      y: 6.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["1AAD4710FD61FD9F"]
+    },
+    {
+      id: "0609556B61E3291B",
+      title: "三种处理器与基础材料",
+      description: ["压印出逻辑、运算、工程三枚处理器，再备好氟石水晶与石英玻璃，便能着手构筑星网核心。"],
+      icon: {
+        id: "ae2:engineering_processor"
+      },
+      tasks: [
+        {
+          id: "77E343CAB8FC9498",
+          type: "item",
+          item: "ae2:logic_processor",
+          title: "逻辑处理器"
+        },
+        {
+          id: "3187979A03B87291",
+          type: "item",
+          item: "ae2:calculation_processor",
+          title: "运算处理器"
+        },
+        {
+          id: "2293335482853A0F",
+          type: "item",
+          item: "ae2:engineering_processor",
+          title: "工程处理器"
+        },
+        {
+          id: "3889EFBFBE9FEB14",
+          type: "item",
+          item: "ae2:fluix_crystal",
+          title: "福鲁伊克斯水晶"
+        },
+        {
+          id: "52CC5B2DFA58C838",
+          type: "item",
+          item: "ae2:quartz_glass",
+          title: "石英玻璃"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "5079895406DB25CC"
+        }
+      ],
+      x: 7.50,
+      y: 4.50,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["079EB9E6192B732D", "2F03B50E1B3E4092"]
+    },
+    {
+      id: "4050860D660D26CD",
+      title: "奥术 ME 控制器",
+      description: ["统御整座奥术星网的唯一核心中枢，合成需汇集&e魔源宝石、魔力钢锭、气动印刷电路板、魔灵同调宝石、空白石板与工程处理器&r六脉结晶。", "", "&e五维奥术运行条件&r（控制器界面右侧面板可实时查看，缺一即整网断电）：", "1、&d新生魔艺魔源&r：用支配之杖连接魔源罐或中转器，也可直接接通&d弯曲魔源管道&r，或后期由ME魔源网络持续补给（缓存10,000，消耗1/t）；", "2、&a植物魔法魔力&r：用魔力发射器对准控制器发射魔力光束，也可直接接通&a弯曲魔力管道&r持续输入（缓存10,000，消耗1/t）；", "3、&6气动工艺气压&r：维持&e>4.5bar且≤5.0bar&r，务必串联安全阀或压力调节器防超压爆炸；", "4、&c命血术生命源质&r：将命血祭坛精炼出的生命源质流体经管道、储罐或ME流体输出总线持续送入控制器；", "5、&5神秘学驻网魔灵&r：在控制器5×5×5检测范围内驻留至少1只四阶魔灵（如无灵髓衰退的魔精清洁工或搬运工），也可直接摆放1个&d罐装魔灵&r计入驻留魔灵。", "", "&e频道法则&r：无临时网络（0频道）；&b单个控制器单面提供32频道&r，&c线缆本身单独占用频道&r，且&c小机器无法传递频道&r（设备须由奥术线缆直连）。"],
+      icon: {
+        id: "arcanegrid:controller"
+      },
+      tasks: [
+        {
+          id: "3F3BE1051AA4B623",
+          type: "item",
+          item: "arcanegrid:controller",
+          title: "奥术 ME 控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "2CA5CD82B18F81A8"
+        }
+      ],
+      x: 10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 390,
+      dependencies: ["30918CE1054A9513", "3A159F6427D1CE16", "0609556B61E3291B", "7D02000000000006", "7D02000000000016"]
+    },
+    {
+      id: "16806FB33E70A24B",
+      title: "控制器 4.5–5.0 bar 气压线",
+      description: ["奥术ME控制器低于4.5bar直接停机，超过5.0bar会爆炸；串接安全阀或压力调节器稳在4.6–4.9bar。"],
+      icon: {
+        id: "pneumaticcraft:safety_tube_module"
+      },
+      tasks: [
+        {
+          id: "6CE04CC767D81E97",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "41105E21BD570243"
+        }
+      ],
+      x: -2.50,
+      y: 4.00,
+      shape: "circle",
+      dependencies: ["0F9E3A94F625B3E4"],
+      optional: true
+    },
+    {
+      id: "58AC63B6E271891B",
+      title: "先做三台起步机，再点母岩",
+      description: ["合成充能器、压印器、能源接收器不会消耗外星唱片；而将充能赛特斯石英加石英块投水再生有瑕母岩、凑齐64个经气动装配激光升为1个无瑕母岩后，手持外星唱片右键有25%概率消耗1张唱片转化为神秘方块（75%概率母岩崩碎且唱片保留）。", "", "因此建议先用首张外星唱片合齐三台起步机器再去点化无瑕母岩；后期在星穹温室种齐八种灾变首领种子（8种首领精华围终极精华宝石合第九张远航者唱片），即可随时补充外星唱片。"],
+      icon: {
+        id: "ae2:flawless_budding_quartz"
+      },
+      tasks: [
+        {
+          id: "6EC354A289CD476F",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "52A52C78064E28D3"
+        }
+      ],
+      x: 0.00,
+      y: 8.50,
+      shape: "circle",
+      dependencies: ["1AAD4710FD61FD9F"],
+      optional: true
+    },
+    {
+      id: "6912781E173280D2",
+      title: "奥术控制器频道规则",
+      description: ["①无临时网络（0频道），不能跳过控制器直接拉网；", "②单个控制器&b单面32频道&r；", "③&c线缆本身也会单独占频道&r，且&c小机器/普通设备无法传递频道&r，设备之间必须由奥术线缆直连。"],
+      icon: {
+        id: "arcanegrid:arcane_dense_smart_cable"
+      },
+      tasks: [
+        {
+          id: "32F29B1A34D72B4C",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "11417EAEFCF9C770"
+        }
+      ],
+      x: 10.00,
+      y: -2.50,
+      shape: "circle",
+      min_width: 300,
+      dependencies: ["4050860D660D26CD"],
+      optional: true
+    },
+    {
+      id: "4F6A8F6F36731455",
+      title: "奥术智能与致密线缆",
+      description: ["奥术星网使用&d奥术ME智能线缆&r（单线8频道）与&d奥术ME致密智能线缆&r（单线32频道）连接各处设备。", "", "切记&c线缆本身也会占频道&r且小机器不传频道，尽量从控制器各面拉出致密主干；可用染料分色防串线，单根放合成格可洗回透明。"],
+      icon: {
+        id: "arcanegrid:arcane_smart_cable"
+      },
+      tasks: [
+        {
+          id: "394B42E5D39A2B7C",
+          type: "item",
+          item: "arcanegrid:arcane_smart_cable",
+          title: "奥术 ME 智能线缆"
+        },
+        {
+          id: "61CB3B1ACB7F6B9F",
+          type: "item",
+          item: "arcanegrid:arcane_dense_smart_cable",
+          title: "奥术 ME 致密智能线缆"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "01C26975F14BBC26"
+        }
+      ],
+      x: 12.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 320,
+      dependencies: ["4050860D660D26CD"]
+    },
+    {
+      id: "464ABD455ED4B77F",
+      title: "能源元件与石英纤维",
+      description: ["能源元件存AE电量防止高耗电掉网；石英纤维只传电不传频道，可正常贴在奥术线缆上隔离子网。"],
+      icon: {
+        id: "ae2:energy_cell"
+      },
+      tasks: [
+        {
+          id: "31F62B4C588836B8",
+          type: "item",
+          item: "ae2:energy_cell",
+          title: "能源元件"
+        },
+        {
+          id: "14CDF8505ABF2ACC",
+          type: "item",
+          item: "ae2:quartz_fiber",
+          title: "石英纤维"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "729B9113520F5703"
+        }
+      ],
+      x: 12.50,
+      y: 2.50,
+      dependencies: ["4F6A8F6F36731455"]
+    },
+    {
+      id: "16A670BB2C8E5314",
+      title: "ME 驱动器与合成终端",
+      description: ["驱动器（10槽）插存储元件、奥术线缆贴合成终端，统一存取与合成网内物品。"],
+      icon: {
+        id: "ae2:crafting_terminal"
+      },
+      tasks: [
+        {
+          id: "6A21220EE96E58B6",
+          type: "item",
+          item: "ae2:drive",
+          title: "ME驱动器"
+        },
+        {
+          id: "4E33E631782C246B",
+          type: "item",
+          item: "ae2:item_storage_cell_1k",
+          title: "1k ME物品存储元件"
+        },
+        {
+          id: "040FD5C85CE3A11F",
+          type: "item",
+          item: "ae2:crafting_terminal",
+          title: "ME合成终端"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "79A96F3956A80628"
+        }
+      ],
+      x: 15.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["4F6A8F6F36731455"]
+    },
+    {
+      id: "6090A61045782582",
+      title: "样板终端与样板供应器",
+      description: ["样板终端可写「合成样板」（配分子装配室）与「处理样板」（配MI机器/压印器），放进样板供应器即可自动推料收成品。"],
+      icon: {
+        id: "ae2:pattern_provider"
+      },
+      tasks: [
+        {
+          id: "7354C44F6EB0918B",
+          type: "item",
+          item: "ae2:pattern_encoding_terminal",
+          title: "ME样板编码终端"
+        },
+        {
+          id: "6D095E0A0C6B2089",
+          type: "item",
+          item: "ae2:blank_pattern",
+          title: "空白样板"
+        },
+        {
+          id: "4B3A41C152B2DAEB",
+          type: "item",
+          item: "ae2:pattern_provider",
+          title: "ME样板供应器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "393C91E45B9FC1ED"
+        }
+      ],
+      x: 17.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["16A670BB2C8E5314"]
+    },
+    {
+      id: "2D7F1A79F084BC7E",
+      title: "合成 CPU",
+      description: ["拼成长方体多方块（至少1块合成存储器），加并行处理单元提高并发步数、加显示面板查看卡料步骤；自动合成就绪后即可升入高中推进电力工业。"],
+      icon: {
+        id: "ae2:1k_crafting_storage"
+      },
+      tasks: [
+        {
+          id: "73411DC1B4233BF3",
+          type: "item",
+          item: "ae2:crafting_unit",
+          title: "合成单元"
+        },
+        {
+          id: "56C12F94DBA301A7",
+          type: "item",
+          item: "ae2:crafting_accelerator",
+          title: "并行处理单元"
+        },
+        {
+          id: "2D19412CA584ABAE",
+          type: "item",
+          item: "ae2:crafting_monitor",
+          title: "合成监控器"
+        },
+        {
+          id: "2D60308E28EFB2E5",
+          type: "item",
+          item: "ae2:1k_crafting_storage",
+          title: "1k合成存储器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "13312818B3F45CF7"
+        }
+      ],
+      x: 20.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["6090A61045782582"]
+    },
+    {
+      id: "027851F122C71A8E",
+      title: "无线合成终端",
+      description: ["无线接入点插无线增幅卡扩大覆盖，将无线合成终端放进接入点绑定后可在范围内随时存取与下单。"],
+      icon: {
+        id: "ae2:wireless_crafting_terminal"
+      },
+      tasks: [
+        {
+          id: "67087EF78F7F9D59",
+          type: "item",
+          item: "ae2:wireless_access_point",
+          title: "ME无线访问点"
+        },
+        {
+          id: "430E36605E95F5AF",
+          type: "item",
+          item: "ae2:wireless_crafting_terminal",
+          title: "无线合成终端"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7C225812E96B0260"
+        }
+      ],
+      x: 22.50,
+      y: 0.00,
+      dependencies: ["2D7F1A79F084BC7E"]
+    },
+    {
+      id: "57FD9C6E668C911A",
+      title: "量子纠缠奇点",
+      description: ["以物质聚合器将海量杂物坍缩成奇点，再与末影粉一同爆破，便可得到一对跨越空间的&d&n量子纠缠奇点&r。", "", "握住它即可提前叩开大学《权能纪元》的大门。"],
+      icon: {
+        id: "ae2:quantum_entangled_singularity"
+      },
+      tasks: [
+        {
+          id: "7C4F5007772D6BCE",
+          type: "item",
+          item: "ae2:quantum_entangled_singularity",
+          title: "量子缠绕态奇点"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "4CBF782A4CA440A0"
+        }
+      ],
+      x: 25.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      dependencies: ["027851F122C71A8E"]
+    },
+    {
+      id: "7D02000000000001",
+      title: "魔鬼之梦与灵火",
+      description: ["打碎野草收集&5魔鬼之梦种子&r，种出魔鬼之梦果实并与书合成&e魔灵全书&r查阅全部五芒星阵。", "", "将魔鬼之梦果实丢在地上用打火石点燃，即可燃起不毁方块的&d紫色灵火&r——把钻石（或魔源宝石块）投入灵火中，片刻便会淬炼出合成奥术ME控制器必备的&b魔灵同调宝石&r。"],
+      icon: {
+        id: "occultism:spirit_attuned_gem"
+      },
+      tasks: [
+        {
+          id: "7D02000000000002",
+          type: "item",
+          item: "occultism:datura_seeds",
+          title: "魔鬼之梦种子"
+        },
+        {
+          id: "7D02000000000003",
+          type: "item",
+          item: "occultism:dictionary_of_spirits",
+          title: "魔灵全书"
+        },
+        {
+          id: "7D02000000000004",
+          type: "item",
+          item: "occultism:spirit_attuned_gem",
+          title: "魔灵同调宝石"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7D02000000000005"
+        }
+      ],
+      x: -5.00,
+      y: -4.00,
+      min_width: 340,
+      dependencies: ["0661F98A87EEFD6B"]
+    },
+    {
+      id: "7D02000000000006",
+      title: "粉笔仪式与驻网魔精",
+      description: ["将安山岩与橡木原木投入灵火分别炼出异界石与异界原木，烧制异界石灰烬后合成&e白色粉笔&r，再备齐献祭之碗、黄金仪式之碗与&b束缚之书：魔精&r。", "", "在奥术ME控制器附近按魔灵全书画出基础五芒星阵，召唤一只&a无灵髓衰退的常驻工作魔精&r（推荐魔精清洁工或搬运工，避开会衰减消失的交易者与时间魔灵），即可永久满足控制器的「附近魔灵」条件；更省心的做法是用空收容罐右键活体魔灵、灵魂宝石右键空收容罐或收容罐加已绑定魔灵典籍制出&d罐装魔灵&r，摆在控制器5×5×5范围内即直接算数！维度矿井与动力仪式见支线《神秘学与魔灵工程》。"],
+      icon: {
+        id: "occultism:golden_sacrificial_bowl"
+      },
+      tasks: [
+        {
+          id: "7D02000000000007",
+          type: "item",
+          item: "occultism:chalk_white",
+          title: "白色粉笔"
+        },
+        {
+          id: "7A10000000000101",
+          type: "item",
+          item: "occultism:sacrificial_bowl",
+          title: "献祭之碗"
+        },
+        {
+          id: "7D02000000000008",
+          type: "item",
+          item: "occultism:golden_sacrificial_bowl",
+          title: "黄金仪式之碗"
+        },
+        {
+          id: "7D02000000000009",
+          type: "item",
+          item: "occultism:book_of_binding_foliot",
+          title: "束缚之书：魔精"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7D0200000000000A"
+        }
+      ],
+      x: 0.00,
+      y: -4.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7D02000000000001"]
+    },
+    {
+      id: "7D02000000000011",
+      title: "命血祭坛与生命宝珠",
+      description: ["摆下&c命血祭坛&r即可开启生命源质精炼与宝珠凝练：", "", "1、&e初滴源质&r：在0级&c命血祭坛&r上右键放入1颗钻石，空祭坛会自动汲取周围生物的生命力化作生命源质，将其凝炼为第一枚&b见习生生命宝珠&r；", "2、&a宝珠蓄血&r：站在祭坛旁手持生命宝珠右键即可献血注满液盆，或副手持宝珠击杀生物将生命源质收入宝珠与祭坛。"],
+      icon: {
+        id: "neovitae:ara_vitae"
+      },
+      tasks: [
+        {
+          id: "7D02000000000012",
+          type: "item",
+          item: "neovitae:guide_book",
+          title: "命血手札"
+        },
+        {
+          id: "7D02000000000013",
+          type: "item",
+          item: "neovitae:ara_vitae",
+          title: "命血祭坛"
+        },
+        {
+          id: "7D02000000000014",
+          type: "item",
+          item: "neovitae:blood_orb_weak",
+          title: "见习生生命宝珠"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7D02000000000015"
+        }
+      ],
+      x: -5.00,
+      y: -6.00,
+      min_width: 350,
+      dependencies: ["0661F98A87EEFD6B"]
+    },
+    {
+      id: "7D02000000000016",
+      title: "空白石板与源质供网",
+      description: ["用流体管道、储罐或生命源质桶将祭坛精炼出的&c生命源质&r持续输送进奥术ME控制器，即可点亮控制器的「生命源质」运行条件；在命血祭坛周围镶嵌位移符文与速度符文可大幅突破抽血流速。完整的0~5阶祭坛、恶魔灵质与血魂苏生体系详见《血魔法：命血祭坛与血魂苏生》专章。"],
+      icon: {
+        id: "neovitae:tabula_rasa"
+      },
+      tasks: [
+        {
+          id: "7D02000000000017",
+          type: "item",
+          item: "neovitae:tabula_rasa",
+          title: "空白石板"
+        },
+        {
+          id: "7D02000000000018",
+          type: "item",
+          item: "neovitae:essentia_vitae_bucket",
+          title: "生命源质桶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7D02000000000019"
+        }
+      ],
+      x: 0.00,
+      y: -6.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 350,
+      dependencies: ["7D02000000000011"]
+    },
+    {
+      id: "7D02000000000021",
+      title: "魔源星网：Ars Énergistique",
+      description: [
+        "应用能源2与新生魔艺联动附属（Ars Énergistique），让整座奥术ME网络直接存储、读写与远距投射魔源及法术：",
+        "",
+        "1、&d魔源数字化入网&r：用石英玻璃、魔源宝石与现代工业化铝板（或附魔装置仪式）制成&dME魔源元件外壳&r并组装1k~256k魔源存储元件；放下&dME魔源罐&r或&dME魔源转换器&r，即可让外界魔源中转器与网内魔源元件双向无缝读写；",
+        "2、&e魔源与法术P2P&r：通过&d魔源P2P通道&r直接跨基地向星穹输入总成、双奶龙与奥术ME控制器输送魔源；用&b法术P2P通道&r甚至能把法术炮塔射出的法术弹道直接从远端P2P出口隔空投射！"
+      ],
+      icon: {
+        id: "arseng:me_source_jar"
+      },
+      tasks: [
+        {
+          id: "7D02000000000022",
+          type: "item",
+          item: "arseng:source_cell_housing",
+          title: "ME魔源元件外壳"
+        },
+        {
+          id: "7D02000000000201",
+          type: "item",
+          item: "arseng:source_storage_cell_1k",
+          title: "1k ME魔源存储元件"
+        },
+        {
+          id: "7D02000000000023",
+          type: "item",
+          item: "arseng:me_source_jar",
+          title: "ME魔源罐"
+        },
+        {
+          id: "7D02000000000202",
+          type: "item",
+          item: "arseng:source_acceptor",
+          title: "ME魔源转换器"
+        },
+        {
+          id: "7D02000000000203",
+          type: "item",
+          item: "arseng:source_p2p_tunnel",
+          title: "魔源P2P通道"
+        },
+        {
+          id: "7D02000000000204",
+          type: "item",
+          item: "arseng:spell_p2p_tunnel",
+          title: "法术P2P通道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7D02000000000027"
+        }
+      ],
+      x: 15.00,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["16A670BB2C8E5314", "604CC6740A5711AE"],
+      optional: true
+    },
+    {
+      id: "7D02000000000210",
+      title: "花语星网：Applied Botanics",
+      description: [
+        "应用能源2与植物魔法联动附属（Applied Botanics），彻底省去成排实体魔力池阵列：",
+        "",
+        "·以石英玻璃、盖亚之魂与魔力钢锭锻造&bME魔力元件外壳&r，组装1k~256k魔力存储元件或随身充能的便携Mana元件；摆下&b福鲁伊克斯魔力池&r直连奥术智能线缆，即可把产魔花发射的魔力直接灌入ME硬盘，或经ME输出总线与&b魔力P2P通道&r精准喂给泰拉凝聚板、星穹输入总成及双奶龙！"
+      ],
+      icon: {
+        id: "appbot:fluix_mana_pool"
+      },
+      tasks: [
+        {
+          id: "7D02000000000024",
+          type: "item",
+          item: "appbot:mana_cell_housing",
+          title: "ME魔力元件外壳"
+        },
+        {
+          id: "7D02000000000211",
+          type: "item",
+          item: "appbot:mana_cell_1k",
+          title: "1k ME魔力储存元件"
+        },
+        {
+          id: "7D02000000000025",
+          type: "item",
+          item: "appbot:fluix_mana_pool",
+          title: "福鲁伊克斯魔力池"
+        },
+        {
+          id: "7D02000000000212",
+          type: "item",
+          item: "appbot:mana_p2p_tunnel",
+          title: "魔力P2P通道"
+        }
+      ],
+      rewards: [
+        {
+          id: "7D02000000000213",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 17.50,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["16A670BB2C8E5314", "6B28AFA703FB38D9"],
+      optional: true
+    },
+    {
+      id: "7D02000000000220",
+      title: "化工星网：Applied Mekanistics",
+      description: [
+        "应用能源2与通用机械联动附属（Applied Mekanistics），让氧气、氢气、硫酸、裂变燃料与钋气全部直接进ME样板自动合成：",
+        "",
+        "·用石英玻璃、灌注合金与铝板合出&bME化学品元件外壳&r，搭配常规AE存储组件制成1k~256k化学品元件；此后ME输入/输出总线、存储总线与样板供应器均可直接识别并分发通用机械化学品，还能用&b化学品P2P通道&r零损耗跨区输气！"
+      ],
+      icon: {
+        id: "appmek:chemical_storage_cell_1k"
+      },
+      tasks: [
+        {
+          id: "7D02000000000026",
+          type: "item",
+          item: "appmek:chemical_cell_housing",
+          title: "ME化学品元件外壳"
+        },
+        {
+          id: "7D02000000000221",
+          type: "item",
+          item: "appmek:chemical_storage_cell_1k",
+          title: "1k ME化学品存储元件"
+        },
+        {
+          id: "7D02000000000222",
+          type: "item",
+          item: "appmek:chemical_p2p_tunnel",
+          title: "化学品P2P通道"
+        }
+      ],
+      rewards: [
+        {
+          id: "7D02000000000223",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 20.00,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["16A670BB2C8E5314", "7B2D5F91A2C3E405"],
+      optional: true
+    },
+    {
+      id: "7D02000000000230",
+      title: "气压星网：Applied Pneumatics",
+      description: [
+        "应用能源2与气动工艺联动附属（Applied Pneumatics），把高压空气、热量与亚马龙贸易统统并入奥术ME网络：",
+        "",
+        "·&eME气压接口与空气元件&r：将压缩空气存入最高256M容量的空气存储元件，经气压接口或空气P2P恒压输出4.8 bar供给奥术ME控制器与双奶龙核心，彻底免除爆管顾虑；",
+        "·&6ME温控接口与亚马龙处理站&r：自动维持气动炼油/塑料产线精准温度，并可将亚马龙平板订单写入亚马龙样板交由CPU自动下单收货！"
+      ],
+      icon: {
+        id: "appliedpneumatics:me_pressure_interface_block"
+      },
+      tasks: [
+        {
+          id: "7D02000000000231",
+          type: "item",
+          item: "appliedpneumatics:me_pressure_interface_block",
+          title: "ME气压接口"
+        },
+        {
+          id: "7D02000000000232",
+          type: "item",
+          item: "appliedpneumatics:air_cell_1k",
+          title: "1K ME空气存储元件"
+        },
+        {
+          id: "7D02000000000233",
+          type: "item",
+          item: "appliedpneumatics:me_temperature_interface",
+          title: "ME温控接口"
+        },
+        {
+          id: "7D02000000000234",
+          type: "item",
+          item: "appliedpneumatics:me_amadron_process_station",
+          title: "ME亚马龙处理站"
+        }
+      ],
+      rewards: [
+        {
+          id: "7D02000000000235",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 15.00,
+      y: 4.50,
+      min_width: 380,
+      dependencies: ["16A670BB2C8E5314", "55361809224F0CAB"],
+      optional: true
+    },
+    {
+      id: "7D02000000000240",
+      title: "奥瑞星网：Applied Oritech",
+      description: [
+        "应用能源2与Oritech联动附属（Applied Oritech），无需外挂任何转接箱或普通样板供应器：",
+        "",
+        "·把&bME扩展坞&r、&eME样板供应器插件&r或&aME接口插件&r直接插在Oritech磨粉机、铸造器、装配器、离心机与原子锻炉的插件槽位上，连一根奥术智能线缆即可直接向机器内部推料并自动将产物抽回ME网络；进阶更可升级为36格大容量&dME扩展样板供应器插件&r！"
+      ],
+      icon: {
+        id: "applied_oritech:me_pattern_provider_addon"
+      },
+      tasks: [
+        {
+          id: "7D02000000000241",
+          type: "item",
+          item: "applied_oritech:me_dock",
+          title: "ME扩展坞"
+        },
+        {
+          id: "7D02000000000242",
+          type: "item",
+          item: "applied_oritech:me_pattern_provider_addon",
+          title: "ME样板供应器插件"
+        },
+        {
+          id: "7D02000000000243",
+          type: "item",
+          item: "applied_oritech:me_interface_addon",
+          title: "ME接口插件"
+        },
+        {
+          id: "7D02000000000244",
+          type: "item",
+          item: "applied_oritech:me_extended_pattern_provider_addon",
+          title: "ME扩展样板供应器插件"
+        }
+      ],
+      rewards: [
+        {
+          id: "7D02000000000245",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 17.50,
+      y: 4.50,
+      min_width: 380,
+      dependencies: ["6090A61045782582", "5FA610C0397A88D1"],
+      optional: true
+    }
+  ]
+}

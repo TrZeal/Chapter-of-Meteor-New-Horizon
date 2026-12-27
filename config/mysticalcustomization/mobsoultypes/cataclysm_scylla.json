@@ -1,0 +1,8 @@
+{
+  "name": "斯库拉",
+  "souls": 4.0,
+  "entities": [
+    "cataclysm:scylla"
+  ],
+  "color": "3aa6d0"
+}

@@ -7,12 +7,5 @@
   "activation_trigger_max_percent": 5.0,
   "ability_card_success_percent": 50.0,
   "binding_cost_experience_levels": 30,
-  "withdraw_costs": [
-    {
-      "type": "ae",
-      "amount": 100.0,
-      "item": "",
-      "count": 1
-    }
-  ]
+  "withdraw_costs": []
 }

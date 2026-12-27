@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_coral_golem"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:crystallized_coral_fragments"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_coral_golem",
+    "souls": 1.5
+  }
+}

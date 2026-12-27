@@ -1,0 +1,1010 @@
+{
+  id: "54425A0777414BBA",
+  filename: "13_starlight_greenhouse",
+  title: "星穹温室与神秘农业",
+  icon: {
+    id: "cmnh:starlight_greenhouse"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 14,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "3C57206A3E3113DD",
+      title: "活化水晶与下级精华",
+      description: ["主世界地下、下界与末地都会生成&b活化水晶矿&r与&a下级精华矿&r，击杀敌对生物也会掉落少量下级精华。", "", "先用活化水晶碎片与下级精华制作一批&e活化种子基底&r，它是点化全部神秘农业资源种子的基础母胚；自动化批量培育精华则依托本章的三级星穹温室逐阶展开。"],
+      icon: {
+        id: "mysticalagriculture:prosperity_seed_base"
+      },
+      tasks: [
+        {
+          id: "1237B7D97CDA42BC",
+          type: "item",
+          item: "mysticalagriculture:prosperity_shard",
+          title: "活化水晶碎片"
+        },
+        {
+          id: "355CEF81C6DCBEC8",
+          type: "item",
+          item: "mysticalagriculture:inferium_essence",
+          title: "下级精华"
+        },
+        {
+          id: "61C01B258BAFB98B",
+          type: "item",
+          item: "mysticalagriculture:prosperity_seed_base",
+          title: "活化种子基底"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "58F99F1ED7209337"
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 340,
+      dependencies: ["0FF0397BC76F0526"],
+      optional: true
+    },
+    {
+      id: "7A91C4E20B583D11",
+      title: "星穹祭坛半成品",
+      description: ["构筑两座星穹祭坛的核心胚体，需在&c炼狱工作台（5×5）&r中将魔源宝石块、镀金魔源石马赛克、下界之星、泰拉钢锭、活化水晶块与MI钢机器外壳锻造成&d星穹祭坛半成品&r。", "", "拿到半成品后，投入&b奥瑞科技装配器&r搭配对应精华宝石块、奥术核心与多媒体索引，即可分别装配出&d星穹注魔祭坛&r与&6星穹觉醒祭坛&r控制器。"],
+      icon: {
+        id: "kubejs:starlight_altar_core"
+      },
+      tasks: [
+        {
+          id: "7A91C4E20B583D12",
+          type: "item",
+          item: "kubejs:starlight_altar_core",
+          title: "星穹祭坛半成品"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7A91C4E20B583D13"
+        }
+      ],
+      x: -5.00,
+      y: 4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["3C57206A3E3113DD", "1672153ABDD22640", "65292FAC6FC79E8A", "63F4003439B26021"],
+      optional: true
+    },
+    {
+      id: "11116B99EB963F51",
+      title: "星穹注魔祭坛",
+      description: ["承载全部神秘农业种子与宝石点化配方的四层阶梯圆形多方块祭坛，瞄准祭坛本体可通过Jade查看成型与充能状态：", "", "1、&e顶层中央放置主控&r：将星穹注魔祭坛控制器摆在&e顶层正中央&r，右键本体即可放入或取回中心主物品；", "2、&d底层外围安装双魔能仓&r：按JEI结构预览或用多方块建造工具搭出主体后，在最底层外围任意顺手位置替换安装&d星穹魔源输入仓&r与&b星穹魔力输入仓&r（至少各1个，可多装扩容；支持魔源中转器、弯曲魔源管道、魔力发射器与弯曲魔力管道）；", "3、&a单环1+8与双环1+16仪式&r：&e1~2阶种子&r使用中心主控加内圈8座注魔基座的单环1+8仪式（起步消耗1,000魔源+10,000魔力）；&d3阶及以上种子&r启用中心主控加内外双环共16座注魔基座的双环1+16仪式，魔能需求逐阶递增至最高&d10,000魔源&r+&b150,000魔力&r，精确摆料可在JEI「星穹注魔祭坛」分页查阅。摆齐材料后用&b神秘农业法杖右键&r、&e潜行空手右键&r或输入红石信号即可启动仪式。"],
+      icon: {
+        id: "cmnh:starlight_infusion_altar"
+      },
+      tasks: [
+        {
+          id: "1C5CE54B6E419AB0",
+          type: "item",
+          item: "cmnh:starlight_infusion_altar",
+          title: "星穹注魔祭坛控制器"
+        },
+        {
+          id: "4119FFC8419CE69B",
+          type: "item",
+          item: "cmnh:source_input_hatch",
+          title: "小型星穹魔源输入仓"
+        },
+        {
+          id: "7A91C4E20B583D14",
+          type: "item",
+          item: "cmnh:mana_input_hatch",
+          title: "小型星穹魔力输入仓"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "6EEE42DDBF1572E5"
+        }
+      ],
+      x: 0.00,
+      y: 4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7A91C4E20B583D11", "5FE5CB7EBBDA372B", "216BB283DE47D56C", "2830895AACB22EF6"],
+      optional: true
+    },
+    {
+      id: "2D0B4CD95A29E566",
+      title: "注魔水晶",
+      description: ["在合成台中用4份同阶低级精华围住&a注魔水晶&r，即可升阶合成为1份高一阶的精华（下级→初级→中级→高级→终极→究极）。", "", "普通注魔水晶拥有1,000次使用耐久，前期足以轻松合出初级精华用于制造小型星穹温室控制器与前两阶精华耕地。"],
+      icon: {
+        id: "mysticalagriculture:infusion_crystal"
+      },
+      tasks: [
+        {
+          id: "37A8C25319FB0142",
+          type: "item",
+          item: "mysticalagriculture:infusion_crystal",
+          title: "注魔水晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "780040DD861AA53F"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["3C57206A3E3113DD"],
+      optional: true
+    },
+    {
+      id: "42C358A12A3A7B84",
+      title: "小型星穹温室控制器",
+      description: ["&e7×4×7半球形生态穹顶&r多方块，由初级精华、活化种子基底、铜灯、玻璃、MI钢机器外壳与LV模拟电路即可在早期合成，自带&b全耕地按格并行&r与四层资源监控面板：", "", "1、&e底座与21格耕地&r：以&7MI钢机器外壳&r围成底环，内部铺设&e21格耕地&r（支持自由混铺不同阶位耕地，温室会自动维持全部耕地湿润）；", "2、&b穹顶与1:1俯视种植仓&r：主控位于正面第2层居中，钢壳拱肋直通最顶点1块&c未涂蜡原版铜灯&r，四象限由任意玻璃合拢；每座温室限装1个&a星穹种植仓&r，打开后会自动按温室规模展开&e21格圆盘俯视槽位&r（下方朝向主控正面，每格可放1颗种子且运行不消耗）——种子摆在哪个槽位，温室内对应那块耕地就会实时长出该作物，可混种任意多种作物同时收获；", "3、&d阶位指数能耗与逐格独立结算&r：支持全部&a原版基础农林作物&r、新生魔艺&d魔源浆果与四色至高木&r，以及&e1~2阶神秘农业作物&r；以0阶基础作物为1倍基准，1~6阶神秘农业种子的水源、魔力、魔源与电力基础消耗按&e2^阶位&r逐阶翻倍（1阶2倍、2阶4倍、3阶8倍、4阶16倍、5阶32倍、6阶最高64倍）。每块耕地独立对照其对应槽位上的种子结算——只要该格耕地阶位≥该格种子阶位即可独立启动，并按&b效率等级=该格耕地阶位−种子阶位+1&r单独提高该格生长速率（基准60秒，同阶Lv.1为50秒/轮，最高Lv.6达10秒/轮）与对应的加速资源消耗，由温室主控实时汇总全盘能耗并统一从输入仓扣除。"],
+      icon: {
+        id: "cmnh:starlight_greenhouse"
+      },
+      tasks: [
+        {
+          id: "207738EC93921145",
+          type: "item",
+          item: "cmnh:starlight_greenhouse",
+          title: "小型星穹温室控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "17DF1853F0C6BE0E"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 380,
+      dependencies: ["2D0B4CD95A29E566"],
+      optional: true
+    },
+    {
+      id: "1C46FC0216F079B4",
+      title: "温室六大仓口配置",
+      description: ["搭出温室穹顶主体后，星穹仓口可替换&e最底层（y=0）外圈任意外壳方块&r（小型16格、中型24格、大型28格），&b亦可替换主控左右两侧紧邻的两格外壳方块（y=1）&r；成型后会自动融入对应外壳材质：", "", "· &a星穹种植仓&r（每座温室限装1个，成型后自动按耕地布局展开21 / 37 / 61格圆盘俯视槽位，槽位与耕地一一对应按格计产）；", "· &6星穹物品输出仓&r（收集作物与精华，提供&e小型 9格&r、&b中型 27格&r、&6大型 54格&r、&d巨型 81格&r四档规格，轻松容纳大规模混种产出）；", "· &3星穹流体输入仓&r（提供小型 32 B / 中型 128 B / 大型 512 B / 巨型 2,048 B 四档容量，手持容器点击流体条可注入或取出流体）与&c星穹能量输入仓&r（提供小型 1M / 中型 4M / 大型 16M / 巨型 64M FE 四档供电缓存）；", "· &5星穹魔源输入仓&r（提供小型 20K / 中型 80K / 大型 320K / 巨型 1.28M 四档魔源容量，支持魔源中转器、魔源罐与&d弯曲魔源管道&r）；", "· &b星穹魔力输入仓&r（提供小型 200K / 中型 800K / 大型 3.20M / 巨型 12.80M 四档魔力容量，支持魔力发射器直充与&b弯曲魔力管道&r）。", "", "&e接口朝向与自动收发&r：全部星穹仓口均通过单一接口面收发资源，右键仓口点击界面左上外侧的「&e⚙&r」齿轮页签即可切换端口朝向，并在底部开关「&a自动弹出&r」与「&b自动吸入&r」。"],
+      icon: {
+        id: "cmnh:mana_input_hatch"
+      },
+      tasks: [
+        {
+          id: "1AE9C35101AB0CFE",
+          type: "item",
+          item: "cmnh:planting_hatch",
+          title: "星穹种植仓"
+        },
+        {
+          id: "0AD0895CB15CD5CC",
+          type: "item",
+          item: "cmnh:item_output_hatch",
+          title: "小型星穹物品输出仓"
+        },
+        {
+          id: "199C0BFBEF4068F3",
+          type: "item",
+          item: "cmnh:fluid_input_hatch",
+          title: "小型星穹流体输入仓"
+        },
+        {
+          id: "3A7AB51B11DC4000",
+          type: "item",
+          item: "cmnh:energy_input_hatch",
+          title: "小型星穹能量输入仓"
+        },
+        {
+          id: "7A91C4E20B583D15",
+          type: "item",
+          item: "cmnh:source_input_hatch",
+          title: "小型星穹魔源输入仓"
+        },
+        {
+          id: "7A91C4E20B583D16",
+          type: "item",
+          item: "cmnh:mana_input_hatch",
+          title: "小型星穹魔力输入仓"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "10E23CEF831A63E0"
+        }
+      ],
+      x: -2.50,
+      y: -1.50,
+      min_width: 390,
+      dependencies: ["42C358A12A3A7B84", "4368D4F2158807D0", "688F8F3436BC188C"],
+      optional: true
+    },
+    {
+      id: "2FE45F653111E257",
+      title: "结构预览与多方块建造工具",
+      description: ["1、&bJEI立体结构预览&r：在JEI中对准任意温室或祭坛控制器按&eU&r，可打开多方块结构信息页进行立体旋转与逐层切面观察，精准核对每一格方块位置；", "2、&a一键建造与结构查错&r：手持&b多方块建造工具&r潜行右键可切换工作模式——「多方块建造器」模式下右键已放置的控制器，即可从背包自动一键搭出完整主体外壳与底环，随后按管线走向在外圈或主控左右两侧顺手位置替换安装仓口即可；「多方块结构调试器」模式下右键控制器，则会直接标出缺失或摆错的方块位置。"],
+      icon: {
+        id: "mbd2:mbd_gadgets"
+      },
+      tasks: [
+        {
+          id: "2D55CB87ACDD8D98",
+          type: "item",
+          item: "mbd2:mbd_gadgets",
+          title: "多方块建造工具"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "588D5610034BF2B2"
+        }
+      ],
+      x: -2.50,
+      y: 1.50,
+      min_width: 340,
+      dependencies: ["42C358A12A3A7B84"],
+      optional: true
+    },
+    {
+      id: "3B1C92D7F2C53C63",
+      title: "一阶：下级耕地",
+      description: ["温室内的0阶原版耕地格可以&7Lv.0基准&r（60秒/轮、1倍基础能耗）培育小麦、胡萝卜、甘蔗、原版树苗以及魔源浆果、四色至高木等0阶作物。", "", "将对应格子的耕地升级为&a下级耕地&r后，该格即可在小型星穹温室培育&e1阶神秘农业种子&r（单轮基础产1份精华，1阶种子基础能耗为2倍；在下级耕地格上同阶享&bLv.1：50秒/轮、1.20倍加速耗电&r，后期迁入中型或大型温室还可叠加2×与3×跨阶并行）；1阶种子可在露天耕地收割，或在星穹注魔祭坛以&e内圈8座基座&r点化。"],
+      icon: {
+        id: "mysticalagriculture:inferium_farmland"
+      },
+      tasks: [
+        {
+          id: "253DCC0511E27302",
+          type: "item",
+          item: "mysticalagriculture:inferium_farmland",
+          title: "下级耕地"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "04BEE881CBBD83E9"
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["1C46FC0216F079B4", "2FE45F653111E257"],
+      optional: true
+    },
+    {
+      id: "1D3F13511DF55F44",
+      title: "精华洒水壶",
+      description: ["对着水源右键装满水后，按住右键即可大幅加速大范围露天农田、树苗与魔源浆果生长（潜行右键可开启自动持续洒水）。", "", "往高阶升级还能把单次覆盖面积扩大到5×5甚至更大。"],
+      icon: {
+        id: "mysticalagriculture:inferium_watering_can"
+      },
+      tasks: [
+        {
+          id: "2797E390902C55E7",
+          type: "item",
+          item: "mysticalagriculture:inferium_watering_can",
+          title: "下级精华洒水壶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3470C05F4D87CBBF"
+        }
+      ],
+      x: 0.00,
+      y: -2.50,
+      min_width: 320,
+      dependencies: ["3B1C92D7F2C53C63"],
+      optional: true
+    },
+    {
+      id: "3504CE9D5678DB23",
+      title: "二阶：初级耕地",
+      description: ["在温室内铺设&a初级耕地&r，对应格子解锁全部&e2阶种子&r（煤炭、铁、红石、下界石英、铜、锡、硅等基础工业料及灾变2阶生物种子，2阶种子基础能耗为4倍）：", "", "·&e同阶2阶种子&r在初级耕地格上享&bLv.1（50秒/轮、1.20倍加速耗电）&r，也是小型星穹温室可处理的最高阶位；", "·&a低阶0~1阶作物&r摆在初级耕地格上时，因该格耕地高出1阶而单独跃升至&bLv.2（40秒/轮，单轮水/魔消耗×1.25、耗电×1.80）&r；准备迈向3~4阶种子或给0~2阶种子叠加翻倍并行时，请先升级为&b中型星穹温室控制器&r。"],
+      icon: {
+        id: "mysticalagriculture:prudentium_farmland"
+      },
+      tasks: [
+        {
+          id: "1C5205C20D287699",
+          type: "item",
+          item: "mysticalagriculture:prudentium_essence",
+          title: "初级精华"
+        },
+        {
+          id: "079E3E5D3406CDE9",
+          type: "item",
+          item: "mysticalagriculture:prudentium_farmland",
+          title: "初级耕地"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "286275E71E138D5D"
+        }
+      ],
+      x: 2.50,
+      y: 0.00,
+      min_width: 320,
+      dependencies: ["3B1C92D7F2C53C63"],
+      optional: true
+    },
+    {
+      id: "49EB745224B1506B",
+      title: "三阶：中级耕地",
+      description: ["在&b中型星穹温室&r或&d大型星穹温室&r内铺设&6中级耕地&r，对应格子正式解锁全部&e3阶种子&r（3阶种子基础能耗为8倍，小型温室无法越级处理3~6阶种子）：当阶3阶种子在中级耕地格上享&bLv.1（50秒/轮）&r，放在中级耕地格上的0~2阶低阶种子则按格独立获得&bLv.2/Lv.3耕地提速&r与对应的加速能耗，并同步叠加中型温室的&e2×跨阶并行&r！", "", "&d仪式跃升&r：自本阶起星穹注魔全面开启&e双环16放料点&r，外圈8座基座开始汇入机械动力、植物魔法、新生魔艺与通用机械中阶核心料，具体摆料可在JEI「星穹注魔祭坛」分页直接查阅。"],
+      icon: {
+        id: "mysticalagriculture:tertium_farmland"
+      },
+      tasks: [
+        {
+          id: "2024B35D0F0CA349",
+          type: "item",
+          item: "mysticalagriculture:tertium_essence",
+          title: "中级精华"
+        },
+        {
+          id: "2F3FA546147D3541",
+          type: "item",
+          item: "mysticalagriculture:tertium_farmland",
+          title: "中级耕地"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "04E52EA29D7E5FA4"
+        }
+      ],
+      x: 7.50,
+      y: 0.00,
+      min_width: 340,
+      dependencies: ["7F14000000000020"],
+      optional: true
+    },
+    {
+      id: "31405C1877081E34",
+      title: "四阶：高级耕地",
+      description: ["在&b中型&r或&d大型&r星穹温室内铺设&b高级耕地&r，对应格子解锁全部&e4阶种子&r（钢、镍、琥珀金、末影珍珠、烈焰、福鲁伊克斯、荧光等中期核心料，4阶种子基础能耗为16倍，也是中型温室可处理的最高阶位）：当阶4阶种子享&bLv.1（50秒/轮）&r，放在高级耕地格上的3阶/2阶/1阶种子按格独立获得Lv.2/Lv.3/Lv.4提速并计入对应加速能耗，低阶作物同时叠加跨阶并行。", "", "双环16放料点外圈进一步融合高阶魔科联动材料；待升级为&d大型星穹温室控制器&r后，不仅一举解锁5~6阶高阶与顶阶种子，3~4阶种子亦将迎来每格2×跨阶并行抬升！"],
+      icon: {
+        id: "mysticalagriculture:imperium_farmland"
+      },
+      tasks: [
+        {
+          id: "72DCDA8693F7E09E",
+          type: "item",
+          item: "mysticalagriculture:imperium_essence",
+          title: "高级精华"
+        },
+        {
+          id: "24799AE4675F1D20",
+          type: "item",
+          item: "mysticalagriculture:imperium_farmland",
+          title: "高级耕地"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "48CC3DB89CAB767A"
+        }
+      ],
+      x: 10.00,
+      y: 0.00,
+      min_width: 340,
+      dependencies: ["49EB745224B1506B"],
+      optional: true
+    },
+    {
+      id: "0E105F51C19F093D",
+      title: "五阶：终极耕地",
+      description: ["在&d大型星穹温室&r内铺设&c终极耕地&r，对应格子正式解锁全部&e5阶种子&r（钻石、绿宝石、下界合金、铂、铱、铀等稀有金属及灾变顶阶Boss种子，5阶种子基础能耗为32倍）：当阶5阶种子在终极耕地格上享&bLv.1（50秒/轮、1×并行）&r，3~4阶种子叠加&e2×并行&r，0~2阶种子叠加&d3×并行&r并按每块耕地的阶差独立结算加速速率与能耗。", "", "五阶双环16放料点汇聚各系高阶魔导金属与工业核心件；将格子继续升为6阶究极耕地后，不仅可让5阶种子提速至&eLv.2（40秒/轮）&r，更可直接在大型温室内培育6阶顶阶种子。"],
+      icon: {
+        id: "mysticalagriculture:supremium_farmland"
+      },
+      tasks: [
+        {
+          id: "522B9DB527948CCF",
+          type: "item",
+          item: "mysticalagriculture:supremium_essence",
+          title: "终极精华"
+        },
+        {
+          id: "742A511310C9B965",
+          type: "item",
+          item: "mysticalagriculture:supremium_farmland",
+          title: "终极耕地"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "21192A679CE536AE"
+        }
+      ],
+      x: 15.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["7F14000000000030"],
+      optional: true
+    },
+    {
+      id: "7A30000000000001",
+      title: "终极注魔水晶",
+      description: ["攒够4份终极精华与活化水晶碎片后，即可打造&d终极注魔水晶&r。", "", "终极注魔水晶拥有&a无限耐久、永不损耗&r的特性，可直接写入AE2分子装配室合成样板，全自动将下级或中阶精华一路升阶合成为终极与究极精华。"],
+      icon: {
+        id: "mysticalagriculture:master_infusion_crystal"
+      },
+      tasks: [
+        {
+          id: "7A30000000000002",
+          type: "item",
+          item: "mysticalagriculture:master_infusion_crystal",
+          title: "终极注魔水晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7A30000000000003"
+        }
+      ],
+      x: 15.00,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["0E105F51C19F093D"],
+      optional: true
+    },
+    {
+      id: "7B82D5F31C694E22",
+      title: "星穹觉醒祭坛",
+      description: ["承载全部神秘农业觉醒配方的四层镀金阶梯圆形多方块祭坛，瞄准祭坛本体可通过Jade查看成型与充能状态，觉醒装备会完整保留附魔与强化模块：", "", "1、&e解锁与摆放&r：在星穹注魔祭坛凝炼9颗&6觉醒终极宝石&r合成宝石块，再与星穹祭坛半成品在奥瑞科技装配器中装配出觉醒祭坛控制器；搭建时将觉醒祭坛本体放在&e顶层正中央&r，右键本体即可放/取主物品；", "2、&d底层外围安装双魔能仓&r：按JEI立体结构预览或用多方块建造工具搭出主体后，在最底层外围任意位置替换安装&d星穹魔源输入仓&r与&b星穹魔力输入仓&r（至少各1个）；每次觉醒消耗&d4,000魔源&r+&b50,000魔力&r；", "3、&a双环觉醒&r：内圈4座觉醒基座与4座精华容器、外圈8座觉醒基座，用神秘农业法杖右键、潜行空手右键或输入红石信号即可启动觉醒。"],
+      icon: {
+        id: "cmnh:starlight_awakening_altar"
+      },
+      tasks: [
+        {
+          id: "7B82D5F31C694E23",
+          type: "item",
+          item: "mysticalagriculture:awakened_supremium_gemstone_block",
+          title: "觉醒终极宝石块"
+        },
+        {
+          id: "7B82D5F31C694E24",
+          type: "item",
+          item: "cmnh:starlight_awakening_altar",
+          title: "星穹觉醒祭坛控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7B82D5F31C694E25"
+        }
+      ],
+      x: 17.50,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["0E105F51C19F093D", "11116B99EB963F51", "5FE5CB7EBBDA372B"],
+      optional: true
+    },
+    {
+      id: "6481A20D936486DD",
+      title: "觉醒精华与全能工具",
+      description: ["右键&6星穹觉醒祭坛&r顶层正中央的祭坛本体放上终极精华块、4座觉醒基座摆灵知粉、4座精华容器灌入风/土/水/火四种元素精华，备齐魔源与魔力启动仪式即可觉醒出觉醒终极精华块。", "", "觉醒精华可用来锻造自带模块槽的觉醒护甲、点化6阶顶阶种子，以及制造集镐、斧、锹于一体且具备超高挖掘等级的觉醒全能工具（觉醒装备会完整继承原有的附魔与强化模块）。"],
+      icon: {
+        id: "mysticalagradditions:awakened_supremium_paxel"
+      },
+      tasks: [
+        {
+          id: "6133754F5F0528EA",
+          type: "item",
+          item: "mysticalagriculture:awakened_supremium_essence",
+          title: "觉醒精华"
+        },
+        {
+          id: "5A38E8C597C4817D",
+          type: "item",
+          item: "mysticalagradditions:awakened_supremium_paxel",
+          title: "觉醒终极精华全能工具"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "75361784BD3C5285"
+        }
+      ],
+      x: 20.00,
+      y: 2.50,
+      min_width: 320,
+      dependencies: ["7B82D5F31C694E22"],
+      optional: true
+    },
+    {
+      id: "163E751F282E7903",
+      title: "六阶：究极耕地",
+      description: ["&5究极耕地&r兼具&d大型星穹温室6阶培育与逐格满速&r以及&6户外核心底座种植&r两大终盘用途：", "", "1、&d大型温室6阶培育与逐格满速&r：在大型星穹温室内铺设&5究极耕地&r的格子上，可直接培育&e下界之星种子&r、&d龙蛋种子&r、&a盖亚之魂种子&r、&b中子素种子&r、&d水晶矩阵与无尽种子&r等全部&66阶顶阶种子&r（6阶种子享Lv.1同阶50秒/轮，基础四维资源消耗达&c2^6=64倍&r，建议搭配大型或巨型四维能源输入仓）；同时铺在究极耕地格上的0~5阶种子均按格独立获得额外+1档效率等级——&c5阶种子&r提速至&bLv.2（40秒/轮）&r，&b3~4阶种子&r享&eLv.3/Lv.4提速×每格2×并行&r，&a0~2阶种子与基础作物&r吃满&eLv.5/Lv.6提速（最快10秒/轮）×每格3×并行&r，并由主控按每块耕地的加速档位独立汇总扣除资源；", "2、&6户外核心底座种植&r：若在露天农田种植6阶顶阶种子，则需将&5究极耕地&r直接铺设在对应的&e下界之星核心&r、&d龙蛋核心&r、&a盖亚之魂核心&r等核心底座正上方（无尽精华可用于凝练无尽粒，无尽催化剂则在终焉工作台汇流合成）。"],
+      icon: {
+        id: "mysticalagradditions:insanium_farmland"
+      },
+      tasks: [
+        {
+          id: "53C06D823B976FF7",
+          type: "item",
+          item: "mysticalagradditions:insanium_essence",
+          title: "究极精华"
+        },
+        {
+          id: "048EA222B50C06EA",
+          type: "item",
+          item: "mysticalagradditions:insanium_farmland",
+          title: "究极耕地"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "4BB86C5C8FD68E44"
+        }
+      ],
+      x: 22.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 340,
+      dependencies: ["6481A20D936486DD"],
+      optional: true
+    },
+    {
+      id: "42FBE22D15A60EB1",
+      title: "顶部铜灯四阶氧化效率机制",
+      description: ["温室工作时顶部铜灯会自动亮起模拟补光，待机或停机时熄灭；结构&c仅识别未涂蜡的4阶铜灯&r（一旦用蜜脾涂蜡便不满足结构判定、无法成型）。", "", "&e四阶自然氧化效率衰减&r：", "·&a全新铜灯&r：&a100%满效率&r（标准耗时）；", "·&e斑驳铜灯&r：&e效率/2&r（单轮耗时×2）；", "·&6锈蚀铜灯&r：&6效率/5&r（单轮耗时×5）；", "·&c氧化铜灯&r：&c效率/10&r（单轮耗时×10）。", "", "&b自动化维护推荐&r：在温室穹顶旁架设一台&e机械动力的机械手手持斧头&r（也可用气动无人机或法术炮塔），铜灯一变斑驳便自动挥斧刮锈，常年稳住100%满效率！"],
+      icon: {
+        id: "minecraft:copper_bulb"
+      },
+      tasks: [
+        {
+          id: "4DFA84BE8C56EA28",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "6C3C231E2EF43641"
+        }
+      ],
+      x: -5.00,
+      y: -2.50,
+      shape: "circle",
+      min_width: 340,
+      dependencies: ["42C358A12A3A7B84"],
+      optional: true
+    },
+    {
+      id: "53156DF0F5200DAD",
+      title: "温室培育与母岩点化须知",
+      description: ["1、&a神秘种子培育渠道&r：各类神秘农业种子可在露天精华耕地上种植收割（露天种植6阶种子需在究极耕地下方垫设对应核心底座），或按阶位放入&b小型（1~2阶）、中型（3~4阶）、大型（5~6阶）星穹温室&r由主控按格结算四维资源全自动培育精华；", "", "2、&dAE2压印模板获取&r：AE2的四种压印模板通过手持&e外星唱片&r右键点化&b无瑕的赛特斯石英母岩&r获得。"],
+      icon: {
+        id: "ae2:mysterious_cube"
+      },
+      tasks: [
+        {
+          id: "6816D5DBC4A3A604",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "1A5BFEC568D5FB7E"
+        }
+      ],
+      x: -5.00,
+      y: 2.50,
+      shape: "circle",
+      min_width: 320,
+      dependencies: ["42C358A12A3A7B84"],
+      optional: true
+    },
+    {
+      id: "7F14000000000001",
+      title: "农学终局汇流",
+      description: ["&5究极精华锭&r会汇入9×9终焉工作台&d无尽催化剂&r配方，是神秘农业支线迈向终局的关键材料。"],
+      icon: {
+        id: "mysticalagradditions:insanium_ingot"
+      },
+      tasks: [
+        {
+          id: "7F14000000000002",
+          type: "item",
+          item: "mysticalagradditions:insanium_ingot",
+          title: "究极精华锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7F14000000000003"
+        }
+      ],
+      x: 25.00,
+      y: 0.00,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 360,
+      dependencies: ["163E751F282E7903"],
+      optional: true
+    },
+    {
+      id: "7F14000000000010",
+      title: "灾变灵魂抽提与生物种子",
+      description: ["灾变旗下的29种地牢生物与全部8位首领均可抽提灵魂并点化为专属资源种子：", "", "1、&b双路抽魂&r：手持&e离魂匕首&r击杀目标生物可直接向背包中的&d灵魂瓶&r充入灵魂，也可将对应战利品投入&e灵魂提取器&r提炼灵魂；", "2、&a祭坛点化与温室培育&r：以&b离魂种子基底&r为中心，搭配满魂灵魂瓶与对应阶位精华在&d星穹注魔祭坛&r点化种子（2阶走单环8基座，3~5阶走双环16基座），做出的全部灾变生物与首领种子均可放入对应阶位的&b星穹温室&r全自动培育精华；", "3、&6战利品与全套唱片量产&r：将收获的灾变精华与对应阶位的&e精华宝石&r结合，不仅能定向合成专属金属、核心、头骨与首领战利品，还可合成全部&e8张灾变首领唱片&r；更可用8种灾变首领精华围住1颗&c终极精华宝石&r合出第9张&d灾变远行者唱片&r，随时量产并续做&b外星唱片&r！"],
+      icon: {
+        id: "mysticalagriculture:soul_jar"
+      },
+      tasks: [
+        {
+          id: "7F14000000000011",
+          type: "item",
+          item: "mysticalagriculture:soulium_dagger",
+          title: "离魂匕首"
+        },
+        {
+          id: "7F14000000000012",
+          type: "item",
+          item: "mysticalagriculture:soul_extractor",
+          title: "灵魂提取器"
+        },
+        {
+          id: "7F14000000000013",
+          type: "item",
+          item: "mysticalagriculture:soul_jar",
+          title: "灵魂瓶"
+        },
+        {
+          id: "7A30000000000004",
+          type: "item",
+          item: "mysticalagriculture:soulium_seed_base",
+          title: "离魂种子基底"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7F14000000000015"
+        }
+      ],
+      x: 5.00,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["3504CE9D5678DB23", "11116B99EB963F51"],
+      optional: true
+    },
+    {
+      id: "7F14000000000020",
+      title: "中型星穹温室控制器",
+      description: ["由小型星穹温室控制器搭配&bMI洁净不锈钢机器外壳、中级精华、灌注合金、魔源宝石块与MV电子电路&r升级而成的&b9×5×9半球形生态穹顶&r：", "", "1、&e穹顶结构与37格混铺耕地&r：以洁净不锈钢外壳构筑底环与拱肋，最底层（y=0）外圈24格以及主控左右两侧（y=1）2格外壳均可替换安装各阶星穹输入/输出仓（限装1个星穹种植仓，自动展开&b37格圆盘俯视槽位&r），内部铺设&e37格耕地&r（支持按需混铺不同阶位耕地，每块耕地独立对照其对应槽位种子结算加速速率与能耗，由主控统一汇总扣除）；拱肋直通最顶点未涂蜡铜灯，四象限由任意玻璃合拢；", "2、&d3~4阶解锁与1~2阶单格翻倍并行&r：正式解锁&e3~4阶神秘农业作物&r（3阶/4阶基础能耗为8倍/16倍，每格1×并行）；同时&a0~2阶作物与1~2阶神秘种子在中型星穹温室内每格并行度直接翻倍&r（每摆1格即享&e2×并行&r，37格满铺最高等效74并行），建议同步将输出仓与四维能源仓升至&b中型&r（27格输出仓）以承接高并发混种吞吐！"],
+      icon: {
+        id: "cmnh:medium_starlight_greenhouse"
+      },
+      tasks: [
+        {
+          id: "7F14000000000021",
+          type: "item",
+          item: "cmnh:medium_starlight_greenhouse",
+          title: "中型星穹温室控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7F14000000000022"
+        }
+      ],
+      x: 5.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["3504CE9D5678DB23", "604CC6740A5711AE", "7B2D5F91A2C3E405"],
+      optional: true
+    },
+    {
+      id: "7F14000000000030",
+      title: "大型星穹温室控制器",
+      description: ["由中型星穹温室控制器搭配&dMI坚固钛机器外壳、终极精华、泰拉钢锭、强化合金、魔源宝石块与HV数字电路&r升级而成的&d11×6×11半球形生态穹顶&r：", "", "1、&e穹顶结构与61格混铺耕地&r：以坚固钛外壳构筑底环与拱肋，最底层（y=0）外圈28格以及主控左右两侧（y=1）2格外壳均可替换安装各阶星穹输入/输出仓（限装1个星穹种植仓，自动展开完整&d61格圆盘俯视槽位&r），内部铺设&e61格耕地&r（支持自由混铺各阶耕地，温室自动维持耕地湿润）；拱肋直通最顶点未涂蜡铜灯，四象限由任意玻璃合拢；", "2、&d5~6阶全面解锁与多倍按格并行&r：全面解锁&e5~6阶神秘农业作物&r（包含全部&c8种灾变首领种子&r及下界之星、龙蛋、盖亚之魂、中子素、水晶矩阵、无尽等6阶顶阶种子，每格1×并行；5阶与6阶基础四维能耗分别为32倍与&c2^6=64倍&r）；同时将&b3~4阶作物提升为每格2×并行&r、将&a0~2阶作物提升为每格3×并行&r（61格满铺最高等效183并行）；", "3、&5逐格独立提速与主控汇总能耗&r：每块耕地独立对照其对应槽位上的种子判定阶位、提高生长速率并叠加该格加速能耗（如6阶究极耕地格可直接培育6阶顶阶种子，亦可将0~5阶种子再额外提速+1档），由主控实时汇总全盘四维消耗并统一扣除；满编高阶混种时推荐升级为&6大型 54格&r或&d巨型 81格输出仓&r与大型、巨型四维能源输入仓。"],
+      icon: {
+        id: "cmnh:large_starlight_greenhouse"
+      },
+      tasks: [
+        {
+          id: "7F14000000000031",
+          type: "item",
+          item: "cmnh:large_starlight_greenhouse",
+          title: "大型星穹温室控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7F14000000000032"
+        }
+      ],
+      x: 12.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["31405C1877081E34", "6A4A1B2874A0F773", "590B6887F719C98C", "65292FAC6FC79E8A", "7C20000000000006"],
+      optional: true
+    },
+    {
+      id: "7D13000000000210",
+      title: "小型星穹输入总成",
+      description: ["将&e物品输入、流体输入、能量输入、魔源输入与魔力输入&r浓缩于单一方块内的五合一复合仓口，彻底省去围绕温室底环开五个不同输入孔的布线负担：", "", "1、&a全自制多方块通用&r：不仅能直接替换小型、中型、大型星穹温室的任意仓位，同时完全兼容&d星穹注魔祭坛、星穹觉醒祭坛与微光育苗箱&r（在祭坛上单块总成即可同时承担魔源与魔力双输入）；", "2、&b一格五管与ME直推&r：支持同一格内并排接入五种弯曲管道，或直接贴上ME输出总线同步推送水、魔源与魔力；温室种子的槽位映射仍由专用的&a星穹种植仓&r独立负责。"],
+      icon: {
+        id: "cmnh:input_assembly"
+      },
+      tasks: [
+        {
+          id: "7D13000000000211",
+          type: "item",
+          item: "cmnh:input_assembly",
+          title: "小型星穹输入总成"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7D13000000000212"
+        }
+      ],
+      x: -2.50,
+      y: -4.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["1C46FC0216F079B4"],
+      optional: true
+    },
+    {
+      id: "7D13000000000220",
+      title: "血魔法灵植温室培育",
+      description: ["星穹温室与微光育苗箱同样接纳血魔法及神秘学灵植的全自动培育：", "", "1、&a初级阶段培育&r：神秘学&5魔鬼之梦种子&r（0阶）、血魂苏生&c血树树苗&r（1阶，产出大量血木原木、血芯与血苹果）以及血魔法&e弱化陶果&r（2阶，洞穴探险与恶魔领域战利品）均可在小型温室中稳定量产；", "2、&c中大型高阶培育&r：将&4血木种子&r（3阶）与由动物鲜血转化的&d饱满陶果&r（3阶，合成四阶血之祭坛核心石砖的关键材料）放入铺有3阶以上耕地的中型或大型星穹温室，即可免除手搭催熟农场持续批量收获！"],
+      icon: {
+        id: "neovitae:strong_tau"
+      },
+      tasks: [
+        {
+          id: "7D13000000000221",
+          type: "item",
+          item: "animusnv:blood_sapling",
+          title: "血树树苗"
+        },
+        {
+          id: "7D13000000000222",
+          type: "item",
+          item: "animusnv:bloodwood_seed",
+          title: "血木种子"
+        },
+        {
+          id: "7D13000000000223",
+          type: "item",
+          item: "neovitae:weak_tau",
+          title: "弱化陶果"
+        },
+        {
+          id: "7D13000000000224",
+          type: "item",
+          item: "neovitae:strong_tau",
+          title: "饱满陶果"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7D13000000000225"
+        }
+      ],
+      x: 2.50,
+      y: -2.50,
+      min_width: 380,
+      dependencies: ["3504CE9D5678DB23"],
+      optional: true
+    },
+    {
+      id: "7D13000000000230",
+      title: "中大型与巨型星穹输入总成",
+      description: ["随着温室升至中型37格与大型61格并混种5~6阶高倍消耗种子（6阶单格达64倍基础能耗），同步将&a星穹输入总成&r与&6星穹物品输出仓&r逐阶扩容：", "", "·&b中型输入总成&r：18格物品、128 B流体、4M FE、80K魔源、800K魔力（配27格中型输出仓）；", "·&6大型输入总成&r：27格物品、512 B流体、16M FE、320K魔源、3.20M魔力（配54格大型输出仓）；", "·&d巨型输入总成&r：36格物品、2,048 B流体、64M FE、1.28M魔源、12.80M魔力（配81格巨型输出仓），既可由5个同阶分仓合制，亦可由低一阶输入总成直接升阶打造。"],
+      icon: {
+        id: "cmnh:ev_input_assembly"
+      },
+      tasks: [
+        {
+          id: "7D13000000000231",
+          type: "item",
+          item: "cmnh:mv_input_assembly",
+          title: "中型星穹输入总成"
+        },
+        {
+          id: "7D13000000000232",
+          type: "item",
+          item: "cmnh:hv_input_assembly",
+          title: "大型星穹输入总成"
+        },
+        {
+          id: "7D13000000000233",
+          type: "item",
+          item: "cmnh:ev_input_assembly",
+          title: "巨型星穹输入总成"
+        },
+        {
+          id: "7D13000000000234",
+          type: "item",
+          item: "cmnh:mv_item_output_hatch",
+          title: "中型星穹物品输出仓"
+        },
+        {
+          id: "7D13000000000235",
+          type: "item",
+          item: "cmnh:hv_item_output_hatch",
+          title: "大型星穹物品输出仓"
+        },
+        {
+          id: "7D13000000000236",
+          type: "item",
+          item: "cmnh:ev_item_output_hatch",
+          title: "巨型星穹物品输出仓"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7D13000000000237"
+        }
+      ],
+      x: 7.50,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7D13000000000210", "7F14000000000020"],
+      optional: true
+    },
+    {
+      id: "7D13000000000240",
+      title: "六阶核心底座与究极副产",
+      description: ["&5神秘农业扩展&r与&d无尽联动&r为6阶顶阶作物配套的全套核心底座与超强衍生品：", "", "1、&6户外核心底座种植法&r：带核心底座需求的6阶顶阶种子（下界之星、龙蛋、盖亚之魂、中子素、水晶矩阵与无尽种子）采用露天立体培育——将对应的&e核心底座方块&r直接垫在&5究极耕地&r正下方一格，在耕地上种下6阶种子，配合精华洒水壶、植物魔法田园康乃馨、血魔法绿林印记或机械动力收割机即可持续收获顶阶精华；", "2、&d究极燃料与神果&r：富余的究极精华还可合成为超长燃烧时间的&8究极煤炭&r与瞬间赋予高额强力增益的&5究极苹果&r。"],
+      icon: {
+        id: "avaritia_integration:infinity_crux"
+      },
+      tasks: [
+        {
+          id: "7D13000000000241",
+          type: "item",
+          item: "mysticalagradditions:nether_star_crux",
+          title: "下界之星核心"
+        },
+        {
+          id: "7D13000000000242",
+          type: "item",
+          item: "mysticalagradditions:dragon_egg_crux",
+          title: "龙蛋核心"
+        },
+        {
+          id: "7D13000000000243",
+          type: "item",
+          item: "mysticalagradditions:gaia_spirit_crux",
+          title: "盖亚之魂核心"
+        },
+        {
+          id: "7D13000000000244",
+          type: "item",
+          item: "mysticalagradditions:neutronium_crux",
+          title: "中子素核心"
+        },
+        {
+          id: "7D13000000000245",
+          type: "item",
+          item: "avaritia_integration:crystal_matrix_crux",
+          title: "水晶矩阵核心"
+        },
+        {
+          id: "7D13000000000246",
+          type: "item",
+          item: "avaritia_integration:infinity_crux",
+          title: "无尽核心"
+        },
+        {
+          id: "7D13000000000247",
+          type: "item",
+          item: "mysticalagradditions:insanium_apple",
+          title: "究极苹果"
+        },
+        {
+          id: "7D13000000000248",
+          type: "item",
+          item: "mysticalagradditions:insanium_coal",
+          title: "究极煤炭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7D13000000000249"
+        }
+      ],
+      x: 22.50,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["163E751F282E7903"],
+      optional: true
+    }
+  ]
+}

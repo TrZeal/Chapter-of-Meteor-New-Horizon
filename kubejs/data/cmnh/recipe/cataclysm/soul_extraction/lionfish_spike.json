@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_lionfish"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:lionfish_spike"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_lionfish",
+    "souls": 1.5
+  }
+}

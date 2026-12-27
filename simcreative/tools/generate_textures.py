@@ -126,10 +126,6 @@ AE2_BLOCK_RECOLORED = {
     "authority_port_front_off": "io_port_front_off.png",
     "authority_port_top": "io_port_top.png",
     "authority_port_top_off": "io_port_top_off.png",
-    "authority_drive_front": "drive/drive_front.png",
-    "authority_drive_inside": "drive/drive_inside.png",
-    "authority_drive_inside_top": "drive/drive_inside_top.png",
-    "authority_drive_inside_bottom": "drive/drive_inside_bottom.png",
     "authority_generic_front": "generics/front.png",
     "authority_generic_back": "generics/back.png",
     "authority_generic_side": "generics/side.png",
@@ -457,6 +453,47 @@ def binding_card():
     return img
 
 
+def authority_terminal():
+    """16x16 opaque portable handheld Authority Terminal: grey metallic shell + emerald glowing screen."""
+    pal = {
+        ".": TRANSPARENT,
+        "O": (18, 22, 26, 255),
+        "H": (196, 202, 210, 255),
+        "M": (138, 144, 152, 255),
+        "D": (86, 92, 100, 255),
+        "B": (20, 34, 28, 255),
+        "1": (46, 148, 72, 255),
+        "2": (82, 212, 106, 255),
+        "3": (176, 248, 188, 255),
+        "A": (110, 232, 134, 255),
+        "K": (48, 54, 60, 255),
+        "L": (232, 198, 86, 255),
+    }
+    grid = [
+        "...........O....",
+        "..........OAO...",
+        "..OOOOOOOOOOO...",
+        "..OHHHHHHHHHMO..",
+        "..OHBBBBBBBBDO..",
+        "..OHB322111BDO..",
+        "..OHB222211BDO..",
+        "..OHB211111BDO..",
+        "..OHBBBBBBBBDO..",
+        "..OMMMMMMMMMDO..",
+        "..OMKKMKKMALDO..",
+        "..OMKKMKKMMMDO..",
+        "..OMMMMMMMMMDO..",
+        "..ODDDDDDDDDDO..",
+        "..OOOOOOOOOOOO..",
+        "................",
+    ]
+    img = blank()
+    for y, row in enumerate(grid):
+        for x, ch in enumerate(row):
+            img.putpixel((x, y), pal[ch])
+    return img
+
+
 def make_preview():
     names = list(COSMIC_UNIT_NAMES)
     names += list(MODULE_STYLES)
@@ -520,23 +557,12 @@ def main():
         (ITEM_DIR / (name + ".png.mcmeta")).write_text(
             json.dumps({"animation": {"frametime": 4, "interpolate": True}}, indent=2) + "\n", encoding="utf-8")
     save(binding_card(), ITEM_DIR, "binding_card")
-    save(make_logo(peak_frame(Image.open(ITEM_DIR / "general_disk_1.png").convert("RGBA"))),
+    save(authority_terminal(), ITEM_DIR, "authority_terminal")
+    save(make_logo(peak_frame(Image.open(ITEM_DIR / "creative_unit.png").convert("RGBA"))),
          ROOT / "src" / "main" / "resources", "simcreative_logo")
-    for name, (source_name, tint) in TERMINAL_SCREEN_TINTS.items():
-        tinted_ae2_texture(name, AE2_PART_ASSET_DIR / source_name, tint, PART_DIR)
-    for name, (source_name, tint) in TERMINAL_STATUS_TINTS.items():
-        tinted_ae2_texture(name, AE2_PART_ASSET_DIR / source_name, tint, PART_DIR)
-    for name, source_name in AE2_PART_RECOLORED.items():
-        save(authority_recolor(open_ae2_texture(AE2_PART_ASSET_DIR / source_name)), PART_DIR, name)
-    for name, source_name in AE2_BLOCK_RECOLORED.items():
-        save(authority_recolor(open_ae2_texture(AE2_BLOCK_ASSET_DIR / source_name)), BLOCK_DIR, name)
     make_preview()
     print("Generated", len(list(ITEM_DIR.glob("*.png"))), "item textures and",
-          len(cosmic_sources), "Avaritia cosmic masks,",
-          len(TERMINAL_SCREEN_TINTS), "tinted terminal screen masks,",
-          len(TERMINAL_STATUS_TINTS), "tinted status textures,",
-          len(AE2_PART_RECOLORED), "recoloured part textures and",
-          len(AE2_BLOCK_RECOLORED), "recoloured block textures.")
+          len(cosmic_sources), "Avaritia cosmic masks.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_the_leviathan"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:tidal_claws"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_the_leviathan",
+    "souls": 4.0
+  }
+}

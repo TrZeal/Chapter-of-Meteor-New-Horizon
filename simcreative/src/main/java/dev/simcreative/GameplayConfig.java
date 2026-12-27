@@ -25,8 +25,8 @@ public final class GameplayConfig {
     private static volatile Values values = new Values();
 
     public static final class WithdrawCost {
-        public String type = "ae";
-        public double amount = 100.0;
+        public String type = "none";
+        public double amount = 0.0;
         public String item = "";
         public int count = 1;
     }
@@ -50,8 +50,8 @@ public final class GameplayConfig {
 
     private static WithdrawCost defaultWithdrawCost() {
         WithdrawCost cost = new WithdrawCost();
-        cost.type = "ae";
-        cost.amount = 100.0;
+        cost.type = "none";
+        cost.amount = 0.0;
         return cost;
     }
 
@@ -101,7 +101,7 @@ public final class GameplayConfig {
             for (WithdrawCost c : v.withdraw_costs) {
                 if (c == null || c.type == null) continue;
                 c.type = c.type.trim().toLowerCase(Locale.ROOT);
-                if (!c.type.equals("ae") && !c.type.equals("xp_levels") && !c.type.equals("me_item")) {
+                if (!c.type.equals("none") && !c.type.equals("ae") && !c.type.equals("xp_levels") && !c.type.equals("me_item")) {
                     SimCreativeMod.LOGGER.warn("gameplay.json: 忽略未知取物代价类型 '{}'", c.type);
                     continue;
                 }

@@ -19,7 +19,7 @@
 	#Should crops have a chance of dropping a second seed when harvested?
 	secondarySeedDrops = true
 	#Should resource crops need to be planted on their effective Farmland to grow?
-	requiresEffectiveFarmland = false
+	requiresEffectiveFarmland = true
 	#Should the Wither drop essence when killed with an essence weapon?
 	witherDropsEssence = true
 	#Should the Wither drop Cognizant Dust when killed with a Mystical Enlightenment enchanted essence weapon?
@@ -39,7 +39,7 @@
 	#Should Supremium & Awakened Supremium Armor be unbreakable?
 	unbreakableSupremiumArmor = false
 	#Should fake players be able to use watering cans?
-	fakePlayerWatering = true
+	fakePlayerWatering = false
 	#Should wearing a full set of Awakened Supremium armor grant the Plant Growth AOE set bonus?
 	awakenedSupremiumSetBonus = true
 

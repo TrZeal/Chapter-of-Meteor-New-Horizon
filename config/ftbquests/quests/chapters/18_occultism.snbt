@@ -1,0 +1,684 @@
+{
+  id: "7E18000000000000",
+  filename: "18_occultism",
+  title: "神秘学与魔灵工程",
+  icon: {
+    id: "occultism:dictionary_of_spirits"
+  },
+  group: "552D27335CDA8FE3",
+  order_index: 18,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7E18000000000010",
+      title: "异界之门与魔灵全书",
+      description: ["神秘学以灵火嬗变、五芒星阵召唤与异界矿业为核心，同时通过&eCreate: Occult Engineering&r与机械动力深度联动：", "", "1、&5魔鬼之梦&r：割草收集魔鬼之梦种子，收获果实后与书合成&e魔灵全书&r——书中按阶位完整收录了全部五芒星阵的3D投影预览；", "2、&d紫色灵火&r：将魔鬼之梦果实丢在地上用打火石点燃即可唤出不烧方块的灵火，投入钻石即可淬炼出&b魔灵同调宝石&r。"],
+      icon: {
+        id: "occultism:dictionary_of_spirits"
+      },
+      tasks: [
+        {
+          id: "7E18000000000011",
+          type: "item",
+          item: "occultism:datura_seeds",
+          title: "魔鬼之梦种子"
+        },
+        {
+          id: "7E18000000000012",
+          type: "item",
+          item: "occultism:dictionary_of_spirits",
+          title: "魔灵全书"
+        },
+        {
+          id: "7E18000000000013",
+          type: "item",
+          item: "occultism:spirit_attuned_gem",
+          title: "魔灵同调宝石"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E18000000000014"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 360,
+      dependencies: ["0661F98A87EEFD6B"],
+      optional: true
+    },
+    {
+      id: "7E18000000000020",
+      title: "第三只眼与异界石材",
+      description: ["异界木材与异界矿石平时伪装成普通橡木与下界岩，需开启&d第三只眼&r方能识破真容：", "", "1、&e灵火直炼&r：直接将安山岩与橡木原木投入紫色灵火，即可稳定获得&b异界石&r与&a异界原木&r；", "2、&d异界眼镜&r：生吃魔鬼之梦果实可短暂开启第三只眼，但难免伴随眩晕；尽早合成&e异界眼镜&r戴在头盔或饰品槽，即可无副作用常驻识破一切异界矿脉与灵木。"],
+      icon: {
+        id: "occultism:otherworld_goggles"
+      },
+      tasks: [
+        {
+          id: "7E18000000000021",
+          type: "item",
+          item: "occultism:otherstone",
+          title: "异界石"
+        },
+        {
+          id: "7E18000000000022",
+          type: "item",
+          item: "occultism:otherworld_log",
+          title: "异界原木"
+        },
+        {
+          id: "7E18000000000023",
+          type: "item",
+          item: "occultism:otherworld_goggles",
+          title: "异界眼镜"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E18000000000024"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      min_width: 350,
+      dependencies: ["7E18000000000010"],
+      optional: true
+    },
+    {
+      id: "7E18000000000030",
+      title: "烛火、祭碗与白粉笔",
+      description: ["搭起第一座正规五芒星仪式阵所需的全套基础器具：", "", "1、&e动物油脂与大号蜡烛&r：用屠宰刀击杀猪、牛、羊等大型动物收集动物油脂，铸成大号蜡烛用以稳固仪式阵；", "2、&b双碗分工&r：中心摆1只&6黄金仪式之碗&r（用于放绑定好的束缚之书启动仪式），外围摆若干&7献祭之碗&r承放仪式原料；", "3、&f白色粉笔&r：烧制异界原木得异界木炭、烧制异界石得灰烬，合出洁白粉笔后在魔灵全书点「预览」即可按全息投影逐格描绘阵纹。"],
+      icon: {
+        id: "occultism:golden_sacrificial_bowl"
+      },
+      tasks: [
+        {
+          id: "7E18000000000031",
+          type: "item",
+          item: "occultism:tallow",
+          title: "动物油脂"
+        },
+        {
+          id: "7E18000000000032",
+          type: "item",
+          item: "occultism:large_candle",
+          title: "大号蜡烛"
+        },
+        {
+          id: "7E18000000000033",
+          type: "item",
+          item: "occultism:sacrificial_bowl",
+          title: "献祭之碗"
+        },
+        {
+          id: "7E18000000000034",
+          type: "item",
+          item: "occultism:golden_sacrificial_bowl",
+          title: "黄金仪式之碗"
+        },
+        {
+          id: "7E18000000000035",
+          type: "item",
+          item: "occultism:chalk_white",
+          title: "白色粉笔"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E18000000000036"
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["7E18000000000020"],
+      optional: true
+    },
+    {
+      id: "7E18000000000040",
+      title: "彩色粉笔与进阶五芒星",
+      description: ["更高阶的魔灵绑定与注魔仪式需要多色粉笔协同勾勒：", "", "·&e黄色粉笔&r解锁魔灵注魔与高阶召唤阵；", "·&5紫色粉笔&r借黑曜石粉与末影粉之力开启巨灵与维度存储仪式；", "·&c红色粉笔&r以火灵灵髓淬炼，专司火灵、魔王及高危无束缚召唤阵。", "", "&b省心诀窍&r：后期集齐多色粉笔可合成&d彩虹粉笔&r，一笔即可通配任意颜色符文，无需反复切笔！"],
+      icon: {
+        id: "occultism:chalk_purple"
+      },
+      tasks: [
+        {
+          id: "7E18000000000041",
+          type: "item",
+          item: "occultism:chalk_gold",
+          title: "黄色粉笔"
+        },
+        {
+          id: "7E18000000000042",
+          type: "item",
+          item: "occultism:chalk_purple",
+          title: "紫色粉笔"
+        },
+        {
+          id: "7E18000000000043",
+          type: "item",
+          item: "occultism:chalk_red",
+          title: "红色粉笔"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E18000000000044"
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      min_width: 360,
+      dependencies: ["7E18000000000030"],
+      optional: true
+    },
+    {
+      id: "7E18000000000050",
+      title: "初阶魔精召唤与搬运",
+      description: ["将&b束缚之书：魔精&r与魔灵全书放进合成格绑定真名，再投入黄金仪式之碗即可召唤第一批勤劳魔精：", "", "1、&a驻守奥术ME控制器&r：&e魔精清洁工&r与&e魔精搬运工&r均&a无灵髓衰退、永不消失&r，将其驻留在奥术ME控制器附近即可永久满足「附近魔灵」条件（切勿用会衰减的交易者或时间魔灵）；也可装入收容罐做成&d罐装魔灵&r摆在控制器5×5×5范围内直接算数；", "2、&b免管道物流&r：手持召唤之书可为魔精指定抽取容器、存放目标与物品白名单，轻松搭出可爱又灵活的地面短驳网络。"],
+      icon: {
+        id: "occultism:book_of_binding_foliot"
+      },
+      tasks: [
+        {
+          id: "7E18000000000051",
+          type: "item",
+          item: "occultism:book_of_binding_foliot",
+          title: "束缚之书：魔精"
+        },
+        {
+          id: "7E18000000000052",
+          type: "item",
+          item: "occultism:book_of_calling_foliot_transport_items",
+          title: "召唤之书：魔精搬运工"
+        },
+        {
+          id: "7E18000000000053",
+          type: "item",
+          item: "occultism:book_of_calling_foliot_cleaner",
+          title: "召唤之书：魔精清洁工"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E18000000000054"
+        }
+      ],
+      x: -2.50,
+      y: -2.50,
+      min_width: 360,
+      dependencies: ["7E18000000000030"],
+      optional: true
+    },
+    {
+      id: "7E18000000000060",
+      title: "巨灵与碎矿倍增产线",
+      description: ["晋升二阶&b巨灵&r后，神秘学的免费倍矿与收纳能力大幅跃升：", "", "1、&e碎矿魔灵梯队&r：魔精碎矿工即可1原矿/粗矿出2粉，巨灵碎矿工提至3倍，后期火灵与魔王碎矿工更是直达&d4倍与6倍零耗电无损碎矿&r；", "2、&b空灵魂宝石&r：右键即可将任意生物或魔灵收入掌中随身搬运，移动重要工作魔灵到新基地或奥术中枢旁极其顺手。"],
+      icon: {
+        id: "occultism:soul_gem"
+      },
+      tasks: [
+        {
+          id: "7E18000000000061",
+          type: "item",
+          item: "occultism:book_of_binding_djinni",
+          title: "束缚之书：巨灵"
+        },
+        {
+          id: "7E18000000000062",
+          type: "item",
+          item: "occultism:soul_gem",
+          title: "灵魂宝石"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E18000000000063"
+        }
+      ],
+      x: 0.00,
+      y: -2.50,
+      min_width: 350,
+      dependencies: ["7E18000000000040", "7E18000000000050"],
+      optional: true
+    },
+    {
+      id: "7E18000000000070",
+      title: "维度存储促动器",
+      description: ["无需拉线与供电的纯魔法海量存储中枢，与奥术ME网络互补共存：", "", "1、&d维度存储促动器&r：自带合成格与搜索栏，且&a完全支持被AE2存储总线直连&r作为廉价大仓库；", "2、&b稳定器扩容&r：将1阶至4阶维度存储稳定器对准促动器顶部水晶球摆放，容量成倍飙升；", "3、&e存储访问器&r：潜行右键促动器绑定后即可跨维度随身无线存取与合成。"],
+      icon: {
+        id: "occultism:storage_controller"
+      },
+      tasks: [
+        {
+          id: "7E18000000000071",
+          type: "item",
+          item: "occultism:storage_controller",
+          title: "维度存储促动器"
+        },
+        {
+          id: "7E18000000000072",
+          type: "item",
+          item: "occultism:storage_remote",
+          title: "存储访问器"
+        },
+        {
+          id: "7E18000000000073",
+          type: "item",
+          item: "occultism:storage_stabilizer_tier1",
+          title: "1阶维度存储稳定器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E18000000000074"
+        }
+      ],
+      x: 2.50,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7E18000000000060"],
+      optional: true
+    },
+    {
+      id: "7E18000000000080",
+      title: "下界艾瑟金属勘探",
+      description: ["神秘学最具代表性的天蓝色神金&b艾瑟金属&r深藏在下界岩中，平时伪装成普通下界岩，须按三步采掘：", "", "1、&e探测杖定位&r：手持探测杖潜行右键下界岩调谐，再长按右键循着晶体指引直奔矿脉；", "2、&d戴镜现形&r：戴上异界眼镜看清艾瑟矿石真身；", "3、&b同调镐开采&r：先用注魔仪式制出&e魔灵同调镐头&r合成灌注镐挖下首批艾瑟矿，熔炼出&b艾瑟金属锭&r后立刻锻造耐久更高、采掘更快的&b艾瑟金属镐&r！"],
+      icon: {
+        id: "occultism:iesnium_ingot"
+      },
+      tasks: [
+        {
+          id: "7E18000000000081",
+          type: "item",
+          item: "occultism:divination_rod",
+          title: "探测杖"
+        },
+        {
+          id: "7E18000000000082",
+          type: "item",
+          item: "occultism:spirit_attuned_pickaxe_head",
+          title: "魔灵同调镐头"
+        },
+        {
+          id: "7E18000000000083",
+          type: "item",
+          item: "occultism:iesnium_ingot",
+          title: "艾瑟金属锭"
+        },
+        {
+          id: "7E18000000000084",
+          type: "item",
+          item: "occultism:iesnium_pickaxe",
+          title: "艾瑟金属镐"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E18000000000085"
+        }
+      ],
+      x: 2.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["7E18000000000040"],
+      optional: true
+    },
+    {
+      id: "7E18000000000090",
+      title: "火灵与魔王高阶仪式",
+      description: ["向三阶&c火灵&r与四阶&b魔王&r发起挑战，收集其精粹以启封最深奥的五芒星阵：", "", "1、&c火灵灵髓&r：通过无束缚火灵召唤阵唤出野生火灵并将其击败，掉落的火灵灵髓既是合成红色粉笔的关键，也是魔王仪式的入场券；", "2、&b魔王灵髓&r：备足战备在魔王召唤阵中迎战并击败无束缚魔王，获取&d魔王灵髓&r以锻造顶阶碎矿、魔宠与维度采矿神灯。"],
+      icon: {
+        id: "occultism:marid_essence"
+      },
+      tasks: [
+        {
+          id: "7E18000000000091",
+          type: "item",
+          item: "occultism:book_of_binding_afrit",
+          title: "束缚之书：火灵"
+        },
+        {
+          id: "7E18000000000092",
+          type: "item",
+          item: "occultism:afrit_essence",
+          title: "火灵灵髓"
+        },
+        {
+          id: "7E18000000000093",
+          type: "item",
+          item: "occultism:book_of_binding_marid",
+          title: "束缚之书：魔王"
+        },
+        {
+          id: "7E18000000000094",
+          type: "item",
+          item: "occultism:marid_essence",
+          title: "魔王灵髓"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E18000000000095"
+        }
+      ],
+      x: 5.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7E18000000000080"],
+      optional: true
+    },
+    {
+      id: "7E180000000000A0",
+      title: "维度矿井虚空采掘",
+      description: ["不破坏任何地表地貌、零耗电纯魔法的虚空采矿神机：", "", "1、&d维度矿井&r：放入魔灵神灯后自动源源不断从异界虚空采回主世界、下界与深层稀有矿石（包括直接采出艾瑟金属矿）；", "2、&e神灯升阶与钛铱开采&r：采矿神灯从&a矿工魔精&r→&b掘矿者巨灵&r一路晋升至四阶&d魔王大师采矿魔灵&r（矿脉领主魔王），不仅采掘速度成倍飙升，&c高阶的钛矿与铱矿也必须依靠四阶魔王大师采矿魔灵方能从维度矿井中采出&r；记得为神灯打上&e耐久、效率、时运与经验修补&r附魔以延长采掘寿命！"],
+      icon: {
+        id: "occultism:dimensional_mineshaft"
+      },
+      tasks: [
+        {
+          id: "7E180000000000A1",
+          type: "item",
+          item: "occultism:dimensional_mineshaft",
+          title: "维度矿井"
+        },
+        {
+          id: "7E180000000000A2",
+          type: "item",
+          item: "occultism:miner_foliot_unspecialized",
+          title: "矿工魔精"
+        },
+        {
+          id: "7E180000000000A3",
+          type: "item",
+          item: "occultism:miner_djinni_ores",
+          title: "掘矿者巨灵"
+        },
+        {
+          id: "7E180000000000A4",
+          type: "item",
+          item: "occultism:miner_marid_master",
+          title: "矿脉领主魔王"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E180000000000A5"
+        }
+      ],
+      x: 7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 370,
+      dependencies: ["7E18000000000090"],
+      optional: true
+    },
+    {
+      id: "7E180000000000B0",
+      title: "动力魔灵工程联动",
+      description: ["由&eCreate: Occult Engineering&r架起的机械动力×神秘学自动化桥梁，彻底告别手摆五芒星献祭之碗：", "", "1、&b魔魂百科与纯银燃素&r：翻阅&e魔魂百科&r掌握全套动力魔灵机械，炼制&f纯银锭&r并提炼高能&6燃素&r；", "2、&d动力仪式仓&r：接入机械动力旋转应力即可&a全自动执行神秘学仪式&r，轻松接入AE2处理样板量产束缚与注魔成品；", "3、&e动力打粉器与货物燃素港&r：动力打粉器将魔灵碎矿倍增工业化，货物燃素港则可将燃素能量与魔灵物流无缝接入机械动力链式传送网络！"],
+      icon: {
+        id: "occultengineering:mechanical_chamber"
+      },
+      tasks: [
+        {
+          id: "7E180000000000B1",
+          type: "item",
+          item: "occultengineering:encyclopedia_of_souls",
+          title: "魔魂百科"
+        },
+        {
+          id: "7E180000000000B2",
+          type: "item",
+          item: "occultengineering:sterling_silver_ingot",
+          title: "纯银锭"
+        },
+        {
+          id: "7E180000000000B3",
+          type: "item",
+          item: "occultengineering:phlogiston",
+          title: "燃素"
+        },
+        {
+          id: "7E180000000000B4",
+          type: "item",
+          item: "occultengineering:mechanical_chamber",
+          title: "动力仪式仓"
+        },
+        {
+          id: "7E180000000000B5",
+          type: "item",
+          item: "occultengineering:mechanical_pulverizer",
+          title: "动力打粉器"
+        },
+        {
+          id: "7E180000000000B6",
+          type: "item",
+          item: "occultengineering:phlogiport",
+          title: "货物燃素港"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E180000000000B7"
+        }
+      ],
+      x: 2.50,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E18000000000040", "6A1C4E8091B2D305"],
+      optional: true
+    },
+    {
+      id: "7E180000000000C0",
+      title: "神秘学终局汇流",
+      description: ["异界深处开采淬炼而来的天蓝神金终将汇入星之篇章的终焉洪流：", "", "·&b艾瑟金属锭&r作为神秘学支线的核心信物，在9×9终焉工作台中汇入&d无尽催化剂&r的九线大汇流配方。"],
+      icon: {
+        id: "occultism:iesnium_ingot"
+      },
+      tasks: [
+        {
+          id: "7E180000000000C1",
+          type: "item",
+          item: "occultism:iesnium_ingot",
+          title: "艾瑟金属锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E180000000000C2"
+        }
+      ],
+      x: 10.00,
+      y: 0.00,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 360,
+      dependencies: ["7E180000000000A0"],
+      optional: true
+    },
+    {
+      id: "7E18000000000058",
+      title: "罐装魔灵",
+      description: ["将神秘学魔灵安稳收容入罐，用于满足奥术ME控制器「附近魔灵」驻留需求：", "", "1、&e活体直接装罐&r：手持空的&b收容罐&r直接右键世界中召唤出的任意神秘学活体魔灵（魔精、巨灵、火灵或魔王）即可装入罐中；", "2、&b灵魂宝石注罐&r：手持装有魔灵的&e灵魂宝石&r右键已放置在地面上的空收容罐（若使用脆弱灵魂宝石会在装罐后消耗碎裂，常规灵魂宝石则会倒空并保留空宝石）；", "3、&d典籍无序合成&r：在合成台将1个空&b收容罐&r、任意1本已绑定真名的魔灵束缚之书（&a魔精&r/&b巨灵&r/&c火灵&r/&d魔王&r）与1枚&b魔灵同调宝石&r无序合成，亦可直接制得&d罐装魔灵&r；", "4、&a直连奥术中枢&r：把罐装魔灵摆放在奥术ME控制器&e5×5×5检测范围&r内即直接计入驻留魔灵，省心稳固、不会走失。"],
+      icon: {
+        id: "curvy_magic:jarred_spirit"
+      },
+      tasks: [
+        {
+          id: "7E18000000000059",
+          type: "item",
+          item: "curvy_magic:jarred_spirit",
+          title: "罐装魔灵"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E1800000000005A"
+        }
+      ],
+      x: -2.50,
+      y: -5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7E18000000000050", "2A219442B7686DA0"],
+      optional: true
+    },
+    {
+      id: "7C18000000000210",
+      title: "金属粉笔与五芒星阵蓝图",
+      description: ["&e动力魔灵工程&r扩充了铜、锌、黄铜等工业金属粉笔与一键复制阵图的&b五芒星蓝图&r系统：", "", "1、&6金属粉笔体系&r：用铜、锌、黄铜与纯银灰烬制成的工业粉笔用于描绘动力魔灵专属五芒星阵；", "2、&b五芒星祭坛与蓝图&r：再也不必每次换阵或搬家时手拿魔灵全书一格格重画粉笔字！在&e五芒星祭坛&r中将目标仪式阵刻入&b五芒星蓝图&r，即可快速对位投影与批量部署复杂仪式阵。"],
+      icon: {
+        id: "occultengineering:pentacle_altar"
+      },
+      tasks: [
+        {
+          id: "7C18000000000211",
+          type: "item",
+          item: "occultengineering:chalk_copper",
+          title: "铜粉笔"
+        },
+        {
+          id: "7C18000000000212",
+          type: "item",
+          item: "occultengineering:chalk_zinc",
+          title: "锌粉笔"
+        },
+        {
+          id: "7C18000000000213",
+          type: "item",
+          item: "occultengineering:chalk_brass",
+          title: "黄铜粉笔"
+        },
+        {
+          id: "7C18000000000214",
+          type: "item",
+          item: "occultengineering:pentacle_altar",
+          title: "五芒星祭坛"
+        },
+        {
+          id: "7C18000000000215",
+          type: "item",
+          item: "occultengineering:pentacle_schematic",
+          title: "五芒星蓝图"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7C18000000000216"
+        }
+      ],
+      x: 0.00,
+      y: 2.50,
+      min_width: 380,
+      dependencies: ["7E18000000000040", "6A1C4E8091B2D305"],
+      optional: true
+    },
+    {
+      id: "7C18000000000220",
+      title: "变灵召唤与三阶动力升级",
+      description: ["将动力仪式仓与动力打粉器的工业产能推向顶峰的高阶魔灵工程：", "", "1、&d变灵与变灵石碑&r：绑定并召唤&e变灵&r驻入&b变灵石碑&r，配合&a异界探测器&r可在开启第三只眼或异界感应时输出精准红石控制信号；", "2、&c巨灵、火灵与魔王动力升级&r：为&d动力仪式仓&r与&e动力打粉器&r依次加装巨灵、火灵乃至顶阶&d魔王动力升级&r，不仅大幅压缩自动仪式耗时，还能让动力打粉器直接享受高阶魔灵的&6多倍碎矿增产倍率&r！"],
+      icon: {
+        id: "occultengineering:mechanical_upgrade_marid"
+      },
+      tasks: [
+        {
+          id: "7C18000000000221",
+          type: "item",
+          item: "occultengineering:book_of_binding_puca",
+          title: "束缚之书：变灵"
+        },
+        {
+          id: "7C18000000000222",
+          type: "item",
+          item: "occultengineering:pucalith",
+          title: "变灵石碑"
+        },
+        {
+          id: "7C18000000000223",
+          type: "item",
+          item: "occultengineering:otherworld_detector",
+          title: "异界探测器"
+        },
+        {
+          id: "7C18000000000224",
+          type: "item",
+          item: "occultengineering:mechanical_upgrade_djinni",
+          title: "巨灵动力升级"
+        },
+        {
+          id: "7C18000000000225",
+          type: "item",
+          item: "occultengineering:mechanical_upgrade_afrit",
+          title: "火灵动力升级"
+        },
+        {
+          id: "7C18000000000226",
+          type: "item",
+          item: "occultengineering:mechanical_upgrade_marid",
+          title: "魔王动力升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7C18000000000227"
+        }
+      ],
+      x: 5.00,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E180000000000B0"],
+      optional: true
+    }
+  ]
+}

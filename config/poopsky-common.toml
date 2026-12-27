@@ -2,7 +2,7 @@
 	#Whether the dedicated server level-type default should be set to poopsky
 	setPoopskyDefault = false
 	#Whether the custom void generator should also keep the nether empty
-	voidNetherGeneration = true
+	voidNetherGeneration = false
 	#Which toilet to generate at the PoopSky spawn point.
 	#Allowed values: WOODEN_TOILET, SKY_FLUSH_TOILET, RANDOM_TOILET
 	#Allowed Values: WOODEN_TOILET, SKY_FLUSH_TOILET, RANDOM_TOILET
@@ -18,7 +18,7 @@
 
 [trades]
 	#Whether to Disable the plug trades
-	plugTrades = false
+	plugTrades = true
 	#Whether to Disable the upgrade template trades
 	upgradeTemplate = false
 

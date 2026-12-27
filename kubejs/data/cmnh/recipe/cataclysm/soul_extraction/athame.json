@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_deepling_caster"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:athame"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_deepling_caster",
+    "souls": 4.0
+  }
+}

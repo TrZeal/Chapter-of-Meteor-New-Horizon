@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ender_golem"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:void_core"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_ender_golem",
+    "souls": 3.0
+  }
+}

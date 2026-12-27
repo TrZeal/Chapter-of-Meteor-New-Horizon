@@ -1,23 +1,23 @@
 package dev.simcreative;
 
-import appeng.api.stacks.AEItemKey;
-import appeng.api.stacks.GenericStack;
-import appeng.core.AEConfig;
-import appeng.items.storage.StorageCellTooltipComponent;
+import committee.nova.mods.avaritia.api.utils.lang.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.server.level.ServerPlayer;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,8 +26,28 @@ import java.util.Optional;
 /** Item types. Tier is part of the item identity, capacity comes from DiskData. */
 public final class ModItems {
     private static final int TOOLTIP_LIMIT = 12;
+    private static final int ICON_TOOLTIP_MAX = 16;
 
     private ModItems() { }
+
+    /** Portable wireless Authority Terminal: right-click to open the creative catalog from any active Chubby Nailong Core. */
+    public static class AuthorityTerminalItem extends Item {
+        public AuthorityTerminalItem(Item.Properties props) { super(props); }
+
+        @Override
+        public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+            tooltip.add(Component.translatable("tooltip.simcreative.authority_terminal.desc").withStyle(ChatFormatting.GRAY));
+        }
+
+        @Override
+        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!level.isClientSide() && player instanceof ServerPlayer sp) {
+                AuthorityService.openCreativeTerminal(sp, true);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        }
+    }
 
     public static class GeneralDiskItem extends Item {
         private final int tier;
@@ -42,21 +62,21 @@ public final class ModItems {
 
         @Override
         public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
-            if (!AEConfig.instance().isTooltipShowCellContent()) return Optional.empty();
-            List<GenericStack> content = new ArrayList<>();
+            List<ItemStack> icons = new ArrayList<>();
+            int overflow = 0;
             for (String id : DiskData.entries(stack)) {
                 ResourceLocation key = ResourceLocation.tryParse(id);
                 if (key == null) continue;
                 Item item = BuiltInRegistries.ITEM.get(key);
                 if (item == null || item == Items.AIR) continue;
-                content.add(new GenericStack(AEItemKey.of(item), 1));
+                if (icons.size() < ICON_TOOLTIP_MAX) {
+                    icons.add(new ItemStack(item));
+                } else {
+                    overflow++;
+                }
             }
-            if (content.isEmpty()) return Optional.empty();
-            int limit = Math.max(0, AEConfig.instance().getTooltipMaxCellContentShown());
-            boolean hasMore = content.size() > limit;
-            if (hasMore) content = new ArrayList<>(content.subList(0, limit));
-            if (content.isEmpty()) return Optional.empty();
-            return Optional.of(new StorageCellTooltipComponent(List.of(), content, hasMore, false));
+            if (icons.isEmpty()) return Optional.empty();
+            return Optional.of(new DiskTooltipComponent(icons, overflow));
         }
     }
 
@@ -99,18 +119,15 @@ public final class ModItems {
             tooltip.add(Component.translatable("tooltip.simcreative.disk.empty").withStyle(ChatFormatting.DARK_GRAY));
             return;
         }
-        // 通用单元的样本由 AE2 原版存储元件图标行展示（see GeneralDiskItem#getTooltipImage）。
         if (!ability) return;
         int shown = Math.min(entries.size(), TOOLTIP_LIMIT);
         for (int i = 0; i < shown; i++) {
             String id = entries.get(i);
-            Component name = ability ? abilityName(id) : sampleName(id);
+            Component name = abilityName(id);
             tooltip.add(Component.literal(" • ").withStyle(ChatFormatting.DARK_GRAY).append(name));
-            if (ability) {
-                tooltip.add(Component.literal("   ")
-                        .append(Component.translatable("tooltip.simcreative.authority_card.desc." + id)
-                                .withStyle(ChatFormatting.GRAY)));
-            }
+            tooltip.add(Component.literal("   ")
+                    .append(Component.translatable("tooltip.simcreative.authority_card.desc." + id)
+                            .withStyle(ChatFormatting.GRAY)));
         }
         if (entries.size() > shown) {
             tooltip.add(Component.translatable("tooltip.simcreative.disk.more", entries.size() - shown).withStyle(ChatFormatting.DARK_GRAY));
@@ -119,17 +136,6 @@ public final class ModItems {
 
     private static Component abilityName(String id) {
         return Component.translatable("ability.simcreative." + id).withStyle(ChatFormatting.AQUA);
-    }
-
-    private static Component sampleName(String id) {
-        ResourceLocation key = ResourceLocation.tryParse(id);
-        if (key != null) {
-            Item item = BuiltInRegistries.ITEM.get(key);
-            if (item != null && item != Items.AIR) {
-                return new ItemStack(item).getHoverName().copy().withStyle(ChatFormatting.AQUA);
-            }
-        }
-        return Component.literal(id).withStyle(ChatFormatting.AQUA);
     }
 
     public static class ModuleItem extends Item {
@@ -181,6 +187,43 @@ public final class ModItems {
                 AuthorityService.bindCard(sp, card);
             }
             return InteractionResultHolder.sidedSuccess(card, level.isClientSide());
+        }
+    }
+
+    /** User-special endgame keepsake: Re-Avaritia flowing rainbow text and right-click Survival/Creative toggle. */
+    public static class PostdocCertificateItem extends Item {
+        public PostdocCertificateItem(Item.Properties props) { super(props); }
+
+        @Override
+        public Component getName(ItemStack stack) {
+            String raw = Component.translatable(this.getDescriptionId(stack)).getString();
+            return Component.literal(TextUtils.makeFabulous(raw));
+        }
+
+        @Override
+        public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+            String quote = Component.translatable("tooltip.simcreative.postdoc_certificate.quote").getString();
+            tooltip.add(Component.literal(TextUtils.makeFabulous(quote)));
+            tooltip.add(Component.translatable("tooltip.simcreative.postdoc_certificate.usage").withStyle(ChatFormatting.GRAY));
+        }
+
+        @Override
+        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!level.isClientSide() && player instanceof ServerPlayer sp) {
+                boolean isCreative = sp.gameMode.getGameModeForPlayer() == GameType.CREATIVE;
+                if (isCreative) {
+                    sp.setGameMode(GameType.SURVIVAL);
+                    sp.displayClientMessage(Component.translatable("message.simcreative.postdoc_certificate.to_survival"), true);
+                    level.playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 0.95f);
+                } else {
+                    sp.setGameMode(GameType.CREATIVE);
+                    sp.displayClientMessage(Component.translatable("message.simcreative.postdoc_certificate.to_creative"), true);
+                    level.playSound(null, sp.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.9f, 1.35f);
+                }
+                player.getCooldowns().addCooldown(this, 5);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
     }
 }

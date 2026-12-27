@@ -1,0 +1,610 @@
+{
+  id: "4966085D9C7CECAF",
+  filename: "04_uni_authority_era",
+  title: "大学：权能纪元",
+  icon: {
+    id: "simcreative:authority_terminal"
+  },
+  group: "00D8BCA6BBC1F065",
+  order_index: 3,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "5B9E5B1A7E7BB772",
+      title: "权能绑定启程礼",
+      description: ["奉上一张权能绑定卡与30级经验，手持绑定卡右键即可完成首次认主。", "", "后续可先收集7种奶龙建材，再通过奶豆核心、炼狱工作台与双奶龙核心逐步搭建完整的权能体系。"],
+      icon: {
+        id: "simcreative:binding_card"
+      },
+      tasks: [
+        {
+          id: "2483DCB8AF66FAB8",
+          type: "checkmark",
+          title: "领取"
+        }
+      ],
+      rewards: [
+        {
+          type: "item",
+          item: "simcreative:binding_card",
+          count: 1,
+          id: "458DEB334460750D"
+        },
+        {
+          type: "xp_levels",
+          xp_levels: 30,
+          id: "58D7D956FAF2AE33"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 340,
+      dependencies: ["16A670BB2C8E5314"]
+    },
+    {
+      id: "74DA8A6F61B7CF37",
+      title: "圆墩墩奶龙核心与便携终端",
+      description: ["承载创造资源单元的巨型多方块结构，由黄桃、蛋白、蛋黄、奶藻、龙眼核与风味渐变手套筑成，可在JEI中进行3D结构预览或使用多方块建造工具一键成型：", "", "1、&6核心锻造&r：在5×5&c炼狱工作台&r锻造圆墩墩奶龙核心，置于巨构肚子正中央即可成型，激活后腹腔内部会自动照亮；", "2、&d四维供能&r：从后背金色拱门步入腹腔，向中心主控持续供给&5魔源&r（1/t，可用支配之杖连接中转器或直接接&d弯曲魔源管道&r）、&b魔力&r（1/t，可用魔力发射器或直接接&a弯曲魔力管道&r）与&6气压&r（>4.5bar，上限5.0bar），并在肚内或周围驻留至少&a2只书龙&r（可直接摆放2个&b罐装书龙&r）；", "3、&a资源与取物&r：主控内置&e10个创造资源单元槽&r与1个权能绑定卡槽；激活后可在主控界面点「打开创造目录」，也可手持&b权能终端&r随时右键远程取物。"],
+      icon: {
+        id: "cmnh:chubby_nailong_controller"
+      },
+      tasks: [
+        {
+          id: "1955F07C3D340111",
+          type: "item",
+          item: "simcreative:binding_card",
+          title: "权能绑定卡"
+        },
+        {
+          id: "67BFD418744D7019",
+          type: "item",
+          item: "cmnh:chubby_nailong_controller",
+          title: "圆墩墩奶龙核心"
+        },
+        {
+          id: "407CF967A7ACA0DF",
+          type: "item",
+          item: "simcreative:authority_terminal",
+          title: "权能终端"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "4CA26D9CA42E3661"
+        }
+      ],
+      x: 0.00,
+      y: -4.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 410,
+      dependencies: ["0020617117F3AE35", "1672153ABDD22640", "7A40000000000030", "604CC6740A5711AE", "65292FAC6FC79E8A", "7C20000000000006", "123FDBC4FC034978"]
+    },
+    {
+      id: "098E7E984FEA4EA8",
+      title: "奶豆核心",
+      description: ["负责学习样本、激活资源单元与铭刻权能卡的多方块结构，由黄桃、蛋白、蛋黄、奶藻、龙眼核与棕椰筑成，可在JEI中进行3D结构预览或使用多方块建造工具一键成型：", "", "1、&6腹腔主控&r：将奶豆核心置于腹腔中央即可成型，成型后无需供能即自动激活并点亮内部空间，从后背金色拱门步入即可操作，也支持漏斗与管道直连主控自动投料；", "2、&e左投右写&r：左3×3共9格放普通物品、权能卡或空白单元，右1格放创造资源单元或创造权能单元；学满32个样本后短暂停顿&e0.5秒&r，随后按&e每秒20个&r自动继续抽取左槽物品判定激活，左键点击任意空左槽或点击界面按钮可查看进度。"],
+      icon: {
+        id: "cmnh:naidou_controller"
+      },
+      tasks: [
+        {
+          id: "643C1CD7CB983AD0",
+          type: "item",
+          item: "cmnh:naidou_controller",
+          title: "奶豆核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7467DC92F8E8FEF6"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["5B9E5B1A7E7BB772"]
+    },
+    {
+      id: "642FCB63D1DC24A4",
+      title: "第一证：激活成功",
+      description: ["右槽放创造资源单元，左槽投入充足的可再生普通物品：", "", "1、先学满&e32个样本&r进入待激活，奶豆核心停顿0.5秒后按每秒20个的速率自动继续滚动判定；", "2、第一层触发概率从&e0.01%起，每次未触发+0.02%，上限5%&r（按物品ID全服共享累进，触发后清零）；", "3、触发后再判终层&a30%成功/70%失败重置&r（清空该单元此ID进度并冷却5秒）。"],
+      icon: {
+        id: "simcreative:general_disk_5"
+      },
+      tasks: [
+        {
+          id: "6C557DFA7EAD0863",
+          type: "advancement",
+          advancement: "simcreative:quest/activation_success",
+          criterion: "witness"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "0103A803A7A6B88B"
+        }
+      ],
+      x: -2.50,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["098E7E984FEA4EA8"]
+    },
+    {
+      id: "3645CA015809FD22",
+      title: "第二证：终端取物",
+      description: ["把激活好的创造资源单元与权能绑定卡放进已激活的&e圆墩墩奶龙核心&r，通过主控界面的「打开创造目录」按钮或手持&b权能终端&r右键取出一次物品。"],
+      icon: {
+        id: "simcreative:authority_terminal"
+      },
+      tasks: [
+        {
+          id: "3237408EB1D4DF6C",
+          type: "advancement",
+          advancement: "simcreative:quest/terminal_take",
+          criterion: "witness"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "53AF1875644A3281"
+        }
+      ],
+      x: 7.50,
+      y: -1.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["642FCB63D1DC24A4", "74DA8A6F61B7CF37"]
+    },
+    {
+      id: "7A10000000000020",
+      title: "创造权能单元",
+      description: ["以1颗下界之星、2颗福鲁伊克斯珍珠、2枚逻辑处理器与4块石英玻璃封装而成的空白权能载体。", "", "将其放入已成型的奶豆核心右侧槽位、左侧投入权能卡即可尝试铭刻权能（每张创造权能单元承载1项权能）。"],
+      icon: {
+        id: "simcreative:ability_unit"
+      },
+      tasks: [
+        {
+          id: "7A10000000000107",
+          type: "item",
+          item: "simcreative:ability_unit",
+          title: "创造权能单元"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7A10000000000108"
+        }
+      ],
+      x: -2.50,
+      y: 7.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["098E7E984FEA4EA8"]
+    },
+    {
+      id: "71E499ACED8FC789",
+      title: "第三证：写入权能卡",
+      description: ["在已成型的奶豆核心将空白创造权能单元放右槽、炼狱/终末/终焉工作台锻出的权能卡放左槽完成一次成功写入（默认&e50%成功&r，成败均消耗1张卡）；写好后放入已激活的&6肌肉奶龙核心&r即可生效。"],
+      icon: {
+        id: "simcreative:ability_unit"
+      },
+      tasks: [
+        {
+          id: "2070A38E4E6F803F",
+          type: "advancement",
+          advancement: "simcreative:quest/ability_written",
+          criterion: "witness"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "660517487CE725A0"
+        }
+      ],
+      x: 7.50,
+      y: 7.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["7A10000000000020", "1672153ABDD22640"]
+    },
+    {
+      id: "0020617117F3AE35",
+      title: "创造资源单元 I",
+      description: ["单盘可铭刻&e2&r种常用基础物资（待激活与已激活条目均占格），刚通奥术ME网络搭配LV模拟电路即可抢先启用。", "", "圆墩墩奶龙核心共有10个创造资源单元槽，后续高阶单元可直接并排插入而无需销毁旧盘数据。"],
+      icon: {
+        id: "simcreative:general_disk_1"
+      },
+      tasks: [
+        {
+          id: "16DBA466B1506DA9",
+          type: "item",
+          item: "simcreative:general_disk_1",
+          title: "创造资源单元 I"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7FBCC41EB7AF3C45"
+        }
+      ],
+      x: -2.50,
+      y: -1.00,
+      dependencies: ["098E7E984FEA4EA8", "0FF0397BC76F0526"]
+    },
+    {
+      id: "7A40000000000001",
+      title: "创造资源单元 II–III",
+      description: ["随高中MV电子电路与HV数字电路逐步解锁，单盘容量依次跃升至&e4/8&r格（待激活与已激活条目均占格），与单元I各自独立制作、直接并排插入圆墩墩奶龙核心即可扩容。"],
+      icon: {
+        id: "simcreative:general_disk_3"
+      },
+      tasks: [
+        {
+          id: "4EA2495941D0E196",
+          type: "item",
+          item: "simcreative:general_disk_2",
+          title: "创造资源单元 II"
+        },
+        {
+          id: "2495EDA5E84A27A3",
+          type: "item",
+          item: "simcreative:general_disk_3",
+          title: "创造资源单元 III"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7A40000000000002"
+        }
+      ],
+      x: 0.00,
+      y: -1.00,
+      dependencies: ["0020617117F3AE35", "604CC6740A5711AE", "6A4A1B2874A0F773"]
+    },
+    {
+      id: "198045017AA8D0AC",
+      title: "创造资源单元 IV",
+      description: ["容量跃升至&e16&r格的高阶创造资源单元，足以收纳一整条主力产线的常用物资。"],
+      icon: {
+        id: "simcreative:general_disk_4"
+      },
+      tasks: [
+        {
+          id: "6DD0E995B1D39ADA",
+          type: "item",
+          item: "simcreative:general_disk_4",
+          title: "创造资源单元 IV"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "1EF66CEF22B1EBED"
+        }
+      ],
+      x: 2.50,
+      y: -1.00,
+      dependencies: ["7A40000000000001", "2CDD5AB817032A34"]
+    },
+    {
+      id: "3EAFE502B895E910",
+      title: "创造资源单元 V",
+      description: ["单盘可铭刻&e32&r种物资的巅峰资源单元，也是铸就最终通用创造单元的重要基石。"],
+      icon: {
+        id: "simcreative:general_disk_5"
+      },
+      tasks: [
+        {
+          id: "1FC896D2FCFCD491",
+          type: "item",
+          item: "simcreative:general_disk_5",
+          title: "创造资源单元 V"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "6998E81DA458FF8C"
+        }
+      ],
+      x: 5.00,
+      y: -1.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["198045017AA8D0AC", "57FD9C6E668C911A"]
+    },
+    {
+      id: "493C29AFDC6A993C",
+      title: "千机星穹内置指南",
+      description: ["鼠标悬停千机星穹任意物品按G可打开四页中文GuideME指南，查看机制、概率参数与九种权能。"],
+      icon: {
+        id: "simcreative:authority_terminal"
+      },
+      tasks: [
+        {
+          id: "4A3FD80E6FAB1BF6",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "5B985DE7320CD298"
+        }
+      ],
+      x: -7.50,
+      y: 2.50,
+      shape: "circle",
+      dependencies: ["5B9E5B1A7E7BB772"],
+      optional: true
+    },
+    {
+      id: "16F3EB9A174FD8A6",
+      title: "用圆石等廉价物品练手",
+      description: ["双层概率综合平均约400个样本激活一次；可步入奶豆腹腔给奶豆核心接漏斗或管道自动投料，先拿圆石练手。"],
+      icon: {
+        id: "minecraft:cobblestone"
+      },
+      tasks: [
+        {
+          id: "2C25AC87BD197A31",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "49CEFD5024CCA005"
+        },
+        {
+          type: "item",
+          item: "minecraft:cobblestone",
+          count: 64,
+          id: "63C699885C3F78A7"
+        }
+      ],
+      x: 0.00,
+      y: 5.50,
+      shape: "circle",
+      dependencies: ["642FCB63D1DC24A4"],
+      optional: true
+    },
+    {
+      id: "1A4294A01801FA1B",
+      title: "触发一次终层重置",
+      description: ["终层70%失败会清空该单元内此物品ID的学习进度并冷却5秒（首层触发累进已在触发时清零）。"],
+      icon: {
+        id: "simcreative:general_disk_3"
+      },
+      tasks: [
+        {
+          id: "3818661C8670812C",
+          type: "advancement",
+          advancement: "simcreative:quest/activation_reset",
+          criterion: "witness"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "01160E2C35E6A2AA"
+        }
+      ],
+      x: 0.00,
+      y: 3.50,
+      shape: "circle",
+      dependencies: ["642FCB63D1DC24A4"],
+      optional: true
+    },
+    {
+      id: "64717CF4CFE90A0D",
+      title: "保持巨构激活与区块加载",
+      description: ["魔源或魔力断供、气压跌破4.5bar、肚内书龙不足2只或巨构所在区块卸载，都会导致圆墩墩奶龙目录与肌肉奶龙权能暂停失效；出门前记得强加载区块并装好安全阀与2个罐装书龙。"],
+      icon: {
+        id: "cmnh:chubby_nailong_controller"
+      },
+      tasks: [
+        {
+          id: "6F4AF8F04D4B84C5",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "7DDD8BA031663AE8"
+        }
+      ],
+      x: 7.50,
+      y: -3.50,
+      shape: "circle",
+      dependencies: ["3645CA015809FD22"],
+      optional: true
+    },
+    {
+      id: "7D08AF45A20417F5",
+      title: "权能卡需经奶豆核心写入",
+      description: ["权能卡不能直接放进奶龙核心槽位，必须经已成型的奶豆核心写入空白创造权能单元（默认50%成功，成败均消耗1张卡）。"],
+      icon: {
+        id: "simcreative:module_satiety"
+      },
+      tasks: [
+        {
+          id: "77F4463419680766",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "4148E01AD790D285"
+        }
+      ],
+      x: 7.50,
+      y: 9.00,
+      shape: "circle",
+      dependencies: ["71E499ACED8FC789"],
+      optional: true
+    },
+    {
+      id: "7A40000000000010",
+      title: "罐装书龙",
+      description: ["两种获取方式：用&b收容罐&r加&a书龙护符&r在工作台无序合成，或手持空收容罐右键世界中的活体书龙装罐。", "", "摆放在圆墩墩奶龙或肌肉奶龙腹腔内时，每罐计为&e1只驻留书龙&r，放置2罐即可满足巨构的书龙条件。"],
+      icon: {
+        id: "curvy_magic:jarred_bookwyrm"
+      },
+      tasks: [
+        {
+          id: "7A40000000000011",
+          type: "item",
+          item: "curvy_magic:jarred_bookwyrm",
+          title: "罐装书龙"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7A40000000000012"
+        }
+      ],
+      x: 2.50,
+      y: -4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["74DA8A6F61B7CF37"],
+      optional: true
+    },
+    {
+      id: "7A40000000000020",
+      title: "肌肉奶龙核心",
+      description: ["承载创造权能单元的巨型多方块结构，由黄桃、蛋白、蛋黄、奶藻、龙眼核、风味渐变手套与棕椰筑成，可在JEI中进行3D结构预览或使用多方块建造工具一键成型：", "", "1、&6核心锻造&r：在5×5&c炼狱工作台&r锻造肌肉奶龙核心，置于巨构肚子正中央即可成型，从后背金色拱门步入腹腔，激活后内部自动照亮；", "2、&d四维供能&r：向中心主控持续供给&5魔源&r（1/t，支持魔源中转器或&d弯曲魔源管道&r）、&b魔力&r（1/t，支持魔力发射器或&a弯曲魔力管道&r）与&6气压&r（>4.5bar，上限5.0bar），并在肚内或周围驻留至少&a2只书龙&r（可直接摆放2个&b罐装书龙&r）；", "3、&d九槽赋能&r：内置&e9个创造权能单元槽&r与1个权能绑定卡槽，激活后可为已绑定玩家持续赋予全部已写入的创造权能。"],
+      icon: {
+        id: "cmnh:muscular_nailong_controller"
+      },
+      tasks: [
+        {
+          id: "7A40000000000021",
+          type: "item",
+          item: "cmnh:muscular_nailong_controller",
+          title: "肌肉奶龙核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7A40000000000022"
+        }
+      ],
+      x: 10.00,
+      y: -6.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 410,
+      dependencies: ["71E499ACED8FC789", "1672153ABDD22640", "7A40000000000030", "6A4A1B2874A0F773", "65292FAC6FC79E8A", "7C20000000000006", "123FDBC4FC034978"]
+    },
+    {
+      id: "7A40000000000030",
+      title: "奶龙巨构专属建材",
+      description: ["建造奶豆、圆墩墩奶龙与肌肉奶龙所需的7种专属建筑方块，均可在工作台用8块对应基础建筑方块围1份中期核心材料批量合成（黄桃配黄铜锭产32、蛋白配活石产16、蛋黄配魔源宝石产8、奶藻配初级精华产8、龙眼核配福鲁伊克斯水晶产8、风味渐变手套配压缩铁锭产16、棕椰配灌注合金产16）。"],
+      icon: {
+        id: "cmnh:yellow_peach"
+      },
+      tasks: [
+        {
+          id: "7A40000000000031",
+          type: "item",
+          item: "cmnh:yellow_peach",
+          title: "黄桃"
+        },
+        {
+          id: "7A40000000000032",
+          type: "item",
+          item: "cmnh:egg_white",
+          title: "蛋白"
+        },
+        {
+          id: "7A40000000000033",
+          type: "item",
+          item: "cmnh:egg_yolk",
+          title: "蛋黄"
+        },
+        {
+          id: "7A40000000000034",
+          type: "item",
+          item: "cmnh:milk_algae",
+          title: "奶藻"
+        },
+        {
+          id: "7A40000000000035",
+          type: "item",
+          item: "cmnh:longan_pit",
+          title: "龙眼核"
+        },
+        {
+          id: "7A40000000000036",
+          type: "item",
+          item: "cmnh:flavor_gradient_gloves",
+          title: "风味渐变手套"
+        },
+        {
+          id: "7A40000000000037",
+          type: "item",
+          item: "cmnh:brown_coconut",
+          title: "棕椰"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7A40000000000038"
+        }
+      ],
+      x: -5.00,
+      y: -6.00,
+      shape: "rsquare",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["5B9E5B1A7E7BB772", "6C1000000000000F", "3504CE9D5678DB23", "7B2D5F91A2C3E405"]
+    }
+  ]
+}

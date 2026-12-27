@@ -1,4 +1,4 @@
-"""Main Stage 2: Road to AE — Parallel Prep (Arcane Sources + Pneumatic PCB + Cataclysm Disc -> Arcane ME Controller)."""
+"""Main Stage 2 (初中): Road to AE — Parallel Prep (Arcane Sources + Pneumatic PCB + Cataclysm Disc -> Arcane ME Controller)."""
 
 from ftbq_core import Chapter, Node
 
@@ -6,8 +6,8 @@ from ftbq_core import Chapter, Node
 def build_s2() -> Chapter:
     ch = Chapter(
         "s2",
-        "02_road_to_ae",
-        "第二阶段：蓄能憋网",
+        "02_middle_road_to_ae",
+        "初中：蓄能憋网",
         "arcanegrid:controller",
         order_index=1,
         desc=(

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ignited_revenant"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:burning_ashes"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_ignited_revenant",
+    "souls": 2.0
+  }
+}

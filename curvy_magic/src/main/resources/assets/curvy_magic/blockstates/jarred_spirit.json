@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "curvy_magic:block/jarred_spirit" },
+    "facing=east": { "model": "curvy_magic:block/jarred_spirit", "y": 90 },
+    "facing=south": { "model": "curvy_magic:block/jarred_spirit", "y": 180 },
+    "facing=west": { "model": "curvy_magic:block/jarred_spirit", "y": 270 }
+  }
+}

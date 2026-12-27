@@ -1,0 +1,20 @@
+{
+  "name": "沧溟共生体",
+  "type": "mysticalagriculture:mob",
+  "tier": "mysticalagriculture:2",
+  "ingredient": {
+    "item": "mysticalagriculture:soul_jar",
+    "components": {
+      "mysticalagriculture:soul_jar": {
+        "type": "mysticalcustomization:cataclysm_abyss_symbiont",
+        "souls": 10.0
+      }
+    }
+  },
+  "color": "0077b6",
+  "recipes": {
+    "crafting": false,
+    "infusion": false,
+    "reprocessor": false
+  }
+}

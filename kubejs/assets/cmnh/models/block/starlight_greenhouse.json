@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "cmnh:block/steel_casing",
+    "front": "cmnh:block/greenhouse_front",
+    "side": "cmnh:block/steel_casing",
+    "bottom": "cmnh:block/steel_casing"
+  }
+}

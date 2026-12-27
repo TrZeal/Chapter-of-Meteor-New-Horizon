@@ -66,13 +66,11 @@
     }
   },
   "requirements": [
-    [
-      "has_disk_1",
-      "has_disk_2",
-      "has_disk_3",
-      "has_disk_4",
-      "has_disk_5"
-    ]
+    ["has_disk_1"],
+    ["has_disk_2"],
+    ["has_disk_3"],
+    ["has_disk_4"],
+    ["has_disk_5"]
   ],
   "sends_telemetry_event": true
 }

@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ancient_remnant"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EEE",
+    "AGA",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:cataclysm_ancient_remnant_essence"
+    },
+    "G": {
+      "item": "mysticalagriculture:supremium_gemstone"
+    },
+    "A": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "cataclysm:necklace_of_the_desert",
+    "count": 1
+  }
+}

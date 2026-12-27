@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "cmnh:block/titanium_casing",
+    "front": "cmnh:block/hv_item_input_front",
+    "side": "cmnh:block/titanium_casing",
+    "bottom": "cmnh:block/titanium_casing"
+  }
+}

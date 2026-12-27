@@ -1,0 +1,20 @@
+{
+  "name": "冥行武弁",
+  "type": "mysticalagriculture:mob",
+  "tier": "mysticalagriculture:4",
+  "ingredient": {
+    "item": "mysticalagriculture:soul_jar",
+    "components": {
+      "mysticalagriculture:soul_jar": {
+        "type": "mysticalcustomization:cataclysm_aptrgangr",
+        "souls": 6.0
+      }
+    }
+  },
+  "color": "5c677d",
+  "recipes": {
+    "crafting": false,
+    "infusion": false,
+    "reprocessor": false
+  }
+}

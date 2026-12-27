@@ -1,0 +1,12 @@
+{
+  "item.curvy_pipes.tiny_mana_pipe": "微型魔力管道",
+  "item.curvy_pipes.small_mana_pipe": "小型魔力管道",
+  "item.curvy_pipes.medium_mana_pipe": "中型魔力管道",
+  "item.curvy_pipes.large_mana_pipe": "大型魔力管道",
+  "item.curvy_pipes.huge_mana_pipe": "巨型魔力管道",
+  "item.curvy_pipes.tiny_source_pipe": "微型魔源管道",
+  "item.curvy_pipes.small_source_pipe": "小型魔源管道",
+  "item.curvy_pipes.medium_source_pipe": "中型魔源管道",
+  "item.curvy_pipes.large_source_pipe": "大型魔源管道",
+  "item.curvy_pipes.huge_source_pipe": "巨型魔源管道"
+}

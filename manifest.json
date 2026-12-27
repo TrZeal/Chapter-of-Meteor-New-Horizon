@@ -12,7 +12,7 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "星之篇章：新视野",
-  "version": "0.0.4",
+  "version": "0.1.0",
   "author": "TrZeal",
   "files": [
     {
@@ -36,6 +36,12 @@
     {
       "projectID": 228525,
       "fileID": 7606240,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 229664,
+      "fileID": 10514942,
       "required": true,
       "isLocked": false
     },
@@ -114,6 +120,24 @@
     {
       "projectID": 256717,
       "fileID": 5623731,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 268560,
+      "fileID": 7904058,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 268566,
+      "fileID": 7904061,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 268567,
+      "fileID": 7904062,
       "required": true,
       "isLocked": false
     },
@@ -208,6 +232,12 @@
       "isLocked": false
     },
     {
+      "projectID": 328085,
+      "fileID": 7963363,
+      "required": true,
+      "isLocked": false
+    },
+    {
       "projectID": 335493,
       "fileID": 7546938,
       "required": true,
@@ -232,6 +262,12 @@
       "isLocked": false
     },
     {
+      "projectID": 361026,
+      "fileID": 10080419,
+      "required": true,
+      "isLocked": false
+    },
+    {
       "projectID": 361276,
       "fileID": 8968561,
       "required": true,
@@ -240,6 +276,12 @@
     {
       "projectID": 361579,
       "fileID": 6225208,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 367706,
+      "fileID": 10203525,
       "required": true,
       "isLocked": false
     },
@@ -418,6 +460,12 @@
       "isLocked": false
     },
     {
+      "projectID": 511770,
+      "fileID": 10238421,
+      "required": true,
+      "isLocked": false
+    },
+    {
       "projectID": 513688,
       "fileID": 8222737,
       "required": true,
@@ -426,6 +474,12 @@
     {
       "projectID": 521480,
       "fileID": 10172942,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 525693,
+      "fileID": 7472859,
       "required": true,
       "isLocked": false
     },
@@ -444,6 +498,12 @@
     {
       "projectID": 537533,
       "fileID": 9102078,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 538392,
+      "fileID": 10570522,
       "required": true,
       "isLocked": false
     },
@@ -480,6 +540,12 @@
     {
       "projectID": 561885,
       "fileID": 9325459,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 574300,
+      "fileID": 7096962,
       "required": true,
       "isLocked": false
     },
@@ -522,6 +588,12 @@
     {
       "projectID": 630104,
       "fileID": 9398803,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 661293,
+      "fileID": 7055149,
       "required": true,
       "isLocked": false
     },
@@ -592,6 +664,12 @@
       "isLocked": false
     },
     {
+      "projectID": 905641,
+      "fileID": 6203425,
+      "required": true,
+      "isLocked": false
+    },
+    {
       "projectID": 916747,
       "fileID": 9809320,
       "required": true,
@@ -606,6 +684,12 @@
     {
       "projectID": 936015,
       "fileID": 9170709,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 938643,
+      "fileID": 5453382,
       "required": true,
       "isLocked": false
     },
@@ -700,6 +784,12 @@
       "isLocked": false
     },
     {
+      "projectID": 1206040,
+      "fileID": 8569760,
+      "required": true,
+      "isLocked": false
+    },
+    {
       "projectID": 1269737,
       "fileID": 6550199,
       "required": true,
@@ -708,8 +798,7 @@
     {
       "projectID": 1271140,
       "fileID": 7429541,
-      "required": true,
-      "isLocked": false
+      "required": true
     },
     {
       "projectID": 1313091,
@@ -736,8 +825,8 @@
       "isLocked": false
     },
     {
-      "projectID": 1452020,
-      "fileID": 7575630,
+      "projectID": 1404763,
+      "fileID": 10480038,
       "required": true,
       "isLocked": false
     },
@@ -750,12 +839,6 @@
     {
       "projectID": 1637623,
       "fileID": 8576077,
-      "required": true,
-      "isLocked": false
-    },
-    {
-      "projectID": 1654570,
-      "fileID": 10183767,
       "required": true,
       "isLocked": false
     },
@@ -792,6 +875,12 @@
     {
       "projectID": 1748961,
       "fileID": 10270499,
+      "required": true,
+      "isLocked": false
+    },
+    {
+      "projectID": 1820953,
+      "fileID": 9866616,
       "required": true,
       "isLocked": false
     }

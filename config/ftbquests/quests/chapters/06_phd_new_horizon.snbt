@@ -1,0 +1,367 @@
+{
+  id: "7AA921BD8EECED0B",
+  filename: "06_phd_new_horizon",
+  title: "博士：新视野",
+  icon: {
+    id: "simcreative:creative_unit"
+  },
+  group: "00D8BCA6BBC1F065",
+  order_index: 5,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "79A8327DD2966DAF",
+      title: "九重权能，终汇一盘",
+      description: ["九张权能卡各司一界法则，随无尽工作台逐步升阶而启封：", "", "•&e炼狱工坊&r：御风、洞悉、无饥——乘风破夜，饱食无忧", "•&b终末工坊&r：踏虚、瞬掘、军械——履水崩岩，锋刃长新（瞬掘与军械同时用于炼狱工作台锻造炽岩工具与炽岩武器）", "•&d终焉工坊&r：不朽、复苏、无垢——劫火难侵，死生由己", "", "权能卡需在已成型的&e奶豆核心&r中写入空白创造权能单元、放进已激活的&6肌肉奶龙核心&r（内置9个权能槽）方可生效；集齐九卡，便能铸就最终的通用创造单元。"],
+      icon: {
+        id: "avaritia:extreme_crafting_table"
+      },
+      tasks: [
+        {
+          id: "0A4AD746656740E0",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "34B0D6C5644EFE75"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 340,
+      dependencies: ["1672153ABDD22640"]
+    },
+    {
+      id: "11D167127FD27C3F",
+      title: "权能卡·御风",
+      description: ["&e「长风借翼，扶摇直上九重云。」&r", "", "写入创造权能单元并在线生效后，赋予持续的创造模式自由飞行；炼制时汇入植物魔法风之符文、天翼族之冠与气动工艺鞘翅升级。"],
+      icon: {
+        id: "simcreative:module_flight"
+      },
+      tasks: [
+        {
+          id: "7882FDFC78B512CF",
+          type: "item",
+          item: "simcreative:module_flight",
+          title: "权能卡 · 御风"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "5C68329CAD19290D"
+        }
+      ],
+      x: -2.50,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["79A8327DD2966DAF", "7A30000000000010", "04CF8E19FB6E4A37"]
+    },
+    {
+      id: "0081556545DAE1DD",
+      title: "权能卡·洞悉",
+      description: ["&e「明眸破夜，百步生灵尽入怀。」&r", "", "赋予常驻夜视并高亮标记周围32格内的所有存活生物；炼制时汇入新生魔艺魔源宝石、光之瓶与气动工艺实体追踪升级。"],
+      icon: {
+        id: "simcreative:module_insight"
+      },
+      tasks: [
+        {
+          id: "2EC99DAD6A6A0BB8",
+          type: "item",
+          item: "simcreative:module_insight",
+          title: "权能卡 · 洞悉"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "52A6870941226C66"
+        }
+      ],
+      x: 0.00,
+      y: -2.50,
+      dependencies: ["11D167127FD27C3F", "763986BF0D8FAE18"]
+    },
+    {
+      id: "37459720F4E820D6",
+      title: "权能卡·无饥",
+      description: ["&e「玉液常盈，万里奔行不知饥。」&r", "", "时刻维持满饱食度与饱和度，彻底免受饥饿困扰；炼制时汇入机械动力烈焰蛋糕、植物魔法精灵玻璃烧瓶与暴食符文。"],
+      icon: {
+        id: "simcreative:module_satiety"
+      },
+      tasks: [
+        {
+          id: "32FC6152C90389CB",
+          type: "item",
+          item: "simcreative:module_satiety",
+          title: "权能卡 · 无饥"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "26FC93BA959FD8B4"
+        }
+      ],
+      x: 2.50,
+      y: -2.50,
+      dependencies: ["0081556545DAE1DD", "6C1000000000000F", "63F199E22637ECA1"]
+    },
+    {
+      id: "260968E5DED1B1EF",
+      title: "权能卡·踏虚",
+      description: ["&b「沧海横行如履地，熔岩信步不沾尘。」&r", "", "可在水面与岩浆表面如履平地，按住潜行即可正常下沉；炼制时汇入灾变黑钢锭、应用能源量子纠缠奇点、新生魔艺湮灭之瓶与通用机械量子传送装置。"],
+      icon: {
+        id: "simcreative:module_voidstep"
+      },
+      tasks: [
+        {
+          id: "2AC3F14AF29C394B",
+          type: "item",
+          item: "simcreative:module_voidstep",
+          title: "权能卡 · 踏虚"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "44DAD28EB3451468"
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["79A8327DD2966DAF", "3DF9D3039A904691", "2CDD5AB817032A34", "57FD9C6E668C911A", "763986BF0D8FAE18", "7C20000000000022"]
+    },
+    {
+      id: "0121D2387CB25A57",
+      title: "权能卡·瞬掘",
+      description: ["&b「一念崩山，万仞顽岩应手落。」&r", "", "左键瞬间破除方块并正常掉落，无视工具种类与方块硬度；炼制时汇入现代工业化钛板、奥瑞科技便携激光枪、植物魔法泰拉粉碎者与通用机械原子分解机，同时也是炼狱工作台锻造&6炽岩工具&r的注入权能。"],
+      icon: {
+        id: "simcreative:module_instant_mine"
+      },
+      tasks: [
+        {
+          id: "38F017A7CB66EAB0",
+          type: "item",
+          item: "simcreative:module_instant_mine",
+          title: "权能卡 · 瞬掘"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "3F6C554FD64659C9"
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      dependencies: ["260968E5DED1B1EF", "590B6887F719C98C", "7433F3379C2147FB", "57226531DE2A6183", "7B2D5F91A2C3E413"]
+    },
+    {
+      id: "1D6BAE3787F38C06",
+      title: "权能卡·军械",
+      description: ["&b「神兵自砺不生锈，矢去无竭戟自归。」&r", "", "自动修复随身装备耐久，弓箭不耗箭矢、弩箭返还弹药、掷出的三叉戟自动飞回手中；炼制时汇入灾变远古金属锭、焰魔锭、奥瑞科技外骨骼胸甲与新生魔艺巫师之剑，同时也是炼狱工作台锻造&c炽岩武器&r的注入权能。"],
+      icon: {
+        id: "simcreative:module_armament"
+      },
+      tasks: [
+        {
+          id: "562481FA5C64673A",
+          type: "item",
+          item: "simcreative:module_armament",
+          title: "权能卡 · 军械"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "298BA3A7917ABFAA"
+        }
+      ],
+      x: 2.50,
+      y: 0.00,
+      dependencies: ["0121D2387CB25A57", "1CAEFB84C8C42CD0", "0CD4B0A81A30583C"]
+    },
+    {
+      id: "505DF696511CD54B",
+      title: "权能卡·不朽",
+      description: ["&d「万劫加身如拂袖，金身不坏傲星穹。」&r", "", "免疫一切常规伤害（无视无敌的特殊伤害除外）；在9×9终焉工作台以正中心&e1枚无尽催化剂&r为核心，配石英玻璃、黑曜石、钢板、工程处理器、钻石，以及&5强化黑曜石锭、铁块与下界合金锭&r合成。"],
+      icon: {
+        id: "simcreative:module_invulnerable"
+      },
+      tasks: [
+        {
+          id: "2987438021702053",
+          type: "item",
+          item: "simcreative:module_invulnerable",
+          title: "权能卡 · 不朽"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "75BD7E2B350E77DB"
+        }
+      ],
+      x: -2.50,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["79A8327DD2966DAF", "6E51EBB0A8C22748", "029BFDAEDE1219B9", "7C20000000000044"]
+    },
+    {
+      id: "6A3328E78414AFF8",
+      title: "权能卡·复苏",
+      description: ["&d「枯木逢春生不息，绝处回澜再续命。」&r", "", "每秒持续回复生命，遭遇致命一击时免死并瞬间回满（冷却5分钟）；在9×9终焉工作台以正中心&e1枚无尽催化剂&r为核心，配石英玻璃、黑曜石、钢板、工程处理器、钻石，以及&e不死图腾、魔力珍珠与血魔法五阶注幽石板&r合成。"],
+      icon: {
+        id: "simcreative:module_revival"
+      },
+      tasks: [
+        {
+          id: "39EC92A49145B26A",
+          type: "item",
+          item: "simcreative:module_revival",
+          title: "权能卡 · 复苏"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "6185FC3FC80DC5C8"
+        }
+      ],
+      x: 0.00,
+      y: 2.50,
+      dependencies: ["505DF696511CD54B", "750DF9FA4D46EF83", "7E19000000000090"]
+    },
+    {
+      id: "6F63884610ABB13B",
+      title: "权能卡·无垢",
+      description: ["&d「水火不侵雷电散，百毒难染一身清。」&r", "", "免疫摔落、火焰、溺水、冰冻与雷击等环境伤害并持续净化一切负面状态；在9×9终焉工作台以正中心&e1枚无尽催化剂&r为核心，配石英玻璃、黑曜石、钢板、工程处理器、钻石，以及&d防护之精华、魔源宝石与魔力钻石&r合成。"],
+      icon: {
+        id: "simcreative:module_purity"
+      },
+      tasks: [
+        {
+          id: "1ED0D1FB3EE4F7ED",
+          type: "item",
+          item: "simcreative:module_purity",
+          title: "权能卡 · 无垢"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "250DD00ACA1478C2"
+        }
+      ],
+      x: 2.50,
+      y: 2.50,
+      dependencies: ["6A3328E78414AFF8", "7F13000000000001", "688F8F3436BC188C"]
+    },
+    {
+      id: "35A91401AF8C8B41",
+      title: "通用创造单元",
+      description: ["&d「九权归位，万象同源；星之篇章，于此启新。」&r", "", "集齐全部九张权能卡、创造资源单元V、创造权能单元、无尽之锭、无尽催化剂、量子电路、&d永恒无尽控制电路&r、奥术ME控制器、量子机器外壳与量子纠缠奇点，在9×9终焉工作台满格亲手锻造出这枚最终的&d&n通用创造单元&r。", "", "将它置入已激活的&e圆墩墩奶龙核心&r，通过主控按钮或手持无线权能终端便为你敞开全部原版与模组的创造图鉴；将一枚通用创造单元投入&e万机星穹传送门&r，更可原地蜕变获颁终极荣誉——&d博士后证书&r。"],
+      icon: {
+        id: "simcreative:creative_unit"
+      },
+      tasks: [
+        {
+          id: "0559137A92607E75",
+          type: "advancement",
+          advancement: "simcreative:quest/general_creative_crafted",
+          criterion: "witness"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 200,
+          id: "112DF738F0E54779"
+        }
+      ],
+      x: 5.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.5,
+      min_width: 340,
+      dependencies: ["37459720F4E820D6", "1D6BAE3787F38C06", "6F63884610ABB13B", "3EAFE502B895E910", "09F310D160E7D041", "7A10000000000050"]
+    },
+    {
+      id: "4D24986D2042706E",
+      title: "须亲手锻造",
+      description: ["终局见证只认可亲手在工作台合成出的成品，指令获取、创造拿取或他人转交均不会触发。"],
+      icon: {
+        id: "minecraft:crafting_table"
+      },
+      tasks: [
+        {
+          id: "08A658DF8F979E54",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "708736AA7EBAA320"
+        }
+      ],
+      x: -5.00,
+      y: -2.50,
+      shape: "circle",
+      dependencies: ["79A8327DD2966DAF"],
+      optional: true
+    },
+    {
+      id: "718E751E164FB970",
+      title: "星海未尽",
+      description: ["主线之外，左侧科技与魔法支线还有仓储工具、气动无人机、Oritech拓展、星穹输入总成、新生魔艺、植物魔法、神秘学魔灵工程、血魔法血魂苏生与星外奇物等待探索。"],
+      icon: {
+        id: "avaritia:infinity_ingot"
+      },
+      tasks: [
+        {
+          id: "7CB1A628F475D7B8",
+          type: "checkmark",
+          title: "明白"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 5,
+          id: "7E282DEC50E59200"
+        }
+      ],
+      x: 5.50,
+      y: -3.00,
+      shape: "circle",
+      dependencies: ["35A91401AF8C8B41"],
+      optional: true
+    }
+  ]
+}

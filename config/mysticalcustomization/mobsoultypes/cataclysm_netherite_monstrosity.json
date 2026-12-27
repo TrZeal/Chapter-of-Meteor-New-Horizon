@@ -1,0 +1,9 @@
+{
+  "name": "下界合金巨兽",
+  "souls": 4.0,
+  "entities": [
+    "cataclysm:netherite_monstrosity",
+    "cataclysm:netherite_ministrosity"
+  ],
+  "color": "4a3b3e"
+}

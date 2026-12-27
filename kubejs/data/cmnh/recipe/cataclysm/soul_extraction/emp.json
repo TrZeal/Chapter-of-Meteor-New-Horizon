@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_the_prowler"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:emp"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_the_prowler",
+    "souls": 3.0
+  }
+}

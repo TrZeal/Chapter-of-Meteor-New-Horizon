@@ -1,0 +1,20 @@
+{
+  "name": "珊瑚傀儡",
+  "type": "mysticalagriculture:mob",
+  "tier": "mysticalagriculture:4",
+  "ingredient": {
+    "item": "mysticalagriculture:soul_jar",
+    "components": {
+      "mysticalagriculture:soul_jar": {
+        "type": "mysticalcustomization:cataclysm_coral_golem",
+        "souls": 6.0
+      }
+    }
+  },
+  "color": "ffd166",
+  "recipes": {
+    "crafting": false,
+    "infusion": false,
+    "reprocessor": false
+  }
+}

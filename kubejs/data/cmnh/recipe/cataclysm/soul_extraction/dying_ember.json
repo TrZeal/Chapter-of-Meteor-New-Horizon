@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ignited_berserker"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:dying_ember"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_ignited_berserker",
+    "souls": 2.0
+  }
+}

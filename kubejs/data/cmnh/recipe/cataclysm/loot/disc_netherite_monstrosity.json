@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_netherite_monstrosity"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AEA",
+    "EGE",
+    "AEA"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:cataclysm_netherite_monstrosity_essence"
+    },
+    "G": {
+      "item": "mysticalagriculture:supremium_gemstone"
+    },
+    "A": {
+      "item": "minecraft:flint"
+    }
+  },
+  "result": {
+    "id": "cataclysm:music_disc_netherite_monstrosity",
+    "count": 1
+  }
+}

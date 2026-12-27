@@ -1,249 +1,1117 @@
 {
-	default_hide_dependency_lines: false
-	default_quest_shape: "diamond"
-	filename: "14_botania"
-	group: "552D27335CDA8FE3"
-	icon: {
-		id: "botania:terrasteel_ingot"
-	}
-	id: "045249B7360CDF00"
-	images: [ ]
-	order_index: 1
-	progression_mode: "flexible"
-	quest_links: [ ]
-	quests: [
-		{
-			dependencies: ["3A159F6427D1CE16"]
-			icon: {
-				id: "botania:runic_altar"
-			}
-			id: "6E9904B870F9735E"
-			optional: true
-			rewards: [{
-				id: "74DB831F1F08FE97"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "hexagon"
-			size: 1.7d
-			tasks: [{
-				id: "2781E7654398870C"
-				type: "checkmark"
-			}]
-			x: -6.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["6E9904B870F9735E"]
-			icon: {
-				id: "botania:mana_pearl"
-			}
-			id: "750DF9FA4D46EF83"
-			optional: true
-			rewards: [{
-				id: "6D5B1A92401B6FF2"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6ADD36F19606E0CF"
-				item: { count: 1, id: "botania:mana_pearl" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: -1.75d
-		}
-		{
-			dependencies: ["6E9904B870F9735E"]
-			icon: {
-				id: "botania:mana_diamond"
-			}
-			id: "688F8F3436BC188C"
-			optional: true
-			rewards: [{
-				id: "02B83D84303D39EF"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1C1D8D741A5894D9"
-				item: { count: 1, id: "botania:mana_diamond" }
-				type: "item"
-			}]
-			x: -4.25d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"750DF9FA4D46EF83"
-				"688F8F3436BC188C"
-			]
-			icon: {
-				id: "botania:runic_altar"
-			}
-			id: "07AE4D179FFF114E"
-			optional: true
-			rewards: [{
-				id: "1BC206DFD6ECA42E"
-				type: "xp"
-				xp: 15
-			}]
-			shape: "gear"
-			size: 1.6d
-			tasks: [{
-				id: "0D19A7C122E953E7"
-				item: { count: 1, id: "botania:runic_altar" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["07AE4D179FFF114E"]
-			icon: {
-				id: "botania:mana_spark"
-			}
-			id: "5DB8EF21C7801208"
-			optional: true
-			rewards: [{
-				id: "4695E9E7BCF0DE85"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "673C7BFEF06524A0"
-				item: { count: 1, id: "botania:mana_spark" }
-				type: "item"
-			}]
-			x: -0.75d
-			y: 0.0d
-		}
-		{
-			dependencies: ["5DB8EF21C7801208"]
-			icon: {
-				id: "botania:terrestrial_agglomeration_plate"
-			}
-			id: "76156C66B7046D5B"
-			optional: true
-			rewards: [{
-				id: "21D92A5C2DBE3E12"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "5E777922F02E0883"
-				item: { count: 1, id: "botania:terrestrial_agglomeration_plate" }
-				type: "item"
-			}]
-			x: 0.75d
-			y: 0.0d
-		}
-		{
-			dependencies: ["76156C66B7046D5B"]
-			icon: {
-				id: "botania:terrasteel_ingot"
-			}
-			id: "65292FAC6FC79E8A"
-			optional: true
-			rewards: [{
-				id: "5C5572B3FDF4B15C"
-				type: "xp"
-				xp: 25
-			}]
-			shape: "gear"
-			size: 1.7d
-			tasks: [{
-				id: "75A31C4055B3976B"
-				item: { count: 1, id: "botania:terrasteel_ingot" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["65292FAC6FC79E8A"]
-			icon: {
-				id: "botania:elven_gateway_core"
-			}
-			id: "0F048A5DE4298484"
-			optional: true
-			rewards: [{
-				id: "12907CF093026D4C"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "743B3F0BCA9B2F11"
-				item: { count: 1, id: "botania:elven_gateway_core" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: 0.0d
-		}
-		{
-			dependencies: ["0F048A5DE4298484"]
-			icon: {
-				id: "botania:elven_mana_spreader"
-			}
-			id: "169802C60FFF94D4"
-			optional: true
-			rewards: [{
-				id: "3CEA125B5A771375"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "71DEFE0091E8EE52"
-				item: { count: 1, id: "botania:elven_mana_spreader" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: -1.75d
-		}
-		{
-			dependencies: ["0F048A5DE4298484"]
-			icon: {
-				id: "botania:elementium_ingot"
-			}
-			id: "200ABFC6917D4D19"
-			optional: true
-			rewards: [{
-				id: "7388DDEBCF7452AF"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "340B2F5DA776D195"
-				item: { count: 1, id: "botania:elementium_ingot" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: 1.75d
-		}
-		{
-			dependencies: [
-				"200ABFC6917D4D19"
-				"169802C60FFF94D4"
-			]
-			icon: {
-				id: "botania:gaia_ingot"
-			}
-			id: "6B28AFA703FB38D9"
-			optional: true
-			rewards: [{
-				id: "51BF7A09FB627D32"
-				type: "xp"
-				xp: 30
-			}]
-			shape: "hexagon"
-			size: 1.8d
-			tasks: [{
-				id: "6918CC7069FAF8E8"
-				item: { count: 1, id: "botania:gaia_ingot" }
-				type: "item"
-			}]
-			x: 7.5d
-			y: 0.0d
-		}
-	]
+  id: "045249B7360CDF00",
+  filename: "14_botania",
+  title: "植物魔法：花语与魔力",
+  icon: {
+    id: "botania:terrasteel_ingot"
+  },
+  group: "552D27335CDA8FE3",
+  order_index: 16,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "6E9904B870F9735E",
+      title: "植物魔法完全教程",
+      description: ["初中阶段已经走通花药台、白雏菊、火红莲、发射器、魔力池与魔力钢；本章把植物魔法完整拆成四条实操路线：", "", "1、&a产魔进阶与自动投料（顶排）&r：辞典虚影、中/高阶产魔花选型与花格箱+沙漏自动供料；", "2、&b功能花、催化器与透镜（中上）&r：吸物/摆块/催熟/烧炉/变矿功能花、炼金与炼造催化器、复合透镜；", "3、&e主轴进阶（中排）&r：魔力珍珠/钻石→符文祭坛→火花四升级→泰拉凝聚→精灵门贸易→盖亚Boss；", "4、&d魔力神装与终盘系统（底排）&r：魔力手镜、饰品、植物酿造、免耗书魔力附魔、泰拉神镐、多媒体仓储与圣遗物。", "", "&e森林法杖基本功&r：对空气&a潜行右键&r切换「绑定模式/功能模式」；绑定模式下先潜行右键发魔方（产魔花/发射器），再潜行右键目标（发射器/魔力池）。", "&b管网贴士&r：搬运魔力除了火花与发射器，也能直接用「物流管网」章的&b弯曲魔力管道&r抽送魔力池。"],
+      icon: {
+        id: "botania:lexica_botania"
+      },
+      tasks: [
+        {
+          id: "2781E7654398870C",
+          type: "checkmark",
+          title: "开启"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "74DB831F1F08FE97"
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 390,
+      dependencies: ["3A159F6427D1CE16"],
+      optional: true
+    },
+    {
+      id: "5C486EAD91C801CA",
+      title: "辞典虚影、采花袋与花药台技巧",
+      description: ["玩植物魔法效率翻倍的三件入门小神器与隐藏操作：", "", "1、&a植物魔法辞典（3D虚影）&r：多方块页面点右下角「查看」→「放置预览」，可直接把透明3D结构投在地上照着摆，再也不会摆错泰拉板、精灵门或盖亚阵；", "2、&d采花袋&r：放在背包里捡起神秘花时自动收纳，不占格子，右键可存取全部16色神秘花；", "3、&e花肥&r：对草方块右键直接长出随机神秘花，缺色花瓣不用满世界跑；", "4、&b花药台连搓秘技&r：刚用花药台做完一朵花后，重新灌水并&e空手右键花药台&r，会自动从背包补入上一次完全相同的花瓣，批量做花极快！"],
+      icon: {
+        id: "botania:flower_pouch"
+      },
+      tasks: [
+        {
+          id: "0D22F63F94A2947C",
+          type: "item",
+          item: "botania:lexica_botania",
+          title: "植物魔法辞典"
+        },
+        {
+          id: "5537C5432C636195",
+          type: "item",
+          item: "botania:flower_pouch",
+          title: "采花袋"
+        },
+        {
+          id: "38CA5B41A1DA3110",
+          type: "item",
+          item: "botania:floral_fertilizer",
+          title: "花肥"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7F26BBD9499439D5"
+        }
+      ],
+      x: -6.50,
+      y: -3.00,
+      min_width: 390,
+      dependencies: ["6E9904B870F9735E"],
+      optional: true
+    },
+    {
+      id: "41A0340C9F20449A",
+      title: "中阶产魔花",
+      description: ["火红莲单朵产魔慢，中后期请立刻换装高产魔花（记得用森林法杖绑定到魔力发射器，且发射器射速跟不上时会堵魔！）：", "", "1、&e彼方兰（吃交替食物）&r：吃掉地上食物产大量魔力，&c绝对不能连续喂同一种食物&r（连喂同种收益暴跌甚至归零），用沙漏或双投料器轮流丢两种高饱食度食物，产魔效率极高；", "2、&a咀叶花（啃树叶）&r：自动吃掉周围8格内树叶产魔（不掉树苗，适合配自动树场）；", "3、&c炽玫瑰（吞岩浆）&r：吸周围岩浆源产海量魔力，吸完会进入长达数分钟的冷却，冷却期间再放岩浆会被白白吞掉；", "4、&d阿卡纳蔷薇（吸经验）&r：直接把站在旁边的玩家经验条或经验球转化成魔力，刷怪塔旁必备。"],
+      icon: {
+        id: "botania:gourmaryllis"
+      },
+      tasks: [
+        {
+          id: "47DAFAFD7EAF5CBE",
+          type: "item",
+          item: "botania:gourmaryllis",
+          title: "彼方兰"
+        },
+        {
+          id: "74B3207661DB0AC4",
+          type: "item",
+          item: "botania:munchdew",
+          title: "咀叶花"
+        },
+        {
+          id: "7E54DC23E20AC6AB",
+          type: "item",
+          item: "botania:thermalily",
+          title: "炽玫瑰"
+        },
+        {
+          id: "723EBDC0AF9B3026",
+          type: "item",
+          item: "botania:rosa_arcana",
+          title: "阿卡纳蔷薇"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "64E37B1081D288DD"
+        }
+      ],
+      x: -1.50,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["5C486EAD91C801CA", "07AE4D179FFF114E"],
+      optional: true
+    },
+    {
+      id: "1A8A1EE97D70E6A5",
+      title: "高阶产魔花",
+      description: ["后期需要成池成池的魔力做泰拉钢、SS级泰拉镐或常开精灵门时，选这三朵天花板产魔花：", "", "1、&c热爆花（吞TNT）&r：完整吸收即将引爆的TNT爆炸（不炸方块）并一口气产&e6,500Mana&r！注意&c必须等它肚子里魔力排空再炸下一颗&r，否则直接真炸家（配合精灵/盖亚发射器+速度强度透镜瞬间抽空）；", "2、&e贪食花（吃蛋糕）&r：自动一口口吃掉附近摆好的原版蛋糕，稳定安静、每块蛋糕产魔极高，非常适合用自动化流水线做蛋糕投喂；", "3、&d斑斓花（吃16色羊毛）&r：必须严格按白→橙→品红…→黑的顺序依次吃16色羊毛，配合自动剪羊机产魔夸张。"],
+      icon: {
+        id: "botania:entropinnyum"
+      },
+      tasks: [
+        {
+          id: "07A3A185AFE29011",
+          type: "item",
+          item: "botania:entropinnyum",
+          title: "热爆花"
+        },
+        {
+          id: "3DD687D7F48EBAD2",
+          type: "item",
+          item: "botania:kekimurus",
+          title: "贪食花"
+        },
+        {
+          id: "65C3B7C471658355",
+          type: "item",
+          item: "botania:spectrolus",
+          title: "斑斓花"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "191C942ACC59F7C0"
+        }
+      ],
+      x: 1.00,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["41A0340C9F20449A"],
+      optional: true
+    },
+    {
+      id: "1F2EBEB85FCC32C7",
+      title: "花格箱、悬浮沙漏与魔力风箱",
+      description: ["植物魔法原汁原味的红石自动化三件套：", "", "1、&e花格箱&r：往里面塞入物品（漏斗或管道）会立刻&a笔直掉在正下方一格&r，不乱飞！在花格箱下方放木压力板连红石回漏斗，就是最经典的火红莲防浪费自动投煤机；", "2、&b悬浮沙漏&r：右键往里塞沙子设置精准倒计时（普通沙=1秒/个、红沙=10秒/个、灵魂沙=1分钟/个），每倒完一轮发出一次红石脉冲，定时喂彼方兰、热爆花神级好用；", "3、&a魔力风箱&r：紧贴熔炉或符文祭坛/魔力池摆放，给它红石信号或魔力就能成倍加速熔炼与魔力传递。"],
+      icon: {
+        id: "botania:hovering_hourglass"
+      },
+      tasks: [
+        {
+          id: "7998F6B694EBA4B5",
+          type: "item",
+          item: "botania:open_crate",
+          title: "花格箱"
+        },
+        {
+          id: "56383AAEE2BC63FD",
+          type: "item",
+          item: "botania:hovering_hourglass",
+          title: "悬浮沙漏"
+        },
+        {
+          id: "7D085AF643A9515A",
+          type: "item",
+          item: "botania:manatide_bellows",
+          title: "魔源风箱"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "315A852ECCAD4D81"
+        }
+      ],
+      x: 3.50,
+      y: -3.00,
+      min_width: 390,
+      dependencies: ["1A8A1EE97D70E6A5"],
+      optional: true
+    },
+    {
+      id: "6415D4B34318AFBB",
+      title: "实用功能花",
+      description: ["功能花不产魔，放在魔力池旁消耗少量魔力（部分零耗魔）提供各种自动魔法；所有功能花还能与微光蘑菇合为「迷你版」缩小范围：", "", "1、&a漏斗花（零耗魔吸物）&r：把掉落物吸进紧邻的箱子/抽屉；给箱子贴&e物品展示框&r即可过滤物品，用森林法杖右键漏斗花可在「只捡框内/排除框内/全捡」间切换（接魔力池可扩大范围）；", "2、&b手掌花（自动放方块）&r：捡起地上的方块并摆在周围与&e花脚下垫块相同材质&r的方块上方（常用来自动摆蛋糕给贪食花或自动摆石头给白雏菊）；", "3、&e田园康乃馨&r：消耗少量魔力高速催熟周围11×11作物与树苗；", "4、&c冶炼火&r：用魔力给周围原版熔炉直接供热并大幅提速，从此熔炉不用煤。"],
+      icon: {
+        id: "botania:hopperhock"
+      },
+      tasks: [
+        {
+          id: "200C73FC9871FFF4",
+          type: "item",
+          item: "botania:hopperhock",
+          title: "漏斗花"
+        },
+        {
+          id: "03CA738D96337A06",
+          type: "item",
+          item: "botania:rannuncarpus",
+          title: "手掌花"
+        },
+        {
+          id: "5FB26154D24F7C60",
+          type: "item",
+          item: "botania:agricarnation",
+          title: "田园康乃馨"
+        },
+        {
+          id: "3C23CAF349938A1C",
+          type: "item",
+          item: "botania:exoflame",
+          title: "冶炼火"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4003392E13642524"
+        }
+      ],
+      x: -6.50,
+      y: -5.50,
+      min_width: 390,
+      dependencies: ["6E9904B870F9735E"],
+      optional: true
+    },
+    {
+      id: "310B712AE4F949DA",
+      title: "资源功能花",
+      description: ["把魔力直接转化为实用矿物与花材的三朵资源功能花：", "", "1、&b粘土花&r：耗魔把周围的沙子瞬间变成粘土球掉落；", "2、&d翡翠苋&r：耗魔在周围草地上自动生长随机16色神秘花，配合漏斗花与收割法术实现花瓣自由；", "3、&e凝矿兰&r：消耗大量魔力把周围的&a普通石头直接转化为各种主世界矿石&r（下界版为凝矿兰·炽焰，把下界岩变下界矿），可搭出全自动魔力造矿机。"],
+      icon: {
+        id: "botania:orechid"
+      },
+      tasks: [
+        {
+          id: "0679AE78AFE66ABB",
+          type: "item",
+          item: "botania:clayconia",
+          title: "粘土花"
+        },
+        {
+          id: "6F699918D41321CF",
+          type: "item",
+          item: "botania:jaded_amaranthus",
+          title: "翡翠苋"
+        },
+        {
+          id: "5AB41A3CB813487D",
+          type: "item",
+          item: "botania:orechid",
+          title: "凝矿兰"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "2DA9543DB0132FD2"
+        }
+      ],
+      x: -4.00,
+      y: -5.50,
+      min_width: 380,
+      dependencies: ["6415D4B34318AFBB"],
+      optional: true
+    },
+    {
+      id: "10D9FECDA1E2802F",
+      title: "炼金催化器与炼造催化器",
+      description: ["这两块催化器&e必须正正摆在魔力池正下方紧贴的一格&r，放好后魔力池底面会显现花纹，丢进魔力池的物品将解锁全新魔法：", "", "1、&e炼金催化器（等价转化）&r：把一种物品变成另一种，例如腐肉→皮革、火药→燧石、各类树苗互相循环转换、末影珍珠→烈焰棒、圆石→沙子、下界疣→红石等；", "2、&d炼造催化器（耗魔翻倍复制）&r：需开启精灵门后制作，丢进1份红石、萤石、石英、煤炭、灵魂沙、草方块、树叶或雪球，直接耗魔&a1变2无限增殖&r！"],
+      icon: {
+        id: "botania:alchemy_catalyst"
+      },
+      tasks: [
+        {
+          id: "6CB1D4F8007FF6C5",
+          type: "item",
+          item: "botania:alchemy_catalyst",
+          title: "炼金催化器"
+        },
+        {
+          id: "1EB21A109456D65B",
+          type: "item",
+          item: "botania:conjuration_catalyst",
+          title: "炼造催化器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "1EA512ACFDC50047"
+        }
+      ],
+      x: -1.50,
+      y: -5.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["310B712AE4F949DA"],
+      optional: true
+    },
+    {
+      id: "11BCF58EB425B310",
+      title: "魔力透镜与复合透镜",
+      description: ["右键装在魔力发射器正面出口（空手右键取下），彻底改变魔力光束的性能：", "", "1、&b速度透镜&r：大幅加快光束飞行速度并缩短发魔间隔，&a装完发射器立刻变快&r；", "2、&e强度透镜&r：单发光束携带魔力量翻倍（传输吞吐暴涨）；", "3、&c挖掘透镜&r：光束打中的方块直接被挖掘成掉落物（造全自动刷石机、白雏菊活木活石自动收割机神器）；", "4、&d磁化透镜&r：光束在靠近魔力池时自动拐弯吸附，不怕射偏。", "", "&a核心进阶（复合透镜）&r：在合成台放&e2个不同透镜+1个粘液球&r，可以融合成同时具备两种效果的复合透镜！日常供魔最推荐&b速度+强度复合透镜&r。"],
+      icon: {
+        id: "botania:potency_lens"
+      },
+      tasks: [
+        {
+          id: "0F7AD8A5817F5ED1",
+          type: "item",
+          item: "botania:mana_lens",
+          title: "魔力透镜"
+        },
+        {
+          id: "17F3B3583512A641",
+          type: "item",
+          item: "botania:velocity_lens",
+          title: "魔力透镜：速度"
+        },
+        {
+          id: "37CBF62955D72FE6",
+          type: "item",
+          item: "botania:potency_lens",
+          title: "魔力透镜：强度"
+        },
+        {
+          id: "159CDE8AFC2AA2DE",
+          type: "item",
+          item: "botania:bore_lens",
+          title: "魔力透镜：挖掘"
+        },
+        {
+          id: "7EA58221634B2F9E",
+          type: "item",
+          item: "botania:magnetizing_lens",
+          title: "魔力透镜：磁化"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "299B78AD1EE291D3"
+        }
+      ],
+      x: 1.00,
+      y: -5.50,
+      min_width: 390,
+      dependencies: ["10D9FECDA1E2802F"],
+      optional: true
+    },
+    {
+      id: "750DF9FA4D46EF83",
+      title: "魔力珍珠",
+      description: ["按&eQ&r把末影珍珠直接丢进有魔力的魔力池，闪光一响即刻浸润成魔力珍珠。", "", "它是元素符文、精灵门相关器材以及凝聚泰拉钢的常备消耗料，建议一次多浸几颗备着。"],
+      icon: {
+        id: "botania:mana_pearl"
+      },
+      tasks: [
+        {
+          id: "6ADD36F19606E0CF",
+          type: "item",
+          item: "botania:mana_pearl",
+          title: "魔力珍珠"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6D5B1A92401B6FF2"
+        }
+      ],
+      x: -6.50,
+      y: -1.00,
+      min_width: 320,
+      dependencies: ["6E9904B870F9735E"],
+      optional: true
+    },
+    {
+      id: "688F8F3436BC188C",
+      title: "魔力钻石",
+      description: ["同样丢进魔力池即可浸润成魔力钻石（整块钻石块也能直接丢进去浸成魔力钻石块）。", "", "&e充放方向技巧&r：若想把魔力石板或魔力之戒里的魔力倒进魔力池（或反过来抽魔），用森林法杖功能模式&a潜行右键魔力池&r，看到箭头指向即代表充放方向切换成功。"],
+      icon: {
+        id: "botania:mana_diamond"
+      },
+      tasks: [
+        {
+          id: "1C1D8D741A5894D9",
+          type: "item",
+          item: "botania:mana_diamond",
+          title: "魔力钻石"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "02B83D84303D39EF"
+        }
+      ],
+      x: -6.50,
+      y: 1.00,
+      min_width: 340,
+      dependencies: ["6E9904B870F9735E"],
+      optional: true
+    },
+    {
+      id: "07AE4D179FFF114E",
+      title: "符文祭坛",
+      description: ["所有元素、季节与七宗罪符文的合成台，&e完整步骤&r：", "", "1、用魔力发射器瞄准祭坛供魔（也可接入&b弯曲魔力管道&r直接供魔）；", "2、把配方材料右键摆上（或Q丢到祭坛上），此时祭坛开始吸魔，拿森林法杖瞄准能看到蓝色圆环进度；", "3、进度蓄满并冒出白色电火花后，往祭坛顶上丢&e1块活石&r，再用&a森林法杖右键祭坛&r即刻锻造完成。", "", "&a省料机制&r：用低阶符文做高阶符文（如春夏秋冬或七宗罪符文）时，原低阶符文会在锻造完成后&e原样返还&r，不用重复做！刚做完也能空手右键祭坛自动补放上一套材料。"],
+      icon: {
+        id: "botania:runic_altar"
+      },
+      tasks: [
+        {
+          id: "0D19A7C122E953E7",
+          type: "item",
+          item: "botania:runic_altar",
+          title: "符文祭坛"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "1BC206DFD6ECA42E"
+        }
+      ],
+      x: -4.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["750DF9FA4D46EF83", "688F8F3436BC188C"],
+      optional: true
+    },
+    {
+      id: "5DB8EF21C7801208",
+      title: "火花与四种火花升级",
+      description: ["普通发射器传魔太慢，泰拉凝聚与大型魔力池阵列全靠&e火花&r（无线1,000Mana/t，半径12格）：", "", "右键把火花插在魔力池和泰拉凝聚板正上方即可自动组网；再往火花上右键安装&b四种火花升级&r可精确调度魔力流向：", "·&e聚集（Dominant）&r：主动把周边普通池的魔力吸进当前池（适合泰拉专用池或蓄魔主池）；", "·&a扩散（Recessive）&r：主动把当前池的魔力推给周边其他所有池（适合产魔花直连的接收池）；", "·&d弥散（Dispersive）&r：自动给附近玩家背包里的魔力工具、护甲和戒指充魔；", "·&7隔绝（Isolated）&r：拒绝与普通火花互通，适合独立专用魔力池。", "", "&b拆卸提示&r：森林法杖潜行右键火花可拆下升级，再次潜行右键拆下火花本体。"],
+      icon: {
+        id: "botania:mana_spark"
+      },
+      tasks: [
+        {
+          id: "673C7BFEF06524A0",
+          type: "item",
+          item: "botania:mana_spark",
+          title: "火花"
+        },
+        {
+          id: "49928D3B4F4EB77F",
+          type: "item",
+          item: "botania:spark_augment_dominant",
+          title: "火花升级：聚集"
+        },
+        {
+          id: "55140589D936FF18",
+          type: "item",
+          item: "botania:spark_augment_recessive",
+          title: "火花升级：扩散"
+        },
+        {
+          id: "73DEC27003AD6E50",
+          type: "item",
+          item: "botania:spark_augment_dispersive",
+          title: "火花升级：弥散"
+        },
+        {
+          id: "4BC5E9CBF67180DB",
+          type: "item",
+          item: "botania:spark_augment_isolated",
+          title: "火花升级：隔绝"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "4695E9E7BCF0DE85"
+        }
+      ],
+      x: -1.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["07AE4D179FFF114E"],
+      optional: true
+    },
+    {
+      id: "76156C66B7046D5B",
+      title: "泰拉凝聚板",
+      description: ["凝聚泰拉钢的多方块底座，&e必须严格摆成3×3棋盘格&r：", "", "·底座4个角摆&b4块青金石块&r；", "·底座正中与四条边中点摆&e5块活石&r（呈十字形）；", "·把&a泰拉凝聚板&r正正放在中央活石顶上。", "", "最后在凝聚板顶上插1枚&e火花&r，并在12格内的满魔力池上也插火花（或直接拿弯曲魔力管道接入凝聚板）即可高速供魔。"],
+      icon: {
+        id: "botania:terrestrial_agglomeration_plate"
+      },
+      tasks: [
+        {
+          id: "5E777922F02E0883",
+          type: "item",
+          item: "botania:terrestrial_agglomeration_plate",
+          title: "泰拉凝聚板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "21D92A5C2DBE3E12"
+        }
+      ],
+      x: 1.00,
+      y: 0.00,
+      min_width: 360,
+      dependencies: ["5DB8EF21C7801208"],
+      optional: true
+    },
+    {
+      id: "65292FAC6FC79E8A",
+      title: "泰拉钢锭",
+      description: ["确认相连的魔力池至少备足&e半池魔力（500,000Mana）&r后，同时往泰拉凝聚板上丢下：", "1块魔力钢锭+1颗魔力珍珠+1颗魔力钻石。", "", "&c三大避坑提醒&r：", "1、绿色粒子汇聚期间&e不要走近把材料捡起来&r，否则已抽走的魔力直接白费；", "2、若魔力不够半池会半途停住，掉落物超过5分钟会刷没，务必蓄够再丢；", "3、给凝聚板连2~3个插满火花的魔力池同时供魔，几秒就能凝完一整块。"],
+      icon: {
+        id: "botania:terrasteel_ingot"
+      },
+      tasks: [
+        {
+          id: "75A31C4055B3976B",
+          type: "item",
+          item: "botania:terrasteel_ingot",
+          title: "泰拉钢锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "5C5572B3FDF4B15C"
+        }
+      ],
+      x: 3.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.75,
+      min_width: 370,
+      dependencies: ["76156C66B7046D5B"],
+      optional: true
+    },
+    {
+      id: "0F048A5DE4298484",
+      title: "精灵门核心",
+      description: ["通往亚尔夫海姆精灵世界的贸易之门，&e搭建步骤&r：", "", "1、竖起一圈5×5空心门框：底边正中央放&a精灵门核心&r，其余用活木搭建，并在左中、右中、顶中三处换成&e3块发光活木&r（直接用辞典3D虚影对位最省心）；", "2、在门框周围11×11范围内摆至少&b2个装满魔力的魔力池&r，每个魔力池正上方各放1座&a自然水晶&r；", "3、用森林法杖右键精灵门核心开启！开门瞬间会抽走一批魔力，维持期间也会微弱耗魔，魔力池见底时门会自动熄灭。", "", "&e开门第一件事&r：把你的《植物魔法辞典》按Q丢进门里一次，精灵会立刻退还一本&d带完整精灵知识的升级版辞典&r！"],
+      icon: {
+        id: "botania:elven_gateway_core"
+      },
+      tasks: [
+        {
+          id: "743B3F0BCA9B2F11",
+          type: "item",
+          item: "botania:elven_gateway_core",
+          title: "精灵门核心"
+        },
+        {
+          id: "5B8F37AFC45E567C",
+          type: "item",
+          item: "botania:natura_pylon",
+          title: "自然水晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "12907CF093026D4C"
+        }
+      ],
+      x: 6.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["65292FAC6FC79E8A"],
+      optional: true
+    },
+    {
+      id: "200ABFC6917D4D19",
+      title: "源质钢与精灵贸易全清单",
+      description: ["站在开启的精灵门前按&eQ&r往绿色光幕里丢料，精灵会瞬间把换回的成品抛出来：", "", "·&d2块魔力钢锭&r→&d1块源质钢锭&r（务必成双丢入，单丢1块不会退回）；", "·&b1颗魔力钻石&r→&b1颗龙石&r；", "·&e1颗魔力珍珠&r→&e1份精灵尘&r；", "·&a1块活木&r→&a1块梦之木&r；", "·&f1块魔力玻璃&r→&f1块精灵玻璃&r；", "·&b1块魔力石英&r→&b1块精灵石英&r。", "", "&c切记&r：别往门里乱丢面包（会有惊喜爆炸）或非贸易品，非贸易品直接吃掉不退！"],
+      icon: {
+        id: "botania:elementium_ingot"
+      },
+      tasks: [
+        {
+          id: "340B2F5DA776D195",
+          type: "item",
+          item: "botania:elementium_ingot",
+          title: "源质钢锭"
+        },
+        {
+          id: "7AC25FEB8FC87814",
+          type: "item",
+          item: "botania:dragonstone",
+          title: "龙石"
+        },
+        {
+          id: "05C63E2881C2A9DF",
+          type: "item",
+          item: "botania:pixie_dust",
+          title: "精灵尘"
+        },
+        {
+          id: "57F5C2018A30E49B",
+          type: "item",
+          item: "botania:dreamwood_log",
+          title: "梦之木原木"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7388DDEBCF7452AF"
+        }
+      ],
+      x: 8.50,
+      y: 0.00,
+      min_width: 380,
+      dependencies: ["0F048A5DE4298484"],
+      optional: true
+    },
+    {
+      id: "6B28AFA703FB38D9",
+      title: "盖亚魂锭",
+      description: ["植物魔法的终极Boss试炼，&e仪式场地搭法（强烈建议开辞典3D虚影照摆）&r：", "", "1、先清出一块半径至少&e12格的平坦圆形场地&r，地面不能有坑洞、水池或高于地面的遮挡物（否则召唤报错）；", "2、在场地正中央搭一座激活的&e原版信标&r（至少1层3×3金属底座）；", "3、以信标为中心，在四个斜角偏移&b(±4,+1,±4)&r的位置各摆1座&d盖亚水晶&r（共4座）。", "", "&a分阶段挑战&r：", "·&e盖亚守护者I&r：手持1块&a泰拉钢锭&r潜行右键信标召唤，击败获得盖亚之魂；", "·&d盖亚守护者II&r：合出&d盖亚魂锭&r后再潜行右键信标召唤，难度大增（会放紫色瘴气、刷怪波次与魔力弹幕，建议带好抗凋零/回血精酿与强力护甲），击败掉落大量盖亚之魂与&e命运骰子&r！"],
+      icon: {
+        id: "botania:gaia_ingot"
+      },
+      tasks: [
+        {
+          id: "6918CC7069FAF8E8",
+          type: "item",
+          item: "botania:gaia_pylon",
+          title: "盖亚水晶"
+        },
+        {
+          id: "48B4679455E0F756",
+          type: "item",
+          item: "botania:gaia_ingot",
+          title: "盖亚魂锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "51BF7A09FB627D32"
+        }
+      ],
+      x: 11.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 390,
+      dependencies: ["200ABFC6917D4D19"],
+      optional: true
+    },
+    {
+      id: "46B1B6DD13096CCF",
+      title: "魔力石板、魔力之戒与魔力手镜",
+      description: ["植物魔法的工具、法杖、饰品和护甲都直接从你背包/饰品栏里抽魔（还能自动修耐久！），便携蓄魔分三档：", "", "1、&b魔力石板/魔力之戒&r：丢进魔力池吸满半池魔力（50万Mana）随身带着用；", "2、&e高级魔力之戒&r：容量暴涨至&a2整池（200万Mana）&r，装饰品栏不占背包；", "3、&d魔力手镜（毕业神物）&r：拿着手镜&a潜行右键家里任意一座满魔力池&r完成绑定，之后只要那座池子所在区块保持加载，你放在背包里的手镜就会&e实时远程直连抽魔&r，永远不用回家充魔！"],
+      icon: {
+        id: "botania:mana_mirror"
+      },
+      tasks: [
+        {
+          id: "2648C5A6AD59728E",
+          type: "item",
+          item: "botania:mana_tablet",
+          title: "魔力石板"
+        },
+        {
+          id: "396AA8DA37BDC40B",
+          type: "item",
+          item: "botania:band_of_mana",
+          title: "魔力之戒"
+        },
+        {
+          id: "002F9DCB39342DEF",
+          type: "item",
+          item: "botania:greater_band_of_mana",
+          title: "高级魔力之戒"
+        },
+        {
+          id: "2234F1E3ED11B36C",
+          type: "item",
+          item: "botania:mana_mirror",
+          title: "魔力手镜"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "46E81906C97C9185"
+        }
+      ],
+      x: -6.50,
+      y: 3.50,
+      min_width: 390,
+      dependencies: ["6E9904B870F9735E"],
+      optional: true
+    },
+    {
+      id: "287B8D31264F55BF",
+      title: "旅居腰带与磁化之戒",
+      description: ["装进&eCurios饰品栏&r即刻生效的前中期跑图与拾取饰品：", "", "1、&b磁化指环&r：自动吸附周边掉落物（潜行时暂停吸附，防止把花药台或泰拉凝聚板上的材料吸走；也可在地面摆放「抗磁花」划出禁吸区域）；", "2、&a旅居者腰带与环游者腰带&r：大幅提高移动速度与跳跃高度，并附带自动迈上一格台阶的效果；开启精灵门后升级为&d环游者腰带&r，长途奔袭更为轻快。"],
+      icon: {
+        id: "botania:globetrotters_sash"
+      },
+      tasks: [
+        {
+          id: "61846CBE7E44D7B0",
+          type: "item",
+          item: "botania:ring_of_magnetization",
+          title: "磁化指环"
+        },
+        {
+          id: "03068B69C05A2C1F",
+          type: "item",
+          item: "botania:sojournors_sash",
+          title: "旅居者腰带"
+        },
+        {
+          id: "3D6D5BF89EE29A0A",
+          type: "item",
+          item: "botania:globetrotters_sash",
+          title: "环游者腰带"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4B710E48283B2323"
+        }
+      ],
+      x: -1.50,
+      y: 4.50,
+      min_width: 390,
+      dependencies: ["46B1B6DD13096CCF", "07AE4D179FFF114E"],
+      optional: true
+    },
+    {
+      id: "7A30000000000010",
+      title: "天翼族之冠",
+      description: ["融合&d盖亚魂锭&r、&b末地空气瓶&r（在末地维度手持空玻璃瓶对空气右键采集）与精灵材料锻造的&e创造式飞行饰品&r：", "", "1、&a魔力御空&r：装入头部或护符饰品槽后，仅消耗背包内魔力石板、魔力之戒或魔力手镜中的少量魔力，即可获得持续创造飞行与空中双击冲刺能力（留意屏幕上方羽翼能量条，落地即瞬间回满）；", "2、&e权能进阶&r：天翼族之冠亦是在炼狱工作台中锻造&e权能卡·御风&r的核心圣物。"],
+      icon: {
+        id: "botania:flugel_tiara"
+      },
+      tasks: [
+        {
+          id: "7A30000000000011",
+          type: "item",
+          item: "botania:flugel_tiara",
+          title: "天翼族之冠"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7A30000000000012"
+        }
+      ],
+      x: 13.50,
+      y: 4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["6B28AFA703FB38D9", "287B8D31264F55BF"],
+      optional: true
+    },
+    {
+      id: "63F199E22637ECA1",
+      title: "魔力小瓶与精灵烧瓶",
+      description: ["&d魔法玻璃小瓶（4剂）&r与&b精灵玻璃烧瓶（6剂）&r的植物魔法精酿由&e机械动力序列装配线&r酿制，并可与新生魔艺产源形成高产闭环：", "", "1、&e序列装配酿制&r：将空瓶胚送上机械动力传送带，依次经过「对应精酿专属首料（机械手）→注水（注液器）→魔力粉/魔力珍珠/魔力钻石（机械手）→辅料（机械手）→封口（动力冲压机）」五道工序即可酿成飞毛腿、活力、再生、恢复、炎肤、刚毅、护盾、枭眼、鱼鳃、肾上腺素、治疗、腥红之影、虚无空间与过载共14种精酿；", "2、&d分液1.8倍产源&r：成品精酿除了随身多次饮用外，还可送入机械动力&b分液池&r倒出药水流体（小瓶250mB/烧瓶500mB）并返还空瓶胚；将流体泵入炼金魔源通道旁的储罐抽取时，直接享有&e1.8倍魔源产出加成&r！"],
+      icon: {
+        id: "botania:alfglass_flask"
+      },
+      tasks: [
+        {
+          id: "34D4666C2989BE59",
+          type: "item",
+          item: "botania:managlass_vial",
+          title: "魔法玻璃小瓶"
+        },
+        {
+          id: "3EDA1B123C5E3C2A",
+          type: "item",
+          item: "botania:alfglass_flask",
+          title: "精灵玻璃烧瓶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "25B4DC9BD9EE9AA0"
+        }
+      ],
+      x: 8.50,
+      y: 2.50,
+      min_width: 380,
+      dependencies: ["6A1C4E8091B2D314", "200ABFC6917D4D19"],
+      optional: true
+    },
+    {
+      id: "2B1A27B4E43AE8AC",
+      title: "魔力附魔台",
+      description: ["植物魔法最香的黑科技多方块之一——&e给装备打上附魔书的附魔，但附魔书完全不消耗！&r", "", "&e搭建与使用步骤（开辞典3D虚影照摆）&r：", "1、用黑曜石、花与6座魔法水晶搭好对称附魔阵，在正中央放1块&b青金石块&r；", "2、拿森林法杖右键青金石块，它就会化身为&d魔力附魔台&r；", "3、在附近摆好带火花的魔力池供魔；先右键把要附魔的装备放到台上，再把想打上的&e一本或多本附魔书丢到台周围地上&r，最后拿森林法杖右键附魔台启动——吸完魔后所有附魔一次性全打上去，地上的附魔书还能全部捡回来复用！"],
+      icon: {
+        id: "botania:mana_enchanter"
+      },
+      tasks: [
+        {
+          id: "68F82C94617CA7D7",
+          type: "item",
+          item: "botania:mana_enchanter",
+          title: "魔力附魔台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "5D107E058CD7C801"
+        }
+      ],
+      x: 11.00,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["63F199E22637ECA1"],
+      optional: true
+    },
+    {
+      id: "57226531DE2A6183",
+      title: "泰拉粉碎者与泰拉之刃",
+      description: ["泰拉钢锻造的两件传世神兵：", "", "1、&a泰拉粉碎者（可养成巨型矿镐）&r：把它&e直接丢进满魔力的魔力池&r里持续充魔即可升级（D→C→B→A→S→&dSS级&r），手持潜行右键开启范围模式后最高可一次挖出&e9×9&r巨型隧道（装上托尔之戒还能变9×9×9立体清空！）；", "2、&b泰拉之刃&r：自带远程魔力剑气，挥剑同时射出一道穿透绿光，清怪安全又解压，且消耗背包魔力自动修耐久。"],
+      icon: {
+        id: "botania:terra_shatterer"
+      },
+      tasks: [
+        {
+          id: "5B498EF8C5AE7281",
+          type: "item",
+          item: "botania:terra_shatterer",
+          title: "泰拉粉碎者"
+        },
+        {
+          id: "37D2CED6EE4A0FEA",
+          type: "item",
+          item: "botania:terra_blade",
+          title: "泰拉之刃"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "2888C4314A96A508"
+        }
+      ],
+      x: 3.50,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["65292FAC6FC79E8A"],
+      optional: true
+    },
+    {
+      id: "169802C60FFF94D4",
+      title: "精灵与盖亚魔力发射器",
+      description: ["普通发射器单发仅160Mana，后期高产魔花和奥术ME控制器必须换这两款高阶发射器：", "", "1、&a精灵魔力发射器&r：梦之木制成，单发提升至&e240Mana&r，无损耗射程大幅拉长，给奥术ME控制器稳定供魔极佳；", "2、&d盖亚魔力发射器&r：龙石+盖亚之魂制成，单发高达&e640Mana&r（装上速度+强度复合透镜几乎瞬间抽干热爆花），是植物魔法最高吞吐的光束发射器。"],
+      icon: {
+        id: "botania:elven_mana_spreader"
+      },
+      tasks: [
+        {
+          id: "71DEFE0091E8EE52",
+          type: "item",
+          item: "botania:elven_mana_spreader",
+          title: "精灵魔力发射器"
+        },
+        {
+          id: "375E8C3B67ABB57A",
+          type: "item",
+          item: "botania:gaia_mana_spreader",
+          title: "盖亚魔力发射器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3CEA125B5A771375"
+        }
+      ],
+      x: 11.00,
+      y: -2.50,
+      min_width: 370,
+      dependencies: ["6B28AFA703FB38D9"],
+      optional: true
+    },
+    {
+      id: "2830895AACB22EF6",
+      title: "多媒体网络",
+      description: ["植物魔法独树一帜的纯魔法无线物流与仓储网络，不耗电也不耗魔力：", "", "1、&d主媒体火花&r：每个网络摆1枚作为中枢，其余每个想接入网络的箱子、抽屉或仓库顶上都插1枚&b普通多媒体火花&r（相邻8格自动连成整张网）；", "2、&e多媒体索引&r：插上火花后，只要站在它附近打开聊天栏直接输入数量和物品名（例如「64铁锭」或「半组圆石」），网内物品会瞬间凭空掉到你脚下！", "3、&a多媒体漏斗&r：贴上展示框、给一次红石脉冲即可按量从全网自动抽取指定物品塞进下方容器，用来给花药台、符文祭坛自动补料极强。"],
+      icon: {
+        id: "botania:corporea_index"
+      },
+      tasks: [
+        {
+          id: "4FD404542FE14791",
+          type: "item",
+          item: "botania:corporea_spark",
+          title: "多媒体火花"
+        },
+        {
+          id: "043A79AB679AF700",
+          type: "item",
+          item: "botania:master_corporea_spark",
+          title: "主媒体火花"
+        },
+        {
+          id: "513AE23151B662C4",
+          type: "item",
+          item: "botania:corporea_index",
+          title: "多媒体索引"
+        },
+        {
+          id: "51A9B2A57A4D0ECE",
+          type: "item",
+          item: "botania:corporea_funnel",
+          title: "多媒体漏斗"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "79353DF0CA8762B5"
+        }
+      ],
+      x: 8.50,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["200ABFC6917D4D19"],
+      optional: true
+    },
+    {
+      id: "2E35175F681A6FAD",
+      title: "命运骰子与六大盖亚圣遗物",
+      description: ["击败&d盖亚守护者II&r后获得的「命运骰子」，手持右键掷出即可随机开出一件&e永久绑定玩家且永不重复&r的盖亚圣遗物（全套开齐后骰子将自动消散）：", "", "1、&c奥丁之戒&r：直接增加10颗心最大生命上限，并免疫火焰、溺水、窒息、饥饿与摔落伤害；", "2、&e托尔之戒&r：大幅扩大泰拉粉碎者的范围挖掘尺寸（配合SS级泰拉粉碎者可实现立体清空）；", "3、&a无限果&r：消耗少量魔力持续回复饱食度；&d王者之钥&r：在空中唤出黄金剑阵倾泻轰击；&5芙鲁格尔之眼&r：记录坐标并消耗魔力瞬间折跃回归（洛基之戒仅作圣遗物收藏）。"],
+      icon: {
+        id: "botania:dice_of_fate"
+      },
+      tasks: [
+        {
+          id: "06D7B2E335063DB8",
+          type: "item",
+          item: "botania:dice_of_fate",
+          title: "命运骰子"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "0210934FC997D144"
+        }
+      ],
+      x: 13.50,
+      y: -2.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 390,
+      dependencies: ["6B28AFA703FB38D9"],
+      optional: true
+    },
+    {
+      id: "7F15000000000001",
+      title: "花语终局汇流",
+      description: ["植物魔法的盖亚结晶、符文与神兵全面汇入主线无尽与权能终局：", "", "·&d盖亚魂锭&r作为植物魔法支线信物汇入9×9终焉工作台的&d无尽催化剂&r配方；", "·&b天翼族之冠与风之符文&r铸入&e御风&r权能卡，&a精灵玻璃烧瓶与暴食符文&r铸入&e无饥&r权能卡，&b泰拉粉碎者&r铸入&b瞬掘&r权能卡，&3魔力珍珠&r与&b魔力钻石&r则分别汇入&d复苏&r与&d无垢&r权能卡。"],
+      icon: {
+        id: "botania:gaia_ingot"
+      },
+      tasks: [
+        {
+          id: "7F15000000000002",
+          type: "item",
+          item: "botania:gaia_ingot",
+          title: "盖亚魂锭"
+        },
+        {
+          id: "7F15000000000003",
+          type: "item",
+          item: "botania:rune_of_gluttony",
+          title: "暴食符文"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7F15000000000004"
+        }
+      ],
+      x: 13.50,
+      y: 0.00,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 360,
+      dependencies: ["6B28AFA703FB38D9"],
+      optional: true
+    },
+    {
+      id: "7C14000000000210",
+      title: "应用植物学：魔力池与魔力P2P",
+      description: ["通过&b应用植物学&r把植物魔法的海量魔力直接并入奥术ME数字网络：", "", "1、&d福鲁伊克斯魔力池与魔力元件&r：在驱动器中装入1k至256k&bME魔力存储元件&r（更有便携式魔力元件随身供魔），将&d福鲁伊克斯魔力池&r接入奥术智能线缆后，既能接收魔力发射器与火花灌入的魔力直接数字化入网，也能从ME网内实时取魔浸润泰拉钢或魔力材料；", "2、&a总线直供与魔力P2P&r：ME输出总线与样板供应器可直接向&b星穹魔力输入仓&r及&a星穹输入总成&r推送魔力，配合&b魔力P2P通道&r即可跨基地点对点高速传魔。"],
+      icon: {
+        id: "appbot:fluix_mana_pool"
+      },
+      tasks: [
+        {
+          id: "7C14000000000211",
+          type: "item",
+          item: "appbot:fluix_mana_pool",
+          title: "福鲁伊克斯魔力池"
+        },
+        {
+          id: "7C14000000000212",
+          type: "item",
+          item: "appbot:mana_cell_housing",
+          title: "ME魔力元件外壳"
+        },
+        {
+          id: "7C14000000000213",
+          type: "item",
+          item: "appbot:mana_cell_1k",
+          title: "1k ME魔力存储元件"
+        },
+        {
+          id: "7C14000000000214",
+          type: "item",
+          item: "appbot:mana_p2p_tunnel",
+          title: "魔力P2P通道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7C14000000000215"
+        }
+      ],
+      x: 8.50,
+      y: 4.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["200ABFC6917D4D19", "4050860D660D26CD"],
+      optional: true
+    }
+  ]
 }

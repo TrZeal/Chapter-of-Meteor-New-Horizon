@@ -29,8 +29,7 @@ public final class ModEvents {
         NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, e -> {
             AbilityEngine.restoreAll(e.getServer());
             AuthorityService.forgetAllPlayers();
-            AuthorityPortBlockEntity.clearLoaded();
-            AuthorityDriveBlockEntity.clearLoaded();
+            AuthorityPortEngine.clearCooldowns();
         });
         NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, AbilityEngine::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.LeftClickBlock.class, AbilityEngine::onLeftClickBlock);

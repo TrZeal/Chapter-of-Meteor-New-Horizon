@@ -1,7 +1,20 @@
 {
-	chapter_groups: [
-		{ id: "00D8BCA6BBC1F065" }
-		{ id: "48E17BA57CB27ADB" }
-		{ id: "552D27335CDA8FE3" }
-	]
+  chapter_groups: [
+    {
+      id: "7E00000000000001",
+      title: "序章"
+    },
+    {
+      id: "00D8BCA6BBC1F065",
+      title: "主线任务"
+    },
+    {
+      id: "48E17BA57CB27ADB",
+      title: "科技支线"
+    },
+    {
+      id: "552D27335CDA8FE3",
+      title: "魔法与探索"
+    }
+  ]
 }

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ignis"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:ignitium_ingot"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_ignis",
+    "souls": 1.5
+  }
+}

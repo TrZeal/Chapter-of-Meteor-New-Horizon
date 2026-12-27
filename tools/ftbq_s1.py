@@ -1,4 +1,4 @@
-"""Main Stage 1: Early Game — Forge, Steam, Steel & First Circuit."""
+"""Main Stage 1 (小学): Forge, Steam, Steel & First Circuit."""
 
 from ftbq_core import Chapter, Node
 
@@ -6,13 +6,13 @@ from ftbq_core import Chapter, Node
 def build_s1() -> Chapter:
     ch = Chapter(
         "s1",
-        "01_early_steel",
-        "第一阶段：荒野与钢铁",
+        "01_primary_steel",
+        "小学：荒野与钢铁",
         "modern_industrialization:forge_hammer",
         order_index=0,
         desc=(
             "锻压台与焦炉起步，搭青铜蒸汽机器并用蒸汽高炉炼出钢锭与钢机器外壳，做出模拟电路（LV）。"
-            "拿到钢机器外壳即可进入第二阶段。"
+            "拿到钢机器外壳即可升入初中。"
         ),
         default_shape="rsquare",
     )
@@ -99,7 +99,7 @@ def build_s1() -> Chapter:
             items=["modern_industrialization:steel_machine_casing"],
             deps=["steel_ingot"],
             desc=(
-                "跨过蒸汽高炉的门槛，&a钢机器外壳&r不仅支撑起更强劲的工业机械，也是通往气动管网与第二阶段的钥匙。"
+                "跨过蒸汽高炉的门槛，&a钢机器外壳&r不仅支撑起更强劲的工业机械，也是通往气动管网与初中课程的钥匙。"
             ),
             shape="hexagon", size=2.0, xp_reward=25,
         ),
@@ -107,7 +107,7 @@ def build_s1() -> Chapter:
             "s1", "steel_boiler", "钢锅炉",
             items=["modern_industrialization:steel_boiler"],
             deps=["steel_casing"],
-            desc="单机产汽量翻倍，供钢机器、采石场和第三阶段的低压蒸汽涡轮机使用。",
+            desc="单机产汽量翻倍，供钢机器、采石场和大学阶段的低压蒸汽涡轮机使用。",
         ),
         Node(
             "s1", "steam_quarry", "蒸汽采矿手钻与采石场",
@@ -130,7 +130,7 @@ def build_s1() -> Chapter:
             "s1", "analog_circuit", "模拟电路（LV）",
             items=["modern_industrialization:analog_circuit"],
             deps=["steel_casing"],
-            desc="现代工业化的第一代电路板，有了它就能向低压电力与更精密的自动化产线迈进。",
+            desc="现代工业化的第一代电路板，有了它就能向低压电力进发，也可前往科技支线《星穹温室与神秘农业》搭建自动作物温室。",
             shape="hexagon", size=1.8, xp_reward=25,
         ),
         Node(

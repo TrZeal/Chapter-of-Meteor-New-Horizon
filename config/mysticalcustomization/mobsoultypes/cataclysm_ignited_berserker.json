@@ -1,0 +1,8 @@
+{
+  "name": "炽燃狂魂",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:ignited_berserker"
+  ],
+  "color": "dc2f02"
+}

@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "animusnv:rune_unleashed_nature"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS",
+    "MRM",
+    "SIS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:stones"
+    },
+    "M": {
+      "item": "botania:manasteel_ingot"
+    },
+    "R": {
+      "item": "neovitae:rune_blank"
+    },
+    "I": {
+      "item": "neovitae:tabula_animata"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "animusnv:rune_unleashed_nature"
+  }
+}

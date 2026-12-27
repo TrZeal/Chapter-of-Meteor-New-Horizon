@@ -1,0 +1,20 @@
+{
+  "name": "渊灵战士",
+  "type": "mysticalagriculture:mob",
+  "tier": "mysticalagriculture:2",
+  "ingredient": {
+    "item": "mysticalagriculture:soul_jar",
+    "components": {
+      "mysticalagriculture:soul_jar": {
+        "type": "mysticalcustomization:cataclysm_deepling",
+        "souls": 10.0
+      }
+    }
+  },
+  "color": "1d3557",
+  "recipes": {
+    "crafting": false,
+    "infusion": false,
+    "reprocessor": false
+  }
+}

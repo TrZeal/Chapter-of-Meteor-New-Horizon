@@ -1,0 +1,1457 @@
+{
+  id: "7E19000000000000",
+  filename: "19_neovitae",
+  title: "血魔法：命血祭坛与血魂苏生",
+  icon: {
+    id: "neovitae:ara_vitae"
+  },
+  group: "552D27335CDA8FE3",
+  order_index: 19,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7E19000000000100",
+      title: "血魔法完全教程",
+      description: [
+        "&4血魔法&r（Neo Vitae）与附属&c血魂苏生&r（Animus）共同构成了整合包魔法体系的第五条核心灵脉，围绕三大力量支柱展开：",
+        "",
+        "1、&c生命源质与个人魂网&r：在&c命血祭坛&r中精炼鲜血化作生命源质（LP），手持已绑定的&b生命宝珠&r右键即可向个人无线魂网充能，驱动全基地的炼金台、印记与自动化大仪式；",
+        "2、&b恶魔灵质与感知武装&r：独立于生命源质之外的第二套能量，通过投掷匕首、星隙裂口嬗变或感知武器收集，在&6狱火锻炉&r与&d恶念结晶坛&r中分化出刚毅、复仇、残毁与虚无四相意志；",
+        "3、&d多系魔法与工业贯通&r：0级祭坛即可用铁块直炼6锭钢、红砖块凝结耐火砖；生命源质可直接喂给新生魔艺&d炼金魔源通道&r（或混炼2.4倍绯红命血秘药），持续供给&d奥术ME控制器&r；高阶石板与狱锻锭全面汇入&b四阶星穹输入总成&r、&a星穹注魔祭坛3~6阶种子&r、&d复苏权能卡&r与&5无尽催化剂&r；附属&c血染能源炉&r更能将魂网LP直转为最高100,000 FE/t工业电力。"
+      ],
+      icon: {
+        id: "neovitae:guide_book"
+      },
+      tasks: [
+        {
+          id: "7E19000000000101",
+          type: "checkmark",
+          title: "开启血魔法与血魂苏生修行"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000102",
+          type: "item",
+          item: "neovitae:guide_book",
+          count: 1
+        },
+        {
+          id: "7E19000000000103",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 400,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7E19000000000010",
+      title: "零阶命血祭坛与初滴源质",
+      description: [
+        "造出0级&c命血祭坛&r即可迈出命血修行的第一步，同时反哺前期蒸汽炼钢：",
+        "",
+        "1、&e无痛凝结首枚宝珠&r：放下0级命血祭坛并右键放入1颗钻石，空祭坛会自动汲取周围生物的微弱生机化作生命源质，凝炼成第一枚&b见习生生命宝珠&r（拿到后对空右键绑定自身魂网）；",
+        "2、&c蓄血与桶装源质&r：站在祭坛旁手持生命宝珠右键可献血注满液盆，或副手持宝珠击杀怪物收集鲜血；放入空铁桶消耗1,000 LP即可盛出&c生命源质桶&r；",
+        "3、&6早期工业破冰&r：在0级祭坛放入1块&f铁块&r（1,500 LP）可直炼&e6块钢锭&r，放入1块&c红砖块&r（400 LP）可点化为&e2块耐火粘土砖块&r。"
+      ],
+      icon: {
+        id: "neovitae:ara_vitae"
+      },
+      tasks: [
+        {
+          id: "7E19000000000011",
+          type: "item",
+          item: "neovitae:guide_book",
+          title: "命血手札"
+        },
+        {
+          id: "7E19000000000012",
+          type: "item",
+          item: "neovitae:ara_vitae",
+          title: "命血祭坛"
+        },
+        {
+          id: "7E19000000000013",
+          type: "item",
+          item: "neovitae:blood_orb_weak",
+          title: "见习生生命宝珠"
+        },
+        {
+          id: "7E19000000000105",
+          type: "item",
+          item: "neovitae:essentia_vitae_bucket",
+          title: "生命源质桶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E19000000000014"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7E19000000000100"],
+      optional: true
+    },
+    {
+      id: "7E19000000000020",
+      title: "一阶与二阶祭坛：空白与强固石板",
+      description: [
+        "向命血祭坛投入普通石头可炼成&f空白石板&r（合成奥术ME控制器与小型星穹输入总成的关键灵材），继续向下铺设符文阶梯即可解锁高阶石板：",
+        "",
+        "1、&e一阶祭坛&r：在命血祭坛正下方一格铺满3×3去掉中心（或整圈&b8块空白符文&r），即可升至1级祭坛，注炼&b学徒生命宝珠&r；",
+        "2、&6二阶祭坛&r：在一阶符文环外围再向下退一格铺设一圈&b20块符文&r（总计28块符文），即可升至2级祭坛，将空白石板进一步淬炼为&6强固石板&r（用于中型星穹输入总成与三阶神秘种子注魔）。"
+      ],
+      icon: {
+        id: "neovitae:tabula_robur"
+      },
+      tasks: [
+        {
+          id: "7E19000000000021",
+          type: "item",
+          item: "neovitae:tabula_rasa",
+          title: "空白石板"
+        },
+        {
+          id: "7E19000000000022",
+          type: "item",
+          item: "neovitae:rune_blank",
+          count: 8L,
+          title: "空白符文"
+        },
+        {
+          id: "7E19000000000023",
+          type: "item",
+          item: "neovitae:tabula_robur",
+          title: "强固石板"
+        },
+        {
+          id: "7E19000000000061",
+          type: "item",
+          item: "neovitae:blood_orb_apprentice",
+          title: "学徒生命宝珠"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E19000000000024"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      min_width: 380,
+      dependencies: ["7E19000000000010"],
+      optional: true
+    },
+    {
+      id: "7E19000000000060",
+      title: "三阶祭坛：萤石立柱与巫师宝珠",
+      description: [
+        "在二阶祭坛外围再向下扩建一圈每边7格（去掉四角共&b28块符文&r，累计56块符文），并在外圈四个角落各立起2格任意实心柱体、顶端压上&e萤石或海晶灯&r，即可成就3级命血祭坛：",
+        "",
+        "·注炼&e注魂石板&r（用于四阶神秘农业种子双环注魔与血染能源炉铸造）以及高容量的&d巫师生命宝珠&r，大幅抬升个人LP魂网储量上限。"
+      ],
+      icon: {
+        id: "neovitae:blood_orb_magician"
+      },
+      tasks: [
+        {
+          id: "7E19000000000062",
+          type: "item",
+          item: "neovitae:tabula_animata",
+          title: "注魂石板"
+        },
+        {
+          id: "7E19000000000063",
+          type: "item",
+          item: "neovitae:blood_orb_magician",
+          title: "巫师生命宝珠"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E19000000000065"
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      min_width: 370,
+      dependencies: ["7E19000000000020"],
+      optional: true
+    },
+    {
+      id: "7E19000000000040",
+      title: "特化符文与源质高速供网",
+      description: [
+        "将祭坛各层的空白符文替换为特化符文，打造高吞吐自动化血源中枢：",
+        "",
+        "1、&e产血与容量&r：&e速度符文&r加快祭坛合成速度，&c献祭符文&r放大杀怪与苦难之井产血量，&6牺牲符文&r放大自献与熏香产血量，&b增容符文&r扩大液盆上限，&d宝珠符文&r提升插入宝珠时的魂网容量上限；",
+        "2、&b突破20mB/s管道限速&r：命血祭坛与外界管道交互的内部缓冲池默认仅有20 mB/s流速；用弯曲流体管或ME流体总线向外抽取生命源质供给&d奥术ME控制器&r与&d炼金魔源通道&r时，务必镶嵌多块&b位移符文&r与&e速度符文&r成倍放大抽血吞吐！"
+      ],
+      icon: {
+        id: "neovitae:rune_dislocation"
+      },
+      tasks: [
+        {
+          id: "7E19000000000041",
+          type: "item",
+          item: "neovitae:rune_speed",
+          title: "速度符文"
+        },
+        {
+          id: "7E19000000000042",
+          type: "item",
+          item: "neovitae:rune_sacrifice",
+          title: "献祭符文"
+        },
+        {
+          id: "7E19000000000043",
+          type: "item",
+          item: "neovitae:rune_sacrifice_self",
+          title: "牺牲符文"
+        },
+        {
+          id: "7E19000000000044",
+          type: "item",
+          item: "neovitae:rune_capacity",
+          title: "增容符文"
+        },
+        {
+          id: "7E19000000000045",
+          type: "item",
+          item: "neovitae:rune_dislocation",
+          title: "位移符文"
+        },
+        {
+          id: "7E19000000000111",
+          type: "item",
+          item: "neovitae:rune_orb",
+          title: "宝珠符文"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E19000000000046"
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E19000000000060"],
+      optional: true
+    },
+    {
+      id: "7E19000000000070",
+      title: "主仪式石与苦难之井永动产血",
+      description: [
+        "解锁大仪式体系，彻底告别手动放血：",
+        "",
+        "1、&e占卜杖一键摆阵&r：手持&b仪式占卜杖&r对空潜行右键切换目标仪式，背包备足&7仪式石&r后对着&e主仪式石&r长按或连续右键，即可自动铺设整座仪式阵并涂好四色元素铭文；",
+        "2、&c苦难之井永动血厂&r：在命血祭坛正下方或正上方摆出「&c苦难之井&r」仪式，用已绑定自身的&b虚弱激活水晶&r右键主仪式石启动，即可自动周期扣取周围敌对生物（如女巫或刷怪笼怪物）血量并按献祭符文倍率源源不断注入命血祭坛！"
+      ],
+      icon: {
+        id: "neovitae:master_ritual_stone"
+      },
+      tasks: [
+        {
+          id: "7E19000000000071",
+          type: "item",
+          item: "neovitae:master_ritual_stone",
+          title: "主仪式石"
+        },
+        {
+          id: "7E19000000000072",
+          type: "item",
+          item: "neovitae:ritual_stone",
+          count: 16L,
+          title: "仪式石"
+        },
+        {
+          id: "7E19000000000073",
+          type: "item",
+          item: "neovitae:ritual_diviner",
+          title: "仪式占卜杖"
+        },
+        {
+          id: "7E19000000000074",
+          type: "item",
+          item: "neovitae:activation_crystal_weak",
+          title: "虚弱激活水晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E19000000000075"
+        }
+      ],
+      x: 2.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E19000000000040"],
+      optional: true
+    },
+    {
+      id: "7E19000000000120",
+      title: "边缘地带地牢与血命果培育",
+      description: [
+        "将仪式占卜杖升阶为带幽暗铭文的&5幽暗仪式占卜杖&r后，即可构筑「边缘地带」仪式进入小型恶魔地牢：",
+        "",
+        "1、&e地牢寻果与饱满突变&r：开启恶魔地牢战利品箱取得&e虚弱血命果&r；将其种在耕地上并在果实正上方圈养生物，血命果生长时会吸取生物生命力蜕变为&c饱满血命果&r；",
+        "2、&a育苗箱与星穹温室量产&r：取得首颗母种后，既可将&e虚弱血命果&r放入&a微光育苗箱&r持续繁育，更可将&e虚弱血命果&r（2阶初级耕地）与&c饱满血命果&r（3阶中级耕地）直接装入&b星穹温室种植仓&r全自动规模化量产！"
+      ],
+      icon: {
+        id: "neovitae:strong_tau"
+      },
+      tasks: [
+        {
+          id: "7E19000000000081",
+          type: "item",
+          item: "neovitae:ritual_diviner_tenebrae",
+          title: "幽暗仪式占卜杖"
+        },
+        {
+          id: "7E19000000000082",
+          type: "item",
+          item: "neovitae:weak_tau",
+          title: "虚弱血命果"
+        },
+        {
+          id: "7E19000000000083",
+          type: "item",
+          item: "neovitae:strong_tau",
+          title: "饱满血命果"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000124",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 5.00,
+      y: 0.00,
+      min_width: 390,
+      dependencies: ["7E19000000000070"],
+      optional: true
+    },
+    {
+      id: "7E19000000000080",
+      title: "炼金炉与四阶血石大阵",
+      description: [
+        "锻造精炼重器&6炼金炉&r，正式将命血祭坛推升至4级：",
+        "",
+        "1、&6炼金炉提炼气血碎片&r：在命血台桌调配&b基础切削液&r装入炼金炉，将饱满血命果送入炼金炉提纯出&c虚弱气血碎片&r并合成为&4血石砖&r；",
+        "2、&4四阶命血祭坛&r：在三阶祭坛外围再向下扩一圈&b52块符文&r（累计108块），四角立起4格高立柱并在柱顶安放&4血石砖&r，即可升至4级祭坛，注炼出&c注灵石板&r（大型星穹输入总成与五阶神秘种子核心材料）与&d法师生命宝珠&r！"
+      ],
+      icon: {
+        id: "neovitae:bloodstone_brick"
+      },
+      tasks: [
+        {
+          id: "7E19000000000084",
+          type: "item",
+          item: "neovitae:athanor",
+          title: "炼金炉"
+        },
+        {
+          id: "7E19000000000128",
+          type: "item",
+          item: "neovitae:basic_cutting_fluid",
+          title: "基础切削液"
+        },
+        {
+          id: "7E19000000000085",
+          type: "item",
+          item: "neovitae:weak_blood_shard",
+          title: "虚弱气血碎片"
+        },
+        {
+          id: "7E19000000000086",
+          type: "item",
+          item: "neovitae:bloodstone_brick",
+          count: 4L,
+          title: "血石砖"
+        },
+        {
+          id: "7E19000000000064",
+          type: "item",
+          item: "neovitae:tabula_spiritus",
+          title: "注灵石板"
+        },
+        {
+          id: "7E19000000000094",
+          type: "item",
+          item: "neovitae:blood_orb_master",
+          title: "法师生命宝珠"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E19000000000087"
+        }
+      ],
+      x: 7.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E19000000000120"],
+      optional: true
+    },
+    {
+      id: "7E19000000000090",
+      title: "无尽恶魔领域与五阶狱锻祭坛",
+      description: [
+        "展开「无尽领域之路」大仪式深入大型恶魔迷宫，开采命血之术的终极神金&b狱锻金属&r：",
+        "",
+        "1、&b粗恶魔金属倍增冶炼&r：持地城钥匙探索矿井房间挖掘&d粗恶魔金属&r，配合&b高级切削液&r在炼金炉内碎解为矿砂与狱锻粉，熔铸成&b狱锻锭&r（用于巨型星穹输入总成、六阶神秘种子双环注魔与无尽催化剂）；",
+        "2、&5五阶终极祭坛&r：在四阶祭坛外围再向下扩一圈&b64块符文&r并在外围四角嵌入4块&b狱锻块&r，成就5级命血祭坛，注炼&d枢机法师生命宝珠&r与&5注幽石板&r（终焉工作台锻造&d复苏权能卡&r的命血核心）！"
+      ],
+      icon: {
+        id: "neovitae:ingot_hellforged"
+      },
+      tasks: [
+        {
+          id: "7E19000000000091",
+          type: "item",
+          item: "neovitae:raw_demonite",
+          title: "粗恶魔金属"
+        },
+        {
+          id: "7E19000000000131",
+          type: "item",
+          item: "neovitae:advanced_cutting_fluid",
+          title: "高级切削液"
+        },
+        {
+          id: "7E19000000000092",
+          type: "item",
+          item: "neovitae:ingot_hellforged",
+          title: "狱锻锭"
+        },
+        {
+          id: "7E19000000000093",
+          type: "item",
+          item: "neovitae:hellforged_block",
+          count: 4L,
+          title: "狱锻块"
+        },
+        {
+          id: "7E19000000000132",
+          type: "item",
+          item: "neovitae:blood_orb_archmage",
+          title: "枢机法师生命宝珠"
+        },
+        {
+          id: "7E19000000000095",
+          type: "item",
+          item: "neovitae:tabula_aetherea",
+          title: "注幽石板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E19000000000096"
+        }
+      ],
+      x: 10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 400,
+      dependencies: ["7E19000000000080"],
+      optional: true
+    },
+    {
+      id: "7E19000000000140",
+      title: "强化二阶符文与圣师宝珠",
+      description: [
+        "拥有狱锻锭与注幽石板后，可将整座祭坛底座的特化符文全面升级为双倍效能的&6强化二阶符文&r：",
+        "",
+        "·&e强化速度符文、强化增容符文与强化位移符文&r每块提供相当于普通符文两倍的加成，并可进一步铸就&6觉醒激活水晶&r与原版最高阶&d圣师生命宝珠&r。"
+      ],
+      icon: {
+        id: "neovitae:blood_orb_transcendent"
+      },
+      tasks: [
+        {
+          id: "7E19000000000141",
+          type: "item",
+          item: "neovitae:rune_2_speed",
+          title: "强化速度符文"
+        },
+        {
+          id: "7E19000000000142",
+          type: "item",
+          item: "neovitae:rune_2_capacity",
+          title: "强化增容符文"
+        },
+        {
+          id: "7E19000000000143",
+          type: "item",
+          item: "neovitae:rune_2_dislocation",
+          title: "强化位移符文"
+        },
+        {
+          id: "7E19000000000144",
+          type: "item",
+          item: "neovitae:activation_crystal_awakened",
+          title: "觉醒激活水晶"
+        },
+        {
+          id: "7E19000000000145",
+          type: "item",
+          item: "neovitae:blood_orb_transcendent",
+          title: "圣师生命宝珠"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000146",
+          type: "xp",
+          xp: 35
+        }
+      ],
+      x: 12.50,
+      y: 0.00,
+      min_width: 380,
+      dependencies: ["7E19000000000090"],
+      optional: true
+    },
+    {
+      id: "7E190000000000C0",
+      title: "命血终局汇流",
+      description: [
+        "血魔法与血魂苏生的结晶全面汇入整合包终局：",
+        "",
+        "·&b狱锻锭&r在9×9终焉工作台中作为血魔法支线核心信物，汇入&d无尽催化剂&r的九线大汇流配方；",
+        "·&5注幽石板&r与不死图腾、魔力珍珠、无尽催化剂在终焉工作台合铸为顶阶&d权能卡·复苏&r。"
+      ],
+      icon: {
+        id: "neovitae:ingot_hellforged"
+      },
+      tasks: [
+        {
+          id: "7E190000000000C1",
+          type: "item",
+          item: "neovitae:ingot_hellforged",
+          title: "狱锻锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E190000000000C2"
+        }
+      ],
+      x: 15.00,
+      y: 0.00,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 370,
+      dependencies: ["7E19000000000090"],
+      optional: true
+    },
+    {
+      id: "7E19000000000030",
+      title: "命血台桌与地面炼金阵列",
+      description: [
+        "&6命血台桌&r是调配试剂、切削液、药膏以及前期蚀刻模拟电路板的核心工坊：",
+        "",
+        "1、&e魂网供能与电路蚀刻&r：在台桌右上角放入已绑定的生命宝珠即可自动抽取个人LP运转；前期用2张铜板、2张橡胶片加1份红石可在1级命血台桌直接蚀刻出&e3块模拟电路板&r，中期更可用异界灰烬、烈焰粉、硫磺与魔源宝石提纯动力魔灵工程的&6燃素&r；",
+        "2、&a地面炼金阵列&r：炼出&b奥秘铭刻工具&r后对地面右键画阵，依次右键放入两件催化物即可唤出法阵合成&e占卜印记&r与&b先知印记&r——持先知印记右键命血祭坛，能精确查看当前祭坛阶位、储血量、合成进度与个人魂网LP余额！"
+      ],
+      icon: {
+        id: "neovitae:sigil_seer"
+      },
+      tasks: [
+        {
+          id: "7E19000000000031",
+          type: "item",
+          item: "neovitae:tabula_vitae",
+          title: "命血台桌"
+        },
+        {
+          id: "7E19000000000032",
+          type: "item",
+          item: "neovitae:arcane_scribe_tool",
+          title: "奥秘铭刻工具"
+        },
+        {
+          id: "7E19000000000033",
+          type: "item",
+          item: "neovitae:sigil_divination",
+          title: "占卜印记"
+        },
+        {
+          id: "7E19000000000151",
+          type: "item",
+          item: "neovitae:sigil_seer",
+          title: "先知印记"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E19000000000034"
+        }
+      ],
+      x: -5.00,
+      y: -3.00,
+      min_width: 380,
+      dependencies: ["7E19000000000020"],
+      optional: true
+    },
+    {
+      id: "7E19000000000160",
+      title: "元素与后勤印记矩阵",
+      description: [
+        "消耗微量个人魂网LP即可无限次施展的随身功能印记，并用&d集持印记&r收纳合一：",
+        "",
+        "·&b水之印记 / 熔岩印记 / 虚空印记&r：随时随地凭空放水、放岩浆（供早期锅炉或黑曜石产线）以及一键清空流体；",
+        "·&e血光印记&r：远程发射不占碰撞体积的微尘血光照明深渊与巨构；",
+        "·&a绿丛印记与磁引印记&r：潜行右键开关后，自动催熟脚下农作物或大范围吸附散落矿石；把多枚印记统统塞进1枚&d集持印记&r内，按住潜行滚轮即可随时切换当前激活印记！"
+      ],
+      icon: {
+        id: "neovitae:sigil_holding"
+      },
+      tasks: [
+        {
+          id: "7E19000000000161",
+          type: "item",
+          item: "neovitae:sigil_water",
+          title: "水之印记"
+        },
+        {
+          id: "7E19000000000162",
+          type: "item",
+          item: "neovitae:sigil_lava",
+          title: "熔岩印记"
+        },
+        {
+          id: "7E19000000000163",
+          type: "item",
+          item: "neovitae:sigil_void",
+          title: "虚空印记"
+        },
+        {
+          id: "7E19000000000164",
+          type: "item",
+          item: "neovitae:sigil_blood_light",
+          title: "血光印记"
+        },
+        {
+          id: "7E19000000000165",
+          type: "item",
+          item: "neovitae:sigil_green_grove",
+          title: "绿丛印记"
+        },
+        {
+          id: "7E19000000000166",
+          type: "item",
+          item: "neovitae:sigil_magnetism",
+          title: "磁引印记"
+        },
+        {
+          id: "7E19000000000167",
+          type: "item",
+          item: "neovitae:sigil_holding",
+          title: "集持印记"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000168",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -2.50,
+      y: -3.00,
+      min_width: 390,
+      dependencies: ["7E19000000000030"],
+      optional: true
+    },
+    {
+      id: "7E19000000000170",
+      title: "炼金药水瓶与武器涂油药膏",
+      description: [
+        "命血台桌能够调制可反复补充的多效&d炼金药水瓶&r与不占附魔槽的&6临时武器/工具涂油药膏&r：",
+        "",
+        "·&e福运精华与缓燃之油&r：涂抹在镐子上可额外叠加时运等级（可与原版时运附魔共存！）或挖矿自动熔炼；",
+        "·&c磨刀油与圣水&r：涂抹在近战武器或战矛上大幅提升基础劈砍与亡灵特攻伤害，是攻略灾变八大首领的强力战前增益。"
+      ],
+      icon: {
+        id: "neovitae:alchemy_flask"
+      },
+      tasks: [
+        {
+          id: "7E19000000000171",
+          type: "item",
+          item: "neovitae:alchemy_flask",
+          title: "炼金药水瓶"
+        },
+        {
+          id: "7E19000000000172",
+          type: "item",
+          item: "neovitae:fortune_anointment",
+          title: "福运精华"
+        },
+        {
+          id: "7E19000000000173",
+          type: "item",
+          item: "neovitae:smelting_anointment",
+          title: "缓燃之油"
+        },
+        {
+          id: "7E19000000000174",
+          type: "item",
+          item: "neovitae:melee_anointment",
+          title: "磨刀油"
+        },
+        {
+          id: "7E19000000000175",
+          type: "item",
+          item: "neovitae:holy_water_anointment",
+          title: "圣水"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000176",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 0.00,
+      y: -3.00,
+      min_width: 380,
+      dependencies: ["7E19000000000160"],
+      optional: true
+    },
+    {
+      id: "7E19000000000180",
+      title: "熏香祭坛与自献静心增幅",
+      description: [
+        "在苦难之井建成前，搭建一座宁静花园围绕&6熏香祭坛&r可让单刀自献产血量暴增数倍：",
+        "",
+        "·以熏香祭坛为中心向外逐环铺设&e木砖步道&r、&7石砖步道&r，并在步道间点缀树木、花草、农作物与水景积攒「宁静度」；站在熏香祭坛旁待牺牲匕首亮起金光后走向命血祭坛右键一刀，即可一次性瞬间灌入数千乃至上万LP！"
+      ],
+      icon: {
+        id: "neovitae:incense_altar"
+      },
+      tasks: [
+        {
+          id: "7E19000000000181",
+          type: "item",
+          item: "neovitae:incense_altar",
+          title: "熏香祭坛"
+        },
+        {
+          id: "7E19000000000182",
+          type: "item",
+          item: "neovitae:wood_brick_path",
+          count: 8L,
+          title: "木砖步道"
+        },
+        {
+          id: "7E19000000000183",
+          type: "item",
+          item: "neovitae:stone_brick_path",
+          count: 12L,
+          title: "石砖步道"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000184",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: 2.50,
+      y: -3.00,
+      min_width: 370,
+      dependencies: ["7E19000000000170"],
+      optional: true
+    },
+    {
+      id: "7E19000000000190",
+      title: "绯红命血秘药与跨系炼金产魔",
+      description: [
+        "血魔法的生命源质与新生魔艺、植物魔法、机械动力组成了全包最高效的&d四脉炼金产魔闭环&r：",
+        "",
+        "1、&c生命源质直供产魔&r：将存有&c生命源质&r（或活化灵质、反生命流体）的流体储罐紧贴新生魔艺&d炼金魔源通道&r摆放，通道每次自动抽取100 mB生命源质即可直接转化出&e220点魔源&r（活化灵质更高达420点）；",
+        "2、&42.4倍绯红命血秘药&r：把250 mB生命源质与&d法师之花&r、&b魔力粉&r、&3原生灵质&r送入机械动力加热搅拌盆，即可熬出顶阶&4绯红命血秘药流体&r——由炼金魔源通道抽取时额外享受&c2.4倍最高产魔倍率&r，轻松喂饱大型星穹温室与双奶龙巨构！"
+      ],
+      icon: {
+        id: "ars_nouveau:alchemical_sourcelink"
+      },
+      tasks: [
+        {
+          id: "7E19000000000191",
+          type: "item",
+          item: "neovitae:essentia_vitae_bucket",
+          title: "生命源质桶"
+        },
+        {
+          id: "7E19000000000192",
+          type: "item",
+          item: "ars_nouveau:alchemical_sourcelink",
+          title: "炼金魔源通道"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000193",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 5.00,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E19000000000070", "7E19000000000180"],
+      optional: true
+    },
+    {
+      id: "7E190000000000A0",
+      title: "无线路由节点物流网络",
+      description: [
+        "血魔法自带不占地面布线空间的&b多频道无线物品与流体路由网&r：",
+        "",
+        "·摆下一座&e主路由节点&r，用&b节点路由杖&r将多处&a输入路由节点&r与&6输出路由节点&r无线绑定串联；在节点界面塞入标准/标签/流体过滤器，并加装&d路由堆叠升级&r与&b路由速度升级&r，即可无管道精准调度多座祭坛基座、炼金炉与星穹输入总成！"
+      ],
+      icon: {
+        id: "neovitae:master_routing_node"
+      },
+      tasks: [
+        {
+          id: "7E190000000000A1",
+          type: "item",
+          item: "neovitae:master_routing_node",
+          title: "主路由节点"
+        },
+        {
+          id: "7E190000000000A2",
+          type: "item",
+          item: "neovitae:input_routing_node",
+          title: "输入路由节点"
+        },
+        {
+          id: "7E190000000000A3",
+          type: "item",
+          item: "neovitae:output_routing_node",
+          title: "输出路由节点"
+        },
+        {
+          id: "7E190000000000A4",
+          type: "item",
+          item: "neovitae:node_router",
+          title: "节点路由杖"
+        },
+        {
+          id: "7E190000000001A1",
+          type: "item",
+          item: "neovitae:master_core",
+          title: "路由堆叠升级"
+        },
+        {
+          id: "7E190000000001A2",
+          type: "item",
+          item: "neovitae:master_core_speed",
+          title: "路由速度升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E190000000000A6"
+        }
+      ],
+      x: 7.50,
+      y: -3.00,
+      min_width: 380,
+      dependencies: ["7E19000000000060", "7E19000000000190"],
+      optional: true
+    },
+    {
+      id: "7E190000000001B0",
+      title: "转位位标与空间整体搬运",
+      description: [
+        "&d转位位标&r能够突破维度限制，将两处坐标上方的方块、箱柜乃至刷怪笼与活体生物瞬间无损对调：",
+        "",
+        "·手持&b转位位标焦点&r右键目标端转位位标完成坐标铭刻，再将其塞入发射端转位位标并通入红石信号即可瞬间置换（基础焦点1×1×1，改进焦点3×3×3，强化焦点最高支持&e5×5×5整块空间&r跨维度挪移；焦点亦是合成奥瑞拓展&d跨维度插件&r的空间核心）！"
+      ],
+      icon: {
+        id: "neovitae:teleposer"
+      },
+      tasks: [
+        {
+          id: "7E190000000000A5",
+          type: "item",
+          item: "neovitae:teleposer",
+          count: 2L,
+          title: "转位位标"
+        },
+        {
+          id: "7E190000000001B1",
+          type: "item",
+          item: "neovitae:teleposer_focus",
+          title: "转位位标焦点"
+        },
+        {
+          id: "7E190000000001B2",
+          type: "item",
+          item: "neovitae:enhanced_teleposer_focus",
+          title: "改进转位位标焦点"
+        },
+        {
+          id: "7E190000000001B3",
+          type: "item",
+          item: "neovitae:reinforced_teleposer_focus",
+          title: "强化转位位标焦点"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E190000000001B4",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 10.00,
+      y: -3.00,
+      min_width: 380,
+      dependencies: ["7E190000000000A0"],
+      optional: true
+    },
+    {
+      id: "7E19000000000050",
+      title: "投掷匕首与狱火锻炉",
+      description: [
+        "开启第二套能量体系——&b恶魔灵质&r与狱火锻造：",
+        "",
+        "1、&e双途获取首批灵质&r：既可用&b投掷匕首&r远程击杀敌对生物剥离掉落&b原生灵质&r，也可把&f下界石英&r丢入&d星隙裂口光幕&r直接嬗变为原生灵质（25%额外副产魔源宝石）；",
+        "2、&6狱火锻炉与微型灵质宝石&r：造好&6狱火锻炉&r后，右侧插槽放入原生灵质供能，优先锻出&b微型灵质宝石&r——将灵质宝石放在物品栏后，即可自动汇聚海量灵质不再占满背包格子！"
+      ],
+      icon: {
+        id: "neovitae:hellfire_forge"
+      },
+      tasks: [
+        {
+          id: "7E19000000000051",
+          type: "item",
+          item: "neovitae:throwing_dagger",
+          title: "投掷匕首"
+        },
+        {
+          id: "7E19000000000052",
+          type: "item",
+          item: "neovitae:raw_spiritus",
+          title: "原生灵质"
+        },
+        {
+          id: "7E19000000000053",
+          type: "item",
+          item: "neovitae:hellfire_forge",
+          title: "狱火锻炉"
+        },
+        {
+          id: "7E19000000000054",
+          type: "item",
+          item: "neovitae:spiritus_gem_petty",
+          title: "微型灵质宝石"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E19000000000056"
+        }
+      ],
+      x: -5.00,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7E19000000000020"],
+      optional: true
+    },
+    {
+      id: "7E190000000001C0",
+      title: "灵质宝石升阶与感知武装",
+      description: [
+        "锻出&d感知之剑&r、&b感知之镐&r与群攻&c感知之镰&r后，只要背包携带着灵质宝石击杀怪物，就能免消耗匕首全自动榨取高额恶魔灵质：",
+        "",
+        "·随着宝石从&b初等 → 常见 → 高等&r逐级扩容（最高数千灵质上限），背包内存储的灵质总量越高，全套感知武器与工具的基础伤害、挖掘速度及属性增益也会同步节节攀升！"
+      ],
+      icon: {
+        id: "neovitae:sentient_sword"
+      },
+      tasks: [
+        {
+          id: "7E19000000000055",
+          type: "item",
+          item: "neovitae:sentient_sword",
+          title: "感知之剑"
+        },
+        {
+          id: "7E190000000001C1",
+          type: "item",
+          item: "neovitae:sentient_pickaxe",
+          title: "感知之镐"
+        },
+        {
+          id: "7E190000000001C2",
+          type: "item",
+          item: "neovitae:sentient_scythe",
+          title: "感知之镰"
+        },
+        {
+          id: "7E190000000001C3",
+          type: "item",
+          item: "neovitae:spiritus_gem_lesser",
+          title: "初等灵质宝石"
+        },
+        {
+          id: "7E190000000001C4",
+          type: "item",
+          item: "neovitae:spiritus_gem_common",
+          title: "常见灵质宝石"
+        },
+        {
+          id: "7E190000000001C5",
+          type: "item",
+          item: "neovitae:spiritus_gem_greater",
+          title: "高等灵质宝石"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E190000000001C6",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -2.50,
+      y: 3.00,
+      min_width: 380,
+      dependencies: ["7E19000000000050"],
+      optional: true
+    },
+    {
+      id: "7E190000000001D0",
+      title: "恶念结晶坛与灵质导能塔",
+      description: [
+        "将背包宝石内的灵质释放至区块灵域气场，培育实体化的&b灵质晶簇&r：",
+        "",
+        "1、&e气场蒸发与监测&r：放下&6灵质坩埚&r并放入装满灵质的灵质宝石，灵质会持续蒸发充盈当前区块气场（佩戴&b灵域测量仪&r可在屏幕左上角直观读取区块五色灵质浓度）；",
+        "2、&d结晶生长与跨区导流&r：气场浓度达标后，&d恶念结晶坛&r上方会自动生长出多尖刺的灵质晶簇（空手或持镐右键可只掰下一瓣&b灵质结晶&r保留母晶续长）；搭配&3灵质导能塔&r更能把灵质气场引导至相邻区块！"
+      ],
+      icon: {
+        id: "neovitae:crystallarium_maleficum"
+      },
+      tasks: [
+        {
+          id: "7E190000000001D1",
+          type: "item",
+          item: "neovitae:vas_maleficum",
+          title: "灵质坩埚"
+        },
+        {
+          id: "7E190000000001D2",
+          type: "item",
+          item: "neovitae:crystallarium_maleficum",
+          title: "恶念结晶坛"
+        },
+        {
+          id: "7E190000000001D3",
+          type: "item",
+          item: "neovitae:spira_infernalis",
+          title: "灵质导能塔"
+        },
+        {
+          id: "7E190000000001D4",
+          type: "item",
+          item: "neovitae:spiritus_gauge",
+          title: "灵域测量仪"
+        },
+        {
+          id: "7E190000000001D5",
+          type: "item",
+          item: "neovitae:raw_crystal_shard",
+          title: "灵质结晶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E190000000001D6",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 0.00,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E190000000001C0"],
+      optional: true
+    },
+    {
+      id: "7E190000000001E0",
+      title: "四相异化灵质与卓越宝石",
+      description: [
+        "配合「碎晶裂解」与「异化灵域」仪式，可将原生灵质晶簇分化为四种拥有独特战斗与仪式加成的专精相态，并铸造4,096容量的&6卓越灵质宝石&r：",
+        "",
+        "·&6刚毅灵质&r赋予护盾与抗性减伤；&c复仇灵质&r大幅强化暴击、攻速与移速；&a残毁灵质&r附加凋零侵蚀与破甲；&5虚无灵质&r加快挖掘与范围破障，并可改变部分大仪式的特殊行为模式！"
+      ],
+      icon: {
+        id: "neovitae:spiritus_gem_grand"
+      },
+      tasks: [
+        {
+          id: "7E190000000001E1",
+          type: "item",
+          item: "neovitae:spiritus_invictus_shard",
+          title: "刚毅灵质结晶"
+        },
+        {
+          id: "7E190000000001E2",
+          type: "item",
+          item: "neovitae:spiritus_vindicta_shard",
+          title: "复仇灵质结晶"
+        },
+        {
+          id: "7E190000000001E3",
+          type: "item",
+          item: "neovitae:spiritus_ruina_shard",
+          title: "残毁灵质结晶"
+        },
+        {
+          id: "7E190000000001E4",
+          type: "item",
+          item: "neovitae:spiritus_nihilum_shard",
+          title: "虚无灵质结晶"
+        },
+        {
+          id: "7E190000000001E5",
+          type: "item",
+          item: "neovitae:spiritus_gem_grand",
+          title: "卓越灵质宝石"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E190000000001E6",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 2.50,
+      y: 3.00,
+      min_width: 390,
+      dependencies: ["7E190000000001D0", "7E19000000000070"],
+      optional: true
+    },
+    {
+      id: "7E19000000000200",
+      title: "血魂苏生：仇念术典与小仪式",
+      description: [
+        "血魔法核心附属&c血魂苏生&r（Animus）自二阶阶段起全面展开，所有专属机制均可翻阅&4仇念术典&r：",
+        "",
+        "·&e不完善的仪式石&r与&b脆弱激活水晶&r：无需搭建庞大仪式阵，只需在「不完善的仪式石」正上方摆1块特定顶石（如铁块唤雷、煤炭块唤强化骷髅、青金石块瞬间切入黑夜、黑曜石赋予抗火），右键一下即可消耗少量LP即刻生效！"
+      ],
+      icon: {
+        id: "animusnv:guide_book"
+      },
+      tasks: [
+        {
+          id: "7E19000000000201",
+          type: "item",
+          item: "animusnv:guide_book",
+          title: "仇念术典"
+        },
+        {
+          id: "7E19000000000202",
+          type: "item",
+          item: "animusnv:imperfect_ritual_stone",
+          title: "不完善的仪式石"
+        },
+        {
+          id: "7E19000000000203",
+          type: "item",
+          item: "animusnv:activation_crystal_fragile",
+          title: "脆弱激活水晶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000204",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -2.50,
+      y: 5.50,
+      min_width: 370,
+      dependencies: ["7E19000000000020"],
+      optional: true
+    },
+    {
+      id: "7E19000000000210",
+      title: "气血神木生态与狂野奥术符文",
+      description: [
+        "将普通树苗放上0级命血祭坛注血5,000 LP，即可点化出&c气血树苗&r：",
+        "",
+        "1、&c气血神木与温室量产&r：种下气血树苗催熟后会长成苍劲的气血神木，树冠中心自动凝结&4气血核心&r并掉落回血&c气血苹果&r；也可将&c气血树苗&r（0阶）与&c气血种子&r（2阶耕地产气血核心）直接装入&a微光育苗箱&r或&b星穹温室&r全自动培育；",
+        "2、&d专属强化符文&r：融合新生魔艺魔源宝石与空白符文可砌出&d奥术符文&r，融合气血神木精华可砌出&a狂野符文&r，为命血祭坛带来跨系奥术协同增幅！"
+      ],
+      icon: {
+        id: "animusnv:blood_sapling"
+      },
+      tasks: [
+        {
+          id: "7E19000000000211",
+          type: "item",
+          item: "animusnv:blood_sapling",
+          title: "气血树苗"
+        },
+        {
+          id: "7E19000000000212",
+          type: "item",
+          item: "animusnv:blood_wood",
+          count: 4L,
+          title: "气血原木"
+        },
+        {
+          id: "7E19000000000213",
+          type: "item",
+          item: "animusnv:blood_core",
+          title: "气血核心"
+        },
+        {
+          id: "7E19000000000214",
+          type: "item",
+          item: "animusnv:arcane_rune",
+          title: "奥术符文"
+        },
+        {
+          id: "7E19000000000215",
+          type: "item",
+          item: "animusnv:rune_unleashed_nature",
+          title: "狂野符文"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000216",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 0.00,
+      y: 5.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E19000000000200"],
+      optional: true
+    },
+    {
+      id: "7E19000000000220",
+      title: "血染能源炉：魂网直转工业电力",
+      description: [
+        "打通血魔法LP魂网与现代工业化/Oritech/通用机械电网的魔导发电机组：",
+        "",
+        "·在狱火锻炉中以注魂石板与钢机器外壳铸出&c血染能源炉&r，内部放入一枚已绑定自身的生命宝珠（搭配&6血染矫流器&r调控转换功率），即可按&e1 LP = 5 FE&r将苦难之井产出的无尽鲜血实时转化为工业电力——装入顶阶超凡生命宝珠时单台功率高达&c100,000 FE/t&r，直连星穹输入总成即可包揽整片星穹温室用电！"
+      ],
+      icon: {
+        id: "animusnv:sanguine_dynamo"
+      },
+      tasks: [
+        {
+          id: "7E19000000000221",
+          type: "item",
+          item: "animusnv:sanguine_dynamo",
+          title: "血染能源炉"
+        },
+        {
+          id: "7E19000000000222",
+          type: "item",
+          item: "animusnv:sanguine_rectifier",
+          title: "血染矫流器"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000223",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 2.50,
+      y: 5.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7E19000000000210", "7E19000000000060"],
+      optional: true
+    },
+    {
+      id: "7E19000000000230",
+      title: "注血法术书、血魂印记与感知神兵",
+      description: [
+        "血魂苏生将新生魔艺法术书、建筑辅助印记与高阶感知攻防武装融为一体：",
+        "",
+        "1、&d注血法术书&r：把新生魔艺&b法师法术书&r放入2级命血祭坛注血8,000 LP即可晋升为注血法术书；",
+        "2、&e强力血魂印记&r：&6速建印记&r辅助快速铺设大型多方块平面与地基，&a狂野印记&r与&c天罚印记&r分别掌控范围催生与雷霆轰击；",
+        "3、&b进阶感知武装&r：锻造横扫吸血的&c符文感知之镰&r与格挡反震的&b感知之盾&r，随身灵质越高攻防越强。"
+      ],
+      icon: {
+        id: "animusnv:runic_sentient_scythe"
+      },
+      tasks: [
+        {
+          id: "7E19000000000231",
+          type: "item",
+          item: "animusnv:blood_infused_spellbook",
+          title: "注血法术书"
+        },
+        {
+          id: "7E19000000000232",
+          type: "item",
+          item: "animusnv:sigil_builder",
+          title: "速建印记"
+        },
+        {
+          id: "7E19000000000233",
+          type: "item",
+          item: "animusnv:sigil_boundless_nature",
+          title: "狂野印记"
+        },
+        {
+          id: "7E19000000000234",
+          type: "item",
+          item: "animusnv:sigil_heavenly_wrath",
+          title: "天罚印记"
+        },
+        {
+          id: "7E19000000000235",
+          type: "item",
+          item: "animusnv:runic_sentient_scythe",
+          title: "符文感知之镰"
+        },
+        {
+          id: "7E19000000000236",
+          type: "item",
+          item: "animusnv:sentient_shield",
+          title: "感知之盾"
+        }
+      ],
+      rewards: [
+        {
+          id: "7E19000000000237",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 5.00,
+      y: 5.50,
+      min_width: 390,
+      dependencies: ["7E19000000000220", "7E190000000001C0"],
+      optional: true
+    },
+    {
+      id: "7E190000000000B0",
+      title: "血染占卜杖、反生命与超凡宝珠",
+      description: [
+        "登顶5级狱锻终极命血祭坛，加冕血魂苏生的最高王座：",
+        "",
+        "1、&d血染占卜杖与反生命&r：持&d血染占卜杖&r可一键自动摆放「汲生凋零」「时空统御」「自然回归」「反生命侵蚀」等全部血魂拓展大仪式；收集到的&5反生命流体&r同样可送入炼金魔源通道高效产魔（每100 mB直产360点魔源）；",
+        "2、&6超凡生命宝珠&r：将浓缩灵质的&b晶化灵质块&r置入5级狱锻命血祭坛灌注80,000 LP，即可炼成全包最高阶的&6超凡生命宝珠&r，以浩瀚无垠的LP魂网容量统御所有仪式与血染发电机组！"
+      ],
+      icon: {
+        id: "animusnv:blood_orb_transcendent"
+      },
+      tasks: [
+        {
+          id: "7E190000000000B3",
+          type: "item",
+          item: "animusnv:sanguine_diviner",
+          title: "血染占卜杖"
+        },
+        {
+          id: "7E19000000000241",
+          type: "item",
+          item: "animusnv:antilife_bucket",
+          title: "反生命流体桶"
+        },
+        {
+          id: "7E19000000000242",
+          type: "item",
+          item: "animusnv:crystallized_spiritus_block",
+          title: "晶化灵质块"
+        },
+        {
+          id: "7E190000000000B5",
+          type: "item",
+          item: "animusnv:blood_orb_transcendent",
+          title: "超凡生命宝珠"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7E190000000000B6"
+        }
+      ],
+      x: 10.00,
+      y: 5.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 400,
+      dependencies: ["7E19000000000230", "7E19000000000090"],
+      optional: true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/ev_input_assembly_front",
+    "north": "cmnh:block/ev_input_assembly_front",
+    "south": "cmnh:block/ev_input_assembly_back",
+    "east": "cmnh:block/ev_input_assembly_side",
+    "west": "cmnh:block/ev_input_assembly_side",
+    "up": "cmnh:block/ev_input_assembly_top",
+    "down": "cmnh:block/ev_input_assembly_bottom"
+  }
+}

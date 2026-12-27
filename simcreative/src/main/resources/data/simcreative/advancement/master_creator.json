@@ -24,26 +24,6 @@
         ]
       }
     },
-    "has_drive": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "simcreative:authority_drive"
-          }
-        ]
-      }
-    },
-    "has_port": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": "simcreative:authority_port"
-          }
-        ]
-      }
-    },
     "has_binding_card": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
@@ -213,31 +193,38 @@
           }
         ]
       }
+    },
+    "has_postdoc_certificate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:postdoc_certificate"
+          }
+        ]
+      }
     }
   },
   "requirements": [
-    [
-      "has_terminal",
-      "has_drive",
-      "has_port",
-      "has_binding_card",
-      "has_disk_1",
-      "has_disk_2",
-      "has_disk_3",
-      "has_disk_4",
-      "has_disk_5",
-      "has_creative_unit",
-      "has_ability_unit",
-      "has_flight",
-      "has_invulnerable",
-      "has_satiety",
-      "has_instant_mine",
-      "has_armament",
-      "has_purity",
-      "has_revival",
-      "has_insight",
-      "has_voidstep"
-    ]
+    ["has_terminal"],
+    ["has_binding_card"],
+    ["has_disk_1"],
+    ["has_disk_2"],
+    ["has_disk_3"],
+    ["has_disk_4"],
+    ["has_disk_5"],
+    ["has_creative_unit"],
+    ["has_ability_unit"],
+    ["has_flight"],
+    ["has_invulnerable"],
+    ["has_satiety"],
+    ["has_instant_mine"],
+    ["has_armament"],
+    ["has_purity"],
+    ["has_revival"],
+    ["has_insight"],
+    ["has_voidstep"],
+    ["has_postdoc_certificate"]
   ],
   "sends_telemetry_event": true
 }

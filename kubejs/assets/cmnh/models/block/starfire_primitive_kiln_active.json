@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/primitive_kiln_side",
+    "north": "cmnh:block/primitive_kiln_front_active",
+    "south": "cmnh:block/primitive_kiln_back",
+    "east": "cmnh:block/primitive_kiln_side",
+    "west": "cmnh:block/primitive_kiln_side",
+    "up": "cmnh:block/primitive_kiln_top",
+    "down": "cmnh:block/primitive_kiln_bottom"
+  }
+}

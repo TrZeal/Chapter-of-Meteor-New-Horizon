@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/glimmer_nursery_side",
+    "north": "cmnh:block/glimmer_nursery_front_active",
+    "south": "cmnh:block/glimmer_nursery_back",
+    "east": "cmnh:block/glimmer_nursery_side",
+    "west": "cmnh:block/glimmer_nursery_side",
+    "up": "cmnh:block/glimmer_nursery_top",
+    "down": "cmnh:block/glimmer_nursery_bottom"
+  }
+}

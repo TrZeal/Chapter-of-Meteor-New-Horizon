@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ancient_remnant"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:remnant_skull"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_ancient_remnant",
+    "souls": 2.0
+  }
+}

@@ -27,14 +27,14 @@ CURSEFORGE_IDS = {
 REQUIRED = {
     "manifest.json",
     "overrides/kubejs/startup_scripts/alien_music_disc.js",
-    "overrides/kubejs/startup_scripts/mmcr_greenhouse.js",
+    "overrides/kubejs/startup_scripts/mbd2_machines.js",
     "overrides/kubejs/server_scripts/alien_disc_flawless_budding_quartz.js",
-    "overrides/kubejs/server_scripts/mmcr_greenhouse.js",
+    "overrides/kubejs/server_scripts/mbd2_machines.js",
     "overrides/kubejs/server_scripts/simcreative_progression_recipes.js",
     "overrides/kubejs/assets/kubejs/lang/zh_cn.json",
     "overrides/kubejs/assets/kubejs/lang/en_us.json",
-    "overrides/kubejs/assets/mmcr/lang/zh_cn.json",
-    "overrides/kubejs/assets/mmcr/lang/en_us.json",
+    "overrides/kubejs/assets/cmnh/lang/zh_cn.json",
+    "overrides/kubejs/assets/cmnh/lang/en_us.json",
     "overrides/config/ftbquests/quests/data.snbt",
     *(f"overrides/{name}" for name in pack.OVERRIDE_FILES),
 }

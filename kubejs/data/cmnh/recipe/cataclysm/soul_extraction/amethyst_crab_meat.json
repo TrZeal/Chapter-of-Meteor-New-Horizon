@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_amethyst_crab"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:amethyst_crab_meat"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_amethyst_crab",
+    "souls": 1.0
+  }
+}

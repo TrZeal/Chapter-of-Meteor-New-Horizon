@@ -1,0 +1,8 @@
+{
+  "name": "骸龙斗士",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:kobolediator"
+  ],
+  "color": "c9a227"
+}

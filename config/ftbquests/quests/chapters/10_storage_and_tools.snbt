@@ -1,549 +1,841 @@
 {
-	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
-	filename: "10_storage_and_tools"
-	group: "48E17BA57CB27ADB"
-	icon: {
-		id: "sophisticatedbackpacks:diamond_backpack"
-	}
-	id: "3039868FC46E8A9A"
-	images: [ ]
-	order_index: 0
-	progression_mode: "flexible"
-	quest_links: [ ]
-	quests: [
-		{
-			dependencies: ["1A6B1C96A788148C"]
-			icon: {
-				id: "sophisticatedbackpacks:backpack"
-			}
-			id: "3F433A109F1239A2"
-			optional: true
-			rewards: [{
-				id: "67A09406DF998E4E"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "hexagon"
-			size: 1.8d
-			tasks: [{
-				id: "0D6107C8CA0B8C9C"
-				type: "checkmark"
-			}]
-			x: 0.0d
-			y: 0.0d
-		}
-		{
-			dependencies: ["3F433A109F1239A2"]
-			icon: {
-				id: "sophisticatedbackpacks:backpack"
-			}
-			id: "18024E9B06D88ED8"
-			optional: true
-			rewards: [{
-				id: "70AF253B592FE437"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "6F1371B3986F98A8"
-				item: { count: 1, id: "sophisticatedbackpacks:backpack" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: -1.75d
-		}
-		{
-			dependencies: ["18024E9B06D88ED8"]
-			icon: {
-				id: "sophisticatedbackpacks:iron_backpack"
-			}
-			id: "5E48E4894E13B767"
-			optional: true
-			rewards: [{
-				id: "2C9D65D5495093A0"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "5DAD6654E470F6B4"
-				item: { count: 1, id: "sophisticatedbackpacks:iron_backpack" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: -3.25d
-		}
-		{
-			dependencies: ["5E48E4894E13B767"]
-			icon: {
-				id: "sophisticatedbackpacks:gold_backpack"
-			}
-			id: "01F2EFC6060A4472"
-			optional: true
-			rewards: [{
-				id: "65E1C51CF270485B"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "768AA37314F96090"
-				item: { count: 1, id: "sophisticatedbackpacks:gold_backpack" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: -3.25d
-		}
-		{
-			dependencies: ["01F2EFC6060A4472"]
-			icon: {
-				id: "sophisticatedbackpacks:diamond_backpack"
-			}
-			id: "54F94D9ECB2B7191"
-			optional: true
-			rewards: [{
-				id: "67D6CF8DEAA253F2"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "148ED02AA8858110"
-				item: { count: 1, id: "sophisticatedbackpacks:diamond_backpack" }
-				type: "item"
-			}]
-			x: 7.25d
-			y: -3.25d
-		}
-		{
-			dependencies: ["54F94D9ECB2B7191"]
-			icon: {
-				id: "sophisticatedbackpacks:netherite_backpack"
-			}
-			id: "54FB4685A84A4499"
-			optional: true
-			rewards: [{
-				id: "783044CD49E70881"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "7E2F68C64C38812C"
-				item: { count: 1, id: "sophisticatedbackpacks:netherite_backpack" }
-				type: "item"
-			}]
-			x: 8.75d
-			y: -3.25d
-		}
-		{
-			dependencies: ["18024E9B06D88ED8"]
-			icon: {
-				id: "sophisticatedbackpacks:magnet_upgrade"
-			}
-			id: "0452F505C2701887"
-			optional: true
-			rewards: [{
-				id: "1BCAA55018F1E4AA"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "35C040469677FA15"
-				item: { count: 1, id: "sophisticatedbackpacks:magnet_upgrade" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["18024E9B06D88ED8"]
-			icon: {
-				id: "sophisticatedbackpacks:feeding_upgrade"
-			}
-			id: "01EA87942951BBDC"
-			optional: true
-			rewards: [{
-				id: "6B200CC60EA51F29"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "625F5C9063004DBD"
-				item: { count: 1, id: "sophisticatedbackpacks:feeding_upgrade" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: 0.0d
-		}
-		{
-			dependencies: ["5E48E4894E13B767"]
-			icon: {
-				id: "sophisticatedbackpacks:crafting_upgrade"
-			}
-			id: "0A944868896E5EF6"
-			optional: true
-			rewards: [{
-				id: "76CC3AE87AAA24B9"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "7DBDF3664597C7B2"
-				item: { count: 1, id: "sophisticatedbackpacks:crafting_upgrade" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: -1.5d
-		}
-		{
-			dependencies: ["5E48E4894E13B767"]
-			icon: {
-				id: "sophisticatedbackpacks:stack_upgrade_tier_1"
-			}
-			id: "3DDF7029C48D1732"
-			optional: true
-			rewards: [{
-				id: "5B3CF5B8D0DC1F77"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1912CC340C802778"
-				item: { count: 1, id: "sophisticatedbackpacks:stack_upgrade_tier_1" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: -1.75d
-		}
-		{
-			dependencies: ["3F433A109F1239A2"]
-			icon: {
-				id: "sophisticatedstorage:basic_to_iron_tier_upgrade"
-			}
-			id: "5CF953B419AB7A49"
-			optional: true
-			rewards: [{
-				id: "26262890AE3DE1E7"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "55F5DAF0F8EBE0A0"
-				item: { count: 1, id: "sophisticatedstorage:basic_to_iron_tier_upgrade" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: -3.5d
-		}
-		{
-			dependencies: ["5CF953B419AB7A49"]
-			icon: {
-				id: "sophisticatedstorage:basic_to_diamond_tier_upgrade"
-			}
-			id: "43E1FB5AB698A048"
-			optional: true
-			rewards: [{
-				id: "0C463302E22C6639"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "1F28B5761E7533F9"
-				item: { count: 1, id: "sophisticatedstorage:basic_to_diamond_tier_upgrade" }
-				type: "item"
-			}]
-			x: -4.5d
-			y: -4.25d
-		}
-		{
-			dependencies: ["5CF953B419AB7A49"]
-			icon: {
-				id: "sophisticatedstorage:controller"
-			}
-			id: "0390A37087326D0E"
-			optional: true
-			rewards: [{
-				id: "06DA40A9F31A68F7"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "321D98DB0D7273C7"
-				item: { count: 1, id: "sophisticatedstorage:controller" }
-				type: "item"
-			}]
-			x: -4.5d
-			y: -2.75d
-		}
-		{
-			dependencies: ["3F433A109F1239A2"]
-			icon: {
-				id: "storagedrawers:compacting_drawers_3"
-			}
-			id: "180184AA94EB026D"
-			optional: true
-			rewards: [{
-				id: "4863E4872AB9DB05"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "074C742859EAC369"
-				item: { count: 1, id: "storagedrawers:compacting_drawers_3" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: -0.75d
-		}
-		{
-			dependencies: ["180184AA94EB026D"]
-			icon: {
-				id: "storagedrawers:controller"
-			}
-			id: "19F3284D0263A3A5"
-			optional: true
-			rewards: [{
-				id: "0250D8AC1A8A4BD4"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "702CB218694BA390"
-				item: { count: 1, id: "storagedrawers:controller" }
-				type: "item"
-			}]
-			x: -4.5d
-			y: -1.25d
-		}
-		{
-			dependencies: ["180184AA94EB026D"]
-			icon: {
-				id: "storagedrawers:void_upgrade"
-			}
-			id: "1361C2C20B501351"
-			optional: true
-			rewards: [{
-				id: "7D2660A10FB83270"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "3192DFC855893982"
-				item: { count: 1, id: "storagedrawers:void_upgrade" }
-				type: "item"
-			}]
-			x: -4.5d
-			y: 0.25d
-		}
-		{
-			dependencies: ["3F433A109F1239A2"]
-			icon: {
-				id: "trashcans:item_trash_can"
-			}
-			id: "6C917B7176F1A215"
-			optional: true
-			rewards: [{
-				id: "6CB2134B2C7D6598"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "603A6D5236B76361"
-				item: { count: 1, id: "trashcans:item_trash_can" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: 1.25d
-		}
-		{
-			dependencies: ["6C917B7176F1A215"]
-			icon: {
-				id: "trashcans:ultimate_trash_can"
-			}
-			id: "3A8ED1269360D466"
-			optional: true
-			rewards: [{
-				id: "78A98DBA345B3B3D"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4DD09D3D915BF4CC"
-				item: { count: 1, id: "trashcans:ultimate_trash_can" }
-				type: "item"
-			}]
-			x: -4.5d
-			y: 1.75d
-		}
-		{
-			dependencies: ["3F433A109F1239A2"]
-			icon: {
-				id: "torchmaster:megatorch"
-			}
-			id: "621184E58FB9BFC3"
-			optional: true
-			rewards: [{
-				id: "021106C963792635"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "699F0975E6032639"
-				item: { count: 1, id: "torchmaster:megatorch" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: 2.75d
-		}
-		{
-			dependencies: ["621184E58FB9BFC3"]
-			icon: {
-				id: "torchmaster:dreadlamp"
-			}
-			id: "49C7A391AFDC2F17"
-			optional: true
-			rewards: [{
-				id: "5EAF89E6999D5278"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "74C71AA3F7BE8709"
-				item: { count: 1, id: "torchmaster:dreadlamp" }
-				type: "item"
-			}]
-			x: -4.5d
-			y: 3.25d
-		}
-		{
-			dependencies: ["3F433A109F1239A2"]
-			icon: {
-				id: "explorerscompass:explorerscompass"
-			}
-			id: "2948F158A73C28B4"
-			optional: true
-			rewards: [{
-				id: "6A43BE6C8F767982"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "60281379FA66361B"
-				item: { count: 1, id: "explorerscompass:explorerscompass" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 2.0d
-		}
-		{
-			dependencies: ["3F433A109F1239A2"]
-			icon: {
-				id: "appliedpneumatics:me_pressure_interface_block"
-			}
-			id: "09780737B67E236A"
-			optional: true
-			rewards: [{
-				id: "3BA2161DA8B90602"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "27F3D879C1FB3CD1"
-				item: { count: 1, id: "appliedpneumatics:me_pressure_interface_block" }
-				type: "item"
-			}]
-			x: 2.5d
-			y: 3.75d
-		}
-		{
-			dependencies: ["09780737B67E236A"]
-			icon: {
-				id: "appliedpneumatics:air_cell_1k"
-			}
-			id: "7441DA2D3CA8199A"
-			optional: true
-			rewards: [{
-				id: "27142988E2E04941"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "7AE519D71DBC2E9C"
-				item: { count: 1, id: "appliedpneumatics:air_cell_1k" }
-				type: "item"
-			}]
-			x: 4.25d
-			y: 3.75d
-		}
-		{
-			dependencies: ["7441DA2D3CA8199A"]
-			icon: {
-				id: "appliedpneumatics:air_p2p_tunel"
-			}
-			id: "1E4C86438610B67B"
-			optional: true
-			rewards: [{
-				id: "0884E04AFDF3B8CA"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "63A422DDF0593C6E"
-				item: { count: 1, id: "appliedpneumatics:air_p2p_tunel" }
-				type: "item"
-			}]
-			x: 5.75d
-			y: 3.75d
-		}
-		{
-			dependencies: ["3F433A109F1239A2"]
-			icon: {
-				id: "applied_oritech:me_dock"
-			}
-			id: "7182C2C3AFA1EF1F"
-			optional: true
-			rewards: [{
-				id: "2A4C4DBABA4EC5F6"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "4AA7FCE219814CAA"
-				item: { count: 1, id: "applied_oritech:me_dock" }
-				type: "item"
-			}]
-			x: -1.25d
-			y: 4.25d
-		}
-		{
-			dependencies: ["7182C2C3AFA1EF1F"]
-			icon: {
-				id: "applied_oritech:me_pattern_provider_addon"
-			}
-			id: "6CB40370EEBF4818"
-			optional: true
-			rewards: [{
-				id: "16A2C8E2DDB6C143"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "58C0B6486596AA9F"
-				item: { count: 1, id: "applied_oritech:me_pattern_provider_addon" }
-				type: "item"
-			}]
-			x: -3.25d
-			y: 4.5d
-		}
-	]
+  id: "3039868FC46E8A9A",
+  filename: "10_storage_and_tools",
+  title: "实用仓储与生存工具",
+  icon: {
+    id: "sophisticatedbackpacks:diamond_backpack"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 8,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "3F433A109F1239A2",
+      title: "实用仓储与工具教程",
+      description: ["这一章全是帮基地减负的实用模组教程，从开荒一直用到大后期，四条分支互不阻塞。", "", "&e左翼&r：基地仓库（精妙存储、抽屉墙、垃圾桶、防刷怪灯、应用Oritech）；", "&b右翼&r：随身与探索（精妙背包全系、结构罗盘、应用气动）。"],
+      icon: {
+        id: "sophisticatedbackpacks:backpack"
+      },
+      tasks: [
+        {
+          id: "0D6107C8CA0B8C9C",
+          type: "checkmark",
+          title: "开启"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "67A09406DF998E4E"
+        }
+      ],
+      x: -9.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 320,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "18024E9B06D88ED8",
+      title: "精妙背包入门",
+      description: ["以强化箱子、橡胶片与皮革缝制而成；打开人物饰品栏将背包放进&e背部槽位&r，即可按快捷键（默认&bB&r）随时隔空打开，无需占快捷栏。", "", "手持背包潜行右键地面还能直接摆出来当容器使用，支持漏斗和管道读写；背包界面右侧为升级槽，装入升级后点开对应小页签即可细调过滤规则。"],
+      icon: {
+        id: "sophisticatedbackpacks:backpack"
+      },
+      tasks: [
+        {
+          id: "6F1371B3986F98A8",
+          type: "item",
+          item: "sophisticatedbackpacks:backpack",
+          title: "背包"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "70AF253B592FE437"
+        }
+      ],
+      x: -4.00,
+      y: -7.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["3F433A109F1239A2", "37F310E12E0CA383"],
+      optional: true
+    },
+    {
+      id: "5E48E4894E13B767",
+      title: "铁制背包",
+      description: ["将基础背包升级为铁制背包，容量扩充至54格、升级槽增至2个。", "", "&e保留机制&r：所有精妙背包在合成升阶时，包内原有物品、记忆格和已安装的升级都会完整继承，不需要先把东西倒出来。"],
+      icon: {
+        id: "sophisticatedbackpacks:iron_backpack"
+      },
+      tasks: [
+        {
+          id: "5DAD6654E470F6B4",
+          type: "item",
+          item: "sophisticatedbackpacks:iron_backpack",
+          title: "铁制背包"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "2C9D65D5495093A0"
+        }
+      ],
+      x: -1.50,
+      y: -7.00,
+      min_width: 300,
+      dependencies: ["18024E9B06D88ED8"],
+      optional: true
+    },
+    {
+      id: "01F2EFC6060A4472",
+      title: "金制背包",
+      description: ["容量增至81格、升级槽增至3个，适合同时塞进磁铁、喂食与堆叠三件套。", "", "背包左上角的小锁按钮可以锁定记忆槽位，整理背包或一键存箱时常用工具不会被误搬走。"],
+      icon: {
+        id: "sophisticatedbackpacks:gold_backpack"
+      },
+      tasks: [
+        {
+          id: "768AA37314F96090",
+          type: "item",
+          item: "sophisticatedbackpacks:gold_backpack",
+          title: "金制背包"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "65E1C51CF270485B"
+        }
+      ],
+      x: 1.00,
+      y: -7.00,
+      min_width: 300,
+      dependencies: ["5E48E4894E13B767"],
+      optional: true
+    },
+    {
+      id: "54F94D9ECB2B7191",
+      title: "钻石背包",
+      description: ["容量达到108格、升级槽5个，足以装下整套下矿与跑图物资。", "", "配合堆叠升级后单格可堆数百上千个同类矿物，长时间探地牢也不用频繁回城清包。"],
+      icon: {
+        id: "sophisticatedbackpacks:diamond_backpack"
+      },
+      tasks: [
+        {
+          id: "148ED02AA8858110",
+          type: "item",
+          item: "sophisticatedbackpacks:diamond_backpack",
+          title: "钻石背包"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "67D6CF8DEAA253F2"
+        }
+      ],
+      x: 3.50,
+      y: -7.00,
+      min_width: 300,
+      dependencies: ["01F2EFC6060A4472"],
+      optional: true
+    },
+    {
+      id: "54FB4685A84A4499",
+      title: "下界合金背包",
+      description: ["120格顶配容量与7个升级槽，且背包物品本体&a防火耐岩浆&r，哪怕意外掉入熔岩也不会烧毁整包家当。", "", "在锻造台中放入下界合金升级锻造模板、钻石背包与&e下界合金块&r即可完成锻造升阶，包内原有物资、记忆槽与升级配置同样完整保留。"],
+      icon: {
+        id: "sophisticatedbackpacks:netherite_backpack"
+      },
+      tasks: [
+        {
+          id: "7E2F68C64C38812C",
+          type: "item",
+          item: "sophisticatedbackpacks:netherite_backpack",
+          title: "下界合金背包"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "783044CD49E70881"
+        }
+      ],
+      x: 6.00,
+      y: -7.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["54F94D9ECB2B7191"],
+      optional: true
+    },
+    {
+      id: "0452F505C2701887",
+      title: "背包磁铁升级",
+      description: ["装入背包升级槽后，会自动把周围一定范围内的掉落物直接吸进背包。", "", "&e实用设置&r：点开右侧磁铁页签，可切换白名单/黑名单，还能勾选「仅吸背包已有物品」避免把圆石和泥土塞满背包；在快捷键设置里可绑一键开关。"],
+      icon: {
+        id: "sophisticatedbackpacks:magnet_upgrade"
+      },
+      tasks: [
+        {
+          id: "35C040469677FA15",
+          type: "item",
+          item: "sophisticatedbackpacks:magnet_upgrade",
+          title: "磁铁升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "1BCAA55018F1E4AA"
+        }
+      ],
+      x: -1.50,
+      y: -9.00,
+      min_width: 320,
+      dependencies: ["18024E9B06D88ED8"],
+      optional: true
+    },
+    {
+      id: "01EA87942951BBDC",
+      title: "背包喂食升级",
+      description: ["饥饿值下降到足够吃下包内食物时自动进食，再也不用占快捷栏位。", "", "记得在右侧页签设置黑名单过滤掉腐肉、蜘蛛眼或生肉，以免误吃减益食物；升级为高级喂食升级后还能在低血量时优先吃高饱和食物回血。"],
+      icon: {
+        id: "sophisticatedbackpacks:feeding_upgrade"
+      },
+      tasks: [
+        {
+          id: "625F5C9063004DBD",
+          type: "item",
+          item: "sophisticatedbackpacks:feeding_upgrade",
+          title: "喂食升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6B200CC60EA51F29"
+        }
+      ],
+      x: -1.50,
+      y: -5.00,
+      min_width: 320,
+      dependencies: ["18024E9B06D88ED8"],
+      optional: true
+    },
+    {
+      id: "0A944868896E5EF6",
+      title: "背包合成升级",
+      description: ["在背包界面右侧多出一个随身3×3工作台页签，野外随时搓工具、压矿块或查JEI一键填入配方。", "", "合成台里放着的材料关闭背包时不会掉出来，可以长期当临时缓存格用。"],
+      icon: {
+        id: "sophisticatedbackpacks:crafting_upgrade"
+      },
+      tasks: [
+        {
+          id: "7DBDF3664597C7B2",
+          type: "item",
+          item: "sophisticatedbackpacks:crafting_upgrade",
+          title: "合成升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "76CC3AE87AAA24B9"
+        }
+      ],
+      x: 1.00,
+      y: -9.00,
+      min_width: 300,
+      dependencies: ["5E48E4894E13B767"],
+      optional: true
+    },
+    {
+      id: "3DDF7029C48D1732",
+      title: "背包堆叠升级 T1",
+      description: ["将背包每一格的堆叠上限翻倍（64→128），并且&e多个堆叠升级按乘法叠加&r。", "", "注意：如果把超大堆叠的物品直接拆下堆叠升级，系统会阻止拆出直到格子内数量降回上限以内，防止物品丢失。"],
+      icon: {
+        id: "sophisticatedbackpacks:stack_upgrade_tier_1"
+      },
+      tasks: [
+        {
+          id: "1912CC340C802778",
+          type: "item",
+          item: "sophisticatedbackpacks:stack_upgrade_tier_1",
+          title: "堆叠升级T1"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "5B3CF5B8D0DC1F77"
+        }
+      ],
+      x: 1.00,
+      y: -5.00,
+      min_width: 320,
+      dependencies: ["5E48E4894E13B767"],
+      optional: true
+    },
+    {
+      id: "5CF953B419AB7A49",
+      title: "精妙存储：原地升阶箱子",
+      description: ["直接拿着升阶组件右键世界里已摆好的原版箱子或木桶，即可&a原地无损升级&r成精妙铁箱/铁木桶，箱内物品不会掉落。", "", "精妙容器和精妙背包共用同一套升级思路，支持加装堆叠、自动压缩、过滤、漏斗和虚空销毁等插件，且能用胶带打包整箱搬家。"],
+      icon: {
+        id: "sophisticatedstorage:basic_to_iron_tier_upgrade"
+      },
+      tasks: [
+        {
+          id: "55F5DAF0F8EBE0A0",
+          type: "item",
+          item: "sophisticatedstorage:basic_to_iron_tier_upgrade",
+          title: "基础->铁升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "26262890AE3DE1E7"
+        }
+      ],
+      x: -4.00,
+      y: -5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["3F433A109F1239A2"],
+      optional: true
+    },
+    {
+      id: "43E1FB5AB698A048",
+      title: "精妙存储：钻石阶位",
+      description: ["一步将基础箱子升成108格大容量钻石容器并开放4个升级槽。", "", "单格箱子就能顶四五个原版大箱，且木桶形态顶部被方块压住也能照常打开，贴墙叠放非常省空间。"],
+      icon: {
+        id: "sophisticatedstorage:basic_to_diamond_tier_upgrade"
+      },
+      tasks: [
+        {
+          id: "1F28B5761E7533F9",
+          type: "item",
+          item: "sophisticatedstorage:basic_to_diamond_tier_upgrade",
+          title: "基础->钻石升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0C463302E22C6639"
+        }
+      ],
+      x: -1.50,
+      y: -3.00,
+      min_width: 300,
+      dependencies: ["5CF953B419AB7A49"],
+      optional: true
+    },
+    {
+      id: "0390A37087326D0E",
+      title: "精妙存储控制器",
+      description: ["精妙仓库的核心总口：所有与控制器直接相连（或通过存储链接远程绑定）的精妙箱子、木桶和有限木桶都会被汇成同一个大容器。", "", "&b推荐用法&r：中期做出AE2后，直接给存储控制器贴一个&e高优先级AE2存储总线&r，整面精妙箱墙瞬间变成廉价又超大的ME外挂硬盘。"],
+      icon: {
+        id: "sophisticatedstorage:controller"
+      },
+      tasks: [
+        {
+          id: "321D98DB0D7273C7",
+          type: "item",
+          item: "sophisticatedstorage:controller",
+          title: "存储控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "06DA40A9F31A68F7"
+        }
+      ],
+      x: 1.00,
+      y: -3.00,
+      min_width: 320,
+      dependencies: ["5CF953B419AB7A49"],
+      optional: true
+    },
+    {
+      id: "180184AA94EB026D",
+      title: "压缩抽屉",
+      description: ["放进金属锭、红石、煤炭或绿宝石后，会自动按9:1实时折算成&e块、锭、粒&r三档，拿哪一档都不用手动合或拆。", "", "&e操作指南&r：左键取1个、潜行左键取1组、右键存1组、双击右键把背包里所有同类物品一口气存进去；用抽屉钥匙锁定后空了也不会串格。"],
+      icon: {
+        id: "storagedrawers:compacting_drawers_3"
+      },
+      tasks: [
+        {
+          id: "074C742859EAC369",
+          type: "item",
+          item: "storagedrawers:compacting_drawers_3",
+          title: "三层压缩抽屉"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4863E4872AB9DB05"
+        }
+      ],
+      x: -4.00,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["3F433A109F1239A2"],
+      optional: true
+    },
+    {
+      id: "19F3284D0263A3A5",
+      title: "抽屉管理器",
+      description: ["自动扫描周围相连的整片抽屉与修剪方块（通过修剪块可以隔墙或拐角延伸），把所有抽屉统一暴露在一个接口上。", "", "&b接入AE2&r：给抽屉管理器贴一个高优先级存储总线，并把所有常用大宗矿物、农作物与精华抽屉上锁，既省ME磁盘类型数，又能直观看到库存。"],
+      icon: {
+        id: "storagedrawers:controller"
+      },
+      tasks: [
+        {
+          id: "702CB218694BA390",
+          type: "item",
+          item: "storagedrawers:controller",
+          title: "抽屉管理器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0250D8AC1A8A4BD4"
+        }
+      ],
+      x: -1.50,
+      y: -1.00,
+      min_width: 320,
+      dependencies: ["180184AA94EB026D"],
+      optional: true
+    },
+    {
+      id: "1361C2C20B501351",
+      title: "抽屉虚空升级",
+      description: ["手持右键装进抽屉后，一旦该抽屉存满，继续送入的多余物品会被自动销毁而不会卡住上游。", "", "星穹温室、刷怪塔、采石机和MI副产物产线强烈建议给对应抽屉装上虚空升级，防止某一种产物爆仓把整条产线顶死。"],
+      icon: {
+        id: "storagedrawers:void_upgrade"
+      },
+      tasks: [
+        {
+          id: "3192DFC855893982",
+          type: "item",
+          item: "storagedrawers:void_upgrade",
+          title: "虚空升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7D2660A10FB83270"
+        }
+      ],
+      x: 1.00,
+      y: -1.00,
+      min_width: 320,
+      dependencies: ["180184AA94EB026D"],
+      optional: true
+    },
+    {
+      id: "6C917B7176F1A215",
+      title: "物品垃圾桶",
+      description: ["右键打开界面可直接扔废品，也能接管道把产线多余副产物直接销毁。", "", "界面内自带&e白名单/黑名单过滤槽&r，建议在接自动化管道前先设好白名单，避免配置失误把珍贵成品整箱清空。"],
+      icon: {
+        id: "trashcans:item_trash_can"
+      },
+      tasks: [
+        {
+          id: "603A6D5236B76361",
+          type: "item",
+          item: "trashcans:item_trash_can",
+          title: "物品垃圾桶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6CB2134B2C7D6598"
+        }
+      ],
+      x: -4.00,
+      y: -1.00,
+      min_width: 300,
+      dependencies: ["3F433A109F1239A2"],
+      optional: true
+    },
+    {
+      id: "3A8ED1269360D466",
+      title: "终极垃圾桶",
+      description: ["集物品、流体与能量销毁于一体，单方块即可同时处理废气、废水、溢流电力与废料。", "", "支持按物品和流体分别设置过滤器，也能调整最大电量销毁速率，用来给蒸汽或化工副产物泄压非常省事。"],
+      icon: {
+        id: "trashcans:ultimate_trash_can"
+      },
+      tasks: [
+        {
+          id: "4DD09D3D915BF4CC",
+          type: "item",
+          item: "trashcans:ultimate_trash_can",
+          title: "终极垃圾桶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "78A98DBA345B3B3D"
+        }
+      ],
+      x: -1.50,
+      y: 1.00,
+      min_width: 320,
+      dependencies: ["6C917B7176F1A215"],
+      optional: true
+    },
+    {
+      id: "621184E58FB9BFC3",
+      title: "超级火把",
+      description: ["摆下后会以自身为中心阻止大范围内（默认半径64格球体）自然刷出敌对生物，基地建筑再也不用满地插火把破坏美观。", "", "&e注意事项&r：它只阻止「自然刷怪」，不会影响刷怪笼、袭击、召唤仪式或灾变Boss，刷怪塔照常运作。"],
+      icon: {
+        id: "torchmaster:megatorch"
+      },
+      tasks: [
+        {
+          id: "699F0975E6032639",
+          type: "item",
+          item: "torchmaster:megatorch",
+          title: "超级火把"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "021106C963792635"
+        }
+      ],
+      x: -4.00,
+      y: 1.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["3F433A109F1239A2"],
+      optional: true
+    },
+    {
+      id: "49C7A391AFDC2F17",
+      title: "恐惧灯",
+      description: ["专门阻止大范围内自然刷新蝙蝠、鱿鱼、发光鱿鱼等被动生物。", "", "建地下工厂、海景基地或大型矿洞时放一盏，能省去满屋子乱飞的蝙蝠和卡顿实体。"],
+      icon: {
+        id: "torchmaster:dreadlamp"
+      },
+      tasks: [
+        {
+          id: "74C71AA3F7BE8709",
+          type: "item",
+          item: "torchmaster:dreadlamp",
+          title: "恐惧灯"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "5EAF89E6999D5278"
+        }
+      ],
+      x: -1.50,
+      y: 3.00,
+      min_width: 300,
+      dependencies: ["621184E58FB9BFC3"],
+      optional: true
+    },
+    {
+      id: "2948F158A73C28B4",
+      title: "结构罗盘",
+      description: ["手持右键打开搜索框，输入结构英文或中文关键词即可直接定位当前维度内最近的遗迹、地牢或灾变建筑。", "", "选中后指针实时指向目标方向并在屏幕左上角显示距离与坐标，找古代工厂、烈焰竞技场、下界堡垒和各类地牢必备。"],
+      icon: {
+        id: "explorerscompass:explorerscompass"
+      },
+      tasks: [
+        {
+          id: "60281379FA66361B",
+          type: "item",
+          item: "explorerscompass:explorerscompass",
+          title: "结构罗盘"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6A43BE6C8F767982"
+        }
+      ],
+      x: -4.00,
+      y: 3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["3F433A109F1239A2"],
+      optional: true
+    },
+    {
+      id: "09780737B67E236A",
+      title: "应用气动：ME 气压接口",
+      description: ["建好奥术ME网络后可用：把气动压力管直接接到ME气压接口，压缩空气就能像流体一样存入或取自ME网络。", "", "在接口界面里设定目标压强与容积，当网络存有空气元件时会自动把整套气动设备稳压在安全区间内，不用到处拉高压管。"],
+      icon: {
+        id: "appliedpneumatics:me_pressure_interface_block"
+      },
+      tasks: [
+        {
+          id: "27F3D879C1FB3CD1",
+          type: "item",
+          item: "appliedpneumatics:me_pressure_interface_block",
+          title: "ME气压接口"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "3BA2161DA8B90602"
+        }
+      ],
+      x: -4.00,
+      y: 5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["3F433A109F1239A2", "4050860D660D26CD", "26850FEA75839CBC"],
+      optional: true
+    },
+    {
+      id: "7441DA2D3CA8199A",
+      title: "1K ME 空气存储元件",
+      description: ["放进AE2ME驱动器即可把大量压缩空气数字化存储起来，从1K一路可升至256M。", "", "搭配压气机持续往网络里打气，就相当于给全基地建了一座永不爆炸的中央储气库。"],
+      icon: {
+        id: "appliedpneumatics:air_cell_1k"
+      },
+      tasks: [
+        {
+          id: "7AE519D71DBC2E9C",
+          type: "item",
+          item: "appliedpneumatics:air_cell_1k",
+          title: "1K ME空气存储元件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "27142988E2E04941"
+        }
+      ],
+      x: -1.50,
+      y: 5.00,
+      min_width: 300,
+      dependencies: ["09780737B67E236A"],
+      optional: true
+    },
+    {
+      id: "1E4C86438610B67B",
+      title: "空气 P2P 通道",
+      description: ["贴在ME线缆上，用记忆卡将输入端（接压气机侧）绑定到多个输出端（接用气机器侧），即可借ME线缆零损耗跨区传气压。", "", "注意：输出端仍需符合该机器的耐压上限，给低压机器供气时记得搭配压力调节管模块防爆。"],
+      icon: {
+        id: "appliedpneumatics:air_p2p_tunel"
+      },
+      tasks: [
+        {
+          id: "63A422DDF0593C6E",
+          type: "item",
+          item: "appliedpneumatics:air_p2p_tunel",
+          title: "空气P2P通道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0884E04AFDF3B8CA"
+        }
+      ],
+      x: 1.00,
+      y: 5.00,
+      min_width: 320,
+      dependencies: ["7441DA2D3CA8199A"],
+      optional: true
+    },
+    {
+      id: "7182C2C3AFA1EF1F",
+      title: "应用 Oritech：ME 扩展坞",
+      description: ["用于打通Oritech与AE2的专用桥接方块：装在Oritech机器的插件口上，即可让机器直接接入ME电网与物品/流体总线。", "", "走奥瑞工业线时，用它能省掉大量外挂缓冲箱和转接管道。"],
+      icon: {
+        id: "applied_oritech:me_dock"
+      },
+      tasks: [
+        {
+          id: "4AA7FCE219814CAA",
+          type: "item",
+          item: "applied_oritech:me_dock",
+          title: "ME 扩展坞"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "2A4C4DBABA4EC5F6"
+        }
+      ],
+      x: -4.00,
+      y: 7.00,
+      min_width: 300,
+      dependencies: ["3F433A109F1239A2", "4050860D660D26CD", "5033F5555018E377"],
+      optional: true
+    },
+    {
+      id: "6CB40370EEBF4818",
+      title: "ME 样板供应器插件",
+      description: ["直接贴在Oritech机器的插件接口上并连上ME线缆，即可作为该机器专属的ME样板供应器。", "", "把磨粉、铸造、装配、离心等处理样板放进去后，AE2终端直接下单即可自动发料并回收成品，不需要额外摆普通样板供应器。"],
+      icon: {
+        id: "applied_oritech:me_pattern_provider_addon"
+      },
+      tasks: [
+        {
+          id: "58C0B6486596AA9F",
+          type: "item",
+          item: "applied_oritech:me_pattern_provider_addon",
+          title: "ME 样板供应器插件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "16A2C8E2DDB6C143"
+        }
+      ],
+      x: -1.50,
+      y: 7.00,
+      min_width: 320,
+      dependencies: ["7182C2C3AFA1EF1F"],
+      optional: true
+    },
+    {
+      id: "7B10000000000210",
+      title: "便携空气元件与亚马龙无线终端",
+      description: [
+        "应用气动提供的两件随身气动神器：",
+        "",
+        "·&b便携空气存储元件&r可随身携带海量压缩空气，为气动护甲、气动凿岩锤与小工具持续补气；&6亚马龙无线终端&r支持随时随地直连奥术ME网络远程浏览并交付亚马龙交易订单！"
+      ],
+      icon: {
+        id: "appliedpneumatics:amadron_wireless_terminal"
+      },
+      tasks: [
+        {
+          id: "7B10000000000211",
+          type: "item",
+          item: "appliedpneumatics:portable_air_cell_1k",
+          title: "1K便携空气存储元件"
+        },
+        {
+          id: "7B10000000000212",
+          type: "item",
+          item: "appliedpneumatics:amadron_wireless_terminal",
+          title: "亚马龙无线终端"
+        }
+      ],
+      rewards: [
+        {
+          id: "7B10000000000213",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: 3.50,
+      y: 5.00,
+      min_width: 340,
+      dependencies: ["1E4C86438610B67B"],
+      optional: true
+    },
+    {
+      id: "7B10000000000220",
+      title: "ME 扩展接口与大容量样板插件",
+      description: [
+        "应用 Oritech 的高阶机器直插式插件：",
+        "",
+        "·&aME接口插件&r与&dME扩展样板供应器插件&r直接安装在Oritech机器底座或扩展器上，单台机器即可承载更多配方样板并保持原料供应与产物回流一体完成。"
+      ],
+      icon: {
+        id: "applied_oritech:me_extended_pattern_provider_addon"
+      },
+      tasks: [
+        {
+          id: "7B10000000000221",
+          type: "item",
+          item: "applied_oritech:me_interface_addon",
+          title: "ME接口插件"
+        },
+        {
+          id: "7B10000000000222",
+          type: "item",
+          item: "applied_oritech:me_extended_pattern_provider_addon",
+          title: "ME扩展样板供应器插件"
+        },
+        {
+          id: "7B10000000000223",
+          type: "item",
+          item: "applied_oritech:me_extended_interface_addon",
+          title: "ME扩展接口插件"
+        }
+      ],
+      rewards: [
+        {
+          id: "7B10000000000224",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: 1.00,
+      y: 7.00,
+      min_width: 340,
+      dependencies: ["6CB40370EEBF4818"],
+      optional: true
+    }
+  ]
 }

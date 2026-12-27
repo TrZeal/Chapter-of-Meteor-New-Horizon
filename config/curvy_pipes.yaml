@@ -1,0 +1,79 @@
+# Curvy Pipes configuration for Chapter of Meteor: New Horizon
+# Includes all default pipes plus Botania Mana Pipes and Ars Nouveau Source Pipes (Curvy Magic addon).
+
+ignore_unknown_pipes: false
+transparency_toggle_item: glass
+transparency_default: false
+infinite_pipes: false
+
+pipe_types:
+  # Item Pipes (items per tick)
+  - { id: tiny_item_pipe, name: Tiny Item Pipe, texture: curvy_pipes:block/tiny_item_pipe, diameter: 0.1, variant: { Item: { rate: 0.1 } } }
+  - { id: small_item_pipe, name: Small Item Pipe, texture: curvy_pipes:block/small_item_pipe, diameter: 0.2, variant: { Item: { rate: 1. } } }
+  - { id: medium_item_pipe, name: Medium Item Pipe, texture: curvy_pipes:block/item_pipe, diameter: 0.4, variant: { Item: { rate: 10. } } }
+  - { id: large_item_pipe, name: Large Item Pipe, texture: curvy_pipes:block/item_pipe, diameter: 0.8, variant: { Item: { rate: 100. } } }
+  - { id: huge_item_pipe, name: Huge Item Pipe, texture: curvy_pipes:block/huge_item_pipe, diameter: 1.6, variant: { Item: { rate: 1E3 } } }
+
+  # Fluid Pipes (mB per tick)
+  - { id: tiny_fluid_pipe, name: Tiny Fluid Pipe, texture: curvy_pipes:block/tiny_fluid_pipe, diameter: 0.1, variant: { Fluid: { rate: 10. } } }
+  - { id: small_fluid_pipe, name: Small Fluid Pipe, texture: curvy_pipes:block/small_fluid_pipe, diameter: 0.2, variant: { Fluid: { rate: 100. } } }
+  - { id: medium_fluid_pipe, name: Medium Fluid Pipe, texture: curvy_pipes:block/fluid_pipe, diameter: 0.4, variant: { Fluid: { rate: 1E3 } } }
+  - { id: large_fluid_pipe, name: Large Fluid Pipe, texture: curvy_pipes:block/fluid_pipe, diameter: 0.8, variant: { Fluid: { rate: 10E3 } } }
+  - { id: huge_fluid_pipe, name: Huge Fluid Pipe, texture: curvy_pipes:block/huge_fluid_pipe, diameter: 1.6, variant: { Fluid: { rate: 100E3 } } }
+
+  # Energy Pipes (FE per tick)
+  - { id: tiny_energy_pipe, name: Tiny Energy Pipe, texture: curvy_pipes:block/tiny_energy_pipe, diameter: 0.1, variant: { Energy: { rate: 1E3 } } }
+  - { id: small_energy_pipe, name: Small Energy Pipe, texture: curvy_pipes:block/small_energy_pipe, diameter: 0.2, variant: { Energy: { rate: 10E3 } } }
+  - { id: medium_energy_pipe, name: Medium Energy Pipe, texture: curvy_pipes:block/energy_pipe, diameter: 0.4, variant: { Energy: { rate: 100E3 } } }
+  - { id: large_energy_pipe, name: Large Energy Pipe, texture: curvy_pipes:block/energy_pipe, diameter: 0.8, variant: { Energy: { rate: 1E6 } } }
+  - { id: huge_energy_pipe, name: Huge Energy Pipe, texture: curvy_pipes:block/huge_energy_pipe, diameter: 1.6, variant: { Energy: { rate: 10E6 } } }
+
+  # Botania Mana Pipes (Curvy Magic addon, Mana per tick)
+  - { id: tiny_mana_pipe, name: Tiny Mana Pipe, texture: curvy_magic:block/tiny_mana_pipe, diameter: 0.1, variant: { Fluid: { rate: 100. } } }
+  - { id: small_mana_pipe, name: Small Mana Pipe, texture: curvy_magic:block/small_mana_pipe, diameter: 0.2, variant: { Fluid: { rate: 500. } } }
+  - { id: medium_mana_pipe, name: Medium Mana Pipe, texture: curvy_magic:block/mana_pipe, diameter: 0.4, variant: { Fluid: { rate: 2500. } } }
+  - { id: large_mana_pipe, name: Large Mana Pipe, texture: curvy_magic:block/mana_pipe, diameter: 0.8, variant: { Fluid: { rate: 10000. } } }
+  - { id: huge_mana_pipe, name: Huge Mana Pipe, texture: curvy_magic:block/huge_mana_pipe, diameter: 1.6, variant: { Fluid: { rate: 50000. } } }
+
+  # Ars Nouveau Source Pipes (Curvy Magic addon, Source per tick)
+  - { id: tiny_source_pipe, name: Tiny Source Pipe, texture: curvy_magic:block/tiny_source_pipe, diameter: 0.1, variant: { Fluid: { rate: 25. } } }
+  - { id: small_source_pipe, name: Small Source Pipe, texture: curvy_magic:block/small_source_pipe, diameter: 0.2, variant: { Fluid: { rate: 100. } } }
+  - { id: medium_source_pipe, name: Medium Source Pipe, texture: curvy_magic:block/source_pipe, diameter: 0.4, variant: { Fluid: { rate: 500. } } }
+  - { id: large_source_pipe, name: Large Source Pipe, texture: curvy_magic:block/source_pipe, diameter: 0.8, variant: { Fluid: { rate: 2000. } } }
+  - { id: huge_source_pipe, name: Huge Source Pipe, texture: curvy_magic:block/huge_source_pipe, diameter: 1.6, variant: { Fluid: { rate: 10000. } } }
+
+ae2:
+  cables: OffHand
+
+gtceu:
+  eu_cables: OffHand
+  item_pipes: OffHand
+  fluid_pipes: OffHand
+
+cc:
+  cables: true
+
+recipes:
+  item_base:
+    result: { count: 1, id: curvy_pipes:small_item_pipe }
+    type: crafting_shaped
+    key: { A: { tag: c:nuggets/gold }, B: { tag: c:stones } }
+    pattern: [ 'AAA', 'ABA', 'AAA' ]
+  fluid_base:
+    result: { count: 1, id: curvy_pipes:small_fluid_pipe }
+    type: crafting_shaped
+    key: { A: { tag: c:gems/lapis }, B: { tag: c:stones } }
+    pattern: [ ' A ', 'ABA', ' A ' ]
+  energy_base:
+    result: { count: 1, id: curvy_pipes:small_energy_pipe }
+    type: crafting_shaped
+    key: { A: { tag: c:dusts/redstone }, B: { tag: c:stones } }
+    pattern: [ ' A ', 'ABA', ' A ' ]
+
+conversion_chains:
+  - factor: 4
+    items: [curvy_pipes:tiny_item_pipe, curvy_pipes:small_item_pipe, curvy_pipes:medium_item_pipe, curvy_pipes:large_item_pipe, curvy_pipes:huge_item_pipe]
+  - factor: 4
+    items: [curvy_pipes:tiny_fluid_pipe, curvy_pipes:small_fluid_pipe, curvy_pipes:medium_fluid_pipe, curvy_pipes:large_fluid_pipe, curvy_pipes:huge_fluid_pipe]
+  - factor: 4
+    items: [curvy_pipes:tiny_energy_pipe, curvy_pipes:small_energy_pipe, curvy_pipes:medium_energy_pipe, curvy_pipes:large_energy_pipe, curvy_pipes:huge_energy_pipe]

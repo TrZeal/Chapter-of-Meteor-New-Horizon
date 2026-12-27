@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_abyss_symbiont"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:sturdy_boots"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_abyss_symbiont",
+    "souls": 4.0
+  }
+}

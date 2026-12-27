@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_ignited_berserker"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EEE",
+    "EGE",
+    "EEE"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:cataclysm_ignited_berserker_essence"
+    },
+    "G": {
+      "item": "mysticalagriculture:supremium_gemstone"
+    }
+  },
+  "result": {
+    "id": "cataclysm:berserker_soul_amulet",
+    "count": 1
+  }
+}

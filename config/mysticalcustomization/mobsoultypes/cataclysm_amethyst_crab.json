@@ -1,0 +1,8 @@
+{
+  "name": "紫水晶巨蟹",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:amethyst_crab"
+  ],
+  "color": "9d4edd"
+}

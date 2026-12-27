@@ -1,0 +1,695 @@
+{
+  id: "450E87FB148D9D59",
+  filename: "05_grad_infinity",
+  title: "研究生：无尽余晖",
+  icon: {
+    id: "avaritia:infinity_ingot"
+  },
+  group: "00D8BCA6BBC1F065",
+  order_index: 4,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "0C13A0C1448185AB",
+      title: "幽匿工作台",
+      description: ["幽匿微光流转的3×3锻造台——四座无尽工作台一脉相承，每一阶都将由上一座工作台蜕变升华而成。"],
+      icon: {
+        id: "avaritia:sculk_crafting_table"
+      },
+      tasks: [
+        {
+          id: "75FCABB32108EAD6",
+          type: "item",
+          item: "avaritia:compressed_crafting_table",
+          title: "压缩工作台"
+        },
+        {
+          id: "19784002AAD23948",
+          type: "item",
+          item: "avaritia:double_compressed_crafting_table",
+          title: "二重压缩工作台"
+        },
+        {
+          id: "71A2794B358D6170",
+          type: "item",
+          item: "avaritia:sculk_crafting_table",
+          title: "幽匿工作台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "40C68383AE289AF6"
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      dependencies: ["5B9E5B1A7E7BB772"]
+    },
+    {
+      id: "1672153ABDD22640",
+      title: "炼狱工作台",
+      description: ["由幽匿工作台升华而成的5×5烈焰工坊。", "", "除锻造&e御风、洞悉、无饥&r三张权能卡、&6圆墩墩/肌肉奶龙核心&r与&d星穹祭坛半成品&r外，&6炽岩工具&r（需注入瞬掘权能）与&c炽岩武器&r（需注入军械权能）也皆在此锻造。"],
+      icon: {
+        id: "avaritia:nether_crafting_table"
+      },
+      tasks: [
+        {
+          id: "4AAF097B850A6321",
+          type: "item",
+          item: "avaritia:nether_crafting_table",
+          title: "炼狱工作台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "2D648321AB52F5FE"
+        }
+      ],
+      x: -7.50,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["0C13A0C1448185AB"]
+    },
+    {
+      id: "3DF9D3039A904691",
+      title: "终末工作台",
+      description: ["凝结末地星辉的7×7精密工坊，可在此锻造&b踏虚、瞬掘、军械&r三张进阶权能卡，并迈向终焉。", "", "&b二阶嵌套锻造&r：在此锻造&b水晶与中子系列装备&r时，须将炼狱工作台铸成的对应&6炽岩装备&r嵌入核心槽位作为基底，逐阶升华。"],
+      icon: {
+        id: "avaritia:end_crafting_table"
+      },
+      tasks: [
+        {
+          id: "1419430983459ED5",
+          type: "item",
+          item: "avaritia:end_crafting_table",
+          title: "终末工作台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "2086128A358B5274"
+        }
+      ],
+      x: -5.00,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["1672153ABDD22640"]
+    },
+    {
+      id: "12DB90DAB1BCCCD4",
+      title: "钻石晶格与水晶矩阵",
+      description: ["晶格叠翠，矩光成棱——由钻石晶格凝华而成的水晶矩阵，是承载终焉工坊与高阶权能的核心骨架。"],
+      icon: {
+        id: "avaritia:crystal_matrix"
+      },
+      tasks: [
+        {
+          id: "3A214570585FFD24",
+          type: "item",
+          item: "avaritia:diamond_lattice",
+          title: "钻石晶格"
+        },
+        {
+          id: "4574D5E72CF09718",
+          type: "item",
+          item: "avaritia:crystal_matrix_ingot",
+          title: "水晶矩阵锭"
+        },
+        {
+          id: "7E3384DB4D99635C",
+          type: "item",
+          item: "avaritia:crystal_matrix",
+          title: "水晶矩阵"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "10DFD0A0AF86DFF0"
+        }
+      ],
+      x: -5.00,
+      y: 1.50,
+      dependencies: ["0C13A0C1448185AB"]
+    },
+    {
+      id: "6E51EBB0A8C22748",
+      title: "终焉工作台",
+      description: ["容纳81格星穹的9×9终极工坊。中子机械、无尽催化剂、至高权能卡与最后的通用创造单元皆诞生于此。", "", "&d三阶终焉锻造&r：在此锻造&d无尽系列装备&r时，须嵌入终末工作台铸就的对应&b水晶或中子装备&r，完成从炽岩基底到无尽神兵的完整铸炼。"],
+      icon: {
+        id: "avaritia:extreme_crafting_table"
+      },
+      tasks: [
+        {
+          id: "69A580D6FE42B2DA",
+          type: "item",
+          item: "avaritia:extreme_crafting_table",
+          title: "终焉工作台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "392E7A44B708BA17"
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      dependencies: ["3DF9D3039A904691", "12DB90DAB1BCCCD4"]
+    },
+    {
+      id: "6C46BD1DD06CBBB8",
+      title: "中子素收集与中子锭",
+      description: ["无需供能，静置即可从虚空中缓缓凝结中子尘埃；建议多摆几台并行收集，积尘成锭。"],
+      icon: {
+        id: "avaritia:neutron_ingot"
+      },
+      tasks: [
+        {
+          id: "2CB8D7FFC87DD01B",
+          type: "item",
+          item: "avaritia:neutron_collector",
+          title: "基础中子态素收集器"
+        },
+        {
+          id: "151A7E0018D64A47",
+          type: "item",
+          item: "avaritia:neutron_pile",
+          title: "中子素尘埃"
+        },
+        {
+          id: "4C80DDD00C95759F",
+          type: "item",
+          item: "avaritia:neutron_nugget",
+          title: "中子素颗粒"
+        },
+        {
+          id: "120D54E3245AC255",
+          type: "item",
+          item: "avaritia:neutron_ingot",
+          title: "中子锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "0C23674494DA59F7"
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["6E51EBB0A8C22748"]
+    },
+    {
+      id: "1471879512B2A296",
+      title: "压缩器、中子齿轮与寰宇肉丸",
+      description: ["中子压缩器可将海量常见金属与方块压缩为奇点；配齐中子齿轮、精炼煤与寰宇肉丸，为凝练无尽催化剂做好准备。"],
+      icon: {
+        id: "avaritia:neutron_compressor"
+      },
+      tasks: [
+        {
+          id: "3045D0E0D3DA70DA",
+          type: "item",
+          item: "avaritia:neutron_compressor",
+          title: "基础中子态素压缩机"
+        },
+        {
+          id: "70122D74CB85CA10",
+          type: "item",
+          item: "avaritia:neutron_gear",
+          title: "中子齿轮"
+        },
+        {
+          id: "4074F6780450DCD4",
+          type: "item",
+          item: "avaritia:refined_coal",
+          title: "精炼煤炭"
+        },
+        {
+          id: "4627B4C552957E54",
+          type: "item",
+          item: "avaritia:cosmic_meatballs",
+          title: "寰宇肉丸"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "059AD6C5A0767D0C"
+        }
+      ],
+      x: 2.50,
+      y: 0.00,
+      dependencies: ["6C46BD1DD06CBBB8"]
+    },
+    {
+      id: "75C12809B278A938",
+      title: "高阶中子提速机",
+      description: ["更高阶的致密与极限收集器、压缩器，显著缩短中子素积累与奇点压制的等待时间。", "", "&b合成提示&r：在终焉工作台凝练出的&5终望珍珠&r为纯粹的终局合成核心，专用于打造极限中子态素压缩机与无尽催化剂，不可手持投掷。"],
+      icon: {
+        id: "avaritia:densest_neutron_collector"
+      },
+      tasks: [
+        {
+          id: "2B6BA9E494014FEE",
+          type: "item",
+          item: "avaritia:dense_neutron_collector",
+          title: "致密中子态素收集器"
+        },
+        {
+          id: "2AA6C7BECDE2E335",
+          type: "item",
+          item: "avaritia:densest_neutron_collector",
+          title: "极限中子态素收集器"
+        },
+        {
+          id: "613760D01AB5D445",
+          type: "item",
+          item: "avaritia:dense_neutron_compressor",
+          title: "致密中子态素压缩机"
+        },
+        {
+          id: "0377376DBFD7DFEA",
+          type: "item",
+          item: "avaritia:densest_neutron_compressor",
+          title: "极限中子态素压缩机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "6A8B31D9648405FF"
+        }
+      ],
+      x: 2.50,
+      y: 2.50,
+      dependencies: ["1471879512B2A296"],
+      optional: true
+    },
+    {
+      id: "029BFDAEDE1219B9",
+      title: "无尽催化剂",
+      description: ["星海万象汇流于一隅，流光溢彩的&d无尽催化剂&r是锻造无尽锭与至高权能的总引信。", "", "除基岩、水晶矩阵锭、中子素锭、寰宇肉丸、超级煲、终望珍珠、唱片碎片与永恒奇点外，还需汇集&b量子电路、反物质球、中子辐射控制电路、终极机器核心、超导体、极限粉碎轮、盖亚魂锭、操纵之精华、空气接口、究极锭、艾瑟金属锭与狱锻锭&r共20种九线终极结晶；&e每炉终焉合成直接产出3枚无尽催化剂&r。"],
+      icon: {
+        id: "avaritia:infinity_catalyst"
+      },
+      tasks: [
+        {
+          id: "2F8517421B02D6C3",
+          type: "item",
+          item: "avaritia:infinity_catalyst",
+          title: "无尽催化剂"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "3B6A5E0CCED578D3"
+        }
+      ],
+      x: 5.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.75,
+      dependencies: ["1471879512B2A296", "2CDD5AB817032A34", "7F11000000000001", "7F12000000000001", "7F13000000000001", "7F14000000000001", "7F15000000000001", "7F16000000000001", "7F17000000000001", "7E180000000000C0", "7E190000000000C0"]
+    },
+    {
+      id: "09F310D160E7D041",
+      title: "无尽锭",
+      description: ["群星寂灭而凝成的&d&n无尽锭&r——握住它，便已触及博士《新视野》至高权能与终焉神装的门槛。", "", "&e三阶武装锻造总览&r：炼狱工作台（5×5）锻造炽岩护甲，并以&b瞬掘/军械权能卡&r注铸炽岩工具与炽岩武器→终末工作台（7×7）嵌入对应炽岩装备升华为水晶/中子装备→终焉工作台（9×9）嵌入终末装备铸成最终的&d无尽终焉神装&r。"],
+      icon: {
+        id: "avaritia:infinity_ingot"
+      },
+      tasks: [
+        {
+          id: "5F4521293DC466D3",
+          type: "item",
+          item: "avaritia:infinity_ingot",
+          title: "无尽之锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "02A1B9AB8690E44C"
+        }
+      ],
+      x: 7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      dependencies: ["029BFDAEDE1219B9", "3EAFE502B895E910", "3645CA015809FD22", "71E499ACED8FC789"]
+    },
+    {
+      id: "7A10000000000030",
+      title: "炽岩护甲基底",
+      description: ["凝练&6炽热之立方&r，在5×5&c炼狱工作台&r锻造全套炽岩护甲——它既是抗火耐战的中期重甲，也是三阶嵌套护甲链中锻造水晶护甲与无尽护甲的第一层基底。"],
+      icon: {
+        id: "avaritia_expand:blaze_chestplate"
+      },
+      tasks: [
+        {
+          id: "7A10000000000109",
+          type: "item",
+          item: "avaritia:blaze_cube",
+          title: "炽热之立方"
+        },
+        {
+          id: "7A1000000000010A",
+          type: "item",
+          item: "avaritia_expand:blaze_chestplate",
+          title: "炽岩胸甲"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7A1000000000010B"
+        }
+      ],
+      x: -5.00,
+      y: -3.50,
+      dependencies: ["1672153ABDD22640"]
+    },
+    {
+      id: "7A10000000000035",
+      title: "炽岩权能武装",
+      description: ["先在7×7&b终末工作台&r分别炼出&b权能卡·瞬掘&r与&b权能卡·军械&r，再回到5×5&c炼狱工作台&r将瞬掘权能注入&6炽岩工具&r（镐、锹、斧、锄）、将军械权能注入&c炽岩武器&r（剑、弓），铸成二阶水晶与中子武装的嵌套基底。"],
+      icon: {
+        id: "avaritia:blaze_sword"
+      },
+      tasks: [
+        {
+          id: "7A1000000000010C",
+          type: "item",
+          item: "avaritia:blaze_pickaxe",
+          title: "炽岩镐"
+        },
+        {
+          id: "7A1000000000010D",
+          type: "item",
+          item: "avaritia:blaze_sword",
+          title: "炽岩剑"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7A1000000000010E"
+        }
+      ],
+      x: -2.50,
+      y: -3.50,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["7A10000000000030", "0121D2387CB25A57", "1D6BAE3787F38C06"]
+    },
+    {
+      id: "7A10000000000040",
+      title: "水晶与中子武装",
+      description: ["在7×7&b终末工作台&r的核心槽位中分别嵌入对应的&6炽岩护甲、炽岩工具与炽岩武器&r，辅以水晶矩阵与中子锭，升华锻造出第二阶&b水晶系列装备&r与&7中子系列武装&r。"],
+      icon: {
+        id: "avaritia:crystal_sword"
+      },
+      tasks: [
+        {
+          id: "7A1000000000010F",
+          type: "item",
+          item: "avaritia_expand:crystal_chestplate",
+          title: "水晶胸甲"
+        },
+        {
+          id: "7A10000000000110",
+          type: "item",
+          item: "avaritia:crystal_pickaxe",
+          title: "水晶镐"
+        },
+        {
+          id: "7A10000000000111",
+          type: "item",
+          item: "avaritia:crystal_sword",
+          title: "水晶剑"
+        },
+        {
+          id: "7A10000000000112",
+          type: "item",
+          item: "avaritia_expand:neutron_pickaxe",
+          title: "中子镐"
+        },
+        {
+          id: "7A10000000000113",
+          type: "item",
+          item: "avaritia_expand:neutron_sword",
+          title: "中子剑"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7A10000000000114"
+        }
+      ],
+      x: 2.50,
+      y: -3.50,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["7A10000000000035", "6C46BD1DD06CBBB8"]
+    },
+    {
+      id: "7A10000000000045",
+      title: "无尽终焉神装",
+      description: ["在9×9&d终焉工作台&r中将终末阶段铸成的水晶或中子装备嵌入阵列核心，环绕无尽之锭、无尽催化剂、水晶矩阵与中子锭，完成三阶嵌套铸炼，锻出冠绝星穹的&d无尽护甲与无尽神兵&r。"],
+      icon: {
+        id: "avaritia:infinity_chestplate"
+      },
+      tasks: [
+        {
+          id: "7A10000000000115",
+          type: "item",
+          item: "avaritia:infinity_chestplate",
+          title: "无尽胸甲"
+        },
+        {
+          id: "7A10000000000116",
+          type: "item",
+          item: "avaritia:infinity_pickaxe",
+          title: "无尽镐"
+        },
+        {
+          id: "7A10000000000117",
+          type: "item",
+          item: "avaritia:infinity_sword",
+          title: "寰宇支配之剑"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 50,
+          id: "7A10000000000118"
+        }
+      ],
+      x: 10.00,
+      y: -2.00,
+      shape: "hexagon",
+      size: 1.75,
+      dependencies: ["09F310D160E7D041", "7A10000000000040"]
+    },
+    {
+      id: "7A10000000000050",
+      title: "永恒无尽控制电路",
+      description: ["通过终焉锻造将通用机械终局的&b中子辐射控制电路&r以无尽之力升华为&d永恒无尽控制电路&r——它是终焉工作台满格锻造&d通用创造单元&r的核心算力枢纽。"],
+      icon: {
+        id: "avaritia_integration:infinity_control_circuit"
+      },
+      tasks: [
+        {
+          id: "7A10000000000119",
+          type: "item",
+          item: "avaritia_integration:infinity_control_circuit",
+          title: "永恒无尽控制电路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7A1000000000011A"
+        }
+      ],
+      x: 10.00,
+      y: 2.00,
+      shape: "gear",
+      size: 1.5,
+      dependencies: ["09F310D160E7D041", "7F17000000000001"]
+    },
+    {
+      id: "7A05000000000210",
+      title: "无尽拓展：中子分解与恒星奇珍",
+      description: [
+        "无尽贪婪拓展附属（Avaritia Expand）补齐了高阶拆解机、重锤武器与寰宇美食线：",
+        "",
+        "·&b中子态素分解机&r：可将多余高阶中子与无尽制品逆向拆解回收珍稀原料；&6炽骨立方随身烧&r提供便捷随身熔炼，&e微缩恒星&r与&d奇点汤&r带来强悍续航增益，&7中子重锤&r则具备高空蓄力重砸破甲威能！"
+      ],
+      icon: {
+        id: "avaritia_expand:neutron_decompose"
+      },
+      tasks: [
+        {
+          id: "7A05000000000211",
+          type: "item",
+          item: "avaritia_expand:blaze_portable_burner",
+          title: "炽骨立方随身烧"
+        },
+        {
+          id: "7A05000000000212",
+          type: "item",
+          item: "avaritia_expand:neutron_decompose",
+          title: "中子态素分解机"
+        },
+        {
+          id: "7A05000000000213",
+          type: "item",
+          item: "avaritia_expand:neutron_mace",
+          title: "中子重锤"
+        },
+        {
+          id: "7A05000000000214",
+          type: "item",
+          item: "avaritia_expand:star",
+          title: "微缩恒星"
+        },
+        {
+          id: "7A05000000000215",
+          type: "item",
+          item: "avaritia_expand:singularity_stew",
+          title: "奇点汤"
+        }
+      ],
+      rewards: [
+        {
+          id: "7A05000000000216",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 5.00,
+      y: 2.50,
+      min_width: 380,
+      dependencies: ["1471879512B2A296"],
+      optional: true
+    },
+    {
+      id: "7A05000000000220",
+      title: "无尽秘宝：无尽瓶与无尽之书",
+      description: [
+        "凝聚无尽之锭铸就的终局奇珍道具：",
+        "",
+        "·&d无尽瓶&r与&d无尽之书&r提供终局药剂续航与附魔奥秘收藏，陪伴你迈向最终的九权归一。"
+      ],
+      icon: {
+        id: "avaritia_expand:infinity_book"
+      },
+      tasks: [
+        {
+          id: "7A05000000000221",
+          type: "item",
+          item: "avaritia_expand:infinity_bottle",
+          title: "无尽瓶"
+        },
+        {
+          id: "7A05000000000222",
+          type: "item",
+          item: "avaritia_expand:infinity_book",
+          title: "无尽之书"
+        }
+      ],
+      rewards: [
+        {
+          id: "7A05000000000223",
+          type: "xp",
+          xp: 35
+        }
+      ],
+      x: 7.50,
+      y: 2.50,
+      min_width: 350,
+      dependencies: ["7A05000000000210", "09F310D160E7D041"],
+      optional: true
+    },
+    {
+      id: "7A05000000000230",
+      title: "无尽集成：极限ME存储元件",
+      description: [
+        "无尽贪婪集成附属（Avaritia Integration）将奥术ME控制器与无尽之力融合，锻出单盘吞纳全基地万亿物资的终极硬盘：",
+        "",
+        "·在终焉工作台以&d奥术ME控制器&r为核心合铸&e无尽ME存储组件&r，进而封装为&d无尽ME存储元件&r乃至超规格的&5极限无尽存储元件&r，一张盘即可彻底终结驱动器容量焦虑！"
+      ],
+      icon: {
+        id: "avaritia_integration:infinity_me_storage_cell_big"
+      },
+      tasks: [
+        {
+          id: "7A05000000000231",
+          type: "item",
+          item: "avaritia_integration:infinity_me_storage_component",
+          title: "无尽ME存储组件"
+        },
+        {
+          id: "7A05000000000232",
+          type: "item",
+          item: "avaritia_integration:infinity_me_storage_cell",
+          title: "无尽ME存储元件"
+        },
+        {
+          id: "7A05000000000233",
+          type: "item",
+          item: "avaritia_integration:infinity_me_storage_cell_big",
+          title: "极限无尽存储元件"
+        }
+      ],
+      rewards: [
+        {
+          id: "7A05000000000234",
+          type: "xp",
+          xp: 45
+        }
+      ],
+      x: 10.00,
+      y: 4.00,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["09F310D160E7D041", "57FD9C6E668C911A"],
+      optional: true
+    }
+  ]
+}

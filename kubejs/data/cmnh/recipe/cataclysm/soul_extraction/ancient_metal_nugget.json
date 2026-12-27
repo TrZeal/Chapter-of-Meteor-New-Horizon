@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_koboleton"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:ancient_metal_nugget"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_koboleton",
+    "souls": 0.25
+  }
+}

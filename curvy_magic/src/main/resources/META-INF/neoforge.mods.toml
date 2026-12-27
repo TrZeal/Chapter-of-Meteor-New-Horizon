@@ -1,0 +1,68 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="curvy_magic"
+version="1.2.21"
+displayName="Curvy Magic"
+authors="Chapter of Meteor: New Horizon"
+description='''
+An addon for Curvy Pipes that adds Botania Mana Pipes and Ars Nouveau Source Pipes.
+Bridges Botania Mana blocks (Mana Pools, Spreaders, Generating/Functional Flowers, Runic Altar,
+Terrestrial Agglomeration Plate, Brewery, Enchanter, Arcane Controller, etc.) and Ars Nouveau
+Source blocks (Source Jars, Sourcelinks, Relays, Imbuement Chambers, Arcane Controller, etc.)
+exclusively inside Curvy Pipes while strictly isolating Mana and Source from ordinary fluid tanks.
+'''
+
+[[mixins]]
+config="curvy_magic.mixins.json"
+
+[[dependencies.curvy_magic]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.curvy_magic]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.curvy_magic]]
+    modId="curvy_pipes"
+    type="required"
+    versionRange="[1.15,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.curvy_magic]]
+    modId="botania"
+    type="optional"
+    versionRange="[1.21.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.curvy_magic]]
+    modId="ars_nouveau"
+    type="optional"
+    versionRange="[5.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.curvy_magic]]
+    modId="jei"
+    type="optional"
+    versionRange="[19.0,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.curvy_magic]]
+    modId="portaltransform"
+    type="optional"
+    versionRange="[0.7,)"
+    ordering="AFTER"
+    side="BOTH"

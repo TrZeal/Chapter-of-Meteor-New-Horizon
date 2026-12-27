@@ -1,12 +1,5 @@
 package dev.simcreative;
 
-import appeng.api.config.Actionable;
-import appeng.api.config.PowerMultiplier;
-import appeng.api.networking.IGrid;
-import appeng.api.networking.energy.IEnergyService;
-import appeng.api.networking.security.IActionSource;
-import appeng.api.networking.storage.IStorageService;
-import appeng.api.stacks.AEItemKey;
 import com.google.gson.JsonObject;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -14,7 +7,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -26,18 +18,40 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.IdentityHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.math.BigDecimal;
+import java.util.concurrent.CopyOnWriteArrayList;
 
-/** Server-authoritative state: what the loaded authority drives grant to each bound player. */
+/**
+ * Server-authoritative permission engine backed by registered external authority
+ * node sources (Chubby Nailong for resource units; Muscular Nailong for ability units).
+ */
 public final class AuthorityService {
     private AuthorityService() { }
+
+    /** Snapshot of one external multiblock authority node (resource or ability). */
+    public record ExternalNodeSnapshot(
+            boolean online,
+            boolean resourceNode,
+            Set<UUID> boundPlayers,
+            List<ItemStack> units
+    ) {
+        public ExternalNodeSnapshot {
+            boundPlayers = boundPlayers == null ? Set.of() : Set.copyOf(boundPlayers);
+            units = units == null ? List.of() : List.copyOf(units);
+        }
+    }
+
+    @FunctionalInterface
+    public interface ExternalAuthoritySource {
+        List<ExternalNodeSnapshot> collect(MinecraftServer server);
+    }
+
+    private static final List<ExternalAuthoritySource> EXTERNAL_SOURCES = new CopyOnWriteArrayList<>();
 
     /** Last catalog permission set sent to each online player, so polling only sends changes. */
     private static final Map<UUID, String> LAST_CATALOG = new ConcurrentHashMap<>();
@@ -46,78 +60,100 @@ public final class AuthorityService {
         public static final Permissions EMPTY = new Permissions(Set.of(), Set.of(), Set.of(), false);
     }
 
-    public static Permissions permissions(ServerPlayer player) {
+    public static void registerExternalSource(ExternalAuthoritySource source) {
+        if (source != null && !EXTERNAL_SOURCES.contains(source)) {
+            EXTERNAL_SOURCES.add(source);
+        }
+    }
+
+    public static List<ExternalNodeSnapshot> collectExternalNodes(MinecraftServer server) {
+        if (server == null || EXTERNAL_SOURCES.isEmpty()) return List.of();
+        List<ExternalNodeSnapshot> all = new ArrayList<>();
+        for (ExternalAuthoritySource source : EXTERNAL_SOURCES) {
+            try {
+                List<ExternalNodeSnapshot> batch = source.collect(server);
+                if (batch != null && !batch.isEmpty()) all.addAll(batch);
+            } catch (Throwable t) {
+                SimCreativeMod.LOGGER.error("External authority source failed during collect", t);
+            }
+        }
+        return all;
+    }
+
+    public static boolean hasOnlineBoundResourceNode(ServerPlayer player) {
+        if (player == null || player.getServer() == null) return false;
+        UUID uuid = player.getUUID();
+        for (ExternalNodeSnapshot snap : collectExternalNodes(player.getServer())) {
+            if (snap.online() && snap.resourceNode() && snap.boundPlayers().contains(uuid)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static Permissions computePermissions(ServerPlayer player) {
+        if (player == null || player.getServer() == null) return Permissions.EMPTY;
         Set<String> items = new LinkedHashSet<>();
         Set<String> lockedItems = new LinkedHashSet<>();
         Set<String> abilities = new LinkedHashSet<>();
         boolean allItems = false;
         UUID uuid = player.getUUID();
-        Map<IGrid, Set<UUID>> bindings = networkBindings();
-        for (AuthorityDriveBlockEntity drive : AuthorityDriveBlockEntity.loaded()) {
-            if (!drive.isOperational()) continue;
-            IGrid grid = drive.gridOrNull();
-            Set<UUID> bound = grid == null ? null : bindings.get(grid);
-            if (bound == null || !bound.contains(uuid)) continue;
-            for (int slot = 0; slot < AuthorityDriveBlockEntity.UNIT_SLOTS; slot++) {
-                ItemStack unit = drive.getItem(slot);
-                if (unit.getItem() instanceof ModItems.CreativeUnitItem) {
-                    allItems = true;
-                } else if (unit.getItem() instanceof ModItems.GeneralDiskItem type) {
-                    int capacity = type.capacity();
-                    int processed = 0;
-                    for (String sample : DiskData.entries(unit)) {
-                        if (processed++ >= capacity) break;
-                        if (!stackForId(sample).isEmpty()) items.add(sample);
+
+        for (ExternalNodeSnapshot snap : collectExternalNodes(player.getServer())) {
+            if (!snap.online() || !snap.boundPlayers().contains(uuid)) continue;
+            if (snap.resourceNode()) {
+                for (ItemStack unit : snap.units()) {
+                    if (unit == null || unit.isEmpty()) continue;
+                    if (unit.getItem() instanceof ModItems.CreativeUnitItem) {
+                        allItems = true;
+                    } else if (unit.getItem() instanceof ModItems.GeneralDiskItem type) {
+                        int capacity = type.capacity();
+                        int processed = 0;
+                        for (String sample : DiskData.entries(unit)) {
+                            if (processed++ >= capacity) break;
+                            if (!stackForId(sample).isEmpty()) items.add(sample);
+                        }
+                        for (String learned : DiskData.learned(unit)) {
+                            if (!stackForId(learned).isEmpty()) lockedItems.add(learned);
+                        }
                     }
-                    for (String learned : DiskData.learned(unit)) {
-                        if (!stackForId(learned).isEmpty()) lockedItems.add(learned);
-                    }
-                } else if (unit.getItem() instanceof ModItems.AbilityUnitItem) {
-                    for (String ability : DiskData.entries(unit)) {
-                        if (DiskData.ABILITY_IDS.contains(ability)) {
-                            abilities.add(ability);
-                            break;
+                }
+            } else {
+                for (ItemStack unit : snap.units()) {
+                    if (unit == null || unit.isEmpty()) continue;
+                    if (unit.getItem() instanceof ModItems.AbilityUnitItem) {
+                        for (String ability : DiskData.entries(unit)) {
+                            if (DiskData.ABILITY_IDS.contains(ability)) {
+                                abilities.add(ability);
+                                break;
+                            }
                         }
                     }
                 }
             }
         }
+
         if (allItems) return new Permissions(Set.of(), Set.of(), Set.copyOf(abilities), true);
         lockedItems.removeAll(items);
         return new Permissions(Set.copyOf(items), Set.copyOf(lockedItems), Set.copyOf(abilities), false);
     }
 
-    /**
-     * Binding cards are shared by the whole ME network: one bound card in any operational
-     * authority drive authorizes the bound players for every drive on the same grid.
-     */
-    private static Map<IGrid, Set<UUID>> networkBindings() {
-        Map<IGrid, Set<UUID>> out = new IdentityHashMap<>();
-        for (AuthorityDriveBlockEntity drive : AuthorityDriveBlockEntity.loaded()) {
-            if (!drive.isOperational()) continue;
-            ItemStack card = drive.getItem(AuthorityDriveBlockEntity.CARD_SLOT);
-            if (!(card.getItem() instanceof ModItems.BindingCardItem)) continue;
-            List<UUID> uuids = DiskData.boundUuids(card);
-            if (uuids.isEmpty()) continue;
-            IGrid grid = drive.gridOrNull();
-            if (grid == null) continue;
-            out.computeIfAbsent(grid, ignored -> new HashSet<>()).addAll(uuids);
-        }
-        return out;
-    }
-
-    /** Distinct ME grids that currently authorize this player. */
-    public static List<IGrid> authorizedGrids(ServerPlayer player) {
-        List<IGrid> out = new ArrayList<>();
-        Set<UUID> want = Set.of(player.getUUID());
-        for (Map.Entry<IGrid, Set<UUID>> entry : networkBindings().entrySet()) {
-            if (entry.getValue().containsAll(want)) out.add(entry.getKey());
-        }
-        return out;
+    public static Permissions permissions(ServerPlayer player) {
+        return computePermissions(player);
     }
 
     public static boolean hasAbility(ServerPlayer player, String ability) {
-        return permissions(player).abilities().contains(ability);
+        return computePermissions(player).abilities().contains(ability);
+    }
+
+    public static boolean openCreativeTerminal(ServerPlayer player, boolean requireBoundResourceNode) {
+        if (player == null) return false;
+        if (requireBoundResourceNode && !hasOnlineBoundResourceNode(player)) {
+            player.displayClientMessage(Component.translatable("message.simcreative.terminal_offline"), true);
+            return false;
+        }
+        openCreative(player);
+        return true;
     }
 
     public static void openCreative(ServerPlayer player) {
@@ -127,7 +163,7 @@ public final class AuthorityService {
     }
 
     public static void sendCatalog(ServerPlayer player) {
-        Permissions permissions = permissions(player);
+        Permissions permissions = computePermissions(player);
         String fingerprint = catalogFingerprint(permissions);
         List<ModNetwork.CatalogPayload.CategoryView> views = new ArrayList<>();
         List<String> unlocked = new ArrayList<>();
@@ -188,7 +224,7 @@ public final class AuthorityService {
 
     public static void refreshOnline(MinecraftServer server) {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            Permissions permissions = permissions(player);
+            Permissions permissions = computePermissions(player);
             if (!catalogFingerprint(permissions).equals(LAST_CATALOG.get(player.getUUID()))) {
                 sendCatalog(player);
             }
@@ -234,7 +270,7 @@ public final class AuthorityService {
     /** Server-side validation for every creative-tab take. */
     public static void takeCreativeItem(ServerPlayer player, String itemId, int mode, boolean shift) {
         if (!(player.containerMenu instanceof SimCreativeMenu menu)) return;
-        Permissions permissions = permissions(player);
+        Permissions permissions = computePermissions(player);
         if (itemId == null || (!permissions.items().contains(itemId)
                 && !(permissions.allItems() && isCreativeCatalogItem(itemId)))) {
             message(player, "message.simcreative.not_unlocked");
@@ -253,7 +289,6 @@ public final class AuthorityService {
         QuestProgress.terminalItemTaken(player);
     }
 
-    /** The creative unit unlocks only items that actually appear in a vanilla-visible creative category tab. */
     private static boolean isCreativeCatalogItem(String itemId) {
         for (CreativeModeTab tab : CreativeModeTabRegistry.getSortedCreativeModeTabs()) {
             if (tab.getType() != CreativeModeTab.Type.CATEGORY || !tab.shouldDisplay()) continue;
@@ -266,103 +301,30 @@ public final class AuthorityService {
         return false;
     }
 
+    /**
+     * Standalone withdrawal charging: legacy "ae" / "me_item" and "none" costs pass freely;
+     * only explicit positive "xp_levels" entries deduct experience levels.
+     */
     private static boolean chargeWithdrawal(ServerPlayer player, int units) {
         List<GameplayConfig.WithdrawCost> costs = GameplayConfig.withdrawCosts();
         if (costs.isEmpty() || units <= 0) return true;
-        IActionSource source = IActionSource.ofPlayer(player);
-        IGrid funded = null;
-        for (IGrid grid : authorizedGrids(player)) {
-            if (canPayFromGrid(player, grid, costs, units, source)) { funded = grid; break; }
+        int totalXpLevels = 0;
+        for (GameplayConfig.WithdrawCost cost : costs) {
+            if (cost == null || cost.type == null) continue;
+            if ("xp_levels".equals(cost.type)) {
+                int levels = (int) Math.ceil(cost.amount * units);
+                if (levels > 0) totalXpLevels += levels;
+            }
         }
-        if (funded == null) {
-            player.displayClientMessage(Component.translatable("message.simcreative.cost_not_enough",
-                    costDescription(costs, units)), false);
+        if (totalXpLevels <= 0) return true;
+        if (player.experienceLevel < totalXpLevels) {
+            MutableComponent desc = Component.literal(totalXpLevels + " ")
+                    .append(Component.translatable("cost.simcreative.xp_levels"));
+            player.displayClientMessage(Component.translatable("message.simcreative.cost_not_enough", desc), false);
             return false;
         }
-        IEnergyService energy = funded.getEnergyService();
-        for (GameplayConfig.WithdrawCost cost : costs) {
-            switch (cost.type) {
-                case "ae" -> {
-                    double need = cost.amount * units;
-                    if (need > 0 && energy != null) energy.extractAEPower(need, Actionable.MODULATE, PowerMultiplier.ONE);
-                }
-                case "xp_levels" -> {
-                    int levels = (int) Math.ceil(cost.amount * units);
-                    if (levels > 0) player.giveExperienceLevels(-levels);
-                }
-                case "me_item" -> {
-                    Item item = costItem(cost);
-                    if (item != Items.AIR) {
-                        funded.getStorageService().getInventory().extract(AEItemKey.of(item),
-                                (long) cost.count * units, Actionable.MODULATE, source);
-                    }
-                }
-                default -> { }
-            }
-        }
+        player.giveExperienceLevels(-totalXpLevels);
         return true;
-    }
-
-    private static boolean canPayFromGrid(Player player, IGrid grid, List<GameplayConfig.WithdrawCost> costs,
-                                          int units, IActionSource source) {
-        for (GameplayConfig.WithdrawCost cost : costs) {
-            switch (cost.type) {
-                case "ae" -> {
-                    double need = cost.amount * units;
-                    if (need <= 0) continue;
-                    IEnergyService energy = grid.getEnergyService();
-                    if (energy == null) return false;
-                    double got = energy.extractAEPower(need, Actionable.SIMULATE, PowerMultiplier.ONE);
-                    if (got + 1.0e-4 < need) return false;
-                }
-                case "xp_levels" -> {
-                    int levels = (int) Math.ceil(cost.amount * units);
-                    if (player.experienceLevel < levels) return false;
-                }
-                case "me_item" -> {
-                    Item item = costItem(cost);
-                    if (item == Items.AIR) return false;
-                    IStorageService storage = grid.getStorageService();
-                    if (storage == null) return false;
-                    long need = (long) cost.count * units;
-                    long got = storage.getInventory().extract(AEItemKey.of(item), need, Actionable.SIMULATE, source);
-                    if (got < need) return false;
-                }
-                default -> { }
-            }
-        }
-        return true;
-    }
-
-    private static Item costItem(GameplayConfig.WithdrawCost cost) {
-        ResourceLocation id = cost.item == null ? null : ResourceLocation.tryParse(cost.item.trim());
-        if (id == null) return Items.AIR;
-        return BuiltInRegistries.ITEM.get(id);
-    }
-
-    private static Component costDescription(List<GameplayConfig.WithdrawCost> costs, int units) {
-        MutableComponent out = Component.empty();
-        int added = 0;
-        for (GameplayConfig.WithdrawCost cost : costs) {
-            if (added++ > 0) out.append(" + ");
-            switch (cost.type) {
-                case "ae" -> out.append(Component.literal(plainNumber(cost.amount * units) + " AE"));
-                case "xp_levels" -> out.append(Component.literal(
-                        ((int) Math.ceil(cost.amount * units)) + " ").append(Component.translatable("cost.simcreative.xp_levels")));
-                case "me_item" -> {
-                    Item item = costItem(cost);
-                    ItemStack stack = item == Items.AIR ? new ItemStack(Items.BARRIER) : new ItemStack(item);
-                    out.append(Component.literal(((long) cost.count * units) + " × ")).append(stack.getHoverName());
-                }
-                default -> { }
-            }
-        }
-        return out;
-    }
-
-    private static String plainNumber(double value) {
-        if (Math.abs(value - Math.rint(value)) < 1.0e-9) return String.valueOf((long) Math.rint(value));
-        return BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();
     }
 
     /** Right-clicking a binding card adds the user to its bound-player list (costs configured XP levels). */

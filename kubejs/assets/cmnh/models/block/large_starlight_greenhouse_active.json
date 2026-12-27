@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "cmnh:block/titanium_casing",
+    "front": "cmnh:block/large_greenhouse_front_active",
+    "side": "cmnh:block/titanium_casing",
+    "bottom": "cmnh:block/titanium_casing"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "cmnh:block/steel_casing",
+    "front": "cmnh:block/fluid_input_front",
+    "side": "cmnh:block/steel_casing",
+    "bottom": "cmnh:block/steel_casing"
+  }
+}

@@ -1,5 +1,12 @@
 {
   "item.kubejs.alien_music_disc": "外星唱片",
   "jukebox_song.kubejs.deep_space_static": "逆星丿辰 - 深空静电",
-  "subtitles.kubejs.deep_space_static": "深空静电响起"
+  "subtitles.kubejs.deep_space_static": "深空静电响起",
+  "item.kubejs.starlight_altar_core": "星穹祭坛半成品",
+  "item.kubejs.astral_igniter": "星火引隙针",
+  "item.kubejs.fermented_poop_briquette": "发酵沼气燃料砖",
+  "item.kubejs.naiwa_worker_figurine": "打工人奶娃手办",
+  "item.kubejs.incomplete_analog_circuit": "模拟电路半成品",
+  "item.kubejs.incomplete_botania_vial": "植魔精酿小瓶半成品",
+  "item.kubejs.incomplete_botania_flask": "植魔精酿烧瓶半成品"
 }

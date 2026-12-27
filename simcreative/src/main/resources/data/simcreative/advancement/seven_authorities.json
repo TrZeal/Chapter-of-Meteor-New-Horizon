@@ -83,18 +83,38 @@
           }
         ]
       }
+    },
+    "has_insight": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_insight"
+          }
+        ]
+      }
+    },
+    "has_voidstep": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simcreative:module_voidstep"
+          }
+        ]
+      }
     }
   },
   "requirements": [
-    [
-      "has_flight",
-      "has_invulnerable",
-      "has_satiety",
-      "has_instant_mine",
-      "has_armament",
-      "has_purity",
-      "has_revival"
-    ]
+    ["has_flight"],
+    ["has_invulnerable"],
+    ["has_satiety"],
+    ["has_instant_mine"],
+    ["has_armament"],
+    ["has_purity"],
+    ["has_revival"],
+    ["has_insight"],
+    ["has_voidstep"]
   ],
   "sends_telemetry_event": true
 }

@@ -90,7 +90,7 @@
     }
   ],
   "exoJetPackSettings": {
-    "enabledCreativeFlight": true,
+    "enabledCreativeFlight": false,
     "rfThreshold": 10000
   },
   "dimensionalDroneSettings": {

@@ -1,0 +1,8 @@
+{
+  "name": "炽燃遗魂",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:ignited_revenant"
+  ],
+  "color": "e85d04"
+}

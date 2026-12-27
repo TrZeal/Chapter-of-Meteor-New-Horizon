@@ -1,0 +1,8 @@
+{
+  "name": "沧溟巡守",
+  "souls": 8.0,
+  "entities": [
+    "cataclysm:hippocamtus"
+  ],
+  "color": "48cae4"
+}

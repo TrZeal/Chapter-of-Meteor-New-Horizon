@@ -1,364 +1,555 @@
 {
-	default_hide_dependency_lines: false
-	default_quest_shape: "rsquare"
-	filename: "11_pneumatic_advanced"
-	group: "48E17BA57CB27ADB"
-	icon: {
-		id: "pneumaticcraft:assembly_controller"
-	}
-	id: "1AB5F6DE16A6E186"
-	images: [ ]
-	order_index: 1
-	progression_mode: "flexible"
-	quest_links: [ ]
-	quests: [
-		{
-			dependencies: ["55361809224F0CAB"]
-			icon: {
-				id: "pneumaticcraft:printed_circuit_board"
-			}
-			id: "752778DEFDC2CCFD"
-			optional: true
-			rewards: [{
-				id: "4639DD20F04EC226"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "hexagon"
-			size: 1.8d
-			tasks: [{
-				id: "2979AC2431ED061B"
-				type: "checkmark"
-			}]
-			x: -4.75d
-			y: -0.75d
-		}
-		{
-			dependencies: ["752778DEFDC2CCFD"]
-			icon: {
-				id: "pneumaticcraft:assembly_controller"
-			}
-			id: "510D8D830AEB30FC"
-			optional: true
-			rewards: [{
-				id: "0B7EA70DB2AA1123"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "6A95D134F0B8CC72"
-				item: { count: 1, id: "pneumaticcraft:assembly_controller" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: -3.0d
-		}
-		{
-			dependencies: ["510D8D830AEB30FC"]
-			icon: {
-				id: "pneumaticcraft:assembly_laser"
-			}
-			id: "371EBEBEC7C2B073"
-			optional: true
-			rewards: [{
-				id: "2A72E6BCF4C656DA"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [
-				{
-					id: "102D01BA1967E43D"
-					item: { count: 1, id: "pneumaticcraft:assembly_platform" }
-					type: "item"
-				}
-				{
-					id: "3291E32C139151F8"
-					item: { count: 1, id: "pneumaticcraft:assembly_laser" }
-					type: "item"
-				}
-				{
-					id: "789678DB8FA2DB84"
-					item: { count: 1, id: "pneumaticcraft:assembly_drill" }
-					type: "item"
-				}
-			]
-			x: -0.75d
-			y: -3.25d
-		}
-		{
-			dependencies: ["371EBEBEC7C2B073"]
-			icon: {
-				id: "pneumaticcraft:assembly_io_unit_import"
-			}
-			id: "56BC434F44813EC5"
-			optional: true
-			rewards: [{
-				id: "5D74DEBD3BC6628E"
-				type: "xp"
-				xp: 10
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [
-				{
-					id: "7CD3E512CE47CD8F"
-					item: { count: 1, id: "pneumaticcraft:assembly_io_unit_import" }
-					type: "item"
-				}
-				{
-					id: "710A800D3A20007A"
-					item: { count: 1, id: "pneumaticcraft:assembly_io_unit_export" }
-					type: "item"
-				}
-			]
-			x: 1.0d
-			y: -3.25d
-		}
-		{
-			dependencies: ["56BC434F44813EC5"]
-			icon: {
-				id: "pneumaticcraft:advanced_pressure_tube"
-			}
-			id: "35E50617647E7A73"
-			optional: true
-			rewards: [{
-				id: "6D34599157A0359E"
-				type: "xp"
-				xp: 20
-			}]
-			shape: "gear"
-			size: 1.6d
-			tasks: [{
-				id: "63D93D21509931C2"
-				item: { count: 1, id: "pneumaticcraft:advanced_pressure_tube" }
-				type: "item"
-			}]
-			x: 3.0d
-			y: -3.25d
-		}
-		{
-			dependencies: ["35E50617647E7A73"]
-			icon: {
-				id: "pneumaticcraft:jackhammer"
-			}
-			id: "603878E62BE6A0E4"
-			optional: true
-			rewards: [{
-				id: "799BBE81F67CFBFF"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "6814E3B3A00FA024"
-				item: { count: 1, id: "pneumaticcraft:jackhammer" }
-				type: "item"
-			}]
-			x: 4.75d
-			y: -3.25d
-		}
-		{
-			dependencies: ["752778DEFDC2CCFD"]
-			icon: {
-				id: "pneumaticcraft:vortex_tube"
-			}
-			id: "356E6426A2AF2BD8"
-			optional: true
-			rewards: [{
-				id: "456505C3D22C2852"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [
-				{
-					id: "47200C96522122AA"
-					item: { count: 1, id: "pneumaticcraft:heat_sink" }
-					type: "item"
-				}
-				{
-					id: "187D8DB3B50B7149"
-					item: { count: 1, id: "pneumaticcraft:vortex_tube" }
-					type: "item"
-				}
-				{
-					id: "0B8626B176DF8D33"
-					item: { count: 1, id: "pneumaticcraft:solar_compressor" }
-					type: "item"
-				}
-			]
-			x: -2.5d
-			y: 0.25d
-		}
-		{
-			dependencies: ["752778DEFDC2CCFD"]
-			icon: {
-				id: "pneumaticcraft:drone"
-			}
-			id: "6AB5C1F042CE38CC"
-			optional: true
-			rewards: [{
-				id: "557AF00F666BEF34"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "73D50E304DF8AA93"
-				item: { count: 1, id: "pneumaticcraft:drone" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: -1.25d
-		}
-		{
-			dependencies: ["6AB5C1F042CE38CC"]
-			icon: {
-				id: "pneumaticcraft:drone_interface"
-			}
-			id: "780591A4A1CDBB21"
-			optional: true
-			rewards: [{
-				id: "01622942ABDDB004"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [{
-				id: "54B2ADE189694A5B"
-				item: { count: 1, id: "pneumaticcraft:drone_interface" }
-				type: "item"
-			}]
-			x: -0.75d
-			y: -1.25d
-		}
-		{
-			dependencies: ["780591A4A1CDBB21"]
-			icon: {
-				id: "pneumaticcraft:logistics_drone"
-			}
-			id: "3B922D1E9519A38B"
-			optional: true
-			rewards: [{
-				id: "049E92CDEB2E52DD"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [
-				{
-					id: "4B417AED07805FCD"
-					item: { count: 1, id: "pneumaticcraft:logistics_drone" }
-					type: "item"
-				}
-				{
-					id: "273275D2A92315B0"
-					item: { count: 1, id: "pneumaticcraft:collector_drone" }
-					type: "item"
-				}
-			]
-			x: 1.0d
-			y: -1.0d
-		}
-		{
-			dependencies: ["752778DEFDC2CCFD"]
-			icon: {
-				id: "pneumaticcraft:upgrade_matrix"
-			}
-			id: "04CF8E19FB6E4A37"
-			optional: true
-			rewards: [{
-				id: "51E60260305AE407"
-				type: "xp"
-				xp: 15
-			}]
-			shape: "gear"
-			size: 1.5d
-			tasks: [{
-				id: "546DEB51B49E0194"
-				item: { count: 1, id: "pneumaticcraft:upgrade_matrix" }
-				type: "item"
-			}]
-			x: -2.5d
-			y: 2.0d
-		}
-		{
-			dependencies: ["04CF8E19FB6E4A37"]
-			icon: {
-				id: "pneumaticcraft:volume_upgrade"
-			}
-			id: "28DE6866BADC9950"
-			optional: true
-			rewards: [{
-				id: "77D7E00F301A8913"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [
-				{
-					id: "0E5E8339570CBFC7"
-					item: { count: 1, id: "pneumaticcraft:charging_upgrade" }
-					type: "item"
-				}
-				{
-					id: "648528D90E0F50B4"
-					item: { count: 1, id: "pneumaticcraft:volume_upgrade" }
-					type: "item"
-				}
-			]
-			x: -0.75d
-			y: 0.25d
-		}
-		{
-			dependencies: ["04CF8E19FB6E4A37"]
-			icon: {
-				id: "pneumaticcraft:magnet_upgrade"
-			}
-			id: "78280377D145ACF6"
-			optional: true
-			rewards: [{
-				id: "349DFF1226377219"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [
-				{
-					id: "6A0B413AFC134DAF"
-					item: { count: 1, id: "pneumaticcraft:magnet_upgrade" }
-					type: "item"
-				}
-				{
-					id: "230EDF29C953B6AF"
-					item: { count: 1, id: "pneumaticcraft:range_upgrade" }
-					type: "item"
-				}
-			]
-			x: -0.75d
-			y: 1.75d
-		}
-		{
-			dependencies: ["04CF8E19FB6E4A37"]
-			icon: {
-				id: "pneumaticcraft:speed_upgrade"
-			}
-			id: "0724D61D7DB4C269"
-			optional: true
-			rewards: [{
-				id: "09D5ECED581EE691"
-				type: "xp"
-				xp: 10
-			}]
-			tasks: [
-				{
-					id: "1B70F4ED081B1E21"
-					item: { count: 1, id: "pneumaticcraft:speed_upgrade" }
-					type: "item"
-				}
-				{
-					id: "31A2738E4BE766F8"
-					item: { count: 1, id: "pneumaticcraft:inventory_upgrade" }
-					type: "item"
-				}
-			]
-			x: -0.75d
-			y: 3.25d
-		}
-	]
+  id: "1AB5F6DE16A6E186",
+  filename: "11_pneumatic_advanced",
+  title: "气动进阶：无人机与装配线",
+  icon: {
+    id: "pneumaticcraft:assembly_controller"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 9,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "752778DEFDC2CCFD",
+      title: "气动进阶教程",
+      description: ["初中阶段已经走通压缩铁、压力室、塑料与蚀刻PCB；到这里就可以解锁气动工艺真正的精髓：", "", "1、&e装配台流水线&r：跳过酸液蚀刻直出未组装PCB，并加工20bar高压管道；", "2、&b热管理&r：散热片与涡流管精准控温；", "3、&a无人机与升级模块&r：全自动物流搬运、采矿与效率强化。"],
+      icon: {
+        id: "pneumaticcraft:printed_circuit_board"
+      },
+      tasks: [
+        {
+          id: "2979AC2431ED061B",
+          type: "checkmark",
+          title: "开启"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "4639DD20F04EC226"
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 340,
+      dependencies: ["55361809224F0CAB"],
+      optional: true
+    },
+    {
+      id: "510D8D830AEB30FC",
+      title: "装配台控制器",
+      description: ["装配流水线的总控中枢，通入压缩空气并放入对应的&e装配程序&r（钻孔程序、激光程序或钻孔与激光联合程序）即可运转。", "", "&e重要提示&r：控制器自身能把气压传给紧邻摆放的所有装配部件，但基础管线只耐5bar，建议在控制器里插上安全升级防止过压炸机。"],
+      icon: {
+        id: "pneumaticcraft:assembly_controller"
+      },
+      tasks: [
+        {
+          id: "6A95D134F0B8CC72",
+          type: "item",
+          item: "pneumaticcraft:assembly_controller",
+          title: "装配台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "0B7EA70DB2AA1123"
+        }
+      ],
+      x: -5.00,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["752778DEFDC2CCFD"],
+      optional: true
+    },
+    {
+      id: "371EBEBEC7C2B073",
+      title: "装配平台、激光与钻头",
+      description: ["&e正确摆法&r：平台、激光头、钻头和机械臂必须与控制器或彼此&b直接相邻&r（水平或上下贴紧组成一块连续结构），且激光头和钻头都要挨着装配平台才能对平台上的零件作业。", "", "把钻孔与激光联合程序放进控制器后，钻头与激光头会自动依次完成全套加工——不仅能烧制压力室阀门、未组装PCB与高级压力管道，还能用装配激光将&b64个有瑕的赛特斯石英母岩&r凝练升级为&d1个无瑕的赛特斯石英母岩&r。"],
+      icon: {
+        id: "pneumaticcraft:assembly_laser"
+      },
+      tasks: [
+        {
+          id: "102D01BA1967E43D",
+          type: "item",
+          item: "pneumaticcraft:assembly_platform",
+          title: "装配平台"
+        },
+        {
+          id: "3291E32C139151F8",
+          type: "item",
+          item: "pneumaticcraft:assembly_laser",
+          title: "装配激光"
+        },
+        {
+          id: "789678DB8FA2DB84",
+          type: "item",
+          item: "pneumaticcraft:assembly_drill",
+          title: "装配钻头"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "2A72E6BCF4C656DA"
+        }
+      ],
+      x: -2.50,
+      y: -3.00,
+      min_width: 340,
+      dependencies: ["510D8D830AEB30FC"],
+      optional: true
+    },
+    {
+      id: "56BC434F44813EC5",
+      title: "装配台输入与输出机械臂",
+      description: ["同样紧贴装配平台摆放，并在两个机械臂的另一侧各放一个箱子（或接管道/AE2样板供应器）：", "", "&a输入机械臂&r自动从原料箱抓物摆上平台；加工完成后&b输出机械臂&r自动抓走成品放进输出箱。至此整套装配台即可全自动挂机，批量生产未组装PCB比酸洗快得多。"],
+      icon: {
+        id: "pneumaticcraft:assembly_io_unit_import"
+      },
+      tasks: [
+        {
+          id: "7CD3E512CE47CD8F",
+          type: "item",
+          item: "pneumaticcraft:assembly_io_unit_import",
+          title: "装配台输入机械臂"
+        },
+        {
+          id: "710A800D3A20007A",
+          type: "item",
+          item: "pneumaticcraft:assembly_io_unit_export",
+          title: "装配台输出机械臂"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "5D74DEBD3BC6628E"
+        }
+      ],
+      x: 0.00,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["371EBEBEC7C2B073"],
+      optional: true
+    },
+    {
+      id: "35E50617647E7A73",
+      title: "高级压力管道",
+      description: ["经装配激光烧制而成的2级高压管道，耐压从5bar跃升至&e20bar&r，用来对接高级空气压缩机、高级液体压缩机和太阳能压缩机。", "", "&c防爆提醒&r：20bar管道不能直接捅进5bar低压机器！必须在高压管和低压管交界处装一个&b压力调节管模块&r（给模块调红石信号控压，无信号时默认稳在4.9bar）。"],
+      icon: {
+        id: "pneumaticcraft:advanced_pressure_tube"
+      },
+      tasks: [
+        {
+          id: "63D93D21509931C2",
+          type: "item",
+          item: "pneumaticcraft:advanced_pressure_tube",
+          title: "高级压力管道"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "6D34599157A0359E"
+        }
+      ],
+      x: 2.50,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 340,
+      dependencies: ["56BC434F44813EC5"],
+      optional: true
+    },
+    {
+      id: "603878E62BE6A0E4",
+      title: "气动凿岩锤",
+      description: ["放进充气台充满高压空气后即可使用的高效采掘工具，手持按快捷键（或潜行滚轮）可切换单格、3×3、连锁矿脉等多种挖掘模式。", "", "同样可在充气台给凿岩锤插速度升级与高级钻头，配合挖掘速度加成清矿极快，且没电只需充气、永不损坏。"],
+      icon: {
+        id: "pneumaticcraft:jackhammer"
+      },
+      tasks: [
+        {
+          id: "6814E3B3A00FA024",
+          type: "item",
+          item: "pneumaticcraft:jackhammer",
+          title: "气动凿岩锤"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "799BBE81F67CFBFF"
+        }
+      ],
+      x: 5.00,
+      y: -5.00,
+      min_width: 320,
+      dependencies: ["35E50617647E7A73"],
+      optional: true
+    },
+    {
+      id: "356E6426A2AF2BD8",
+      title: "散热片、涡流管与太阳能压缩机",
+      description: ["气动工艺有一套真实的&e热力学系统&r，热管与方块接触面会实时导热：", "", "1、&b散热片&r：贴在压缩机侧面把废热排到空气里，温度越低压缩机产气效率越高；", "2、&6涡流管&r：通气后&c红端发热、蓝端制冷&r，给热力加工厂或炼油厂加热时一定要给蓝端贴散热片排冷，否则温差拉不开；", "3、&e太阳能压缩机&r：露天晒太阳免费产高压气，注意过热会损坏，同样要贴散热片。"],
+      icon: {
+        id: "pneumaticcraft:vortex_tube"
+      },
+      tasks: [
+        {
+          id: "47200C96522122AA",
+          type: "item",
+          item: "pneumaticcraft:heat_sink",
+          title: "散热片"
+        },
+        {
+          id: "187D8DB3B50B7149",
+          type: "item",
+          item: "pneumaticcraft:vortex_tube",
+          title: "涡流管"
+        },
+        {
+          id: "0B8626B176DF8D33",
+          type: "item",
+          item: "pneumaticcraft:solar_compressor",
+          title: "太阳能压缩机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "456505C3D22C2852"
+        }
+      ],
+      x: 5.00,
+      y: -1.00,
+      min_width: 340,
+      dependencies: ["35E50617647E7A73"],
+      optional: true
+    },
+    {
+      id: "6AB5C1F042CE38CC",
+      title: "可编程无人机",
+      description: ["气动工艺最强的万能助手：先在&e编程器&r里把指令拼图块拼好并写入无人机（也可写进网络存储），再放进&b充气台&r充满气，最后右键地面放出。", "", "如果给充气台装上&a发配升级&r，无人机气压快耗尽时会自动飞回充气台自己补气再回去干活，可胜任收菜、倒液、刷怪、红石控制等几乎一切自动化。"],
+      icon: {
+        id: "pneumaticcraft:drone"
+      },
+      tasks: [
+        {
+          id: "73D50E304DF8AA93",
+          type: "item",
+          item: "pneumaticcraft:drone",
+          title: "无人机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "557AF00F666BEF34"
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      min_width: 340,
+      dependencies: ["752778DEFDC2CCFD"],
+      optional: true
+    },
+    {
+      id: "780591A4A1CDBB21",
+      title: "无人机编程台与控制器",
+      description: ["为无人机赋予自动化逻辑的编程工作台与固定式执行核心：", "", "1、&e编程器&r：消耗拼图块在网格中拖拽拼接「起始→区域坐标→拿取/放置/挖掘/导入导出」等指令链，放入无人机或网络存储即可一键写入程序；", "2、&b可编程控制器&r：接入高压空气并装入写好程序的网络存储后，会生成一架不会受损、无需往返充气的虚拟迷你无人机，常驻原地执行高频率自动化作业。"],
+      icon: {
+        id: "pneumaticcraft:programmer"
+      },
+      tasks: [
+        {
+          id: "7A20000000000006",
+          type: "item",
+          item: "pneumaticcraft:programmer",
+          title: "编程器"
+        },
+        {
+          id: "7A20000000000007",
+          type: "item",
+          item: "pneumaticcraft:programmable_controller",
+          title: "可编程控制器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "01622942ABDDB004"
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      min_width: 340,
+      dependencies: ["6AB5C1F042CE38CC"],
+      optional: true
+    },
+    {
+      id: "3B922D1E9519A38B",
+      title: "免编程：物流与采集无人机",
+      description: ["懒得写拼图程序就直接用这两款成品无人机：", "", "1、&e物流无人机&r：充气放出后，会自动扫描附近贴有&b物流框架&r（供应/请求/存储）的箱子和储罐并按需搬运；", "2、&a采集无人机&r：右键贴在箱子或抽屉管理器上方放出，会自动捡起周围17×17×17范围内的所有掉落物塞进下方容器，记得留一台带发配升级的充气台给它续气。"],
+      icon: {
+        id: "pneumaticcraft:logistics_drone"
+      },
+      tasks: [
+        {
+          id: "4B417AED07805FCD",
+          type: "item",
+          item: "pneumaticcraft:logistics_drone",
+          title: "物流无人机"
+        },
+        {
+          id: "273275D2A92315B0",
+          type: "item",
+          item: "pneumaticcraft:collector_drone",
+          title: "采集无人机"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "049E92CDEB2E52DD"
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      min_width: 340,
+      dependencies: ["780591A4A1CDBB21"],
+      optional: true
+    },
+    {
+      id: "04CF8E19FB6E4A37",
+      title: "升级矩阵",
+      description: ["在热力加工厂里用青金石与熔融塑料加工而成，是所有气动升级模块的通用基板。", "", "几乎每台气动机器、充气台、气动护甲和无人机界面右侧都有4格升级槽，装上对应升级模块就能大幅改变性能。"],
+      icon: {
+        id: "pneumaticcraft:upgrade_matrix"
+      },
+      tasks: [
+        {
+          id: "546DEB51B49E0194",
+          type: "item",
+          item: "pneumaticcraft:upgrade_matrix",
+          title: "升级矩阵"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "51E60260305AE407"
+        }
+      ],
+      x: -5.00,
+      y: 4.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 320,
+      dependencies: ["752778DEFDC2CCFD"],
+      optional: true
+    },
+    {
+      id: "28DE6866BADC9950",
+      title: "充气与容量升级",
+      description: ["1、&b充气升级&r：插进充气台可大幅加快给无人机、气动扳手、凿岩锤和气动护甲的充气速度；", "2、&e容量升级&r：直接扩大机器或管道容器的储气容积，让高压冲压更平缓，也大幅延长无人机单次续航时间。"],
+      icon: {
+        id: "pneumaticcraft:volume_upgrade"
+      },
+      tasks: [
+        {
+          id: "0E5E8339570CBFC7",
+          type: "item",
+          item: "pneumaticcraft:charging_upgrade",
+          title: "充气升级"
+        },
+        {
+          id: "648528D90E0F50B4",
+          type: "item",
+          item: "pneumaticcraft:volume_upgrade",
+          title: "容量升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "77D7E00F301A8913"
+        }
+      ],
+      x: -2.50,
+      y: 2.00,
+      min_width: 320,
+      dependencies: ["04CF8E19FB6E4A37"],
+      optional: true
+    },
+    {
+      id: "78280377D145ACF6",
+      title: "磁铁与范围升级",
+      description: ["1、&d磁铁升级&r：装进气动胸甲或无人机可自动吸附周边掉落物与经验球；", "2、&a范围升级&r：装进气动护甲、发配充气台或扫描仪类设备后，可按堆叠数量成倍扩大作用半径。"],
+      icon: {
+        id: "pneumaticcraft:magnet_upgrade"
+      },
+      tasks: [
+        {
+          id: "6A0B413AFC134DAF",
+          type: "item",
+          item: "pneumaticcraft:magnet_upgrade",
+          title: "磁铁升级"
+        },
+        {
+          id: "230EDF29C953B6AF",
+          type: "item",
+          item: "pneumaticcraft:range_upgrade",
+          title: "范围升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "349DFF1226377219"
+        }
+      ],
+      x: -2.50,
+      y: 4.00,
+      min_width: 320,
+      dependencies: ["04CF8E19FB6E4A37"],
+      optional: true
+    },
+    {
+      id: "0724D61D7DB4C269",
+      title: "速度与物品栏升级",
+      description: ["1、&e速度升级&r：几乎所有气动机器和无人机都能插，最高堆叠10个，显著提速（同时会成倍增加耗气量，记得供气跟上）；", "2、&b物品栏升级&r：给无人机增加携带格数，物流无人机装满35格后一次就能拉走大半箱物资。"],
+      icon: {
+        id: "pneumaticcraft:speed_upgrade"
+      },
+      tasks: [
+        {
+          id: "1B70F4ED081B1E21",
+          type: "item",
+          item: "pneumaticcraft:speed_upgrade",
+          title: "速度升级"
+        },
+        {
+          id: "31A2738E4BE766F8",
+          type: "item",
+          item: "pneumaticcraft:inventory_upgrade",
+          title: "物品栏升级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "09D5ECED581EE691"
+        }
+      ],
+      x: -2.50,
+      y: 6.00,
+      min_width: 320,
+      dependencies: ["04CF8E19FB6E4A37"],
+      optional: true
+    },
+    {
+      id: "7F11000000000001",
+      title: "气动终局汇流",
+      description: ["气动工艺的尖端气动枢纽直接汇入终局合成体系：", "", "·&e气动空中接口&r作为气动分支代表核心，直接汇入9×9终焉工作台的&d无尽催化剂&r配方；", "·&b鞘翅升级&r与&b实体追踪升级&r则分别在5×5炼狱工作台中铸入&e御风&r与&e洞悉&r两张权能卡。"],
+      icon: {
+        id: "pneumaticcraft:aerial_interface"
+      },
+      tasks: [
+        {
+          id: "7F11000000000002",
+          type: "item",
+          item: "pneumaticcraft:aerial_interface",
+          title: "气动空中接口"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7F11000000000003"
+        }
+      ],
+      x: 5.00,
+      y: -3.00,
+      shape: "octagon",
+      size: 1.25,
+      min_width: 360,
+      dependencies: ["35E50617647E7A73"],
+      optional: true
+    },
+    {
+      id: "7B11000000000210",
+      title: "应用气动：温控接口与亚马龙站",
+      description: [
+        "气动工艺与奥术ME网络深度联动的三大自动化终端：",
+        "",
+        "1、&eME气压接口&r：用高级压力管、压力室墙与奥术智能线缆制成，直接从ME空气元件调取高压空气恒定输出；",
+        "2、&cME温控接口&r：精准调节热力炼油塔与热力气动加工机的目标温度；",
+        "3、&6ME亚马龙处理站&r：放入编码好的亚马龙处理样板，即可由AE2合成CPU全自动发起并结算亚马龙贸易！"
+      ],
+      icon: {
+        id: "appliedpneumatics:me_amadron_process_station"
+      },
+      tasks: [
+        {
+          id: "7B11000000000211",
+          type: "item",
+          item: "appliedpneumatics:me_pressure_interface_block",
+          title: "ME气压接口"
+        },
+        {
+          id: "7B11000000000212",
+          type: "item",
+          item: "appliedpneumatics:me_temperature_interface",
+          title: "ME温控接口"
+        },
+        {
+          id: "7B11000000000213",
+          type: "item",
+          item: "appliedpneumatics:me_amadron_process_station",
+          title: "ME亚马龙处理站"
+        }
+      ],
+      rewards: [
+        {
+          id: "7B11000000000214",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 2.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["35E50617647E7A73", "4050860D660D26CD"],
+      optional: true
+    }
+  ]
 }

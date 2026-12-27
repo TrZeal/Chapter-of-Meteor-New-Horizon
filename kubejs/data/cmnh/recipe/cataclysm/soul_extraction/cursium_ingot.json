@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_maledictus"
+    }
+  ],
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "cataclysm:cursium_ingot"
+  },
+  "result": {
+    "type": "mysticalcustomization:cataclysm_maledictus",
+    "souls": 1.5
+  }
+}

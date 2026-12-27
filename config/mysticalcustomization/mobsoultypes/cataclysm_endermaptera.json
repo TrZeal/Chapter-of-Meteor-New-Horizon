@@ -1,0 +1,8 @@
+{
+  "name": "末影甲虫",
+  "souls": 8.0,
+  "entities": [
+    "cataclysm:endermaptera"
+  ],
+  "color": "c77dff"
+}

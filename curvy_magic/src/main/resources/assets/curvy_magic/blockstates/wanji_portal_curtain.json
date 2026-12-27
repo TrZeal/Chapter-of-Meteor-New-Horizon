@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "axis=x,part=center": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=x,part=top_edge": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=x,part=bottom_edge": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=x,part=left_edge": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=x,part=right_edge": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=z,part=center": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=z,part=top_edge": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=z,part=bottom_edge": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=z,part=left_edge": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    },
+    "axis=z,part=right_edge": {
+      "model": "curvy_magic:block/wanji_portal_curtain"
+    }
+  }
+}

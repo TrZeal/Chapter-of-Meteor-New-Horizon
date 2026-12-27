@@ -1,0 +1,8 @@
+{
+  "name": "徘徊者",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:the_prowler"
+  ],
+  "color": "8d99ae"
+}

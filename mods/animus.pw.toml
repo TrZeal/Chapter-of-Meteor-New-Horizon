@@ -1,0 +1,17 @@
+name = "Animus"
+filename = "animusnv-1.21.1-5.2.27.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "64d7e2461432524748256f516676d3cb98d672fa8ad89eec6f499d873b550b321006d81b5e54f622d48f76680a0194b4a357ef1da9b8f4d04fc54aa972761998"
+url = "https://cdn.modrinth.com/data/tL9SPLdV/versions/3sqKbWkN/animusnv-1.21.1-5.2.27.jar"
+
+[update]
+[update.modrinth]
+mod-id = "tL9SPLdV"
+version = "3sqKbWkN"
+
+[update.curseforge]
+file-id = 10514942
+project-id = 229664

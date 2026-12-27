@@ -1,0 +1,114 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "curvy_magic:block/jar_glass",
+    "glass": "curvy_magic:block/jar_glass",
+    "wood": "curvy_magic:block/jar_wood",
+    "wyrm": "curvy_magic:block/jar_bookwyrm"
+  },
+  "elements": [
+    {
+      "name": "base_rim",
+      "from": [3, 0, 3],
+      "to": [13, 2, 13],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "east": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "up": { "texture": "#wood" },
+        "down": { "texture": "#wood" }
+      }
+    },
+    {
+      "name": "glass_body",
+      "from": [3.5, 2, 3.5],
+      "to": [12.5, 12, 12.5],
+      "faces": {
+        "north": { "texture": "#glass" },
+        "east": { "texture": "#glass" },
+        "south": { "texture": "#glass" },
+        "west": { "texture": "#glass" },
+        "up": { "texture": "#glass" }
+      }
+    },
+    {
+      "name": "lid_collar",
+      "from": [4, 12, 4],
+      "to": [12, 13.5, 12],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "east": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "up": { "texture": "#wood" },
+        "down": { "texture": "#wood" }
+      }
+    },
+    {
+      "name": "lid_cork",
+      "from": [5.5, 13.5, 5.5],
+      "to": [10.5, 14.5, 10.5],
+      "faces": {
+        "north": { "texture": "#wood" },
+        "east": { "texture": "#wood" },
+        "south": { "texture": "#wood" },
+        "west": { "texture": "#wood" },
+        "up": { "texture": "#wood" }
+      }
+    },
+    {
+      "name": "bookwyrm_body",
+      "from": [6, 4.5, 6],
+      "to": [10, 7.5, 10.5],
+      "faces": {
+        "north": { "uv": [0, 0, 8, 8], "texture": "#wyrm" },
+        "east": { "uv": [0, 0, 8, 8], "texture": "#wyrm" },
+        "south": { "uv": [0, 0, 8, 8], "texture": "#wyrm" },
+        "west": { "uv": [0, 0, 8, 8], "texture": "#wyrm" },
+        "up": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "down": { "uv": [0, 8, 8, 16], "texture": "#wyrm" }
+      }
+    },
+    {
+      "name": "bookwyrm_head",
+      "from": [6.5, 7, 4.8],
+      "to": [9.5, 9.8, 7.8],
+      "faces": {
+        "north": { "uv": [8, 8, 16, 16], "texture": "#wyrm" },
+        "east": { "uv": [0, 0, 8, 8], "texture": "#wyrm" },
+        "south": { "uv": [0, 0, 8, 8], "texture": "#wyrm" },
+        "west": { "uv": [0, 0, 8, 8], "texture": "#wyrm" },
+        "up": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "down": { "uv": [0, 8, 8, 16], "texture": "#wyrm" }
+      }
+    },
+    {
+      "name": "bookwyrm_wing_left",
+      "from": [4.3, 5.5, 6.8],
+      "to": [6.1, 8.8, 9.8],
+      "faces": {
+        "north": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "east": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "south": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "west": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "up": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "down": { "uv": [8, 0, 16, 8], "texture": "#wyrm" }
+      }
+    },
+    {
+      "name": "bookwyrm_wing_right",
+      "from": [9.9, 5.5, 6.8],
+      "to": [11.7, 8.8, 9.8],
+      "faces": {
+        "north": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "east": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "south": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "west": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "up": { "uv": [8, 0, 16, 8], "texture": "#wyrm" },
+        "down": { "uv": [8, 0, 16, 8], "texture": "#wyrm" }
+      }
+    }
+  ]
+}

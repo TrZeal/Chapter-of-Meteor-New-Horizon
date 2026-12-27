@@ -488,7 +488,7 @@
 	# Range: > 0
 	maxUnstableTicks = 600
 	#Disable fancy reactor explosion effects
-	boringNukes = false
+	boringNukes = true
 
 [arcane]
 	#Enchanter soul cost multiplier
@@ -548,7 +548,7 @@
 	#Minimum collision energy to create a black hole
 	# Default: 15000
 	# Range: > 0
-	blackHoleRequiredSpeed = 15000
+	blackHoleRequiredSpeed = 2000000000
 	#Tachyon collector energy capacity in RF
 	# Default: 1000000
 	# Range: > 0
@@ -562,11 +562,11 @@
 	#Black hole pull time multiplier
 	# Default: 8
 	# Range: > 0
-	pullTimeMultiplier = 8
+	pullTimeMultiplier = 1000000
 	#Black hole pull range in blocks
 	# Default: 16
 	# Range: > 0
-	pullRange = 16
+	pullRange = 1
 	#Black hole idle wait ticks between operations
 	# Default: 200
 	# Range: > 0

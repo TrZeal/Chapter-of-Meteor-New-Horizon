@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_lionfish"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " E ",
+    " G ",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "mysticalagriculture:cataclysm_lionfish_essence"
+    },
+    "G": {
+      "item": "mysticalagriculture:inferium_gemstone"
+    }
+  },
+  "result": {
+    "id": "cataclysm:lionfish",
+    "count": 2
+  }
+}

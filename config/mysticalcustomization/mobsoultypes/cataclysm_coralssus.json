@@ -1,0 +1,8 @@
+{
+  "name": "珊瑚巨像",
+  "souls": 6.0,
+  "entities": [
+    "cataclysm:coralssus"
+  ],
+  "color": "ff4d6d"
+}

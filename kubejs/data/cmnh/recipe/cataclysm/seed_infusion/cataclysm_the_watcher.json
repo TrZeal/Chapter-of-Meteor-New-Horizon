@@ -1,0 +1,82 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mysticalagriculture:crop_enabled",
+      "crop": "mysticalcustomization:cataclysm_the_watcher"
+    }
+  ],
+  "type": "mysticalagriculture:infusion",
+  "input": {
+    "item": "mysticalagriculture:soulium_seed_base"
+  },
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": [
+        "mysticalagriculture:soul_jar"
+      ],
+      "strict": false,
+      "components": {
+        "mysticalagriculture:soul_jar": {
+          "type": "mysticalcustomization:cataclysm_the_watcher",
+          "souls": 10.0
+        }
+      }
+    },
+    {
+      "item": "mysticalagriculture:prudentium_essence"
+    },
+    {
+      "type": "neoforge:components",
+      "items": [
+        "mysticalagriculture:soul_jar"
+      ],
+      "strict": false,
+      "components": {
+        "mysticalagriculture:soul_jar": {
+          "type": "mysticalcustomization:cataclysm_the_watcher",
+          "souls": 10.0
+        }
+      }
+    },
+    {
+      "item": "mysticalagriculture:prudentium_essence"
+    },
+    {
+      "type": "neoforge:components",
+      "items": [
+        "mysticalagriculture:soul_jar"
+      ],
+      "strict": false,
+      "components": {
+        "mysticalagriculture:soul_jar": {
+          "type": "mysticalcustomization:cataclysm_the_watcher",
+          "souls": 10.0
+        }
+      }
+    },
+    {
+      "item": "mysticalagriculture:prudentium_essence"
+    },
+    {
+      "type": "neoforge:components",
+      "items": [
+        "mysticalagriculture:soul_jar"
+      ],
+      "strict": false,
+      "components": {
+        "mysticalagriculture:soul_jar": {
+          "type": "mysticalcustomization:cataclysm_the_watcher",
+          "souls": 10.0
+        }
+      }
+    },
+    {
+      "item": "mysticalagriculture:prudentium_essence"
+    }
+  ],
+  "result": {
+    "id": "mysticalagriculture:cataclysm_the_watcher_seeds",
+    "count": 1
+  }
+}
