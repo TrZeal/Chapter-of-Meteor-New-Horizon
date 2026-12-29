@@ -8,6 +8,9 @@ hash = "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e
 url = "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar"
 
 [update]
+[update.curseforge]
+file-id = 9608861
+project-id = 419699
 [update.modrinth]
 mod-id = "lhGA9TYQ"
-version = "13.0.12+neoforge"
+version = "xGfBrBzj"

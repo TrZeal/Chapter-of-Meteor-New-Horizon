@@ -8,6 +8,9 @@ hash = "b7d2cec22a40642db9669fedd054a0277fb1f5c7750a89b5fbb3fabeae33e2a21ef1d89d
 url = "https://cdn.modrinth.com/data/xv94TkTM/versions/oxEkNE0l/Controlling-neoforge-1.21.1-19.0.7.jar"
 
 [update]
+[update.curseforge]
+file-id = 9874881
+project-id = 250398
 [update.modrinth]
 mod-id = "xv94TkTM"
-version = "19.0.7"
+version = "oxEkNE0l"

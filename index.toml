@@ -1,0 +1,5454 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/Mekanism/client.toml"
+hash = "fa311a5086b0cc91ad4ddd1a13d39d841675e9294c70d8366e88526520d276e9"
+
+[[files]]
+file = "config/Mekanism/common.toml"
+hash = "41850b5f863ea3463cbaf2c194849c18f25971c548bb7ab469f16a3f07e63929"
+
+[[files]]
+file = "config/Mekanism/gear.toml"
+hash = "87c1277f6d6482fe60deea64e73b3de019c65c7b4b7d0ef08c79f0ab3db95173"
+
+[[files]]
+file = "config/Mekanism/general.toml"
+hash = "6a49a2810766c272012bf72aa298364b09a963d3d613515f3a591f3d103ed95d"
+
+[[files]]
+file = "config/Mekanism/generator-storage.toml"
+hash = "cffe68411b03dd9a454f7bac2dda8a5c71a9243a02c75056d58dd0014a07ebe2"
+
+[[files]]
+file = "config/Mekanism/generators-gear.toml"
+hash = "a1cabe21624e576f52a5586c0940ebab86b5301ba5f2b318dbc4e353206e58e6"
+
+[[files]]
+file = "config/Mekanism/generators.toml"
+hash = "047feff0eb690392487a3e36adaced8849d50f3d5695deb87d8d1cfdf792a144"
+
+[[files]]
+file = "config/Mekanism/machine-storage.toml"
+hash = "029c07fbceff23b8545519a46d192f40cb18d28feea5fc91544e8f6e3e934420"
+
+[[files]]
+file = "config/Mekanism/machine-usage.toml"
+hash = "ecf9f2597282ab1c1287122de664f85eb54b6dcc611c17e70732871f8a9ba35c"
+
+[[files]]
+file = "config/Mekanism/startup.toml"
+hash = "4b1cf299c46ac8b9fb77ba9e8fe79d5594652ab4224f21b4ffc355ba1ade9b08"
+
+[[files]]
+file = "config/Mekanism/tiers.toml"
+hash = "06c76a1a1e2a70d4f56dc3dd9a3d26057ce9f4e64a7cdadf1712e05e5a2c4165"
+
+[[files]]
+file = "config/Mekanism/tools-client.toml"
+hash = "35d13264e852fee60462bbf0aa0ce3de3684906e479d4df3519b6626bc8d2fe7"
+
+[[files]]
+file = "config/Mekanism/tools-materials-startup.toml"
+hash = "07c6f2a578caa6bb71a59c0b290ba0a5af9397a4fdefc64e2bd15b229d5edc08"
+
+[[files]]
+file = "config/Mekanism/tools.toml"
+hash = "d0e129bb5c552e991f673aa841236844b0e35fcebb38e253cffe37cf5974a66c"
+
+[[files]]
+file = "config/Mekanism/world.toml"
+hash = "e4f20adff1bedc918445de3d149e5275b7cf642a49ca8bdd3480cf54f6a455a1"
+
+[[files]]
+file = "config/MouseTweaks.cfg"
+hash = "4069ce1a439d8c37453c1b1e9f2037e0942674c7e48723a39b37eab245792ad4"
+
+[[files]]
+file = "config/ae2-client.toml"
+hash = "04b570f1d13322f2a8cdb834dd289663e577c61ebe3f945e052bbff6cfd05b2f"
+
+[[files]]
+file = "config/ae2-common.toml"
+hash = "d5bb325da6d3dbaf0015cf02fbd2d708c22fe761232d2b9bb2112e1f187458d2"
+
+[[files]]
+file = "config/alexscaves-general.toml"
+hash = "9bc9fd66dab9f54973c5993d8b4415a370ced85c3357afbbeec336ecb680cbac"
+
+[[files]]
+file = "config/almanac/almanac.json5"
+hash = "eab1f681603145b26c937405d3ba67f7c9368b508c5489456f38327d4a5429a9"
+
+[[files]]
+file = "config/appleskin-client.toml"
+hash = "7127a276c7305371397053cd8d0833e6825c828850626e4067b9fed1430ed217"
+
+[[files]]
+file = "config/applied_oritech-common.toml"
+hash = "67dd4f152ad7ab9d6da8e11a116fdc8d54cb9780dcbb36f7202f61aeb5586e31"
+
+[[files]]
+file = "config/appliedpneumatics-common.toml"
+hash = "a838a6f03858c5adb13d880b47ff64ed341aac43f717be18153fb83689e838a2"
+
+[[files]]
+file = "config/arcanegrid-server.toml"
+hash = "0ce977be443ec9b64315d56f9280fb8f7f66d789d5648ecf90d7062842ecef02"
+
+[[files]]
+file = "config/ars_nouveau-client.toml"
+hash = "6227bdccd9e8b4d1010a684e5fe584481905290a34c99d59178f59f41a1fc9d8"
+
+[[files]]
+file = "config/ars_nouveau-common.toml"
+hash = "634c6b610784fb1f2b814c88bcb823b477296eba3e87bf2243268f7b6e478dbd"
+
+[[files]]
+file = "config/ars_nouveau-server.toml"
+hash = "50d87126cc3863dba54f9cbf1fa7161c4293ce4dc056275a23510a4a846df9e1"
+
+[[files]]
+file = "config/ars_nouveau-startup.toml"
+hash = "0d44fbcf1c1b361b833e1e0da847d5c5d1ca38f927a55b057e14e13e30ae85fb"
+
+[[files]]
+file = "config/ars_nouveau/doc_data.json"
+hash = "5b55c8b43eaf148f4ab3273a8c0224ca05822603be343ee4261b331d3b104810"
+
+[[files]]
+file = "config/ars_nouveau/glyph_accelerate.toml"
+hash = "a31f5889f63fe0dbf691ee7dd7206899a57deef186b3b2b46d7efa628c4c9d80"
+
+[[files]]
+file = "config/ars_nouveau/glyph_amplify.toml"
+hash = "1f08cedc144ec201d890842b5073d9c5f7a9b061274a472b29ca564b4ba819cf"
+
+[[files]]
+file = "config/ars_nouveau/glyph_animate_block.toml"
+hash = "0fb48deefa414eb5b2df9f519ae8e8df8253f8d26565a41c275b9b8a54254fc4"
+
+[[files]]
+file = "config/ars_nouveau/glyph_aoe.toml"
+hash = "6067cc16ce094c79c33841a718a5b9af9ecfaddb56f186b0901df50e76b7c0ab"
+
+[[files]]
+file = "config/ars_nouveau/glyph_blink.toml"
+hash = "b1be9bd915365b3abbe81b327dab17f7f26bb43f3ad11ea6bb4bfea35d091b28"
+
+[[files]]
+file = "config/ars_nouveau/glyph_bounce.toml"
+hash = "62447efc5276f8069a2ea44a1627c59a92e260fea86cf3ba8b617cca3509e1d2"
+
+[[files]]
+file = "config/ars_nouveau/glyph_break.toml"
+hash = "ad9edccc148cb07d3134acb4a4ece9a77c38cad6e5ef2ca9bb11ca25ae5ef05e"
+
+[[files]]
+file = "config/ars_nouveau/glyph_bubble.toml"
+hash = "92fc53b20e893fcf59264d4804f875936ba78e4e593591fef16e095e094fb70a"
+
+[[files]]
+file = "config/ars_nouveau/glyph_burst.toml"
+hash = "78ab4ac2f8e4b1509226075249774feb048851007aa5b6bd1dde6132f68bfed1"
+
+[[files]]
+file = "config/ars_nouveau/glyph_cold_snap.toml"
+hash = "228b1ac24a26b16c65ea1e40d7cb6adc912e17e319f741ceb6fe025cbcd988c6"
+
+[[files]]
+file = "config/ars_nouveau/glyph_conjure_water.toml"
+hash = "8c09b754d12127b13e3b5c4b1ca02f833480e5b17ea5c30407fff2bf2437bbc6"
+
+[[files]]
+file = "config/ars_nouveau/glyph_craft.toml"
+hash = "a816b622f7f5f854eab26acc5482df2b3899ac5347552bbfa4fd9d9c0463c85c"
+
+[[files]]
+file = "config/ars_nouveau/glyph_crush.toml"
+hash = "14eb1329449f03ac7941a6eea6e74fd1fea8b47e42a250ce2099e00e3ee4988d"
+
+[[files]]
+file = "config/ars_nouveau/glyph_cut.toml"
+hash = "b8415cea74a8a393207ff5246ddb8e1834eff5f6bd23c7bc410c60c1611e9d83"
+
+[[files]]
+file = "config/ars_nouveau/glyph_dampen.toml"
+hash = "dd21ec3899d06bff70793eeefbdc372e0b93b3842bf1e1c8a15f7e0b0f8e5f7f"
+
+[[files]]
+file = "config/ars_nouveau/glyph_decelerate.toml"
+hash = "b5990e67e62d60837508ef900955ba274ed580aa865cd377379ddf69762cdc85"
+
+[[files]]
+file = "config/ars_nouveau/glyph_delay.toml"
+hash = "64b39a22cd33e19c245dbec70e14da76da09368a16e346e42bd95cce5fd91e54"
+
+[[files]]
+file = "config/ars_nouveau/glyph_dispel.toml"
+hash = "0526dbfce1d8351539200857e343455871cc811a025f43568217d360e335413a"
+
+[[files]]
+file = "config/ars_nouveau/glyph_duration_down.toml"
+hash = "102d57868ed836487c5e9d1060027211f86eea12cc95db7c8650fe8c4bf1239b"
+
+[[files]]
+file = "config/ars_nouveau/glyph_ender_inventory.toml"
+hash = "2a1fcb27cfcdf2ae95bafe7b485977cd22b64ff593a9a0034827858e47bd935b"
+
+[[files]]
+file = "config/ars_nouveau/glyph_evaporate.toml"
+hash = "a816b622f7f5f854eab26acc5482df2b3899ac5347552bbfa4fd9d9c0463c85c"
+
+[[files]]
+file = "config/ars_nouveau/glyph_exchange.toml"
+hash = "2a1fcb27cfcdf2ae95bafe7b485977cd22b64ff593a9a0034827858e47bd935b"
+
+[[files]]
+file = "config/ars_nouveau/glyph_explosion.toml"
+hash = "b3eea3de19b1c7e1e36c5cb4ad8baa2a8fa2a34716df0fac6425559184dcd259"
+
+[[files]]
+file = "config/ars_nouveau/glyph_extend_time.toml"
+hash = "a31f5889f63fe0dbf691ee7dd7206899a57deef186b3b2b46d7efa628c4c9d80"
+
+[[files]]
+file = "config/ars_nouveau/glyph_extract.toml"
+hash = "558434e11f6a82855a8e43c6bf4896bcc86677aed0f6a06827295c0c1d33fbe7"
+
+[[files]]
+file = "config/ars_nouveau/glyph_fangs.toml"
+hash = "4cc4c94639da07abb843d2f0e213c7e00e6f97ac25f4d9bd47ec592f25f4a022"
+
+[[files]]
+file = "config/ars_nouveau/glyph_fell.toml"
+hash = "2d63e4dab44c445888035153f016535a471b45a5b63cb5060727dbcdd4eb4e41"
+
+[[files]]
+file = "config/ars_nouveau/glyph_firework.toml"
+hash = "8e7fbe8d06d9e7fdfe4e191f9a1ad699813eee2e41e1ba3ecec22392925591e7"
+
+[[files]]
+file = "config/ars_nouveau/glyph_flare.toml"
+hash = "61e5c27ed697fb87fb693aaf0f1dd0e7d40081a589c59c00bb2b004aa2a743ea"
+
+[[files]]
+file = "config/ars_nouveau/glyph_fortune.toml"
+hash = "a1b14281c77dc0588771af4e235d03912b17b73090d68a2f4106b6a0d3ff4fd5"
+
+[[files]]
+file = "config/ars_nouveau/glyph_freeze.toml"
+hash = "cd7351df30eadfd4a5583dee4882fac2f76fef2e0d1f7e3cd7a9b9a354d61e65"
+
+[[files]]
+file = "config/ars_nouveau/glyph_glide.toml"
+hash = "ea07f2419ded616ff01c33cb04c81cdc1eff77ca681eb16b2351e0a7aa41fbb1"
+
+[[files]]
+file = "config/ars_nouveau/glyph_gravity.toml"
+hash = "db83e5fb8ce9e8fb19e25655a233c3a6800f8437f8e776c9e3cca78875cda12c"
+
+[[files]]
+file = "config/ars_nouveau/glyph_grow.toml"
+hash = "8cb26465bdad2ecee54319f83445a41ba2bbf26a7071eac93131812ea0af3e53"
+
+[[files]]
+file = "config/ars_nouveau/glyph_gust.toml"
+hash = "9f60447a11660f62afafcf56c295faa78208fc83df991a4ccde07ce9cd9f28d0"
+
+[[files]]
+file = "config/ars_nouveau/glyph_harm.toml"
+hash = "e132dad7db10594ae4c4f421300194e66d242b3c12017b5bd878cc6d17c0c781"
+
+[[files]]
+file = "config/ars_nouveau/glyph_harvest.toml"
+hash = "63274ce775cae15a45124a0e8cb84021aa4e3f228a48cc3e88157c90f3aaf84b"
+
+[[files]]
+file = "config/ars_nouveau/glyph_heal.toml"
+hash = "8973781972472014a1b81e4107734c482ef9cc268ddb08d73901838503b776a7"
+
+[[files]]
+file = "config/ars_nouveau/glyph_hex.toml"
+hash = "4169a17c968a70aed11b64fab82f61c19d9d07f0fcc569365ff212008da64c12"
+
+[[files]]
+file = "config/ars_nouveau/glyph_ignite.toml"
+hash = "a8063898d4c718297aa4862f68d4174a6f0d384e05e7b7b55f48fbc01de4c8e2"
+
+[[files]]
+file = "config/ars_nouveau/glyph_infuse.toml"
+hash = "06aa8cd35dea1dd11468c882d121365ef4f786eba6a3cd3eb6687e7715fc1449"
+
+[[files]]
+file = "config/ars_nouveau/glyph_intangible.toml"
+hash = "be5aca1382603d2de080205417d063e09602018ce910ec789cdb47da87f8e46f"
+
+[[files]]
+file = "config/ars_nouveau/glyph_interact.toml"
+hash = "07b250690cc61289a015440fd7b3e97764157b12625ce69f857bc57bc131373f"
+
+[[files]]
+file = "config/ars_nouveau/glyph_invisibility.toml"
+hash = "cad5a54db1c8515614c12f0aae81de81db83a52d4803463f46a998adaaf1c533"
+
+[[files]]
+file = "config/ars_nouveau/glyph_launch.toml"
+hash = "3982b1d34b2ca9665699e3c14bf9919c9e82da79e27cbe0b084b9b578f7ab125"
+
+[[files]]
+file = "config/ars_nouveau/glyph_leap.toml"
+hash = "3f2a6124981a7a360867e319cfd3731c493d449083239a02560ae8ffaa3d284f"
+
+[[files]]
+file = "config/ars_nouveau/glyph_light.toml"
+hash = "bd0bc89ccb0ba38c181596a4378a323e578805bd89e1ba980b2fb3781e2d1d64"
+
+[[files]]
+file = "config/ars_nouveau/glyph_lightning.toml"
+hash = "0177b63a5fcb9e0b50523bb39c5babfd8a6fdf1c6d11b736d337254d5fa4e57a"
+
+[[files]]
+file = "config/ars_nouveau/glyph_linger.toml"
+hash = "a7c281c535969659ba1578598eeaa0d7751c94081acf09f6953bff5b76cf4756"
+
+[[files]]
+file = "config/ars_nouveau/glyph_name.toml"
+hash = "bb76094a2602e94a1b04703879c154b9c7e785e028c06bc48f3c5c377d664070"
+
+[[files]]
+file = "config/ars_nouveau/glyph_orbit.toml"
+hash = "57c94118713576868097c4b89e11b1ca52109ce91efcc9a1f06ce5e9ccfad389"
+
+[[files]]
+file = "config/ars_nouveau/glyph_pantomime.toml"
+hash = "59279368035dd965e62431da2d189d417ae78371668b49f8bd6b1c1e325047bd"
+
+[[files]]
+file = "config/ars_nouveau/glyph_phantom_block.toml"
+hash = "595b43d01cdd6aa3b878f032f3e4c240559fba498f0c135ea6e2bdb2e05349cc"
+
+[[files]]
+file = "config/ars_nouveau/glyph_pickup.toml"
+hash = "63274ce775cae15a45124a0e8cb84021aa4e3f228a48cc3e88157c90f3aaf84b"
+
+[[files]]
+file = "config/ars_nouveau/glyph_pierce.toml"
+hash = "a514cd3b7a903a483ae2dacc7ed00cfeb9b2e0663997d4821acb6343a2a19958"
+
+[[files]]
+file = "config/ars_nouveau/glyph_place_block.toml"
+hash = "53883e24d2ec0a7a86d0246ec373e74b252476d3a8aed44a9697b5d61eeb9b62"
+
+[[files]]
+file = "config/ars_nouveau/glyph_prestidigitation.toml"
+hash = "dce9b819f6078583fe575c1f465b0c1bcda44e64edb02d367728512adf65fafe"
+
+[[files]]
+file = "config/ars_nouveau/glyph_projectile.toml"
+hash = "75e67c910beb7a4ac4a20d929fa0075ff3430642b337bd0e59a472b6921e0424"
+
+[[files]]
+file = "config/ars_nouveau/glyph_pull.toml"
+hash = "94f4318b159b004eb17817aa60a0d25fa38e6994e48704ec4e82582010480de9"
+
+[[files]]
+file = "config/ars_nouveau/glyph_randomize.toml"
+hash = "1fbef113921700cb95768f8c25cd28c03ef3814c146592cac08567319169cc4c"
+
+[[files]]
+file = "config/ars_nouveau/glyph_redstone_signal.toml"
+hash = "fcc34d8f285896bb7bdacbd05a7ead8f70ce95b0b11834ac75eb9d267c526b63"
+
+[[files]]
+file = "config/ars_nouveau/glyph_rotate.toml"
+hash = "ab29558b612a2aae5770be84688c7a363874fe3a97662fda1558328b72afd595"
+
+[[files]]
+file = "config/ars_nouveau/glyph_rune.toml"
+hash = "d97f22e6a2dda9ad91f1dab25b2a700ed87a4d91a9420e576e9516c8476603f4"
+
+[[files]]
+file = "config/ars_nouveau/glyph_self.toml"
+hash = "1e88e21e1251b0ec88e73df02fa317ce62b744eaaebc42b1d17349e2b716df73"
+
+[[files]]
+file = "config/ars_nouveau/glyph_sense_magic.toml"
+hash = "944f91fb6ea9d469f2ab8ec81d908af0ff86a2d1d93098d3bcd3fd517046cab7"
+
+[[files]]
+file = "config/ars_nouveau/glyph_sensitive.toml"
+hash = "3bfc7fe9767892cf8d9e8d9622eaa0885e19813bb286c8ce65c18be244a7755a"
+
+[[files]]
+file = "config/ars_nouveau/glyph_slowfall.toml"
+hash = "cad5a54db1c8515614c12f0aae81de81db83a52d4803463f46a998adaaf1c533"
+
+[[files]]
+file = "config/ars_nouveau/glyph_smelt.toml"
+hash = "b3319285867d0e5cf609e171e9d0d1c8a2b3a8706bb26c798ca8a10cbe273cea"
+
+[[files]]
+file = "config/ars_nouveau/glyph_snare.toml"
+hash = "bcc530d2c08046256cd0ceadca6369826157b6dd9d571f7661e60e5e16ce3a79"
+
+[[files]]
+file = "config/ars_nouveau/glyph_split.toml"
+hash = "28bc9fa38e58b59e19f0ada85646dbae4b35f42946f0029949a560a9e0b2bf4e"
+
+[[files]]
+file = "config/ars_nouveau/glyph_summon_decoy.toml"
+hash = "1bdadb76d582d01fb61ece1415abcc684cd37502c759e153c39af3768536a014"
+
+[[files]]
+file = "config/ars_nouveau/glyph_summon_steed.toml"
+hash = "14d04da5fa4e1230b4a0ec76bb55cc5d39d1d7d6ecfbec806add2b5eef2b1d7d"
+
+[[files]]
+file = "config/ars_nouveau/glyph_summon_undead.toml"
+hash = "119fe2ca28aedcdf2db07a9150dd7358d81d3f65bd03bbb63950ef387ef6fd47"
+
+[[files]]
+file = "config/ars_nouveau/glyph_summon_vex.toml"
+hash = "119fe2ca28aedcdf2db07a9150dd7358d81d3f65bd03bbb63950ef387ef6fd47"
+
+[[files]]
+file = "config/ars_nouveau/glyph_summon_wolves.toml"
+hash = "f127ac33d7e658525b3dcb47d17cab51117f96f7d76d2c12bf8493b85fafba3b"
+
+[[files]]
+file = "config/ars_nouveau/glyph_toss.toml"
+hash = "63274ce775cae15a45124a0e8cb84021aa4e3f228a48cc3e88157c90f3aaf84b"
+
+[[files]]
+file = "config/ars_nouveau/glyph_touch.toml"
+hash = "a1f827f53981ec72d2f356b6e92ef32d40caf0aeb26c8ee5130d20f51b6c3ca4"
+
+[[files]]
+file = "config/ars_nouveau/glyph_underfoot.toml"
+hash = "6a92f02f8b006e0053d10f27dbc80da9bfa36d0203f52d364b736033c0eaad14"
+
+[[files]]
+file = "config/ars_nouveau/glyph_wall.toml"
+hash = "da7512f154f9718e3c431a095b10bc87da01196897e4c70d85988794e680f2aa"
+
+[[files]]
+file = "config/ars_nouveau/glyph_wind_burst.toml"
+hash = "bba5f0fcca3ed14efcc274b040d300419c6055f0773ead64ef2e56a3b536dc5f"
+
+[[files]]
+file = "config/ars_nouveau/glyph_wind_shear.toml"
+hash = "7aa97b266a9a8af07db4803bd61aeba15e8f6e3e059b562faa3c40bc8da31dd4"
+
+[[files]]
+file = "config/ars_nouveau/glyph_wither.toml"
+hash = "4169a17c968a70aed11b64fab82f61c19d9d07f0fcc569365ff212008da64c12"
+
+[[files]]
+file = "config/ars_nouveau/reset.toml"
+hash = "dce9b819f6078583fe575c1f465b0c1bcda44e64edb02d367728512adf65fafe"
+
+[[files]]
+file = "config/ars_nouveau/rewind.toml"
+hash = "bea240b764c924429a5776f34844c67eed93522802746f04506668becc537458"
+
+[[files]]
+file = "config/ars_nouveau/wololo.toml"
+hash = "d97f22e6a2dda9ad91f1dab25b2a700ed87a4d91a9420e576e9516c8476603f4"
+
+[[files]]
+file = "config/artifacts/client.toml"
+hash = "fcc980a4e12e76dc42a3bc27db9fe237f628c63e2544048802b239a2a989c44c"
+
+[[files]]
+file = "config/artifacts/general.toml"
+hash = "b73793e634d1a441c12ed1c3d02ec074b2f19a24766512f78ff0b9d83cf9768b"
+
+[[files]]
+file = "config/artifacts/items.toml"
+hash = "85218a5af8b311d663c58a6c9b69c98eebd92fb8d1b8aaffab4118aa22519cdf"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/armor_pierce.json"
+hash = "f692f76b8c68e132139a599b93fbe2cb20a7415e1339322f3b21e2a8565a1c8b"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/armor_shred.json"
+hash = "19648c5041e0d4beb83ae4070f16a50985e6e76b1c818f5b147797bbb7dafcbd"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/arrow_damage.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/arrow_velocity.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/cold_damage.json"
+hash = "f692f76b8c68e132139a599b93fbe2cb20a7415e1339322f3b21e2a8565a1c8b"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/cooldown_reduction.json"
+hash = "971201c550f3427556dc17cb3793162cbe6820ec577b692185df797134358eae"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/crit_chance.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/crit_damage.json"
+hash = "0502a6cc32a1489c2993597acfed4526e22ace70e4ea3436ae236225e83a42d7"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/current_hp_damage.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/dodge_chance.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/draw_speed.json"
+hash = "ac180ed819c3b5d5d9d9a7a7b60534b51baec1c0b631309c02c8a83072739649"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/experience_gained.json"
+hash = "f692f76b8c68e132139a599b93fbe2cb20a7415e1339322f3b21e2a8565a1c8b"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/fire_damage.json"
+hash = "f692f76b8c68e132139a599b93fbe2cb20a7415e1339322f3b21e2a8565a1c8b"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/ghost_health.json"
+hash = "f692f76b8c68e132139a599b93fbe2cb20a7415e1339322f3b21e2a8565a1c8b"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/healing_received.json"
+hash = "f692f76b8c68e132139a599b93fbe2cb20a7415e1339322f3b21e2a8565a1c8b"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/life_steal.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/mining_speed.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/overheal.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/projectile_damage.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/prot_pierce.json"
+hash = "429bc5f22ccc48c1b21494742b6d3c838c60565bbd297e22555830c466245efc"
+
+[[files]]
+file = "config/attributefix/apothic_attributes/prot_shred.json"
+hash = "1f031aa99eac45b6ffb75b15625c814a24dc9917bccbc8879a357cbe0b64bfca"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.drygmy.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.feather.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.mana_regen.json"
+hash = "c0fb8aef5f288e3224de11b57a2acf5acdcc88ea083c723efea7639d6498c189"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.max_mana.json"
+hash = "a137c32397ec75a6ba43427b7f7c14874173fc133b921ebdc0ba0f1523c66739"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.saturation.json"
+hash = "a137c32397ec75a6ba43427b7f7c14874173fc133b921ebdc0ba0f1523c66739"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.spell_damage.json"
+hash = "a137c32397ec75a6ba43427b7f7c14874173fc133b921ebdc0ba0f1523c66739"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.warding.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.weight.json"
+hash = "c7f29c16030abb17880c3b889b0f979e97517d7dc039deff32edfa7bc7164bb7"
+
+[[files]]
+file = "config/attributefix/ars_nouveau/ars_nouveau.perk.wixie.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.attack_burning_duration.json"
+hash = "3508ca6f3baa152b443ffbf4f6433202593c2e4d32b310bc221c378b2120dac4"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.drinking_speed.json"
+hash = "ea105c9bb954b8cc9e60749b9a304a1ff80fa0c80873099c569e94c6ea5d6c67"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.eating_speed.json"
+hash = "ea105c9bb954b8cc9e60749b9a304a1ff80fa0c80873099c569e94c6ea5d6c67"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.flatulence.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.invincibility_ticks.json"
+hash = "825cca23d5c92c3fb7b2600328968d431ecaf73114a330afde7eab6bd6ab9cec"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.mount_speed.json"
+hash = "dd0279f2f440879cdc691fe69c405c68474c11329d2abde8961138f6cced09dc"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.movement_speed_on_snow.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.slip_resistance.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.sprinting_speed.json"
+hash = "dd0279f2f440879cdc691fe69c405c68474c11329d2abde8961138f6cced09dc"
+
+[[files]]
+file = "config/attributefix/artifacts/generic.sprinting_step_height.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/artifacts/player.entity_experience.json"
+hash = "b66565cd4436d9ff83d1af6ad021dee0c237db16e549e8da3a76d7949f9457e6"
+
+[[files]]
+file = "config/attributefix/artifacts/player.villager_reputation.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/botania/pixie_spawn_chance.json"
+hash = "3c74ea2409bda517d0ff616d2b1e1267866824ef45036dc911ff71032051dd69"
+
+[[files]]
+file = "config/attributefix/cataclysm/additional_critical_damage.json"
+hash = "ec5aea6d6f50df29b4d89c68d2eed24db87edaad83ed15a6bc76f40a29d697f7"
+
+[[files]]
+file = "config/attributefix/cataclysm/charge_time.json"
+hash = "f27bd9f169845c0ac6c55a3ae651df9f7b344bc4726827fe237cc0d7770f0b26"
+
+[[files]]
+file = "config/attributefix/cataclysm/eat_speed.json"
+hash = "f27bd9f169845c0ac6c55a3ae651df9f7b344bc4726827fe237cc0d7770f0b26"
+
+[[files]]
+file = "config/attributefix/cataclysm/nature_heal.json"
+hash = "0a3faff167fe130670e2e4acdab273e971fd8d2484c74af7ce12fcd229ab5d9b"
+
+[[files]]
+file = "config/attributefix/ftbultimine/cooldown_modifier.json"
+hash = "838f25c55c1adc889f5c14b94ddf7434c5eccf521dc8c3c93d46a0804d3f0633"
+
+[[files]]
+file = "config/attributefix/ftbultimine/exhaustion_modifier.json"
+hash = "838f25c55c1adc889f5c14b94ddf7434c5eccf521dc8c3c93d46a0804d3f0633"
+
+[[files]]
+file = "config/attributefix/ftbultimine/experience_modifier.json"
+hash = "838f25c55c1adc889f5c14b94ddf7434c5eccf521dc8c3c93d46a0804d3f0633"
+
+[[files]]
+file = "config/attributefix/ftbultimine/max_blocks_modifier.json"
+hash = "838f25c55c1adc889f5c14b94ddf7434c5eccf521dc8c3c93d46a0804d3f0633"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.armor.json"
+hash = "b6aa33f20fbc7bb14c930dfcfd93591f37f2ccf12df0b6da9551f7a6fad1e439"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.armor_toughness.json"
+hash = "b6aa33f20fbc7bb14c930dfcfd93591f37f2ccf12df0b6da9551f7a6fad1e439"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.attack_damage.json"
+hash = "b6aa33f20fbc7bb14c930dfcfd93591f37f2ccf12df0b6da9551f7a6fad1e439"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.attack_knockback.json"
+hash = "b6aa33f20fbc7bb14c930dfcfd93591f37f2ccf12df0b6da9551f7a6fad1e439"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.attack_speed.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.burning_time.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.explosion_knockback_resistance.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.fall_damage_multiplier.json"
+hash = "c7f29c16030abb17880c3b889b0f979e97517d7dc039deff32edfa7bc7164bb7"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.flying_speed.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.follow_range.json"
+hash = "e78c27061ba68becd84f38fa272cdf8fda1febdce1b0d8e74e1b553bded5ba70"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.gravity.json"
+hash = "1f4e43ee14ac5878ce43d15b5c5368c4212ea6d0ec056751df2f615194c06dae"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.jump_strength.json"
+hash = "82ec761d21f6931da6e7a04adc264823540bd6a2a8656b3af1592327efe5f28a"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.knockback_resistance.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.luck.json"
+hash = "ad668f0d315ae8f75004e3b6bd664a71ec49b78e251403e5c20f8061e18ed776"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.max_absorption.json"
+hash = "e78c27061ba68becd84f38fa272cdf8fda1febdce1b0d8e74e1b553bded5ba70"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.max_health.json"
+hash = "9d0ae1c8fda340e80aac17df9999ec1e9c7396a2327f63a40ea8006991201305"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.movement_efficiency.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.movement_speed.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.oxygen_bonus.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.safe_fall_distance.json"
+hash = "ad668f0d315ae8f75004e3b6bd664a71ec49b78e251403e5c20f8061e18ed776"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.scale.json"
+hash = "c473422e92bf1d58bb7a25bf024a8421eb4afbe772a25f51e7ebadd0e4193a2b"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.step_height.json"
+hash = "8b4851369fa04b581c41901a1ba1914f9ffd73120d47a8bc98fc29555504795d"
+
+[[files]]
+file = "config/attributefix/minecraft/generic.water_movement_efficiency.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/minecraft/player.block_break_speed.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/minecraft/player.block_interaction_range.json"
+hash = "b66565cd4436d9ff83d1af6ad021dee0c237db16e549e8da3a76d7949f9457e6"
+
+[[files]]
+file = "config/attributefix/minecraft/player.entity_interaction_range.json"
+hash = "b66565cd4436d9ff83d1af6ad021dee0c237db16e549e8da3a76d7949f9457e6"
+
+[[files]]
+file = "config/attributefix/minecraft/player.mining_efficiency.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/minecraft/player.sneaking_speed.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/minecraft/player.submerged_mining_speed.json"
+hash = "8a5faaf226c8315bd9bc0195ca037b6a157e3ee02e13da4c7ae7eb622fd8a416"
+
+[[files]]
+file = "config/attributefix/minecraft/player.sweeping_damage_ratio.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/minecraft/zombie.spawn_reinforcements.json"
+hash = "0e9d8ef2964721fabb47816b9249058ab80ab8d51a7f91c1829306a24ee8a90a"
+
+[[files]]
+file = "config/attributefix/neoforge/nametag_distance.json"
+hash = "b66565cd4436d9ff83d1af6ad021dee0c237db16e549e8da3a76d7949f9457e6"
+
+[[files]]
+file = "config/attributefix/neoforge/swim_speed.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/spearcore/spear_charge_multiplier.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/attributefix/spearcore/spear_stab_multiplier.json"
+hash = "51cf3f58563b98eb168b357b5ad5b38649e7289161199ed4378192da82428ae2"
+
+[[files]]
+file = "config/avaritia-common.toml"
+hash = "7b97b717ffb517d7c98769d92967cfb71fe30103a0613fa27b357886ba5003c2"
+
+[[files]]
+file = "config/avaritia/integration/load_rules.json"
+hash = "9d80794e808664658ca1df0fa669958f54eeb3c44b816fdb5fb3b255e1475e47"
+
+[[files]]
+file = "config/avaritia/integration/load_rules.json.lock"
+hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+
+[[files]]
+file = "config/avaritia_expand-common.toml"
+hash = "b091c650d41e584b7c8f165af6ed5c955f667f186664761f091fb153523221cf"
+
+[[files]]
+file = "config/badoptimizations.txt"
+hash = "cae5ba66971b2f61e0b523c5aeb8b8d4fa806f0bea8a1709860e4fea94426ac9"
+
+[[files]]
+file = "config/better-advanced-tooltips-client.toml"
+hash = "5b0da765c45397402cffe340f632544a8e740a767937f353a3a8206b6cdde0fa"
+
+[[files]]
+file = "config/betterf3.toml"
+hash = "42be4bfdc49eb5d384b801a971293f46636373cbd1807f316ad03057447bbf4a"
+
+[[files]]
+file = "config/betterfpsdist.json"
+hash = "bf5381f4be5b912d11892d5f29d3e105e23657dce61423516ccc014b83a07df4"
+
+[[files]]
+file = "config/botania-client.toml"
+hash = "f15b774c164ae07a980dc0959f3f080ecfed9d533fbe8b7588eedfc67e251ee7"
+
+[[files]]
+file = "config/botania-common.toml"
+hash = "61f9e2f8074da15fdc289ab4017ca0b3865d68a6d5cfbce7cc60bc04af8eeedc"
+
+[[files]]
+file = "config/cataclysm-client.toml"
+hash = "a83db10f4450e21761559465b75388c115d3f0d899b368e1124f380d49b737a8"
+
+[[files]]
+file = "config/cataclysm-common.toml"
+hash = "61926b9ce81d6d44ac25e367b67e5642235fa026e6dddd6be54e0c2965570cc7"
+
+[[files]]
+file = "config/chat_heads.json5"
+hash = "e198750061411cf7fca624e38b894ca104ca2cf2c2940da0409ce4240dcc2503"
+
+[[files]]
+file = "config/chunky/config.json"
+hash = "c7384a22595488f79f3125b22cc175eb729267267807a084479419349797abc8"
+
+[[files]]
+file = "config/clientsort-server.json"
+hash = "0fbb153c5f8dcba35bc67ee09a93d86949c141ae7a50540bb442660bdc3992aa"
+
+[[files]]
+file = "config/clientsort.json"
+hash = "de4ed1b35d5968e34d7bb0193cdd39ecb063e82e1c2e46f0914e2ae067d593e2"
+
+[[files]]
+file = "config/craftingtweaks-common.toml"
+hash = "88a669f3aa6e8ffa05c4e1dbefc1f372ca26cea0fd493c16f33d94e37c513f8c"
+
+[[files]]
+file = "config/create-client.toml"
+hash = "7c535dbb13b98fcd4fffec92258de528daf95404b47a6d4426068e13637829c4"
+
+[[files]]
+file = "config/cucumber-client.toml"
+hash = "f2fdac37f99ad4c9b886a9c29940fbea5c94bc46fe6ea9b0648a055daef735ba"
+
+[[files]]
+file = "config/cucumber-common.toml"
+hash = "cf18c79df34368f65795bbe5ab39a58be3c61527c1bb6185ac8a90946bedb272"
+
+[[files]]
+file = "config/cucumber-tags.json"
+hash = "0b22bd09f9b5fb0795996a3ded7bdcf10dca50a536849a2c667353db36b43768"
+
+[[files]]
+file = "config/cupboard.json"
+hash = "aa0b18642df9fb56c45e03c948b614f158b792c15b85cf0094af1dcca516ec3a"
+
+[[files]]
+file = "config/curios-client.toml"
+hash = "8af475d222d452c40b548db89c8956f3e4d1e2aaf729464e3065f029936b3e0d"
+
+[[files]]
+file = "config/curios-common.toml"
+hash = "9f00a6b9904cf63a36c0c72f8346642962d538aaa78b59943b9de60dda82e6d0"
+
+[[files]]
+file = "config/curios-server.toml"
+hash = "1a3bee95a96f082b8e97cccbce30c1efe1352b616c78e06d5884fd4475668add"
+
+[[files]]
+file = "config/curvy_pipes.yaml"
+hash = "2c216a774ce8a7a9c67247609ec67c9819e6a3bff0e11c41d4ab745fe023f4e0"
+
+[[files]]
+file = "config/curvy_pipes_default.yaml"
+hash = "715f1137f54967f317649484c4e25a8a4cee4af5d0865e8eee35b1661aeb1adc"
+
+[[files]]
+file = "config/cwb.json"
+hash = "f32b4b2393e6c45ef71fcce3486dda23733a49c250ba0c998783e5c222587393"
+
+[[files]]
+file = "config/drippyloadingscreen/options.txt"
+hash = "cdfc87fcd46add2b520af4234cb8b6a761a803be3b5e475ded3f1d532f5bd81a"
+
+[[files]]
+file = "config/dungeonconfig/dungeonconfig.json5"
+hash = "7303f1d849e8df344b902cdbdfcff282e3d01fcf77e63f326a25958eaa298a8c"
+
+[[files]]
+file = "config/dynamic_fps.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/entityculling.json"
+hash = "4a6d510b7e0157027b1cf2022184567fd5387aa09d08db108cb0369ba371ddbe"
+
+[[files]]
+file = "config/explorerscompass-client.toml"
+hash = "7d005b7e0bbbff0724725b6d801d6d6155b6c76720d14a08ababf6244b9c5661"
+
+[[files]]
+file = "config/explorerscompass-common.toml"
+hash = "4067e50c6833df6619e511f2bc09630f16fa22e61cf250a8abbf3354afbe14f0"
+
+[[files]]
+file = "config/f3_mixin-client.toml"
+hash = "476d43f490ef387c42ed691abd5d19510542f846a278560b93100ba2c3cc179a"
+
+[[files]]
+file = "config/fabric/indigo-renderer.properties"
+hash = "2f9c10b9a6061292bc0fb84a613f9669fe29bb7e17ea06c9050260b00947564f"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_btn_hover.apng"
+hash = "11e30896126f859e733964e949adb8b90fa66fbfdb35deadeace52ea4da6a8c3"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_btn_hover.png"
+hash = "4fbcd1fddf97c2b8e17482f597c4f1928e72af77e5134be6bd448e8033e90a15"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_btn_normal.png"
+hash = "91bcd9721e30e991a1ee538fd5686df7b743d340b3265fafa1bb9fdffcdcb9d0"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_btn_sq_hover.png"
+hash = "e90498b61e96ad15ed05108c7ff7687caa15556318428b7f9f257dbc213ee3a1"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_btn_sq_normal.png"
+hash = "9c21679f38c0bc3c7dee2542f776a83c9b2cd66d41d845f93078154a7376f6b5"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_gate_prompt_bg.apng"
+hash = "bc547bd479aee7dcec29dd0738f96b7492efd5a77740dfe6e417b6f3e458a1c8"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_intro_gate_closed.apng"
+hash = "7bdecde47c0437992e06b31661ccf9c53b17b50dd00581bb58d933392bb37c0e"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_intro_gate_open.apng"
+hash = "fda6f622e09043abc902f6bd4069e9b5691aecbd88fbfa20aa3f2eef6a28d658"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_loading_bar_bg.png"
+hash = "ff6ff904c7ee6548e9831399fc3ac18c17846c9bbc12346c3668466b5cf2501c"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_loading_bar_fill.png"
+hash = "79b93a7cd5841394910b1eb21d308208165c084e1a2932778dfe9c921e4d3171"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_loading_bg.png"
+hash = "cb02c7186dd5afe344050aace9b204084b1ea69c8f8ae67ef57329cda11ad476"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_menu_bg.png"
+hash = "cb02c7186dd5afe344050aace9b204084b1ea69c8f8ae67ef57329cda11ad476"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_pedestal.png"
+hash = "1d2aea1a9a33eb0d6c347b21538b9369fc19ead0cae2c142340a2705ff7a8b80"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_sidebar_bg.png"
+hash = "8dc2b2a5a2cee643c60934ea1bb625c7fdc6f39af01d9fe6275b5eb4bdcdc464"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_sidebar_emblem.apng"
+hash = "7c9a7de61bfde85c91bfe6210cace272fbed96e89ed525d82548d156ae80bf6a"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_sidebar_emblem.png"
+hash = "0765fbd7b8ca6c808a88606b0e8002884ba164bc9d76c8ec76400993373aaa94"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_splashes.txt"
+hash = "d4e6c18d1f34ad26e6a00017bf2032c12cf74f1bac5b814398e4f249106aaa1b"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_title_logo.apng"
+hash = "4dbc28be4aee58278f4f688faf06dd3c2d09c111164caf637c490d0c4ae29876"
+
+[[files]]
+file = "config/fancymenu/assets/cmnh_title_logo.png"
+hash = "f3af3bb5d2bc88f65a012a24f28c0ae262c5b61e2c03a2e95a31c5f25a697839"
+
+[[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "070c2b267eb3b627dec3bd793b84d326d1b689457a741945eba43d50292eebb0"
+
+[[files]]
+file = "config/fancymenu/customization/drippy_loading_overlay_layout.txt"
+hash = "5f43e8e57cd79c12ba0677ac0e8ad54feded70a3f3d8ff28b61e024e8ea11a21"
+
+[[files]]
+file = "config/fancymenu/customization/title_screen_intro_overlay.txt"
+hash = "6c1e3a482380d61b6a7e91812b0ddaa8dc17bbef593a1486a4f90404df604c81"
+
+[[files]]
+file = "config/fancymenu/customization/title_screen_layout.txt"
+hash = "0c0881aeca2608e02dac93e94e722319a3db8d695a95d05aaf53167377a7ff7c"
+
+[[files]]
+file = "config/fancymenu/options.txt"
+hash = "9cd453ac814f9ead75fa98d1467fe48d85255e90d061362e1e0051e03431ebc7"
+
+[[files]]
+file = "config/fastbench.cfg"
+hash = "b9f2753df740086016ae47d0f9b69521b1233546fd564bf2797ed93fd5c60efb"
+
+[[files]]
+file = "config/fastleafdecay-server.toml"
+hash = "94e480adf5c3226e70f40c31eb8f89c601b5006c25edf37ed69b3bc390774c7f"
+
+[[files]]
+file = "config/fastsuite.cfg"
+hash = "44198ad591572d87a9f71b0b636229d91508a8c971f9dca907bed3c6d6754193"
+
+[[files]]
+file = "config/ferritecore-mixin.toml"
+hash = "1356f9d52b2dcb2afa5a593e53c286d9c1c3778a6f8b1cf761953b185b7dce78"
+
+[[files]]
+file = "config/flywheel-client.toml"
+hash = "4ae4bcb313f7215d1466a36e008e0f20805c98e1aa5b46b154a81dbfdb098e9d"
+
+[[files]]
+file = "config/fml.toml"
+hash = "cc59fb1039726fda3ab1eb69b06d9b9aebb7496604ea579cfb735bc5377e7825"
+
+[[files]]
+file = "config/ftbbackups2.json"
+hash = "8918825d748fa0f95a35ca2656ba3b8f2057d5e3979c6a327210e954bae1aae7"
+
+[[files]]
+file = "config/ftbchunks-client.snbt"
+hash = "30a799bf96b3c047b855fb4546a95a0e3a28809fba895d1d82edb9da4336f1cb"
+
+[[files]]
+file = "config/ftbchunks-world.snbt"
+hash = "6a0c30dd5e5ddda743f7716c3b5df42936d542bc085ed6c67f9c9c7efe4f2008"
+
+[[files]]
+file = "config/ftbessentials.snbt"
+hash = "c843db5bf6e380dffd9d9b7640aa7c9d76b4d52db01752d9c03d7bed7e67d36b"
+
+[[files]]
+file = "config/ftblibrary-client.snbt"
+hash = "1f7a8ae3ddcd4f6f95d370944def97d8e6bd5dd1960ebb4ed6929d5880a6c27d"
+
+[[files]]
+file = "config/ftbquests-client.snbt"
+hash = "ea67421d5cc5ad4862e31d045bfa4ec98465bbee14920357ed43623d6567f88c"
+
+[[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "fd79ee7f3573f47a4b2e71af5b70784a8892a2366bb68cc91d9ffc1d4248d8fb"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/00_welcome.snbt"
+hash = "00b95855bbd4364f1796c69dd592307b230094d5704c545fbfffd0bb10191fb3"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/01_primary_steel.snbt"
+hash = "777e4d06d11411acf9738f8571d6877f110285739000f4c698a3d04b9d8a5ac7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/02_middle_road_to_ae.snbt"
+hash = "1fe5c2a734c2ce328133efeda028e1db245f9ec06683785a0eb90abb0750b102"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/03_high_quantum_industry.snbt"
+hash = "4ea43b59d6fe747a7f2f332a0d94a89f8bf29a8caad3e8a2827b4a4402602350"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/04_uni_authority_era.snbt"
+hash = "cf92854b30db1ea7c111cf6113c3f9a5c69669b740d4f3c0ce3d575de4f7b2c9"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/05_grad_infinity.snbt"
+hash = "0e49b6f92813847f90f6d46ceab61e93f574f15109d22cc39908553501a88793"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/06_phd_new_horizon.snbt"
+hash = "0df2dab439fcef4ac586b0604436d7f7a37c95ce50b908d370cac21484ca651d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/07_postdoc_certificate.snbt"
+hash = "75121bb73782f8898613807d466eac2d4984d5e79b22c8e92a87c9bea80526b9"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/08_credits.snbt"
+hash = "8bbfdb8645cf0834f4dd91bde36078ff1cf5622e6bcf46dfeb459ee17b66a206"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/10_storage_and_tools.snbt"
+hash = "ef8e47a8a63e61df284960cb3394b7b2e3b685a4b18ec199e439e5038918f4f7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/11_pneumatic_advanced.snbt"
+hash = "3001d57ca1d2b168ac787662c33094975aa0f5420b1bc64172074211bfa89b68"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/12_logistics.snbt"
+hash = "5e38a2f8ba9d30e7966a531652490e6af6b0e75cf0b0ba3a912ea17d09cad273"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/12_oritech.snbt"
+hash = "d032bbaed9352ab184d819ef57bf9ce5e336a693eeec306d8be5168a2c23ab08"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/13_ars_nouveau.snbt"
+hash = "5eecd0b773e9dfe7cacb75ce36111b778a5e0d947779ae6c1601a78d4d652a18"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/13_starlight_greenhouse.snbt"
+hash = "62510ed57f0e0bceead1c4bde15e74c7b19a524e0bb58541e56e5b1647a1a4a7"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/14_botania.snbt"
+hash = "49cf821c981fe891f3160a6be800614c032f677aa9ecec043df1483a4759e832"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/15_relics_and_wonders.snbt"
+hash = "a2113a9ebac687c87fadb4f7ae98274d97d5dfbe83a813894edc5ceb9eeb5ebf"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/16_create.snbt"
+hash = "55f86f9f22b2dd246efbf217fd8783d6ff109d0ebbaec3fd6c10d780e7f06f38"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/17_mekanism.snbt"
+hash = "ed4f699ed982738c653eb5fb43b3eb5d1870350ff8fc979106f4e8501bd652ea"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/18_occultism.snbt"
+hash = "a858794110983f67fae9f7d3999d6af1d92801a9eb31da72ba6fa7579999510f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/19_neovitae.snbt"
+hash = "1ed67d762000ffefb3703a66d68aaf51f7eec37a62d01869f5ca0b7bdb86f176"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/20_astral_domains.snbt"
+hash = "8e34fda8cf1c96a3ee53d9b3ba31e371ccdf76edda29bc4ff8d48c07491416ce"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/21_malum_and_malstone.snbt"
+hash = "04ceb65169a105236a5bc2b3e56fe8122411b6ec9448e7930d789a65e6c98f09"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/22_goety_and_addons.snbt"
+hash = "7ec373ddcfcd36135d8d425573a48d52e6d48878faf75acfeebbfd693f3ebd88"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/23_irons_spellbooks_and_addons.snbt"
+hash = "b66a8d60f0f809d86733e6064798e1f6921dc9bc67514a7ad323ae7f85a04dc4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/24_domain_bestiary_and_achievements.snbt"
+hash = "7d983bb070201af3839ace32f6434e2de4372910c7d7978911e62d4d2bd26876"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/25_apotheosis.snbt"
+hash = "589743e426d3a04e0a93f3f24db6b59f818dd6f529868c0320ef6094fa047f47"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "da2cc17be3646769261ad2e48e7a6c8757d5034f084bef2bccad09c0866fd018"
+
+[[files]]
+file = "config/ftbteams-server.snbt"
+hash = "61b37c30c24d841f4d993e933df0d60f198fbcf06671a87a73b9a23f8434858d"
+
+[[files]]
+file = "config/ftbultimine-client.snbt"
+hash = "67dadd3f0812bc01a0b0ca6fb204961512ce1332e97fe42dba2cb57813a496ef"
+
+[[files]]
+file = "config/ftbultimine-server.snbt"
+hash = "27ba508b550ff817003f39d247eb24ff3f0b6a49132f86d9f7ad1286bfa7d34a"
+
+[[files]]
+file = "config/ftbxmodcompat.snbt"
+hash = "9faaecd36d881715e8a89d2c4c092c78f9e24ae0b107531f182c19f5a00a70be"
+
+[[files]]
+file = "config/fzzy_config/keybinds.toml"
+hash = "26ac5810c9b5dc5c1968827357f0a58c58ac2b6f7b082630960228e16585062f"
+
+[[files]]
+file = "config/guideme.toml"
+hash = "e4f58ced20ccf200592141f4afcad54a0d33faa6b672a90e58781c1a8183a036"
+
+[[files]]
+file = "config/immediatelyfast.json"
+hash = "a6c9d147a51c9e432c5c74c00285cfc5ba8b6fa4a0c6686051a7168b158d0d7a"
+
+[[files]]
+file = "config/iris-excluded.json"
+hash = "4d3264b58c502afaeca3f44e8d2db0843c54b8ba957afd21a2d450fe10dafefb"
+
+[[files]]
+file = "config/iris.properties"
+hash = "e40d9af8d4ba4d2d38ad4fe17868549c7f93a9fc4c1a6a0081f5f158772ea98b"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/abyssal_shroud.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/angel_wing.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/charge.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/echoing_strikes.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/evasion.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/heartstop.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/pocket_dimension.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/portal.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/irons_spellbooks_spell_config/irons_spellbooks/recall.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "config/jade/hide-blocks.json"
+hash = "309df4ae96864c19eae41b646d58497c85a73b1fc3c584e772ef4d5822794baa"
+
+[[files]]
+file = "config/jade/hide-entities.json"
+hash = "3741bb54a4535fb5a00fb0ee1f4386f3dd17834aebdf9e89c21fcd3307109709"
+
+[[files]]
+file = "config/jade/jade.json"
+hash = "f9f68a1557cdfab8394d2f4b54a2756d96451dcdddea4f5e04cb912b516ffa05"
+
+[[files]]
+file = "config/jade/plugins.json"
+hash = "9cdee26dd26c2de53c424f641a73224af040c823e28921a435b04f6fecc1e1e0"
+
+[[files]]
+file = "config/jade/sort-order.json"
+hash = "985589e08400bb377125d9389524abdc5954399e885ebd818a64e7bc7d983514"
+
+[[files]]
+file = "config/jecharacters-client.toml"
+hash = "fa50334504c91ef5d6de1f5fae40f59f2928498e5c8b1ccbc5b5aa1894e1e216"
+
+[[files]]
+file = "config/jecharacters-extra.json"
+hash = "621f44c75d9c9e038e3a9f2c809342b5fc007e15a443b62e299ada1f2b21fb7a"
+
+[[files]]
+file = "config/jei/blacklist.json"
+hash = "b4174dc6e985aa90be5002c14e94b956d8d586683c44b7b6710c44d08fb13648"
+
+[[files]]
+file = "config/jei/client/default/jei-client.ini"
+hash = "cdadcf027b25930a10d7aa888883e78d0e3b1b46fb75b7982022130d9bb75d54"
+
+[[files]]
+file = "config/jei/client/default/jei-colors.ini"
+hash = "c6d4ae48280627d04a7ae2b6d3db65e71d73670a72732f5aed9f4cfaac3837c7"
+
+[[files]]
+file = "config/jei/client/default/jei-debug.ini"
+hash = "376cc883cac002d07792f209f7bc1915ea7fa8822effc67734f1589bab9bb806"
+
+[[files]]
+file = "config/jei/client/default/jei-mod-id-format.ini"
+hash = "2e5119684366f75bc8a6df871381c6094a812cadd0d5ed0547405b5f1353f9e1"
+
+[[files]]
+file = "config/jei/client/ingredient-list-mod-sort-order.ini"
+hash = "8a5ef4cc80d61b040f899e1f21468150ff72b1e0872ae3737c640b057b319938"
+
+[[files]]
+file = "config/jei/client/ingredient-list-type-sort-order.ini"
+hash = "45239a9462b327ebbed17ffe28e23ff0a37c66b9aa190066c07a99b3531fb53a"
+
+[[files]]
+file = "config/jei/client/recipe-category-sort-order.ini"
+hash = "2a35dd8189f9e995a278d1a467417252478f2edff39f9fd6329c211bbeefecb3"
+
+[[files]]
+file = "config/justzoom/config.json"
+hash = "61c0e70085701eaba77235de4401a439d21488fe3c3cdb01eb5239d4813f0427"
+
+[[files]]
+file = "config/konkrete/locals/de_de.local"
+hash = "79a34cfd15c2d9c06498dc221be79279507d9b57666cd44f8d2c2cf95d3582ef"
+
+[[files]]
+file = "config/konkrete/locals/en_us.local"
+hash = "fdf1864fd049b3f1b9af1f8db6c5125a627be7d06a451c778da3329843d3c39a"
+
+[[files]]
+file = "config/konkrete/locals/pl_pl.local"
+hash = "d38a7776e362e4de6082078d803c1c9358d9d40526edfe4bdfd29c552aef76d8"
+
+[[files]]
+file = "config/konkrete/locals/pt_br.local"
+hash = "dca55a2792451b31424cd5c24037141ec57cdca51955d062dd908fa9ca6a3e9c"
+
+[[files]]
+file = "config/l2configs/l2hostility-server.toml"
+hash = "e5e24069fb34a0b3581740cd65d76d57972caa0db37ef3e45143de33cfd90759"
+
+[[files]]
+file = "config/letmedespawn/letmedespawn.json5"
+hash = "f9498baa3324db41445d37e457693fe2255b2c4d5dc0765317bd2f1ecd9aa961"
+
+[[files]]
+file = "config/lithium.properties"
+hash = "6cf6f83720071fd1657c8e79b357caf68d40f410ae123e5f922483eb1d1d25be"
+
+[[files]]
+file = "config/lithostitched.json"
+hash = "ce8ab190281862b0554c92043c2bf8af106fbe4116bcd6dab433f6506781dbc0"
+
+[[files]]
+file = "config/lootr-client.toml"
+hash = "2e0eed967110c4fb2639f778388f5ea64a82781ccf75cdf43f44a971ed9c6b27"
+
+[[files]]
+file = "config/lootr-common.toml"
+hash = "4723a176b1e5fe7a42013245bb284ad240ba147cc8f3fac3d2d78e12b6f5eb5b"
+
+[[files]]
+file = "config/malum-common.toml"
+hash = "d92eef9912a9ca5cb4edaf91b0a4653b8cb1b761d29d3a45e275ed5ce782b526"
+
+[[files]]
+file = "config/mezz_config/client/default/settings.ini"
+hash = "1febf6ff1d35f4ffe34d6e5444e3c9496155a6abf3f49eb4ef5650d102645249"
+
+[[files]]
+file = "config/midnightlib.json"
+hash = "b14c45c6447f9ee5474d70784a2ef96731abbeca1e92485b7599e76e9dce1444"
+
+[[files]]
+file = "config/mod_menu-client.toml"
+hash = "2d96a991d9d3a7816f84052b0972c980974aade85d87f63f5331d6a4faaeff4e"
+
+[[files]]
+file = "config/modern_industrialization-client.toml"
+hash = "1bb21f4b667d5e121cf16b199c775c6ecf619db845eace68d7e9c0e1fd14b9be"
+
+[[files]]
+file = "config/modern_industrialization-server.toml"
+hash = "b0580e9beebdaad740a163be9b35c42cf2ac07b47a18b10502effa424f6dae7a"
+
+[[files]]
+file = "config/modern_industrialization-startup.toml"
+hash = "ba625759fde660ebb5958e7b618c8bd340bc10aca1441fa83ab5f5793e116707"
+
+[[files]]
+file = "config/modernfix-common.toml"
+hash = "72ca2bcea2a9946a3a54842f14eff6f7b47d8fc96ef497c1b56406643b153fd7"
+
+[[files]]
+file = "config/modernfix-mixins.properties"
+hash = "39d72637f3ba777e39a555bc2b23b69b9e2f30268fb957e95370e147e7295693"
+
+[[files]]
+file = "config/moreculling.toml"
+hash = "db63bd41fae1b92828f13b34b93215549ca167ccf44a4c09d050fe559fa203a5"
+
+[[files]]
+file = "config/mysticalagradditions-common.toml"
+hash = "f2e58b537a0fc500633555d19641cbd3746dcc62eb6e3b4461e4af8b451607bb"
+
+[[files]]
+file = "config/mysticalagriculture-common.toml"
+hash = "c43cf850ec1dc1000b2e499950c8ebfdb7964e5d2fcc994bdbd8e18dde0d2779"
+
+[[files]]
+file = "config/mysticalcustomization/configure-augments.json"
+hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+
+[[files]]
+file = "config/mysticalcustomization/configure-crops.json"
+hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+
+[[files]]
+file = "config/mysticalcustomization/configure-mobsoultypes.json"
+hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+
+[[files]]
+file = "config/mysticalcustomization/configure-tiers.json"
+hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+
+[[files]]
+file = "config/mysticalcustomization/configure-types.json"
+hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_abyss_symbiont.json"
+hash = "5fb70fe110235faa15766357718d41b29c1eba88b5abc6f6c1c8a46cb1691abb"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_amethyst_crab.json"
+hash = "6912968f38aa948bf04d5641ac3ea82a95de2bd0ddde926a96cfc5648ec36056"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_ancient_remnant.json"
+hash = "d059b285523f583f9ca85478746bbd49250cbf1ef00d926028c51feeb76e405b"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_aptrgangr.json"
+hash = "ce698e010afc697bf04dfb991415be6a4f224b4f7d79d6332469bc11520b99ae"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_cindaria.json"
+hash = "ae3530e09b226be95520cbe0a03e887a0dd46e783721ab6abdce00dba8141afe"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_clawdian.json"
+hash = "ee55ee0c2688a355a73b3d20e10da356118715bcfc747b7040a811ebb63721e3"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_coral_golem.json"
+hash = "8e7ff55147dcf6a36c52f0abdd4ed2a154cfa3e543d484ea8d489b0b9353dd17"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_coralssus.json"
+hash = "08155d4e589e4e214d513dc393618fd8017d68ac7f1b9ad2826649688a7a09c7"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_deepling.json"
+hash = "1b37c6b73d6d30316392a57db703de99eca9057c3325e445e16c2fa3264065ac"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_deepling_caster.json"
+hash = "58053ed18e326ff524ad3478e55925434212a2c36f27279ed890366ea5ba3787"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_draugr.json"
+hash = "b078c287227b175905ccaddc1d9116c0e1726854e6b421c6de9e71511675121a"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_ender_golem.json"
+hash = "67c5566c4b17341a9c387b7ed502cda2dba4ce81806bfddf4bae473e75ac20ea"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_ender_guardian.json"
+hash = "2738026ce8b569c86e1ff50d8b1849ee210846a9c2f3abd5a419ca5ce9fafa73"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_endermaptera.json"
+hash = "8f52eb4e3e4b3448b96d05132ef0487535f6bcd51b09bf8ac025a775dfd4c69e"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_hippocamtus.json"
+hash = "34de56de9fdfd3f9582e7a1324adcc4f0e46b485ad16219cd1af3a0f943ef419"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_ignis.json"
+hash = "740f27175b552c3ae78bd4f770ead466c65c97d118fb8854641ba8c2816e5a62"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_ignited_berserker.json"
+hash = "45f2ade812f77170a0080f26802fa0dec61acb01d294c8929443706eb4e3896c"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_ignited_revenant.json"
+hash = "fccab4cfd9b99e06615ca1c9272fa75850638be64415ef6674cdcca42badc962"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_kobolediator.json"
+hash = "e11a9586bfe6d9db522bcc1f8337158c7020edf9cab650f9e3621cbffc69527a"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_koboleton.json"
+hash = "1e3f247ca853dfa02141a6dc3014c35ddbe2cf158a4c93b15024e2e6a6f47fb7"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_lionfish.json"
+hash = "208427f3bb30883c78f0b6293198ae301665dccb08e592e9432b0df5aebab4d5"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_maledictus.json"
+hash = "2ee063351a11364af9c68134e4692787322856d4cbb57af3333c0e48375378bc"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_netherite_monstrosity.json"
+hash = "35bdb4e774b6d38b91ff908bf047d66a332c678acd476b099aabeea06cbf5766"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_scylla.json"
+hash = "a83d08a22760f5fa507ddf36b43f269bfe1c3f8faa229ba036b50af34fe9adeb"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_the_harbinger.json"
+hash = "aedc9b2c17fe4831c962c2aebdadcb3b181ac27a4ea8b25610667de760498389"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_the_leviathan.json"
+hash = "9afb849d8930aa681a962b12ef92e424d25abd2d6fc2a34f0aaeacf4597e90c4"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_the_prowler.json"
+hash = "4ab77de5a79cfd2d9977fbcd52417b23722e61292b0941aea8170876158159e9"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_the_watcher.json"
+hash = "0140cc52bdb20f0c5b3416271f1db041a3b3f09226fa8fd9bb01d0566eeadb2f"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cataclysm_wadjet.json"
+hash = "1cc8071f3b100d9a839a5dc5d261705cbdab45e607e258f75c36a400aca7e662"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_abyss_symbiont.json"
+hash = "c7ffca3b9da3fac552cc38d0021759ec765b59e5c9e29ad52cba7ecd3da8cdb1"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_amethyst_crab.json"
+hash = "52e7d3ed1ec58690b1178052f630236b5b9c343c632567a18d26304b9929db96"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_ancient_remnant.json"
+hash = "10cc5fa6a980b928d14fc683787e6f8c71ccf0cca9eebb6f24d4359143260378"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_aptrgangr.json"
+hash = "723a214509a0cb5d15553696a205e855fd09732aa3c513ece65d3d92105863b3"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_cindaria.json"
+hash = "21b6089f5000ea9f064ef7db368fbff83f71d09a8aa12c3c0e908c000862d31a"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_clawdian.json"
+hash = "16e6ac2f38cb2cfd8be88f95d0e35439b1d8581cdb4e92b35394730ac6597190"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_coral_golem.json"
+hash = "96b73c56319d603b44b0bdbb1517d08f378587aff6e2c8d4c3b3d01a943080a9"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_coralssus.json"
+hash = "23cecdf7d346ae95484e3ae4ae91ff78db4fd08b5bbe37574b8d8c632eb7ea6c"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_deepling.json"
+hash = "ea5488986d19a2de2eff7bc677c88c17d7ef0c1d4cc92f24a02b3a7eb08c9a20"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_deepling_caster.json"
+hash = "2446a4135146ec913d746cad54da7a6878b3c497b87764e5ebb82417c728c602"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_draugr.json"
+hash = "ed2bc69ac0f16b569c2ed5e05df4b5b6087d2d0dca7de85325c658e2005bd2f2"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_ender_golem.json"
+hash = "02a7cabe360ce80d506c9b0f094830fc4210abc970f7a8b80e97b4c13a8bd1d0"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_ender_guardian.json"
+hash = "f885c604501d5aba3710f4fe8bb406e5e026a51aa9728a5566700c079cef8eb3"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_endermaptera.json"
+hash = "c6972ff7b2f9d626562917d50c487225771878646141433a3c73958d4390cccb"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_hippocamtus.json"
+hash = "88399c9fcf0b46812d6435039d42b029b6353a9ecea0a6ad1be51699250dc3f3"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_ignis.json"
+hash = "d2af57d751f7f4f7db8c8d947732610dd0c5d69885239c63d384097fff9822a4"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_ignited_berserker.json"
+hash = "ca9a8032feb86f45a52638b3359f84fc6b919ec55e2c52c7ffb81e58d422033c"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_ignited_revenant.json"
+hash = "16059c95fe2dfbb9de516888e2704f30e936bcd8fd416ce89081a8c367eac89e"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_kobolediator.json"
+hash = "c4e56aa974a15163da65d0b84a2a36fac94a32c2a89c70f8e23bafe60fc1d3a2"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_koboleton.json"
+hash = "d5c45f51e1500103f1a5fb7b8bba8a234dbdee53777c9b6ddd6e9816c43af8a7"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_lionfish.json"
+hash = "b5cf67dc75a2b687e755c5d1e6426d7f503be1439543e972fcbb489f122aa3c7"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_maledictus.json"
+hash = "e3058434e400a3d80b8e07dc727a0c984d94aaf2d26b4e465f6c949813ef8118"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_netherite_monstrosity.json"
+hash = "670d68a73ac259aa1e05d3528da35065893add8a9178cf03ed7cf6ca882c3b55"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_scylla.json"
+hash = "b68e75821e04db27753017b050bf0c07be3f0740e8091e76e793e9b76f61d01d"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_the_harbinger.json"
+hash = "77ef660301c73e6e5dfefda09aa1598e21656ff7cd0487660bdf0cb0c384391f"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_the_leviathan.json"
+hash = "8f99ec58e2fec732b8d0caea922031ae24f05f73a974b39311edc5aee65f44f1"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_the_prowler.json"
+hash = "21beaabe0c8306e1953679e68f58bd8d174e1dc40070b0860f511a43645d699f"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_the_watcher.json"
+hash = "74e2b07809c27dbd2310c6973068acbd2b3025e3f9439b96c471fd746288a486"
+
+[[files]]
+file = "config/mysticalcustomization/mobsoultypes/cataclysm_wadjet.json"
+hash = "5dca105368e75d86aac45695299bc7acfb795edba70ecb93d187e13e6b53a59f"
+
+[[files]]
+file = "config/neoforge-client.toml"
+hash = "d58d93e2c429410d0abf25507d1679f732e1023b03bb52414348efcf5cf3ddb0"
+
+[[files]]
+file = "config/neoforge-common.toml"
+hash = "8575eb5db529376141370dc9cf80bc762c4c70c22f538d3c89254b592e329f73"
+
+[[files]]
+file = "config/neoforge-server.toml"
+hash = "b1e3b38d612295f8d9dfa0fbdb538a992b7a1a3b7a766c491b4e9fdf3823396f"
+
+[[files]]
+file = "config/oritech-client.toml"
+hash = "5301b6f30f1cb2e69ca11253e66ee3d3ff4bc4fb31642a7d352930ada0b21be0"
+
+[[files]]
+file = "config/oritech-common.toml"
+hash = "5531bdd69347a9e5e1d7d3cc05d91a595e7f5c98692f80716847d64489020629"
+
+[[files]]
+file = "config/oritech-startup.toml"
+hash = "a25f0b157d21fa84ffbb75949f427fd95d26fe2e4cc3f4d225a0dec15b9f326a"
+
+[[files]]
+file = "config/oritech-things.json5"
+hash = "ef56297cca4006198dcde543bd15170399c3bf1f419ee0bd04cd1644112e9fe7"
+
+[[files]]
+file = "config/packetfixer.properties"
+hash = "c6ce3f4e73dc734ebed4078e9522830fcd57b580ede9333562af300c0cc8b6f6"
+
+[[files]]
+file = "config/particle_core_config.toml"
+hash = "9f21aae26ba31a4fd9bab85c4bb4e37d10ac408aff9feed91ad6acdf1e269634"
+
+[[files]]
+file = "config/particle_core_disabled_optimizations_v2.json"
+hash = "7189bb61c58cb1030b8ee486e66abf694d257192248b9b3ac4978df2b1366f7d"
+
+[[files]]
+file = "config/patchouli-client.toml"
+hash = "d9a6d7cadb6d473cf087602d9866840d2bb7f2c16915267eb3f6fbf68d5d774d"
+
+[[files]]
+file = "config/placebo.cfg"
+hash = "eb7e9906d126543f03c2257ca98efa4b845d1e7479dc8b069a12b194c86debcf"
+
+[[files]]
+file = "config/pneumaticcraft-client.toml"
+hash = "d359f839fe527c3055748cd98c9ddfa6568a6a66edc49663e7069dbe21d2495b"
+
+[[files]]
+file = "config/pneumaticcraft-common.toml"
+hash = "b1fdac31a8315ea8b16e6ffad735ec9c6c196ce873e671a1b1c53cb6a52efb8d"
+
+[[files]]
+file = "config/pneumaticcraft/ArmorFeatureStatus.cfg"
+hash = "3260c358de448f81835cefd85f2da6a53e4bdcd2be2451c04c0a163e2c0e20be"
+
+[[files]]
+file = "config/pneumaticcraft/MicromissileDefaults.cfg"
+hash = "cf52b07316b17e5217bcd9983b8b5060683d0fe0ed26376e41011bf40e3ea997"
+
+[[files]]
+file = "config/pneumaticcraft/PneumaticArmorHUDLayout.cfg"
+hash = "052d37ccd8ea50a41b1313430b3b85690ae130e6fde53c1c4902ab40e51afb4f"
+
+[[files]]
+file = "config/pneumaticcraft/ProgrammingPuzzleBlacklist.cfg"
+hash = "a00060b0a6d0f9acbd77d6d2f2aeccbb72202d4e7a42121b97307e44681ae7ea"
+
+[[files]]
+file = "config/pneumaticcraft/thirdparty.cfg"
+hash = "1c22010588049656a1c063803be32a68ac063652d862393aa40233aa749cd8c4"
+
+[[files]]
+file = "config/polylib.json"
+hash = "b3458a87968614175fc965b0e99339d70dc6728308138bebdd970d2679f2c672"
+
+[[files]]
+file = "config/poopsky-client.toml"
+hash = "286a8d9a2ddbbf3561e15c5c9aa94a437938d1803308b0b219c5c16754caa066"
+
+[[files]]
+file = "config/poopsky-common.toml"
+hash = "e91a6795322607a40d973483806e190bfb9719349de51cf83820a1a646926684"
+
+[[files]]
+file = "config/portaltransform-common.toml"
+hash = "bc59316898eb6aa418971f8fe686e6c94b9f4a034dd02bac9b9d0bd7c6b3b0e0"
+
+[[files]]
+file = "config/relics.yaml"
+hash = "3a06e656323ddfd8221469c3aebf0849e65638aa886d71ceb4cbf9e023b9787d"
+
+[[files]]
+file = "config/saturn-optimizations.toml"
+hash = "4e71aa46661b461100c7f71fc134213a167ab2b2c9fc5d8f20d46feeb48077b6"
+
+[[files]]
+file = "config/servercore/config.yml"
+hash = "0091b6df5090f088906d71d6afc8e50fae70d5b705e6c5dbac47790b8607f958"
+
+[[files]]
+file = "config/servercore/optimizations.yml"
+hash = "63ba7034fdf1f45f1b40798d3212f8d838f7c299fbe5795075fbafe1e2265192"
+
+[[files]]
+file = "config/simplebedrockmodel-client.toml"
+hash = "c70883fb0c920dac43a7ba14702b39471209930b4359fb2c65a9705855da645d"
+
+[[files]]
+file = "config/simulated_creative/gameplay.json"
+hash = "ed527b1ad5371b802aac7d17d6275ff54844f4fac063e6f96827989d3ea30eb7"
+
+[[files]]
+file = "config/simulated_creative/unit_tiers.json"
+hash = "65315e88713ba3f50278437d70a793d3b26da795654a53f7c840b16d1ba8f068"
+
+[[files]]
+file = "config/skinlayers.json"
+hash = "45162f45aa2db525a0edc483959f35b6d958ba2e54066a4f87e7f3c3f0f99166"
+
+[[files]]
+file = "config/sodium-extra-options.json"
+hash = "3e45258c3103e16f128a11f421bdd00745ec74c017aa8f60e0610efd6f5f0dbf"
+
+[[files]]
+file = "config/sodium-extra.properties"
+hash = "a2f1b47c1eaa119ab34727f1d43c2506cb3d7f17ba8fb4efb49e20c8e0b58e70"
+
+[[files]]
+file = "config/sodium-mixins.properties"
+hash = "b627c4456e6fa0bc4b5f85e2f1cd949faedae3cb9afdaf2a5f52e6f3b6ae1f01"
+
+[[files]]
+file = "config/sodium-options.json"
+hash = "ef3242a314c4311b64b88ce016acea790d42a35f7c81f0a02934841e64efcda1"
+
+[[files]]
+file = "config/sodium-shadowy-path-blocks-options.json"
+hash = "25baba4e198fbefd6656a38dcf0cdc3e7ccef211221b4f5218d22a778d1853fa"
+
+[[files]]
+file = "config/sophisticatedbackpacks-common.toml"
+hash = "390cb983090cdc5ba9013c0551fcde8ecf579040f970e33de5ecfc500841cb7f"
+
+[[files]]
+file = "config/sophisticatedbackpacks-server.toml"
+hash = "fa8a2ccfeb469b5122f23404832070f0f84b265e07101200441c9f10dd745be9"
+
+[[files]]
+file = "config/sophisticatedcore-client.toml"
+hash = "12f65a872b73c931b0a192d7e95c7d89f7ef7f1fd33f3ee7ff6bbda12fb8845f"
+
+[[files]]
+file = "config/sophisticatedcore-common.toml"
+hash = "f6fe60e1702411959d557ebd240572db4b2d8f743a7e3fae2f8bdacdd010eb44"
+
+[[files]]
+file = "config/sophisticatedstorage-client.toml"
+hash = "45923fce3aebf26b0932687f1f06048fca5f716a865e98edf6066f5f2e99ec30"
+
+[[files]]
+file = "config/sophisticatedstorage-common.toml"
+hash = "eb331790fc7ad942fc9b60e0039b6fe7f612e07c61a3ef810e99f15c769c9f1b"
+
+[[files]]
+file = "config/sophisticatedstorage-server.toml"
+hash = "5285eea1241c8f1cbb79188f2f86e364b2507873130f12b21bf6fd44d472458a"
+
+[[files]]
+file = "config/spark/config.json"
+hash = "992ba9f3a4a7ce3de112eb95575328956fdc3ce6781c455ebce7b23db7e7da42"
+
+[[files]]
+file = "config/spearcore-common.toml"
+hash = "3fb38fa98aa91c953e760389fe4844f365400cd0f52bbe799ca274538802e724"
+
+[[files]]
+file = "config/storagedrawers-client.toml"
+hash = "ecc9c067701d3fa9a12f95e0a88ba061d7c0fead8eb3a720eccc873086a80ed1"
+
+[[files]]
+file = "config/storagedrawers-common.v2.toml"
+hash = "e318504bc6a17e764793e4542f415812f5ba99bd1954b423c3d0e0dfc9c35f4b"
+
+[[files]]
+file = "config/terrain-diffusion-mc.properties"
+hash = "ce76f51a4f6e6fb1599ba08e6413cadc065b313c14fdc5753a06d299c12a9d20"
+
+[[files]]
+file = "config/terralith.json"
+hash = "eadc7fad5ce55fbcec25df521820d36c222d5b12f17006ed9fea34ebeb6fd01d"
+
+[[files]]
+file = "config/torchmaster.toml"
+hash = "4765c6a67959c7a4c0e5366eb28b13f4188577d8e54bde7d07b0adc9f92bb3ad"
+
+[[files]]
+file = "config/transition.json"
+hash = "60420a41571a4658b91babfa2b47d6fefb7c1766eeea969f51ff98ab34c2431c"
+
+[[files]]
+file = "config/trashcans-common.toml"
+hash = "fb6c4d845cbd973d89a35b4291eb7135b69c2ab9640605828b2bdd3bcea8c2d4"
+
+[[files]]
+file = "config/trashslot-common.toml"
+hash = "6cd3a10e6f7eaacf14aa46fa68dc141efbad30b32f3eabab8a82781fe96fea28"
+
+[[files]]
+file = "config/trender.json"
+hash = "0a282f3623f7f9443a1d10b5768865f69e58b74e000dcfb4f40399626b7a6124"
+
+[[files]]
+file = "config/vanillin-client.toml"
+hash = "2a3fb3d08f568f3d596d38f3c6008e389e1983b9e4cbded47ccc3b009b829969"
+
+[[files]]
+file = "kubejs/README.txt"
+hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
+
+[[files]]
+file = "kubejs/assets/aces_spell_utils/lang/zh_cn.json"
+hash = "39d998b50a1956028618418a5ef8ee1828da84b5a2ba04d01166648fd892ffa7"
+
+[[files]]
+file = "kubejs/assets/ae2/lang/zh_cn.json"
+hash = "327a65802a7ee720ea20de85ea4038c89bf93731a755ff236e62a8d5bea0fbe9"
+
+[[files]]
+file = "kubejs/assets/alexscaves/lang/zh_cn.json"
+hash = "d1f3b3d07b8234c7a2ff29bd36375a743df036288f3d2a968f8268fe7ba931f8"
+
+[[files]]
+file = "kubejs/assets/apollib/lang/zh_cn.json"
+hash = "aa737411f3d64fdf50d52c7ac02169a5279348a45dbd790e96ff8c6025c8cbcd"
+
+[[files]]
+file = "kubejs/assets/apothic_attributes/lang/zh_cn.json"
+hash = "f9ee32c9a22c70a3eeb904f5ba0ef2b5ec755d0891bb11d91a9f20502497ce4f"
+
+[[files]]
+file = "kubejs/assets/appleskin/lang/zh_cn.json"
+hash = "6af2b36a0da23285551d2d9c8c038e6d24d924d26a2b0910445bc8aeaf79d207"
+
+[[files]]
+file = "kubejs/assets/arcanegrid/lang/zh_cn.json"
+hash = "7511e587f433ded0c24c499117deff6b2472d546b84aa9fd974e1fb53d1dbe6f"
+
+[[files]]
+file = "kubejs/assets/ars_nouveau/lang/zh_cn.json"
+hash = "040a068e2dd9a1c37dbc85d64d0801bcc1c08103885a67abc11553c92431c3eb"
+
+[[files]]
+file = "kubejs/assets/arseng/lang/zh_cn.json"
+hash = "0ee1ea29794db6d88c579514be7e8fb293d956badc71247b8bfa4cc2e37d82ea"
+
+[[files]]
+file = "kubejs/assets/artifacts/lang/zh_cn.json"
+hash = "9d5c2fdfb22f3d710e8fde931a86c42a516a081c3fc31481229586badf47be32"
+
+[[files]]
+file = "kubejs/assets/avaritia/lang/zh_cn.json"
+hash = "ac2c921598dc64eb30c408f5ded41567c8338f8683c30dccd337ac00ec7ca57a"
+
+[[files]]
+file = "kubejs/assets/avaritia_expand/lang/zh_cn.json"
+hash = "e21cf72fad69489171562a2a129cbd2fe6efcd9389de8317f5c187164a48ed83"
+
+[[files]]
+file = "kubejs/assets/balm/lang/zh_cn.json"
+hash = "35e54d78de198c2a32b34e3688cc78f2b946df772d97e722df20a080e10dee2a"
+
+[[files]]
+file = "kubejs/assets/betteradvancedtooltips/lang/zh_cn.json"
+hash = "d09837d6562ff21117b72c85179c7a2e692887e5c3d858bf93c1ee1a964f2a28"
+
+[[files]]
+file = "kubejs/assets/betterdungeons/lang/zh_cn.json"
+hash = "9b41dbe90d8eaf212b47e10ec6a5e7fff8e6eefbcf9e5c5d9d4a546764de1d7f"
+
+[[files]]
+file = "kubejs/assets/betterendisland/lang/zh_cn.json"
+hash = "992e4e2fdd13c27aa8c2ae5e52fe7ea58677458c718b331fd5c958b879eea1e9"
+
+[[files]]
+file = "kubejs/assets/betterf3/lang/en_us.json"
+hash = "bb1b85a48b98c27443b2c10617ea9b4d71938f2ddf0c61c9aad454774c649185"
+
+[[files]]
+file = "kubejs/assets/betterf3/lang/zh_cn.json"
+hash = "a88f792adf218fcf5e51f40991966d785761eaf1b3e6506cd3560dd02febd307"
+
+[[files]]
+file = "kubejs/assets/betterfortresses/lang/zh_cn.json"
+hash = "a952f5e59790849367e4790f33ca4166452c45dee2f017a929fd93d5bf3943b1"
+
+[[files]]
+file = "kubejs/assets/betterfpsdist/lang/zh_cn.json"
+hash = "6a42935df955ba004f972029977c54e2457616b4e3a82d4b168b4a71bf4ef565"
+
+[[files]]
+file = "kubejs/assets/betterstrongholds/lang/zh_cn.json"
+hash = "20f2e9b3daf67cab77e473e4a14efe27b7252d57f1c8ba3d445bee53e1b49da6"
+
+[[files]]
+file = "kubejs/assets/bookshelf/lang/zh_cn.json"
+hash = "8bcc6daf45806e70bdf607d1eff25c6c9bd70401383f828ddca94c21945ccadd"
+
+[[files]]
+file = "kubejs/assets/botania/lang/zh_cn.json"
+hash = "b5cd9077679520b56a75a6854ad4ed56db2ebc8b226609ffc2f20dfe7725824a"
+
+[[files]]
+file = "kubejs/assets/caelus/lang/zh_cn.json"
+hash = "1347b82056c1ca9032208cd86d7a6b45700bf67a78b4ab3d619f7e94a882d7b5"
+
+[[files]]
+file = "kubejs/assets/cataclysm/lang/zh_cn.json"
+hash = "626ab9df5e48dacdf2337b28189daeb8b0ab95138407f5795fdaa742cd488814"
+
+[[files]]
+file = "kubejs/assets/cataclysm_spellbooks/lang/zh_cn.json"
+hash = "0b160d6f5a4669fca1a8640d30ef51a21ed3879dff846891b61a9deb8cb5b4e9"
+
+[[files]]
+file = "kubejs/assets/chat_heads/lang/zh_cn.json"
+hash = "9b80144c91f15223d86df5e6cb6d2e7238434830e9b2eb8bd238cdd732d22334"
+
+[[files]]
+file = "kubejs/assets/clientsort/lang/zh_cn.json"
+hash = "96c6bce6907654ea268c21a47d1ddd2c3935497e2b8923956876a6484083fe11"
+
+[[files]]
+file = "kubejs/assets/cloth-config2/lang/zh_cn.json"
+hash = "ab941f119c68cfac595fcfeb323be84d0463dc8da9aff723baaf1f54405bfeda"
+
+[[files]]
+file = "kubejs/assets/cmnh/blockstates/astral_frame.json"
+hash = "58c0fd84cded67927c3b5f74d548cfb49e23a43eef68c02c58cc050e17f05942"
+
+[[files]]
+file = "kubejs/assets/cmnh/blockstates/brown_coconut.json"
+hash = "91e2c6250df5912b9d222a15dd165855a609b14d53c12c2e6a6afa61249ecda0"
+
+[[files]]
+file = "kubejs/assets/cmnh/blockstates/egg_white.json"
+hash = "a2ae62e24747b17aede5a8d0d900be37527cc2fc499f1939aac150e1be2c6af1"
+
+[[files]]
+file = "kubejs/assets/cmnh/blockstates/egg_yolk.json"
+hash = "ccf04729342c5dc216972df659d79872e110380aef2e04c893599a3e24142a20"
+
+[[files]]
+file = "kubejs/assets/cmnh/blockstates/flavor_gradient_gloves.json"
+hash = "11997ceb12daafd0cad397fe07224ce9742389d250200697b9dd746344bb2a6a"
+
+[[files]]
+file = "kubejs/assets/cmnh/blockstates/longan_pit.json"
+hash = "9639da648645a7282577e24274317831435a8d9ade4fdf529713101d9c652f13"
+
+[[files]]
+file = "kubejs/assets/cmnh/blockstates/milk_algae.json"
+hash = "9b42940664972d1c44c1da4c99d0ef2a411d71d81f7739c7c15b5318db7ee345"
+
+[[files]]
+file = "kubejs/assets/cmnh/blockstates/yellow_peach.json"
+hash = "901eda84fee7bc054cce4f633129d58c53f5e43538a1814ab5e68b0795b4d3ce"
+
+[[files]]
+file = "kubejs/assets/cmnh/lang/en_us.json"
+hash = "2d0eeaf9283f94ed2c5824935fd8ecb4220c068a4eedf79b442326cb955c2f1a"
+
+[[files]]
+file = "kubejs/assets/cmnh/lang/zh_cn.json"
+hash = "c8ac24ca88d107b4ea58c8e4278f9b875ccf19c1837adb60a912b8ee4126758d"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/astral_frame.json"
+hash = "592e52ed876a59cac9ef0a969d852513c8569a0b7cada06c9edb0e04b13f6a02"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/brown_coconut.json"
+hash = "881825675f945f0cb962a8feff70f423d42faec877e87281f6d3b0dda37aa15b"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/chubby_nailong_controller.json"
+hash = "d7debe46725a3a627824285639991e9977b67153a8ec3d46c5812e420585202e"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/egg_white.json"
+hash = "d096353e3f99aab4edd52c0dc019a754f742a0656d16ca952b717ae8ae03aab5"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/egg_yolk.json"
+hash = "0ec7b73ee2b0c73cfca375f6b89358fac8985c8916388bbfc0f5d2e8cfaa446a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/energy_input_hatch.json"
+hash = "677fb1e143cb086bac024e2af014187ca7be6d249b9f1cc3eb696ec00e14690f"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/ev_energy_input_hatch.json"
+hash = "e558897702fea9bc50091ab911caa27aa9aaa8aac1501e0670367be5ed66317e"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/ev_fluid_input_hatch.json"
+hash = "526c778ef17242ee6dd3b81177852f7efe4c707071c5bc34ab520c63e8e1a9e3"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/ev_input_assembly.json"
+hash = "9420154b311053ab7c583460b0ee9b4ca8788c0dc6d350533034addc4aaba482"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/ev_item_input_hatch.json"
+hash = "7e0355739a9d70a0612d7b7c7d628b51666acab23d2a339ddc1affa35409a5f1"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/ev_item_output_hatch.json"
+hash = "988aae7cd87f7186d601046de78c645fb880eeabc22b93d5fb18cdf763d7264f"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/ev_mana_input_hatch.json"
+hash = "4c7ebae5998686a3ae24bea8383855b4bc7e8b7a5234a786e1e13beb1c71de3a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/ev_source_input_hatch.json"
+hash = "e70f5faec5e67b801bb1bcecbc740b18af551a032fab8d1abc2f67ce67cb3167"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/flavor_gradient_gloves.json"
+hash = "02385cf7644dbbd50a39bd5a5f6d03e563a19cdb1a72c064f35429a002c00607"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/fluid_input_hatch.json"
+hash = "6296c1cfe1daf51cbe6685cfa85ad3a84753198b50c4790c8d9e7dc7a7ba901d"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/glimmer_nursery.json"
+hash = "7d7df6348662ee126d4d23fe60cfcaf1a1181983684bd29618ba40d624e527ed"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/glimmer_nursery_active.json"
+hash = "e4a6a614690a9f78510c79353ed84e94035b88978e27bb4afcf256db89fac757"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/hv_energy_input_hatch.json"
+hash = "f1b67229108b871cbaed432d3890a5cf2859649605477ba67c2aa19f1fa24aa1"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/hv_fluid_input_hatch.json"
+hash = "736b44cebaa02737956f2238bd57eb3a1a8634507123b19ee28a33776b2cd51e"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/hv_input_assembly.json"
+hash = "f5428ac7f79b25f1cd6ba0226dd89b3b4bfe7a415a4a2c8ab06950f3736be9be"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/hv_item_input_hatch.json"
+hash = "ee81fb2e0252b63a41d946c650ea89f785c397d5d1eab1fde203db9dfea58481"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/hv_item_output_hatch.json"
+hash = "b5e4bd2be6be3ebc70d2bf78e2c76fc9dfb684e98009ab5be52e0361e0957d8a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/hv_mana_input_hatch.json"
+hash = "f6cd07e94b85c4542338df2179442902f643476601cba432aea8f322b8f812e9"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/hv_source_input_hatch.json"
+hash = "630bd58148fa94296eb110785f91554b5a3419384a756dc9d2acd8d24416743c"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/input_assembly.json"
+hash = "bb8f01abff64a8af87fb02d0df8d136cce3cd732b76b8798d820699a2db9e617"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/item_input_hatch.json"
+hash = "b1fb24a269ad21b9dc46e38dd8ee14ded6df76be6152a799f90c2f8c0b4f72db"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/item_output_hatch.json"
+hash = "24e2cdf138ff8b0e056336ba5b0a0324ddc4a97e962cce1bbbf887359eed8270"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/large_starlight_greenhouse.json"
+hash = "a45dabe3c94d71bc64e9e315a135c56c6985cf4d598be4202ba3f74b237267b6"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/large_starlight_greenhouse_active.json"
+hash = "2d65350d0043f253fe4b2a59b566f8ea6cf558cc3fc602690fd896540bc27cdc"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/longan_pit.json"
+hash = "c1a892f156a64926ad05f44a3dd442f5947a47522d78acd89018923f984ee697"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/mana_input_hatch.json"
+hash = "20436192240a3cb0f1aa9a49fbe378be4fb5bdc5e3212c02e45306869578c622"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/medium_starlight_greenhouse.json"
+hash = "b2d64e09aaeb3ddbfa0578d74a4b2a1f591f4904551c4382adc1dfc173cd8b9d"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/medium_starlight_greenhouse_active.json"
+hash = "56d110032a55031ec15ac64c1528c99a08762a261955635a8ed769a5aa279045"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/milk_algae.json"
+hash = "c4382e9f227667b9f58ef1397b760d528b51016c984133f640414d7369a33d36"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/muscular_nailong_controller.json"
+hash = "b867d2b4a115336333c6c487c6865c97fb3db10ee95fc76976aeb9e551a11e28"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/mv_energy_input_hatch.json"
+hash = "4b24840eeb9a7d001db171b3267950ec30e5d7f62fa945e8682a1f114fd73525"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/mv_fluid_input_hatch.json"
+hash = "e88e6459549553838f2b9ea4f55879c638d918f3c17e1c2f760df68746272680"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/mv_input_assembly.json"
+hash = "821828cf3db6287bff83d14870d994ff5135766b40a58d2af488885274aafefa"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/mv_item_input_hatch.json"
+hash = "0805078f3677bc3c0500ff35ea09c4e3b4958d980f75ecf3fd60a359833d268f"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/mv_item_output_hatch.json"
+hash = "83fff19550ae41e7537fa9ab7705bdf5f10ed8ddafa2868df4ae9baf819ea14b"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/mv_mana_input_hatch.json"
+hash = "4bb33b5e492fa32fabc8073c349dc35e72cc2a160075dace204f0b7594deb36e"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/mv_source_input_hatch.json"
+hash = "d27d687d9a12fcd449f4eb31a90b914cc2e8bcfdf1fdf51e6b54076860a52a4f"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/naidou_controller.json"
+hash = "1039a90faf154ad5c41a5a0e7e245d5e85604fa4ee9b1653c25464e8521f67a9"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/energy_input_cube.json"
+hash = "887e53f9fcac88645494717f9c6834187f85e0716b59620740ed08ecaa4a5668"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/ev_energy_input_cube.json"
+hash = "e52bf4050b9876212302adddc6d502c237532b25a3b0a46b604a968eeb667133"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/ev_fluid_input_cube.json"
+hash = "29459e289b2599904c371268e693c07dcec405f0e690aa387e2f9acebfb84139"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/ev_input_assembly_cube.json"
+hash = "2dfbcaf0d8384e6836c662d5966c722a2dbb52bb2201cf8bc739d7f9b66c01d2"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/ev_item_input_cube.json"
+hash = "3fe92ff72ba9f8681ff318274331c4a580cc39dd2c0116d243c3f1d65eceda9e"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/ev_item_output_cube.json"
+hash = "9c38a48a503178d9c5d6efcf2554dd639670e2e88db047eb68ad948458b3948f"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/ev_mana_input_cube.json"
+hash = "a514dd3a010ad302c8fdd0f1b81bf9b8924c15a1ec651aea374d76804b7faee5"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/ev_source_input_cube.json"
+hash = "f93143ccd777302f78c7a5d3705957aa7d9427a68853c64e3672e1a234538556"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/fluid_input_cube.json"
+hash = "0c9645187c828fe3d2db537d9e91864b2fc28a3410a3292b41bf25ad60860b0a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/hv_energy_input_cube.json"
+hash = "5c8a91b414bb2aa02aab2dc690705cb61f33c5f4398518fac3d7a2050fc3e890"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/hv_fluid_input_cube.json"
+hash = "5246c0b8321a5ad861ea3775385f255e03f7a6bd8f3ad3455d9b5df89cfcd592"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/hv_input_assembly_cube.json"
+hash = "04ddaf9ab37867057b96bf5fc4e1f7fb7322389118cc414aeb7f8a266a27b739"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/hv_item_input_cube.json"
+hash = "f83de7144330352c1cefe0d24dfa0172eec3fb473babea95991348f61a6598b9"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/hv_item_output_cube.json"
+hash = "bd85326e5fdcb20a93505d7a915cb2c132e3c5d617e61a186430d8619aaca3a9"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/hv_mana_input_cube.json"
+hash = "be79b668e5f677cbfbeefd77a06e69ec82e3780c6d482394178832c9613d8356"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/hv_source_input_cube.json"
+hash = "e066da100dc9a5af8b0b4f69541897b93ee928b403fbeb1297501a15079ed993"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/input_assembly_cube.json"
+hash = "c668cfb436c9e9605d4c346cb440e9992729664ebece600febe922d939640811"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/io_both_cube.json"
+hash = "bbd17c437e9b38b8ee5255e13b8bea46056af23e3d7889882075087c548c0d26"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/io_in_cube.json"
+hash = "a8497756369033a859f26f284fd3389f22b8297bd236215012a7bebb3444f185"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/io_out_cube.json"
+hash = "8ed145487342db4ee91571ddbfe7a60a42a10781d1253737f1d7d2f17e79e394"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/item_input_cube.json"
+hash = "3823824f8d38fbd4ecce7061fd5f44322ef4f598ee6d2ee03d13a1edd67a2e2b"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/item_output_cube.json"
+hash = "e07dc727cf1b26ff4168f48dbcfb36a680fae951e7e5754abaee013ea2108a57"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/mana_input_cube.json"
+hash = "ee40c7ed2bb7bd7675723e90cdb9561bb5b0de8332adb7d2cdf077b21283a02d"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/mv_energy_input_cube.json"
+hash = "a5a79db35d52ea783d522347ca651c65c3dd62c9769429e978a4b9b934d75453"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/mv_fluid_input_cube.json"
+hash = "95406586804ae7c3abbb1c863451852bebee30ea1aaa8df213d51297d8403850"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/mv_input_assembly_cube.json"
+hash = "888c4535d581ff2a75de8182157c184e6457a19bc924d00b4e33345a9144339a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/mv_item_input_cube.json"
+hash = "119f8d999f5019f2a5fa3d84382243a739ddc7b77c300e8773d80e1706f266b2"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/mv_item_output_cube.json"
+hash = "f43a11c1c57b392720a807cb9dfacdebeea7ee5b10c3399ce775b60b5f622b43"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/mv_mana_input_cube.json"
+hash = "ce7bbd3feef6271d98bfcc24fc7e7973aa0162fcef7b53f0cc8970f8968b9985"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/mv_source_input_cube.json"
+hash = "e92102594fb1674b1cfb99ff48f5474fc663a49b16ecbcc8449cf455fb0dbaf3"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/planting_cube.json"
+hash = "8f92e0c203fa80a198107f7656deae5a542daeb4e85165131d95c752d1869a8c"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/overlay/source_input_cube.json"
+hash = "f94c6460ec4d97268adc53cec7eba8891f7de3d287f0291980681a39fb659dcc"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/planting_hatch.json"
+hash = "2336cef01e522c745ad40223492a65823890bceafc3d1abf425d60f05897327a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/source_input_hatch.json"
+hash = "61c5ea5c991b48ef81b43e7e9e35f4f0089d43be39d94209a85a2179d368ddde"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/starfire_primitive_kiln.json"
+hash = "d6bd6d53425b42df123fbacdc916b3eb0f870407cea51ad077393231a02abf77"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/starfire_primitive_kiln_active.json"
+hash = "571c94ebf5ab09dda707087bd25f92b7dcea81da1f27843176c6412f6d28c8f6"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/starlight_awakening_altar.json"
+hash = "ba19cf513cd9db05d65e711adecbb123cfdcc4832efbb910ea7ddd4609879fbe"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/starlight_greenhouse.json"
+hash = "d3ab3ef834078c56087b0972b71672cb2d9bd0f7c81969da5ef8b3436460648a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/starlight_greenhouse_active.json"
+hash = "ee68943879d73c874fcc9c5d9bf3958011e91c98b89dfc63c160302290dfdcd4"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/starlight_infusion_altar.json"
+hash = "b7ce6eb4f23ba14a90f43974df9a20693bf22dd13bbfa1e01d6cfd611a9c5d96"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/yellow_peach.json"
+hash = "bcec10612887b64775c7f770c0b240a5966609df738444cc690532badebb9222"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/item/astral_frame.json"
+hash = "514d1c1e10138730b7761aee7899bba3c22537d606217cf91357531d11587a8a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/item/brown_coconut.json"
+hash = "8269afe11363b6e79032c867f14daa067e2a57079b1e950abf7a58832b22a586"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/item/egg_white.json"
+hash = "6fbf4eff9a4c4fa4f0fc7661fd643cd87278abd00d3b25e2b011651312e4d5ba"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/item/egg_yolk.json"
+hash = "6fb8d3d1c6d709acecf1cc9d099237134cc99626d8dcd4e6ee9c2c10385f97eb"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/item/flavor_gradient_gloves.json"
+hash = "4a842916299a95d67ea54be2133112e46244eecaccb686178cc56b978caaeda7"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/item/longan_pit.json"
+hash = "7e50e1f0332bccff5f2765684f9ed476d74967d0de35d412d88e64043825a176"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/item/milk_algae.json"
+hash = "d49344d1904f6abb6c9a46537557e0204f804e6e648fedf691734765d7ad5634"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/item/yellow_peach.json"
+hash = "8e41250f5a7d464f569c2d96b0234e4bed59d5ca669343d48dee0adc48a5b58c"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/arcane_casing.png"
+hash = "4a5555766ddd8120ac5f7ada97befb4f75c9fb41d6982d921f774964704cf43d"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_frame_ctm/center.png"
+hash = "20343119ff97191052e6a2ec4ccf415bcc635821c9b3044a4fe135f5aa507ba2"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_frame_ctm/empty.png"
+hash = "1471587f2a6542b18d784be4bddde09e9542ea4f406e8ccd00c28ba5ee423f7f"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_frame_ctm/horizontal.png"
+hash = "00ff5d4ea51fb1895e68a7dfa7168fa874bae782a1e4916df44ad520133a771f"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_frame_ctm/particle.png"
+hash = "25a820cd8284d273d1b4cab3ac1e54841ce5ec72b029ef3e6becd9592ed5d26c"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_frame_ctm/vertical.png"
+hash = "0d55d9d094e5101ba4304fea93ef14909fadb899d6a3d3bc024d78281c079633"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/chubby_nailong_front.png"
+hash = "112a7ef8498ecba1329a59580fae81b9ff9395523fcd26e87f06dbdb481746cd"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/chubby_nailong_top.png"
+hash = "e6bf159896de1b272e244fcdf9455df04ce1e164f166e3c277228e62658d2e85"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/energy_input_front.png"
+hash = "3c8a9457685fa28a28cb6665ac7749153c693252433d8d71ad54ea95344c7f9e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_energy_input_front.png"
+hash = "4bf84e9b68144a2dfb87ab96ad44c143b7dbeeb47dae54b1b1652dad29455866"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_fluid_input_front.png"
+hash = "2ca40b884f95586d5c95e4232ba5915f566e2582619a44c0d3803d0ea5125bcb"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_input_assembly_back.png"
+hash = "a1f6c0d126b8ce41afa1b5715d97b96ac189cd21c6c33b11b2a91c49dd395ab2"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_input_assembly_bottom.png"
+hash = "830d9032ee289acefcab31221afb44704531be263361280cc9a1a86d4016fb64"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_input_assembly_front.png"
+hash = "cf115b40b13048e3eb99f0c685412590b032b1d1a2d2bb170c30db0381de3e91"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_input_assembly_side.png"
+hash = "a6966cc465baceb4277757d938473e1beb7609831f3c9c35260863210013a1b1"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_input_assembly_top.png"
+hash = "1fdbb6ad644c350e1a00b5f4628f09381f1d205442fff03a886bc1a7840ea2cb"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_item_input_front.png"
+hash = "cb4514f7dda1382234f962ca41b8ce3a513b3ddcf6c36544ebf95e84c935c46d"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_item_output_front.png"
+hash = "9bfa4eab4037c9f0c3a3b6f9e014c9b301b559fdf9a55895c8e5cdb925c9a802"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_mana_input_front.png"
+hash = "ccfb27429304c21942d0a56c2b3dc9eeb24d122dad55d9a9d53d3d01a9e0c894"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/ev_source_input_front.png"
+hash = "6bd20e758089d9bcbe35311aa58766e175f9f52a7e6694c56e5d3fd981039708"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/fluid_input_front.png"
+hash = "cd677d7ddfc0352ec04ce34ee8b7c23e6fbc4cdf45de9f34e4797f6b465c60da"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/gilded_casing.png"
+hash = "54fbfb065862ea4847138e9bdbcbe41ca722ae121afb8ee9b0fb4691427f4fcb"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_back.png"
+hash = "eadc273e4d8bc4dee9ebc47f01fb039341c9777333b098b87eddbb92c96fb591"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_bottom.png"
+hash = "a56a5cf3f968fb4820f27ca35ee7330dcc22cf12e82cf466ea9cc7b9e1b1b1ca"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_front.png"
+hash = "ed1e7bca8b7fa1abc5f8f980f4e45a895011bda2722465a967df81dea5626ff3"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_front_active.png"
+hash = "25638fcb317c2e520022b5ee40ffdda149e824d984def9d9cd4a0d7dda6b4e9a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_side.png"
+hash = "171da6a0bf52c80945ed8dbc1e60f396cb57a21da1726e47a9114b135f6d1600"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_top.png"
+hash = "c7290292d3c1e9928a95ee458259e5b33542a98de057dcfa97a0661886a80339"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/greenhouse_front.png"
+hash = "30ec2bad6e9eefca67461f5efbb1b7a74420de637feaf16692b6af7e3734cae9"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/greenhouse_front_active.png"
+hash = "60e4e28fbc93236b7dd16be5b544101e2adee1647a330e453e432466a639bf17"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/greenhouse_front_active.png.mcmeta"
+hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_energy_input_front.png"
+hash = "992be222e8f2dfd79eb81529f4db951f058af442bbdc443039c927fd5d4888ad"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_fluid_input_front.png"
+hash = "562b06eecca88b61f257c67fc1ff64716d29fb6cf7386a01ddf4f0e345f511aa"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_input_assembly_back.png"
+hash = "a7f9deace20f308ccbe93d75d182146514c0393a2abf86a14fbf5cf831fcdd50"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_input_assembly_bottom.png"
+hash = "d126538d747fb8850ce4717bbbea3985a4187609ad8da4b5349e4813345f2eaf"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_input_assembly_front.png"
+hash = "70cbdd8b17871c31e2b3d6371398fb035e046289ba94fb56941bbbd15be58dcc"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_input_assembly_side.png"
+hash = "33d9081529ebffd60d534a78f0a14f98eaf1d91ee52666e63522fcb30b67e8f7"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_input_assembly_top.png"
+hash = "a917467644d75a60b030d9ae231922c4dc1a13126795bc739a92b1a2451cb9d4"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_item_input_front.png"
+hash = "dd119ae3892a546a162c4aa58accf1164dc08396f41204adeb32696fd0975acf"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_item_output_front.png"
+hash = "837314e2143254768949adc9b23e022c184e0ea0f7508e5da9fac4cfee772a6d"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_mana_input_front.png"
+hash = "e82358babc35f390601500b1292eae579c22b5f14ff72caec11cbb02022091df"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/hv_source_input_front.png"
+hash = "422f6ca8ad626f12d1cc8fcd83733927160ab831341fca22ac3a1f3d1d58d6aa"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/input_assembly_back.png"
+hash = "fea36a2721ff114ec1226aeca7b31984d2642557a641077c3d7267ee1fbdbabc"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/input_assembly_bottom.png"
+hash = "114a98fa491e69f710ba6de697700f0810f18e1901488bde3151aec0310c980d"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/input_assembly_front.png"
+hash = "0286dfac5f59cc04953283a8221fd724df8e556ff1bd228a55cdf404ead63db0"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/input_assembly_side.png"
+hash = "c4460c9366c0e968156dd846fd50136183b6e3e055cfaa5af935529a28a9b6bc"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/input_assembly_top.png"
+hash = "dce41593b7104f7224c1b4cbe55c7d71cd920dab3b2d08451fc59c1715061f2e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/iridium_casing.png"
+hash = "37dfa8ce52b9561b0f385c52f04a0aafeba99f82b9b08c50e92dd72a6d56db80"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/item_input_front.png"
+hash = "a68aea1fbe36ef5d628914bb86a0ea8888345edaea6212fdc47ef949f07f47ab"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/item_output_front.png"
+hash = "7f878e81002a180d20cbbf6edd10eb78bb8714c1ee42dcc60d1e82f88cc06649"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_greenhouse_front.png"
+hash = "364409922e635c6b98929611b149906eb59e5f87f8676d7187df3678b76889f6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_greenhouse_front_active.png"
+hash = "94ffc6a329724c54c33204f3906e8b9b2afe8f51fea1ef517054ee0975730b91"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_greenhouse_front_active.png.mcmeta"
+hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mana_input_front.png"
+hash = "cb47bc5e1124860240c8f3d95b9e8de88ee0dc025c021da9a53a3d634f8da4d1"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mana_input_hatch.png"
+hash = "19bf305bf7829c714eb571d5684459bcef9b8f67acee2afd46b6c6af41abc1a6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_greenhouse_front.png"
+hash = "f62313cce6c2367b404aab6923ad4afe1da8c27ff52d324646a9db2bccae8c04"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_greenhouse_front_active.png"
+hash = "1e8db6c9914436b9c624c9efcba6b89e309309a8f728a9628f63192d22e3c585"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_greenhouse_front_active.png.mcmeta"
+hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/muscular_nailong_front.png"
+hash = "42ac3b02e4d91f51278fe9519b81e88fb96fcbf1148dfdf8d4373729f9e9b010"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/muscular_nailong_top.png"
+hash = "66b1d8741fe3c5b982912a77e869fc6535bca48233650f67206a5526b93daa68"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_energy_input_front.png"
+hash = "17c77a2f5f26cf9daf9cd9a81d7dc806aabf511ab0512efa83bebe8ba6b08ac9"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_fluid_input_front.png"
+hash = "970020c6db8d9c74612e3f9afca18425d57a054d86b39846687214f090712792"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_input_assembly_back.png"
+hash = "7932c8c8d59ea9c89be5422dc528d0af818f3d39160b76ab213d01edfae0c80a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_input_assembly_bottom.png"
+hash = "dfd9559262786577cbc3d5196537651534266a500743d8c601a586ae2cd6a80f"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_input_assembly_front.png"
+hash = "eeeb261211d163626e8907494f48de4ae300f92b3f8ceabed1d18da6d14b1f40"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_input_assembly_side.png"
+hash = "3af4a4c8c17b446cd143767bf2ead78cec4e92605705ebef6aab36e8bde83365"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_input_assembly_top.png"
+hash = "32e770a2cfe8235c037275ab69ccd57a8ca14730a7f286099120b78ce24ee4cf"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_item_input_front.png"
+hash = "8dc3841c70e6e03e929e81c9cf62b3fd0f53cdd2d693726b16bee31c903d7ddf"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_item_output_front.png"
+hash = "082280632bbc1723510baa9cfad5996ab78f96311a64c195b9cb2c100a9f47d5"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_mana_input_front.png"
+hash = "ddb1111544e91b3df34318c25fd50db3a56c570b074bec9b1457368bf9f187af"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/mv_source_input_front.png"
+hash = "40bb10e86b0a9ac4bea3bd0283a746684de158e6a884f3f2bdff2ec69f91059c"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/naidou_back.png"
+hash = "9f9a0eaacbc34494f173f1992794e511520d3d67467bf7230564813dc9af16fa"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/naidou_bottom.png"
+hash = "dea46ef04f6132a096005b45ec5d132af74d7d62f555eebee7099ced61662a37"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/naidou_front.png"
+hash = "6899f82b71b9b59dbb300d891a5647ce94de2c40b77736844e590e4539ac5f95"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/naidou_side.png"
+hash = "0a06d96b1e380bdf1f2537e6b8a84ba8080d48e30af52c4b8414e3f4c69d3ef8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/naidou_top.png"
+hash = "8e283d3610c55989ef6fa110b7b538a833586faf3c0b0fc7d881500add127376"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/nailong_arcane_back.png"
+hash = "fb56d074575a4f90ea3c5dda769dc2d9383e2f274313cd8ff9782e7f98807499"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/nailong_arcane_bottom.png"
+hash = "369fbb4c04078d587af5a01d75fc4070833396dc47701c3cc395ff1d7c023d84"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/nailong_arcane_side.png"
+hash = "563ebd63f49725e3222623346fc14e95f846143ec66320005bbb1529a9de2caa"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/energy_input_overlay.png"
+hash = "185ae7547234294e801411614fe2002b39331734659a5ec86b2fca95b4c56097"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/ev_energy_input_overlay.png"
+hash = "61157517902695799ddeb31d03853a4d87febab7c29510ce9a9a888dd61cdc57"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/ev_fluid_input_overlay.png"
+hash = "faeaacad6311ebdd0d0d0d1d513a56639bde4aa4ee25df17ea316140cda1b33a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/ev_input_assembly_overlay.png"
+hash = "66bfb2dcb59b47167269649419bc3b95c187ee0db4e63de863878277499474c6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/ev_item_input_overlay.png"
+hash = "011d234cf44b063e1d04c9f5caa258c28bf22f27606d4767733a3f328f4d681f"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/ev_item_output_overlay.png"
+hash = "a59b4de5a294d38a888515d65d631b0b2d7c7e8089c9c8ba3d677e34caa7ef1b"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/ev_mana_input_overlay.png"
+hash = "491c2761e873695824b38f7feb939c39405264e5b069bd72e1269bad05da3e3f"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/ev_source_input_overlay.png"
+hash = "ef2525be8594ccf8ed35be390178c3bc50cb4e51af7eeace3ebcf9c7097228bd"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/fluid_input_overlay.png"
+hash = "072ab2f2b0ad0c45b3ab949389f9c8bca7d4b2ea5a52826eb95f224fefce5239"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/hv_energy_input_overlay.png"
+hash = "32ae21758638570facbed93a286cd9b2c119cfd1cb8eca49a1aa158d54461f9b"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/hv_fluid_input_overlay.png"
+hash = "e7d9cf1c969ea9621e3f7e23d5f216a2457ece7ac1d9339dc90cb0e695b607b0"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/hv_input_assembly_overlay.png"
+hash = "95af01d4ca61aa2cd3759422e748be2fa58adcebd4472132330f849ea75ac4e6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/hv_item_input_overlay.png"
+hash = "37ebda61507b9ec9323bb4ad13f82a76339630ffa92b1275354b50a7b9a37a5e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/hv_item_output_overlay.png"
+hash = "dd8740e26694f74c56a43ebd99818524499422520c4c9277ee6bf7bf51cb6b0c"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/hv_mana_input_overlay.png"
+hash = "44c32ba57d271aeadcd516c3b465bbf86cfe3b5c91ce1e56a4183cefb1a34cfd"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/hv_source_input_overlay.png"
+hash = "b47322252c4d7e2d0f22071e7d5413a75dc1922f1e39f183b004f46ffc067d8e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/input_assembly_overlay.png"
+hash = "b82ea333c2b129eeb3330493ef368c11265fa710379a29d2be53adff202b067b"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/io_both_overlay.png"
+hash = "3225f3462781120098f7f6099d9dba7b8b70b0a1f5ff076f1d4e0eca0f681aa6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/io_in_overlay.png"
+hash = "7eb6f0aba86bb7badecef71c784e542a3a9734487a332452e5557315e695038e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/io_out_overlay.png"
+hash = "c78b040fb0514f28704838c7dfbe67a3ac0ad26b8b4dc5d30e0c5d512aa246f8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/item_input_overlay.png"
+hash = "9a469416760ee68709bca0eb8feeff1d1cb705cc9e67ca86ff5aa6635a38e740"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/item_output_overlay.png"
+hash = "9752c55becf344edb76985f92011c504f9335b3592a541e634d9245e777d25cb"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/mana_input_overlay.png"
+hash = "78d52b08cfee94bf2e0440a436d84ff6a9b98e3b86135409bf4eebee20670751"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/mv_energy_input_overlay.png"
+hash = "51edd38d7e4ca97d7ab83aac0a7340b34b556ac966f437002a3fc9cadd3903d1"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/mv_fluid_input_overlay.png"
+hash = "0fb5625bfd4f87133573403c019d7cdc2c4f7ea720c9a46b71a66abef8b2f79f"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/mv_input_assembly_overlay.png"
+hash = "db3f67dd6620ed9919005b12c23580f2891291093425c2af09f979662f27b2b1"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/mv_item_input_overlay.png"
+hash = "8f9c00d6612dd4551e223c63a52e1b4c3e2d5937a74f84d13356f4679444816a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/mv_item_output_overlay.png"
+hash = "d5f7120734522fe20d6a450be67bf54fab09c57506cc9dc956db901b1b7e034a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/mv_mana_input_overlay.png"
+hash = "d76b2faff29cb183ef91b929bee3fba3562c5d9d2ae7d7911875afa852613b68"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/mv_source_input_overlay.png"
+hash = "a80bb696176c56d54bd26a804c183a468285291da93fed30494dd4085c4bb290"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/planting_overlay.png"
+hash = "a12aaf698dc22266ec9458bced9afd7c43cb905befddaa9ee59a998c4e4ea248"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/overlay/source_input_overlay.png"
+hash = "2702bb91042fef4597b5127f302dff0de316916d85f1eff2fd996a64b39459fd"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/planting_front.png"
+hash = "d5f2e6a75358dba684237a56b346d58b7504d52cf30485b2866a65ffd5728450"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/primitive_kiln_back.png"
+hash = "f4a367ab0aefd966b98a0885259da68f0dfef41c814811223fa31e2c694f3579"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/primitive_kiln_bottom.png"
+hash = "8cd40ff6ec16936a01dda045deef1759e26ad49e73849969e721811f085e1470"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/primitive_kiln_front.png"
+hash = "15ad95a25942d55580e144fe20b7848a1cb8a709e18943ed1c09b8c5bd60f4b8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/primitive_kiln_front_active.png"
+hash = "f3f14777ebb34138008d5c26ee3f790d0aec3c92d20e7af839a35712516286c1"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/primitive_kiln_side.png"
+hash = "c650e0a52b378b4954d187c3f14afd5f4f3d51583b3396a97a8d925262866830"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/primitive_kiln_top.png"
+hash = "94e760793df521eb7e67d18e89619c13f18a490f94be499aacc57f7aee351975"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/source_input_front.png"
+hash = "798da28b67fb65f16442e575a9565ca6ff28a3ae867731314178058e95320796"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/stainless_casing.png"
+hash = "a17d6c0d0547531ec4069dccc28eccfc0497075e86621f163fc23a5b5039366d"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_awakening_altar_bottom.png"
+hash = "b62d0edae413603234132f751babaa4345c8e0d41a888e790e5a9aa16aabe88c"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_awakening_altar_side.png"
+hash = "2f0f3c332a87764fcc8c04f29f429ea80d0fb5f5bc6c921ee7cf08c2a34ea21e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_awakening_altar_top.png"
+hash = "5c5834c2ae83d4f4405dde7a1d8692459d5d1c49ba2e269b6e3957f05cb96279"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_infusion_altar_bottom.png"
+hash = "478abdfaa8ba670d2a991cec69aac4a0ee023b11e0135d5b8f25e7ffe8af8156"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_infusion_altar_side.png"
+hash = "bb2e34fc11ebe438b4bdaabd2f5691b4c5f001a21a4bc83a5a27c7a82d064b53"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_infusion_altar_top.png"
+hash = "a80c56f1843a323fef195fdfa7e67a12afa9c1ddf2c54f8c26b3c0a433555f72"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/steel_casing.png"
+hash = "6174ba63013ec96f3ff12dd0b9e43ec61b67916f8f47687faf2cf9769e16ce75"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/titanium_casing.png"
+hash = "e17433f7b0055d26da40814821f1cca2f639e9acb30b1352b6f43d8f10286274"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/gui/energy_bar_xp.png"
+hash = "7bc9464d2f2bfe41cb7396594cad609ca8140e3eb805c279553c7d456bd6fda6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/gui/mana_bar_xp.png"
+hash = "6b005d777de090c65a35725356d35e83d75cc76f7fd6aad583bf99e98afee173"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/gui/source_bar_xp.png"
+hash = "e727fd301f47d5b8d9024a63ab283eeeedaf71a2364cdc8e2d5523fe1ed6efb6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/gui/water_bar_xp.png"
+hash = "c785328da1da865db63d3e23a86a4e8eafb41e729126f38b2b1ce5fb5c21ee42"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/gui/xp_bar_bg.png"
+hash = "8beb5bc27b15a9f65c642fa7771336c65764bd7dd48e951bb4a4fbc535fef845"
+
+[[files]]
+file = "kubejs/assets/codxlib/lang/zh_cn.json"
+hash = "9833592f40d2f740a35397b395e94df7b8b81f9c29b082a0279f60f6b693e830"
+
+[[files]]
+file = "kubejs/assets/craftingtweaks/lang/zh_cn.json"
+hash = "f2b0b0f81c036527ffe001f475f43494cf903f590c2211ef853723bd4e8519d0"
+
+[[files]]
+file = "kubejs/assets/create/lang/zh_cn.json"
+hash = "9edcf3fa37dd6bd7a3c18f87a1aa42fcae7dab333b2d5e3fecd0c6db49969df0"
+
+[[files]]
+file = "kubejs/assets/cucumber/lang/zh_cn.json"
+hash = "4f8ddfe0ae3a1c4ebc425fa5d96e78a80ec3bb89b69af62703186bd7130b23df"
+
+[[files]]
+file = "kubejs/assets/curios/lang/zh_cn.json"
+hash = "66b2ece102eeaf66d1c4b4b9f9dff3ecfe0a1b080e7b9349d585ed3b07bc5bc3"
+
+[[files]]
+file = "kubejs/assets/curvy_pipes/lang/zh_cn.json"
+hash = "55a3b4800c68006e87d4ec1fe94a5321de9409144bd6c7bda49d80c2eea27a7b"
+
+[[files]]
+file = "kubejs/assets/cwb/lang/zh_cn.json"
+hash = "c48351a363602df3c16fd4b7e2ed69269811a8cb80eccc2f49712ecef12c4d5f"
+
+[[files]]
+file = "kubejs/assets/diorama/lang/zh_cn.json"
+hash = "1a85e69404e27757c1d3e8bb282fe35dc813ef1d4c3c88e3036b45713fd0092c"
+
+[[files]]
+file = "kubejs/assets/dungeonconfig/lang/zh_cn.json"
+hash = "0c4acbb74dc76999a861e1cd2e30c9ce72f76b191758941ca916d77bce3a44dc"
+
+[[files]]
+file = "kubejs/assets/dungeons_arise/lang/zh_cn.json"
+hash = "bf2f1dc3169d09b8a0418dff335fdf0d9bd92299a4f6ed514128eb6bb7e2ccd8"
+
+[[files]]
+file = "kubejs/assets/dynamic_fps/lang/zh_cn.json"
+hash = "d8f9997d7bf6de6ba4f78739d6169980bde497d6baa0a12ae5361490cbc856e7"
+
+[[files]]
+file = "kubejs/assets/endrem/lang/zh_cn.json"
+hash = "2f4d4f764fc26a6dab02948e52b78cda9fcf1a8cb4a928ca2071366a41fa70c0"
+
+[[files]]
+file = "kubejs/assets/fastbench/lang/zh_cn.json"
+hash = "9e798ced037d48556cc2c58324700beaa36b26914e0a9b4d9a5c2d962da29e94"
+
+[[files]]
+file = "kubejs/assets/flyimpact/lang/zh_cn.json"
+hash = "9d41e81a77e7dce01b4684677129f27bc569ca46cf04173944ad5c4c0f5550f7"
+
+[[files]]
+file = "kubejs/assets/flywheel/lang/zh_cn.json"
+hash = "b0720dbc96e77ba206ebf5e984ad96c696cdd29cb9273fb16c16d85af64fb8ef"
+
+[[files]]
+file = "kubejs/assets/ftbbackups/lang/zh_cn.json"
+hash = "44694b0597cb45d2aff3744901c25ee41260b0a690a1672cc6b6879a3e79cdf5"
+
+[[files]]
+file = "kubejs/assets/ftbchunks/lang/zh_cn.json"
+hash = "c49c727f4145f4713f5ddbc340b24df5e44deb0cd5f80f03f080be0a1729448f"
+
+[[files]]
+file = "kubejs/assets/ftblibrary/lang/zh_cn.json"
+hash = "bad24b2f27b56b8c2429e2f46f906e18949c30906b23cc2478b2e2bde2bcd759"
+
+[[files]]
+file = "kubejs/assets/ftbquests/lang/zh_cn.json"
+hash = "3d95ad254082ec8faeb864b0df48d9db30d6aa5d95321327b09d7252d91e4890"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/zh_cn.json"
+hash = "49668c0ff87e94f583c6eade8ea05dc77dd5b9ecc537233a5fb732cf8116c2f2"
+
+[[files]]
+file = "kubejs/assets/goety/lang/zh_cn.json"
+hash = "47b94e415078cbda16b6abd1c0543dfd6daf5dd98a36aeeb3ef7debdf1607ded"
+
+[[files]]
+file = "kubejs/assets/goety_cataclysm/lang/zh_cn.json"
+hash = "5911750162c8196d505181ae977ba2d0c220ae94bad625acc6f99349ef606c7f"
+
+[[files]]
+file = "kubejs/assets/guideme/lang/zh_cn.json"
+hash = "c0f6335f165ff184e60ae5b241be49f0e735607e86c4648c6c8f702a9bfb89f9"
+
+[[files]]
+file = "kubejs/assets/iris/lang/zh_cn.json"
+hash = "b04da98bdde0528f824561c55ff1afd14bebb001f0e1da315ad560c3b41ebedf"
+
+[[files]]
+file = "kubejs/assets/irons_spellbooks/lang/zh_cn.json"
+hash = "8f7e2d8defea0efc4d54887c03d4d83bf190877cb9e9a66779fa7081b7f85554"
+
+[[files]]
+file = "kubejs/assets/jade/lang/zh_cn.json"
+hash = "4a5087de0a648448bcd811a002beddf3a2e4afd426434b811edd4670eb034b25"
+
+[[files]]
+file = "kubejs/assets/jadeaddons/lang/zh_cn.json"
+hash = "14add4e5c95d1ebbdcad5e76f0bb4fddd33262551150be56ae9e21e79bcda284"
+
+[[files]]
+file = "kubejs/assets/jecharacters/lang/zh_cn.json"
+hash = "42fd7868891d47cc4ae93dedf4747c93e47c7b98068cdc14e917e6a55fc18f0a"
+
+[[files]]
+file = "kubejs/assets/jei/lang/zh_cn.json"
+hash = "7823f4b38fcf9b071e5cd2d84ee680c526840ea22711d5bb5bcbc34c0a04cea0"
+
+[[files]]
+file = "kubejs/assets/justzoom/lang/zh_cn.json"
+hash = "accdce020895cc2c30e5451012bf287cb6b45c2f1d4736dfdcd9c616bc6b77d7"
+
+[[files]]
+file = "kubejs/assets/key_panel/lang/zh_cn.json"
+hash = "03428d91c8e627af2590270060afe3992179f864992dd96f8b83eaa4288bde56"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/en_us.json"
+hash = "def4166962b324b6ab791d79c26d649847079c7b3923b5f677d316f26e32a321"
+
+[[files]]
+file = "kubejs/assets/kubejs/lang/zh_cn.json"
+hash = "d3296bdd2f0fa1b5f903d7f1bd810f3e7add01b7049d9982380077dd7f871580"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/alien_music_disc.json"
+hash = "f8ae4cb062493071c2e6658b85dbe9c3374f20e13ed952263c4476ff49711577"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/astral_igniter.json"
+hash = "0f6df91026003e1f6f36346c9a21fd1ba9bd99dccb938b36ce46e57be1c194a2"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/fermented_poop_briquette.json"
+hash = "c693e4c38e7d729ae2b5464fded9fd68f845f3d6fa7871d556ff3676a6b37fc3"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/incomplete_analog_circuit.json"
+hash = "bca44dd749e6d3ed4a598a6c229b566752b190bb5e49d1fb88f5e8e649ad3817"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/incomplete_botania_flask.json"
+hash = "630f83b48305bb46354241d06d180ced93de4a7a4cae03dd361f8cbb3ab65b64"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/incomplete_botania_vial.json"
+hash = "b0a38fd743dfc96941afad96ead23cc415ad20078a24309478c8e1a36236be22"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/naiwa_worker_figurine.json"
+hash = "fa2dd0f3bd5a4b4c9386ecaca4bca819221e4cf959b8536208846fd8e7f8428b"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/starlight_altar_core.json"
+hash = "8ef6dc8921c3351b1465feedb929be375bd278ebd1700c1ab20f2768839cb078"
+
+[[files]]
+file = "kubejs/assets/kubejs/sounds.json"
+hash = "dd871c2be43a23e15de99eaba56396b6e056bded89cd46eceebb1a42860ceb88"
+
+[[files]]
+file = "kubejs/assets/kubejs/sounds/deep_space_static.ogg"
+hash = "8ac2fa38c4cc8cbe5c0d058089546a58efb6c4f36e55b96bcb51094696d9f381"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/alien_music_disc.png"
+hash = "4a012f75b904c98dddbe20721ac59bb08371555a7d0a3e9e7640b593fbd82daa"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/alien_music_disc.png.mcmeta"
+hash = "e9b8025fde1b09b0a4d2a38427b04f98f28a593045be6d177eb2b29164c872b0"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/astral_igniter.png"
+hash = "63548403157d904e1fd18c584fe3dd042782e46b02ce3da67d2bddc70ee0150e"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/fermented_poop_briquette.png"
+hash = "9dbbff98ad88ab223b9c23a114e38aa76e7d4c33542903c075d14e0c87e437d8"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/naiwa_worker_figurine.png"
+hash = "ba6d211066e88b424079abc4a3806a56a9ed5b3a678e7401c32ef3352537ced3"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/starlight_altar_core.png"
+hash = "670b3701b80b32ed2e4311ecaf5efc4248b8959971692bc9f9df3f977b72adc9"
+
+[[files]]
+file = "kubejs/assets/lionfishapi/lang/zh_cn.json"
+hash = "945f9f0a574b442d9f5f01be619d13612603c922eee8fb8b6b5e2cb341cf174c"
+
+[[files]]
+file = "kubejs/assets/lootr/lang/zh_cn.json"
+hash = "21400520e6059414cadd02b695095b91d9c3e83d5caaec367d3fc15d771c4850"
+
+[[files]]
+file = "kubejs/assets/malstone/lang/zh_cn.json"
+hash = "648ed46dd2d5e66ef1e6e1526d916d9e0fc92e6363532242f57346606a4d7323"
+
+[[files]]
+file = "kubejs/assets/malum/lang/zh_cn.json"
+hash = "1e25c3d52edbc3df5e68f35ea76beef52342bf9bb8046970715712c5e6e639c0"
+
+[[files]]
+file = "kubejs/assets/mbd2/lang/zh_cn.json"
+hash = "46380104a52c06a70a142cfe30305775c1615122d8cd4edbc70b0743d79dd784"
+
+[[files]]
+file = "kubejs/assets/midnightlib/lang/zh_cn.json"
+hash = "3fec476739aa4488c725f05959826b6ebedc22552e5865020bf5af37f831645c"
+
+[[files]]
+file = "kubejs/assets/minecraft/texts/splashes.txt"
+hash = "d4e6c18d1f34ad26e6a00017bf2032c12cf74f1bac5b814398e4f249106aaa1b"
+
+[[files]]
+file = "kubejs/assets/mod_menu/lang/zh_cn.json"
+hash = "19c7d162e0ade17ba83e29647311696c57f9f16e048ff1ebdf893d1cba23bf47"
+
+[[files]]
+file = "kubejs/assets/modern_industrialization/lang/zh_cn.json"
+hash = "f938244934ad37f8d168e489af1435d7203c26e7a052c5b77bfa2b4726771a46"
+
+[[files]]
+file = "kubejs/assets/modernfix/lang/zh_cn.json"
+hash = "59e1bc66e1816d333bf4d7171df7a838869e1f57e20943d38e29459829d4fe13"
+
+[[files]]
+file = "kubejs/assets/modonomicon/lang/zh_cn.json"
+hash = "a68de4f0774dc59924a2a39289163e4365b891e5f665518b9b8c2fde5028b780"
+
+[[files]]
+file = "kubejs/assets/moreculling/lang/zh_cn.json"
+hash = "21ab77a41020d70179c459b17c3b7ce581ca72d35247e560bb8d029c7aac95d6"
+
+[[files]]
+file = "kubejs/assets/mowziesmobs/lang/zh_cn.json"
+hash = "227f585328efe7c631045dcd56c0af65b53083908162f56e2849333b58cc40f0"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_abyss_symbiont_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_amethyst_crab_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_ancient_remnant_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_aptrgangr_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_cindaria_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_clawdian_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_coral_golem_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_coralssus_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_deepling_caster_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_deepling_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_draugr_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_ender_golem_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_ender_guardian_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_endermaptera_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_hippocamtus_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_ignis_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_ignited_berserker_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_ignited_revenant_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_kobolediator_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_koboleton_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_lionfish_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_maledictus_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_netherite_monstrosity_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_scylla_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_the_harbinger_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_the_leviathan_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_the_prowler_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_the_watcher_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/blockstates/cataclysm_wadjet_crop.json"
+hash = "64ad08be8a0beddb05685a4e74e0a94a03e2b74048f608aeb18c54a6f64abe08"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/lang/zh_cn.json"
+hash = "d9c2bc655ec3bf9c36598324a705eff2e0babd1824775ff44bf3f041401e9dae"
+
+[[files]]
+file = "kubejs/assets/mysticalagriculture/models/block/cataclysm_mob_crop_7.json"
+hash = "bbcfaa867346084faaa778179cd5379fdc7acaba5e0a059eb4b4e12c4999d918"
+
+[[files]]
+file = "kubejs/assets/neovitae/lang/zh_cn.json"
+hash = "4eb847b2ff5cc74604df7e01f721fc2c134d6b144effb6bd42c26d52f40ea21e"
+
+[[files]]
+file = "kubejs/assets/nuggets/lang/zh_cn.json"
+hash = "2251886c464e22eeaca1978339ee22db8177c2351b652621a18a337044ad0b00"
+
+[[files]]
+file = "kubejs/assets/oritech/lang/zh_cn.json"
+hash = "4fb69d45c7a607a38adde62f8f51138d95705739a94ebc2fd1f9edd3a4f4e423"
+
+[[files]]
+file = "kubejs/assets/oritechthings/lang/zh_cn.json"
+hash = "7937ee3cd12aa0f05744da9eb16047ec7d8b4cbe1fe8cc345a4ac9a75bcbd631"
+
+[[files]]
+file = "kubejs/assets/owo/lang/zh_cn.json"
+hash = "9b4387644bda8d78777d4458336b9f2ebb227c197584651cab0609e267197a20"
+
+[[files]]
+file = "kubejs/assets/particle_core/lang/zh_cn.json"
+hash = "0551b2fffdbf5558f78ad130e2903a343f2b7f5796b69fead5b50b43e9cc2ec9"
+
+[[files]]
+file = "kubejs/assets/patchouli/lang/zh_cn.json"
+hash = "1fde3ae2a9d78151192863822d93626ba0c7e28b417cc360df698634f4238d4c"
+
+[[files]]
+file = "kubejs/assets/placebo/lang/zh_cn.json"
+hash = "021e74dd623825f9ea52f4609678a7faff852bcccb760050e8ee0a06997263e7"
+
+[[files]]
+file = "kubejs/assets/placeholderapi/lang/zh_cn.json"
+hash = "3cc32d8e0e4c779b7d8d5663a25fc9ab577abc8d98b9b54ab1d04c021b55af05"
+
+[[files]]
+file = "kubejs/assets/pneumaticcraft/lang/zh_cn.json"
+hash = "cbeb311fb772d8c863abba5cb9f26f10c6b90cefc731b812cfb1b55484a98a51"
+
+[[files]]
+file = "kubejs/assets/polylib/lang/zh_cn.json"
+hash = "a843d4acc5a8c49df1a042e27036b47eb481a3855fba95c1d93bbe50a7072080"
+
+[[files]]
+file = "kubejs/assets/poopsky/lang/zh_cn.json"
+hash = "1724ae163fdba3cdf22693a4ac3c63af04288e2ce67530658e35c97bc0f8f8fc"
+
+[[files]]
+file = "kubejs/assets/reeses-sodium-options/lang/zh_cn.json"
+hash = "ce73f713cf75f50727dd83ee030d482f1fef3e617a3f37773f7c6c25cb442b82"
+
+[[files]]
+file = "kubejs/assets/relics/lang/zh_cn.json"
+hash = "459eafc59f22b7ec4cab6b56dc59cc5164066a1dc0f39fc46eb648efcd60ca31"
+
+[[files]]
+file = "kubejs/assets/reliquified_irons_spells_and_spellbooks/lang/zh_cn.json"
+hash = "a93301987bc58f01dda610bdab04c6d4aeeabdd8c39d24fbd509bd7b941072a8"
+
+[[files]]
+file = "kubejs/assets/smoothboot/lang/zh_cn.json"
+hash = "ca3e143a843a215a592f176649b2620dfa98255a54391ecc391d906ea093bd70"
+
+[[files]]
+file = "kubejs/assets/sodium-extra/lang/zh_cn.json"
+hash = "04752178910379cbfdd26990e94b366b4b31e003f673d1d9af5ca7457f6df6d2"
+
+[[files]]
+file = "kubejs/assets/sodium/lang/zh_cn.json"
+hash = "2a69ebd74dbe0d5aed695b07d4fe2edce4ebc8d4becd98c0810c4185602c9469"
+
+[[files]]
+file = "kubejs/assets/sophisticatedbackpacks/lang/zh_cn.json"
+hash = "59dc9ed6bb9426e9007bffd5a29e2f1491d280b2bd76661e3d35f79432b2d50c"
+
+[[files]]
+file = "kubejs/assets/sophisticatedcore/lang/zh_cn.json"
+hash = "1a6ffa46210d9769b8e87ffef246e3021f14cfe560046bcabb124dd6636dc64c"
+
+[[files]]
+file = "kubejs/assets/sophisticatedstorage/lang/zh_cn.json"
+hash = "90832aba679e837120fbbd6b6f3ce02f50791c6bc3315eb740c347171bbf6d85"
+
+[[files]]
+file = "kubejs/assets/sspb/lang/zh_cn.json"
+hash = "825bbdd6f43da25788a30c635832574a8cdb91b30456718094473e4842e3c1cf"
+
+[[files]]
+file = "kubejs/assets/storagedrawers/lang/zh_cn.json"
+hash = "626bb757d416565158dfc841f1e6f532c304b0e9ce35f9c4471f35476e9e83f8"
+
+[[files]]
+file = "kubejs/assets/supermartijn642corelib/lang/zh_cn.json"
+hash = "cc35a304f3c5c3ca7ff4cf1d97d94aef7735c394b9e76aa5329955d008b1fa94"
+
+[[files]]
+file = "kubejs/assets/torchmaster/lang/zh_cn.json"
+hash = "5800fe8350174a3f481acfa400ca30bc6def7ac330b5b440b790afce448a2849"
+
+[[files]]
+file = "kubejs/assets/trashcans/lang/zh_cn.json"
+hash = "8c69f0e4b94316b2abf234266249383a5154768594e848e354cdf4c507b34a16"
+
+[[files]]
+file = "kubejs/assets/trashslot/lang/zh_cn.json"
+hash = "2e63d8e45c91f34b024efb7f54facd61106ff16c0d7705c92fbadaa51ae8b88b"
+
+[[files]]
+file = "kubejs/assets/txnilib/lang/zh_cn.json"
+hash = "f96ecf79b068f881c676fe0e2122ed39242be83983cea3daaa167a88e0673982"
+
+[[files]]
+file = "kubejs/assets/yungsapi/lang/zh_cn.json"
+hash = "262944fdb99f60aa742ada70156330e2c3677a362cca4e4e8d253419eae8da2f"
+
+[[files]]
+file = "kubejs/client_scripts/ae2_progression_jei.js"
+hash = "04ea6467dd012c5728633320d715eb9d24b87d49575d92cbe881a5472f356c19"
+
+[[files]]
+file = "kubejs/client_scripts/arcane_and_progression_jei.js"
+hash = "6d81c2723f1d7d08badd33756387d979a8d23557671cd0e08ed662c5ec14a34e"
+
+[[files]]
+file = "kubejs/client_scripts/ban_seed_reprocessor.js"
+hash = "6354116ee3a133bb0fcbd13f9b887bdb5afc0aeed01d17bb1f0a66060edba1d1"
+
+[[files]]
+file = "kubejs/client_scripts/curvy_magic_jei.js"
+hash = "89dccf1e05a73a74e145d558d854dc6d43571a529c7fb153e2a3ed4cf2225e76"
+
+[[files]]
+file = "kubejs/client_scripts/early_game_jei.js"
+hash = "cb93eec877e375bf1a43c619dc8485ad43efe2b7fdd0bcaac410fedc8d979eb0"
+
+[[files]]
+file = "kubejs/client_scripts/main.js"
+hash = "3df46f0add819bf2602642215b5c62f0581ffdaaf97e77c80a8c4d966e05adcf"
+
+[[files]]
+file = "kubejs/client_scripts/mbd2_jei_ui.js"
+hash = "91693ef2f14fde00ea29643dbfde7679d384b2f73ddcfde0a3f87e98699c0df1"
+
+[[files]]
+file = "kubejs/client_scripts/modpack_bans_jei.js"
+hash = "24d334794b0bed89cd88f57bdb288b611797ef2f69a6cf27cc0b4ca0fb544a9c"
+
+[[files]]
+file = "kubejs/config/client.json"
+hash = "0aeb4cb329b896e33a0777a1683b0b813a6f2f0adc5bc2cf3e6d10e18e442fef"
+
+[[files]]
+file = "kubejs/config/common.json"
+hash = "e00a67922942660d77c213379b5128a46c5abc894178b0be04006d325ff5f6b3"
+
+[[files]]
+file = "kubejs/config/web_server.json"
+hash = "4a31f33dced52d28eea1b1801bbb12d2d8bf0d5ccdc66878457423da714a8066"
+
+[[files]]
+file = "kubejs/data/ae2/worldgen/structure_set/meteorite.json"
+hash = "3c97147b3f027bdf2d10ba1eaecd23c23cea1fac06fd2bea312bf1234f42326e"
+
+[[files]]
+file = "kubejs/data/animusnv/recipe/rune_unleashed_nature.json"
+hash = "4bf4bef696fade471329dad24eb7ee9cf0312cc7d0209bcf64a44a671cbb6038"
+
+[[files]]
+file = "kubejs/data/appbot/recipe/mana_cell_housing.json"
+hash = "19763db34b05fd4eb3c2b5d93cdbe980ece557955109817c72a0227d554eb88b"
+
+[[files]]
+file = "kubejs/data/arcanegrid/loot_table/blocks/controller.json"
+hash = "09bd8a595a47be9d023936a18f431817db064ecfd8febeb0fd5e3813e5a90adc"
+
+[[files]]
+file = "kubejs/data/ars_nouveau/tags/entity_type/drygmy_blacklist.json"
+hash = "745d9e154d7cf889ac3e34d2f4909144348be621d2610f08adb3294911534dbc"
+
+[[files]]
+file = "kubejs/data/ars_nouveau/tags/entity_type/jar_blacklist.json"
+hash = "745d9e154d7cf889ac3e34d2f4909144348be621d2610f08adb3294911534dbc"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/aluminum.json"
+hash = "9d7330771c60082bee68dcb78693a6f320a017282819306f0e04055c20e43b9d"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/amethyst_shard.json"
+hash = "a1ab86ee9d1af246b0e4e8b3f42972a4b27b6d4a578e6b6bc29bbdf3bcae08a5"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/blue_ice.json"
+hash = "fc959078c60df6388daecd1d4c1136ea9f8fc250a1a3ee13c73c2531c9651915"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/bronze.json"
+hash = "50de588cd4555807a8b8eb0c85a95f91d6522d8b0c3ce4caed0d74b54a362694"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/coal.json"
+hash = "63cdf1226ed39f992e4a4123124ceef3f8ab8c893b8fcf4a042b32d5f706bb4c"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/copper.json"
+hash = "e5772752fa780f1ef49837422d22615e54dffd73785f6a81b74a8c62b375842a"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/diamond.json"
+hash = "2b0d36335f6e9391f2ba08241d83f83a99bdc049a2c2a22d651432aeeae556a2"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/electrum.json"
+hash = "a904e3cee2455c542917dfdee861e097d8f54095e0c6890e760548ca508d891e"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/emerald.json"
+hash = "1d3bdab08642e1648b0ecf448616ec70e3f23cec803df98599a8721dae516dcc"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/glowstone.json"
+hash = "5ec0fa5afe608738fa10bb61baf473d8c594b551c3c035353582a934d4c7c879"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/gold.json"
+hash = "74d4f9cbd82f7208a5aaaad2cb8256832f4778df43e31da2d0d5ae48fb45ca15"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/invar.json"
+hash = "b02fbf9189e86fa177e4061459d5cc8e688c5927133f409748153b48f5a4a567"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/iron.json"
+hash = "6def3df661b17a5267e693721a236ace055e352db43ed7a75096b0d6e044ebdc"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/lapis_lazuli.json"
+hash = "f208c329a32845b0e81e5d4d19123a0e6b522c52fd1c806b121a8342942d8e3e"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/lead.json"
+hash = "106f89fb6daa4c0ee736f19a737d23d3632df7a579a139240b9f48bdf612e65a"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/netherite.json"
+hash = "5abf73efa2cadb4f3ad26f47b84c52ebb295a27ab1e1d9f1d9b6ab0eafd54306"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/nickel.json"
+hash = "dfecd2cb5d61a877b274107fe8f9ef07f0e89a1fb64bdd94149172ef9c632dd3"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/obsidian.json"
+hash = "d1e5a1c338a49e825b34beb776c62e85cfba3008583080deb9e80ebf6074a1d2"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/osmium.json"
+hash = "5d2b15ac737aa98d405fe338bc9c424f06cb00f902d1a9e390778148edcb4982"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/platinum.json"
+hash = "ac8c40dba73a10d12e3e9edbb2c86f404a2160cfbcf11201bddf90fa39da6a1d"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/quartz.json"
+hash = "bad9ff2e0c5962afc14df5d966dabeb03068a0e01e664ea2a26e5377c6de8da7"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/redstone.json"
+hash = "5c6ad1adb76582b10c841867ce161aa06cf0831c9390a5662dec31a289d74d34"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/refined_obsidian.json"
+hash = "d469eacb0614f87f896c61c6551770ae635b2047b090252016ded4221d5248b8"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/silver.json"
+hash = "46acb4ed88ae225ba1f658f8bd2bf386b2171c50cb9f0c3d0e97fcd32dfac222"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/steel.json"
+hash = "f71dbfe825abf05d1a22eb7b5683ab225ad39e1d12348e8244d713528643c3f5"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/tin.json"
+hash = "ccaf23b86920b301b7a73909cb91847ce6c47d38f628fadf23c31436ba91b4b6"
+
+[[files]]
+file = "kubejs/data/avaritia/singularities/uranium.json"
+hash = "fa388b92838f73b3972a44d82f97243ad3da5fe60da95270689172e734ff34b1"
+
+[[files]]
+file = "kubejs/data/avaritia_integration/recipe/infinity_me_storage_component.json"
+hash = "59a8ab543562838201d1918ab09530437986a19d2a0f7a22e4896c8eb00d4e7d"
+
+[[files]]
+file = "kubejs/data/cataclysm/loot_table/entities/ancient_remnant.json"
+hash = "19fb7f0c0715b94cf73563cfb6ed450db2910d6c246bf8aa9c16f12b6761d5f4"
+
+[[files]]
+file = "kubejs/data/cataclysm/loot_table/entities/ender_guardian.json"
+hash = "45dc140aa498d64f1ea1f56e85eea74d8a7a9d7c0dde4247343b644b450c0a6d"
+
+[[files]]
+file = "kubejs/data/cataclysm/loot_table/entities/ignis.json"
+hash = "a0ebb8c569d3008e2c96853601413d1725e09eb1bc60c66b50a6df216db07a8d"
+
+[[files]]
+file = "kubejs/data/cataclysm/loot_table/entities/maledictus.json"
+hash = "a73bfa0107155579737c31e47f7766d5b5dfb210c07554a5c802d380d0bf753d"
+
+[[files]]
+file = "kubejs/data/cataclysm/loot_table/entities/netherite_monstrosity.json"
+hash = "9bd3239feabbd15468316ec3df76247f021daddcd592593d6f73d28052bf4cc1"
+
+[[files]]
+file = "kubejs/data/cataclysm/loot_table/entities/scylla.json"
+hash = "2f249ef16b251b585e313e981acd1ee83e4eb3e15f3f6fe342cf272057e84a85"
+
+[[files]]
+file = "kubejs/data/cataclysm/loot_table/entities/the_harbinger.json"
+hash = "219ca0c73129bae3fdac0a1350b09bec6fb87fbd99e78e8b63a88552cdcf964a"
+
+[[files]]
+file = "kubejs/data/cataclysm/loot_table/entities/the_leviathan.json"
+hash = "9aa7d9aef0eb8a28c4252e1462a46447f8afd43dee30e745260a7695cf18d2d1"
+
+[[files]]
+file = "kubejs/data/cmnh/loot_table/blocks/astral_rift_portal.json"
+hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/abyss_symbiont_ink_sac.json"
+hash = "2ead2e542fa9bdffd9306ce5a701887be7b9899a6159eedade84e7c7af3747d5"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/abyss_symbiont_lacrima.json"
+hash = "1ea0132cbd878c05eaa74cbd56cf289e5700d78929090b2d9ef522e3eb04e189"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/abyss_symbiont_sturdy_boots.json"
+hash = "42e7366b2daa6b3de9ddcb796149c42d8dda8e12d7c59d8451459a7195d3eead"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/amethyst_crab_meat.json"
+hash = "11faa9bec1e6766d6d162285b6f230dc3d0faf7565bd16f9344b3b095172c932"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/amethyst_crab_shell.json"
+hash = "a924a5f5a3d78e06018b8bffc6124b1d769228705297f0432f44831605c72b39"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ancient_remnant_ancient_metal_block.json"
+hash = "1f062a82b82cbe8e4a66518f2a6ca1ca4d0353d53addfc3ddf387f69768df97b"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ancient_remnant_necklace_of_the_desert.json"
+hash = "0dddce3a8b504299d87fc7b60b0fed5a971341fcf73b9f39e5375816704b4c5c"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ancient_remnant_sandstorm_in_a_bottle.json"
+hash = "7fc92429f80b6b92ad6999cbee41924766f77faf0c17d67adece3e9d32a94844"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ancient_remnant_skull.json"
+hash = "87e9984770ad6dd03ffbecefc2bfd6893b74a6c03d219dee963c2104308447f4"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/aptrgangr_black_steel_ingot.json"
+hash = "0b48629874673ed79abf6311c94129903f37fd8015ac8af7742412620a2f83f9"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/aptrgangr_head.json"
+hash = "46dce5d6f3aae97d61a2830f3e36b1a98b215dbe9c98588c4fdaf1be8ccd8e8b"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/aptrgangr_strange_key.json"
+hash = "4489a823eb02b405c0e6866f308bc38fd865b7d768d27b590400c8bb827e2cc9"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/cindaria_lacrima.json"
+hash = "6120fb3aac18569019f92be4046e855690757b4abed82fb133be76d1fdcbd13e"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/cindaria_sticky_gloves.json"
+hash = "50055d71753962dd4ddb7d9b79e2203f5da51e8c3292df980c014e55a58bc168"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/clawdian_chitin_claw.json"
+hash = "29b229dc35ccdbcfa46e8d79421ec5b400a3fc91e6fc160688a5e8d6b694a404"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/clawdian_lacrima.json"
+hash = "8e95b188d88dea98d8289946b846e8d7fb1458b2bafe319cff389a4edd0c68db"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/coral_golem_coral_spear.json"
+hash = "8d05dc58e7d31ce15f7fea703f692dcc44efb6690517ab53d45d4fe446be8192"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/coral_golem_crystallized_coral.json"
+hash = "1b869626947ee0a55adf306d1858dc04fd81330f60a35d03ca6ee6cbf3334553"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/coralssus_coral_bardiche.json"
+hash = "5d60e2d440ef7cbda87ddedfdde16543e1ae7892d7019d2e1dbc3fc6c28c0f81"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/coralssus_coral_chunk.json"
+hash = "4ba1e9db564077fdbdbae69a971a4ce13cffbbfc2e5133f3d750b3668570e542"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/deepling_caster_athame.json"
+hash = "32e0f7fc84124cb03c161c59217e9609c1a79fc27038d33a2442bfb45ae11a57"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/deepling_caster_heart_of_the_sea.json"
+hash = "4e30cbadb87a7f485f606582f863222e2f88c07325aedffb118157c8e7c8f0f7"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/deepling_nautilus_shell.json"
+hash = "2ad6c817cc35081d2856c253241f053339426c9225d5d0ebac9b4244a5a2e24f"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/deepling_prismarine_shard.json"
+hash = "6bc9ecf74dfd8aeef514a48b734ce0410a3a59fcd14af4719d7f1d23d78f7c58"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_ancient_remnant.json"
+hash = "581f50fd4604448b7b6bb9fab9e1916a01b4671ff37811f6fd3461656423f197"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_ender_guardian.json"
+hash = "b06fde645e3424040b6e35978152db1233b157a0145757285a39d4ce5cc77bc3"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_ignis.json"
+hash = "17479f9305ca553f0d68b072c0fa4604bbffacf3c1f9d2bfa52707c99d8ece54"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_maledictus.json"
+hash = "19fa08bb44fcdaac6848f6e4e745b0cf630bfc731ca7aa614fb0ee2223778b0f"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_netherite_monstrosity.json"
+hash = "e0cd853ab5a5ae0854f076b13a73ac80f57e4bda439226c6781e9b72c658410d"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_scylla.json"
+hash = "f7fe6375a48eef6b9279dc40db7a25e619391afb7df765ece2ec47941e9c6310"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_the_cataclysmfarer.json"
+hash = "de9ba3608c34d599d5301524f3b77b3b947d5ad14ec846d92a2ad9e53ad8cc33"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_the_harbinger.json"
+hash = "19a8e5be8085d507ba1f491d282c76d3a9d4e209e3c8f117adb9f70d0238d520"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/disc_the_leviathan.json"
+hash = "e9ee6f92effca827a234ebe304ec698f443f55d955b64b2f906ada3042b96bf9"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/draugr_black_steel_ingot.json"
+hash = "cb9809fc7e961382acb66c1ab103ccc94f77debd9a5a7ba0a9bddfbfaa34df0c"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/draugr_black_steel_nugget.json"
+hash = "87893acab50654f3a04b4965b38342820e3dc45c93555c9b805de47952f7567b"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/draugr_head.json"
+hash = "c36697d7a2164eb98bf92fa0f207e049ee0c8111d48c5792b6167bb9ac325cda"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/draugr_ring_of_grudged.json"
+hash = "84eb7300e3d65dc4d2aec609e737219d24cd93d0622b0491f1cdca060a7d26c0"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ender_golem_void_core.json"
+hash = "861ecbdf6bc20c31589a93d8b65c2a70a1b8737b507953f8ee61fc68945d1e79"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ender_golem_void_crystal.json"
+hash = "171f6b2cbbb703db8e5dec657352abef91b0825da7e12f957b51fe0a484c8059"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ender_guardian_enderite_ingot.json"
+hash = "b8b38574bf720374dcc11fcbd3f5576c5faa6299282280b08a5668533adc9417"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ender_guardian_gauntlet_of_guard.json"
+hash = "17835e3c98a2d70fe35d2ae684e220ad60d3cee376b03a97201726f59623c434"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ender_guardian_void_stone.json"
+hash = "8dc4a7669823f8b0550b724e17a6b0a121bab5f9a35d8a5927359086c757df2e"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/endermaptera_void_jaw.json"
+hash = "a5748c456c68d86ca2b5d1d40bf097881589f5f63f220593665b0e9763cf7847"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/endermaptera_void_shard.json"
+hash = "06044f51bfa95b0d1d90138ef9242a8f1e7d9a630b8ed91597f322faf0412c83"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/harbinger_witherite_block.json"
+hash = "64f00f3f4f5e6b2e262396e7a640b0994295ae5329e9cfcf669d0ae3c6e0b928"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/harbinger_witherite_ingot.json"
+hash = "f860072cae1d853acf56b98fc293ab8702e3096043074b6624517a3711e7c5df"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/hippocamtus_azure_seastone.json"
+hash = "6a8a39c7cb6b5de024a5d14242cf9451f2d0cb0db0699fad878d5bfd584a67fb"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/hippocamtus_lacrima.json"
+hash = "041ec941ada77a417398cd1b5b63de2aa5e2d16cf977258d4eef0b7e23c490c8"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ignis_ignitium_ingot.json"
+hash = "2fb1f8f2a1215e17fb42a9ff132c71a5743f91028f3d979c1321b3b0136c233a"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ignis_upgrade_template.json"
+hash = "0dea62e9b67677fc0b7576059ca652cf1f82fe5f5aebdc6db0a593fe2b6363d6"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ignited_berserker_dying_ember.json"
+hash = "32ea23776c9053eeedf04687e3dac7f007985f9b31453a6ec74babc27cf84565"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ignited_berserker_soul_amulet.json"
+hash = "5ee55c469777c4f268cd8f2883967c5103e466eed316261c79dbfd43608b6618"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/ignited_revenant_burning_ashes.json"
+hash = "9b7dad5986b942e383b6be9f16fabf3efd574106694f08204091cf61bc20dfe4"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/kobolediator_ancient_metal_ingot.json"
+hash = "0e3d221bb34e5b3882a74c6970433e3e37f686b9f9755747bf4b96730b17362d"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/kobolediator_skull.json"
+hash = "0ad8b2934ccc241246fd559236e4c49165efdf8b619ca94d32eb6016f6dc8d7a"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/kobolediator_unbreakable_skull.json"
+hash = "7009a784cf1d158ecb099f05fd552989978abf1832da255414a074e2fdd927fa"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/koboleton_ancient_metal_ingot.json"
+hash = "b8f556e1270b988650688d318566a9f2c626b4e71aeedaa55640a539fc42789e"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/koboleton_ancient_metal_nugget.json"
+hash = "3114e4ccfaa090eb9048334c12a3e246ac2891252eb74bc0b555aefa793913b4"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/koboleton_bone.json"
+hash = "33d64e7bca594779f6deca1ae91f5f888f6820af65d7a3eb05c860c1d304de34"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/leviathan_abyssal_egg.json"
+hash = "83046a280bd4ed713f3fb5bea7507d228be1e63a036335d4a89e336bbc426eff"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/leviathan_tidal_claws.json"
+hash = "e98a92e49171d16264fddeb12e084b42565ffc079886c3d282a8bf53cf361584"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/lionfish_raw.json"
+hash = "aeebd915eaa24aea97efd9ced81a43f4855d1c476f714b79b935a82d144a4624"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/lionfish_spike.json"
+hash = "c2ae1256cb7a0b3026030015e1f0a773c757f1c4f415eaa918dcd4299d2ce0ae"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/maledictus_cursium_ingot.json"
+hash = "195636f239dd61f9cc61f9597b0477dc4bf4ca7158767922280ddff6850414ec"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/maledictus_spectral_arrow.json"
+hash = "5a4426ff415b5dd3ed081454860d03611e030b60c5ffce175b8a00245f032357"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/maledictus_upgrade_template.json"
+hash = "8128a772a60b005904ec9eb00d57ce617ef9c27159808351e0bba31b339bcf2c"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/monstrosity_infernal_forge.json"
+hash = "7786e1faba79c8577f205755f0ee720471e56eef0c1c248ba4c48d57985d3625"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/monstrosity_lava_power_cell.json"
+hash = "2037828551a9ff2933605365df3578d093b0b70f9a843938f35d81dbc76bfcbf"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/monstrosity_monstrous_horn.json"
+hash = "8d6baf3b6b7b17224cf762292234a804293bf7e13626fd1d838ca1cdc01bf507"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/monstrosity_netherite_effigy.json"
+hash = "e12f0c7f85da9f60ba28e660ffd27602dd5ac99dfa945314dd34003d59ae8322"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/prowler_emp.json"
+hash = "cabfc22f7e9b3d6a5cc2f1406b70fe39639d83b07eb3c0d6005dde9511f52962"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/prowler_iron_block.json"
+hash = "13e295fd06fb88e11556f557656f7b22689f5d6994546897548acadacd42f9e8"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/scylla_essence_of_the_storm.json"
+hash = "66ff6a2a061fc3738a2b0be7987ccd60d8d1d70eb433363045c05b607f144d0f"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/scylla_lacrima.json"
+hash = "18e4cf9a14da73929899ac76be2052e6eb76ae182f0df977a1704cb6e6aa0fd5"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/wadjet_ancient_metal_ingot.json"
+hash = "f855881451203ef22bd6c73baceb2b52745a28809a9652ffca7c05e72ff852f7"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/wadjet_khopesh.json"
+hash = "cbcb716cbc71a4b11b6e65466354bfa7efb26496bd4a5bf9aaa32c392d97943a"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/wadjet_vitality_ankh.json"
+hash = "70c16b88bd9ace3320c16601bcbc63d32bf2bcbef31ca2c81013224c64c55ebc"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/watcher_iron_ingot.json"
+hash = "9232537611d1207b0de403d28f10d7f1896f1214757e63aab12a5896da4fa9fe"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/loot/watcher_redstone.json"
+hash = "48b50c2f66502d727274c5637299100c2b8ae06412fa56817bbc5963330471d3"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_abyss_symbiont.json"
+hash = "aac053881305f6525281b7d76beb3b16afb35e0b27f406e057474d7dba95ef2e"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_amethyst_crab.json"
+hash = "458c55352b25e98fb7919c05d103773bd24873abdaeaa7d469e6f8f83ade6ae9"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_ancient_remnant.json"
+hash = "e8dd4539534190cb4fb99516248bf370c79e088d82e6d68255e7906fbf52168a"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_aptrgangr.json"
+hash = "e2c2654fc56144ffe54176bb81557d1cc2c07a1a043f2dd119d82ba4825c25b3"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_cindaria.json"
+hash = "35a6ba465655867c04eea9d096dd9bcbd370ff004dcfbc164c4a8b1f51caca03"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_clawdian.json"
+hash = "eff67a3faa935144e13234b2c793b7d22ea35536142d21fd4fad05c496d36488"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_coral_golem.json"
+hash = "f1ea4351e504edd70b97be24f121196ee013edf0b0b78b401e2f083ccb8cf4eb"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_coralssus.json"
+hash = "99db81bb06ce551a0ab3e3b0bdb9b725b4294e9fb35ad5012c8c49c439253860"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_deepling.json"
+hash = "2a3c228f8831e00a680fd9d3a3d8b7fa087066f1a617fe135dec8a81eb1e8e35"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_deepling_caster.json"
+hash = "beda8eb93e303f8a48ab1bcffc043aeeb3d773f1e7b2fd0c0e6d8ac1938265b4"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_draugr.json"
+hash = "565f28df519546b57fff3fed52e116ab2b6346019005efa2c22bf1ef31ff42fb"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_ender_golem.json"
+hash = "d15211a44b7a3605c3fb9d963a46695a6643a3dff3d7bc21c8cf81dc262d0387"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_ender_guardian.json"
+hash = "1bdc497cc009ca7f051449732f7bcca3f3eba66dfa582f36b682778959dbdbfc"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_endermaptera.json"
+hash = "9787b368bc23bf94eaadca74ad9fffad55226827286e9464c1249af648532c29"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_hippocamtus.json"
+hash = "d875a72aa1a95ba878e0103049fa0c4cb3daac35b5ba1f2fdb9a2a0721f56ced"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_ignis.json"
+hash = "dfe04566626105e778e7965edeb5d209fa7855407be1c2a28452b62b3e92cd77"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_ignited_berserker.json"
+hash = "8e7841c72ea272c4ffda841016c7de15884bbb2619240c0527320bb448ea93c0"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_ignited_revenant.json"
+hash = "77316600b75e31b6256f96114a53709e03354e8f7f12a16457ae0c2ccd111e97"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_kobolediator.json"
+hash = "f414c5307840c9d0c94c0e55d36aca646e3d2262ac598f3553f1d4be1a4bb04e"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_koboleton.json"
+hash = "227e77bcb03f007478dac7997d4eb2ae9b356a261d7ef739638eafc6f370f855"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_lionfish.json"
+hash = "d91e0e17605fa18223175377d910335221f7d40dc386c51bd3b6fa0902209537"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_maledictus.json"
+hash = "b2f0a07e506449aff75c3db8cc64b0685372af8d83989c26e89f22e9fb28d4c4"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_netherite_monstrosity.json"
+hash = "a3aad9451a31228dacde4a22875a8109da54512a0c1a03e053e5dd749390b665"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_scylla.json"
+hash = "e67f99d6bf0f306d788847d17da347e06213830a09f0423a4a7ae24f80bd28ec"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_the_harbinger.json"
+hash = "3b137798f691de4bba09b014a5a774a7ceb2d366bf0246bfa6568e6580a8431e"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_the_leviathan.json"
+hash = "b7846218a08a47674739bad3fe5cdd5d8154f4c33f2ee60d58890eb7b62eed80"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_the_prowler.json"
+hash = "dc4909b45775332d14b8506738f6e841919485cf7cbedeca61ffa738cf8a831c"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_the_watcher.json"
+hash = "6fef099d7c93197dc2b29161b3c51caa314cee04768348746c5a653d1c5b3612"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/seed_infusion/cataclysm_wadjet.json"
+hash = "4fdda402f7ed89d3fe815c6dde7c77509768b9594931ea0edb4b0ca97cf06d13"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/abyssal_egg.json"
+hash = "e9925e7d61583a803f947363ed41874c25cec7ea5f42b8b4f219aab7301d0c46"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/amethyst_crab_meat.json"
+hash = "17e2c51d34574c6959a3c41e83bb342328b44b3824536ab4fcbc68987c57533d"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/amethyst_crab_shell.json"
+hash = "687f214e98a3b9113175749267ec8daded9690484edfb4955f84c876ee4b2f2f"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/ancient_metal_ingot.json"
+hash = "6b2dca010272a70eacc84d9cdf0365e51334c17da530ff9a09df6e009370ea14"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/ancient_metal_nugget.json"
+hash = "85ba10ddd08ac9338163682e830a78d818bd357ece1ac48caff0bad6e4e4ce6a"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/aptrgangr_head.json"
+hash = "51596917de1daab8113baa9ea48dae3b064c793429b138edbf40d071ecc7c2ae"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/athame.json"
+hash = "aa27d5cb012a43739a24a31e7ad37f85b59c3520e85f86d3eb7acd3373e7c8e4"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/azure_sea_shield.json"
+hash = "f59ee0bd52f61577ccead1516ded08effa0ad06b13f87a688c0ae83b376830a7"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/azure_seastone.json"
+hash = "525a96d8befd8dc9d9ceec029a4ceccac0a8df1e88b794bd82bb1dd7fa7875ba"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/black_steel_ingot.json"
+hash = "7b28116c3c6e2457badce3c9d9f0a93067c2c834fae67d0372073f2f6798fba1"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/black_steel_nugget.json"
+hash = "84f633ca0f444c12376431372f078e3375c66a087d32c4254bc12e4b51092ce6"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/burning_ashes.json"
+hash = "c52008a1831992ddba07ec2a7f91b1a2d4d582c1dda1910885fa7d99d7ceaab4"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/chitin_claw.json"
+hash = "cd67a17c1bfa894b3b209a6ba64169cc10ec74a2e6704838fa50ebe85fd243b7"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/coral_chunk.json"
+hash = "f3482704f93960b82f14a83642638bdcfe06b73795333c04fd853476fa53e12f"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/crystallized_coral_fragments.json"
+hash = "7af2f2a3c3fa1d4541a6c885f1641ee9804c9ff551c5c8d983b002806986bb97"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/cursium_ingot.json"
+hash = "862e911432719548f5c3d609c14f5918dccfa20fde7657b2088b44f67d79f31b"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/draugr_head.json"
+hash = "b7aaa4f332005fea76d0fa981acd76e33ad656a51ef7f02dca6fe76c4966610a"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/dying_ember.json"
+hash = "0e3f600d9e59540a91aea8e3f316797e32b0055a2a94914e4e3dd7c066bb3fcb"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/emp.json"
+hash = "f9d29d1e7df196d0551b19b5dcf6047233cc5c96d5daaf81a507b2eaec86b8a6"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/enderite_ingot.json"
+hash = "5e977550d100348c0fcbda3eae483ec84d89905a266a79cfa104a5a30123d763"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/essence_of_the_storm.json"
+hash = "6353faff70f3be81a33ec4425a94c45fc921c1237d4e92d1e504d2d9795fdee4"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/gauntlet_of_guard.json"
+hash = "00f05ccd5b2c6104c83ff85a39d0d10ac1cd8daf83155101b702ea2c5de50b97"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/ignitium_ingot.json"
+hash = "b6daee69355acf9f2eaa5e6c49bc0f1e513b47d0d15cb04369d63d7b41ea6eee"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/khopesh.json"
+hash = "8567b616f706d0c9e846f417b4fc7d40ee012274390c176c215feccca9808426"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/kobolediator_skull.json"
+hash = "8473458f3e87ef8fd5343ffad1be1acf35cab055293d49e8e87a43dce5b0fdce"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/koboleton_bone.json"
+hash = "60aa64f97f87266ca9bce84e54cce260cbd983e7bdd6d2b57f5b49416e3afd09"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/lacrima.json"
+hash = "605c8b81d2f02a098100a851c867788f058c8c4db943ed6e3aef993f79bde8d0"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/lava_power_cell.json"
+hash = "ab004ca4d95948a0e2832d5e4f5b0522e2883d98ae5a2051f63cd72ee990b34c"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/lionfish.json"
+hash = "3856826050c0c79b53a27a527f4b1c57c063bb1f87f7cfc547f0172387cbfeb7"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/lionfish_spike.json"
+hash = "78bba74466d2105bbcbf728bae5423990e05da647a55b3590d254ebb7f401021"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/monstrous_horn.json"
+hash = "1f4da7be5682e6a7576dec36ead2f553fee417e6cbc4b5820e52632efba56ec2"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/netherite_effigy.json"
+hash = "ba8ebb7fbbfcd714a074fb663cd9f2be52ff90c20c2e2839c0d6f2bc00e6f61f"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/remnant_skull.json"
+hash = "2fba0aa7491b1b6f3789ad5c76fe9a04ce06d7060592f0aae265cd4761ccc0ff"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/sandstorm_in_a_bottle.json"
+hash = "7250a6e9c2945cf943c9e89ac22b7d0d2fc7e5593008605f5d08f8f0c4727274"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/sticky_gloves.json"
+hash = "a8d73e89b816c38053557fb54071face4b3b1d496ff96051df0fb17710ded318"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/strange_key.json"
+hash = "6e68e79d4affa671c04a212a087b23caaa5696fb9104cbca705df30897805ed9"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/sturdy_boots.json"
+hash = "cf146e6b7ea952ae2c1a2a104140c13c044c9db658e5522feaa7d24340eb6f9c"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/tidal_claws.json"
+hash = "5ce8bfcbe8425bf5d85a5d2d6c1c4887cd4869037d27cf104121e1e55ce40cd2"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/vitality_ankh.json"
+hash = "3709fbd8381a3f86c759b56a104a59f270975deb72202bf9aa009711fe9f541b"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/void_core.json"
+hash = "4ea0f86c404bd550fa4050d2ef03c8c9ad2f763681f5f6b93821178039fdd755"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/void_jaw.json"
+hash = "b9e091632e9a05a13358b103de9d7c7cf61f55200408c36c12f91c0de41e0cd3"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/void_scatter_arrow.json"
+hash = "74bbfdfac8a0e8d28b5e3f29367570162018f0be9ab8e7ee018d39be185ae99d"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/void_shard.json"
+hash = "962d6c19f8240e74b8661173d1ecc4b83c4e5f8e32d8dccc29e3029a8ef3ddf8"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/witherite_block.json"
+hash = "22bc0d58d526773c8dcf24761a14abbe6fc2adff2f0774334014f52653c7272b"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/cataclysm/soul_extraction/witherite_ingot.json"
+hash = "16cff578d43c78c11b28f6587f525292ad7875cc0ca0969f0f2e310499d71d00"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/imbuement/certus_quartz_bootstrap.json"
+hash = "8e171f6457cb47029faeff7e98fa7b5a4c8d0da370bd0713838681d6bde3c966"
+
+[[files]]
+file = "kubejs/data/cmnh/recipe/imbuement/sky_stone_bootstrap.json"
+hash = "fda4166d754818aec8629bf108d810e09b6f8598f4f798b36892af12b245fcf0"
+
+[[files]]
+file = "kubejs/data/curios/tags/item/charm.json"
+hash = "ff8033671349409da0f213873eaf6bee2a87fe55df0906d6e3d01b3ff6e713eb"
+
+[[files]]
+file = "kubejs/data/flyimpact/recipe/simple_breeding_chest.json"
+hash = "6689c31509765a4bc79e3aeb41fc979db931c784163aeecb5e92309f4003f265"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/abyssal_shroud.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/angel_wing.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/charge.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/echoing_strikes.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/evasion.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/heartstop.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/pocket_dimension.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/portal.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/irons_spellbooks_spell_config/recall.json"
+hash = "53e446308879568ec3d2154715935a135ae6bc805ce5b4c111ccbef79a30c01f"
+
+[[files]]
+file = "kubejs/data/kubejs/jukebox_song/deep_space_static.json"
+hash = "c78999eb7fbf44f551745d78dae36d5d79aed54473d0e4e043261658d80dcd4c"
+
+[[files]]
+file = "kubejs/data/malum/tags/item/hidden_items/black_crystal.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/malum/tags/item/hidden_items/result_only.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/malum/tags/item/hidden_items/void.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/block/mineable/pickaxe.json"
+hash = "664e2b26ed78cd8144137f239a34135fc2f0f9ca0276dd5f3d90fdca9bff22f7"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/item/music_discs.json"
+hash = "6a3a7d2bd061123674d121d02e13042bf9b6112db9799d2cccfe64b351be2222"
+
+[[files]]
+file = "kubejs/data/mysticalagradditions/recipe/essence/gaia_spirit.json"
+hash = "4bde1246a6e188420a070ccf97b09c9dc9987257f304250e4f58f704b710902f"
+
+[[files]]
+file = "kubejs/data/neoforge/data_maps/item/furnace_fuels.json"
+hash = "dcdbfee31c72ace96cbc43400059382e8d05ce47e352fd08f77f1c62299b24b8"
+
+[[files]]
+file = "kubejs/data/occultengineering/recipe/crafting/empty_fan_catalyst.json"
+hash = "36705b610a1d0f542e65b0c4da37563ee895c5e0236126795dd83bc733ac0b0f"
+
+[[files]]
+file = "kubejs/data/occultism/recipe/miner/ores/iridium_ore.json"
+hash = "d6a155bb1b7869886cf6a2108d5e76ab55bf0c8a666daa259f2c5601850a5ad1"
+
+[[files]]
+file = "kubejs/data/occultism/recipe/miner/ores/titanium_ore.json"
+hash = "6e48b5645ebc2b71713871b8709177690f5a909f0db8ba26e8772d17b2105be4"
+
+[[files]]
+file = "kubejs/data/pneumaticcraft/recipe/block_heat_properties/botania/blaze_block.json"
+hash = "2e5c710db7ed99f6c617aba208823680cde4d8b1aa6140f72f85bf5b7689252d"
+
+[[files]]
+file = "kubejs/data/pneumaticcraft/tags/entity_type/vacuum_trap_blacklisted.json"
+hash = "745d9e154d7cf889ac3e34d2f4909144348be621d2610f08adb3294911534dbc"
+
+[[files]]
+file = "kubejs/data/storagedrawers/recipe/personal_key_cofh.json"
+hash = "0463ca6efdf1920e0f6536a40354990b00fe302b1444bc96e5f0d9a2ab398440"
+
+[[files]]
+file = "kubejs/server_scripts/adventure_tech_acceleration.js"
+hash = "6efef704107e14e268418db7b8d61cdbb5e938544c656266fcbc2adfaad11b6c"
+
+[[files]]
+file = "kubejs/server_scripts/alien_disc_flawless_budding_quartz.js"
+hash = "9e62cc033a7b64d8e20df98249fcce0a513ff77b8ac1c75724da6b1467e11331"
+
+[[files]]
+file = "kubejs/server_scripts/apotheosis_balance.js"
+hash = "21e5f99db863c3ba22a85ebf28f8ef4aa9d5455223115e05a1f24a35ae9008e9"
+
+[[files]]
+file = "kubejs/server_scripts/arcane_cross_mod_synergy.js"
+hash = "987ba89e96ca7315bf530ee189395979f5dc03f18210e59fc4275e58d4a60fe4"
+
+[[files]]
+file = "kubejs/server_scripts/ars_create_botania_source.js"
+hash = "242b6db2daade092a33d89854f275feff86ed81b6892bba7bd61a83d27a0aaa7"
+
+[[files]]
+file = "kubejs/server_scripts/astral_domain_recipes.js"
+hash = "8f3f7609ee1815d26547f0736c2feaee707c51c47b4defdf9078a6631d263149"
+
+[[files]]
+file = "kubejs/server_scripts/avaritia_equipment_chain.js"
+hash = "1f4b1d2553216520c4fd27c63faa8e72bbc27ff489786856f2901ede0794a313"
+
+[[files]]
+file = "kubejs/server_scripts/curvy_magic_recipes.js"
+hash = "4e52bc9c6fd941d47d454fbc48f4ea6724821fbdb30ea4f3272231a2c9a447ff"
+
+[[files]]
+file = "kubejs/server_scripts/early_game_expansion.js"
+hash = "f9122134736c5f52446a7cec9ad2c7f982c89739a0da72b7cbc96a6440efb422"
+
+[[files]]
+file = "kubejs/server_scripts/main.js"
+hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
+
+[[files]]
+file = "kubejs/server_scripts/mbd2_machines.js"
+hash = "3546e9ff391b40deee1bd9b84afca6911d12bb632d0b2b7e80f9b8a836073256"
+
+[[files]]
+file = "kubejs/server_scripts/mekanism_progression_gating.js"
+hash = "12ee9160718bb6d85a89001e7b454025635abc6516c88c3ff84b1bc99c5ca3a8"
+
+[[files]]
+file = "kubejs/server_scripts/mi_oritech_symbiosis.js"
+hash = "6b0e3265b1ac043fb59c64263c04344ef738eae30038dd1671844c75e8b78498"
+
+[[files]]
+file = "kubejs/server_scripts/modpack_bans.js"
+hash = "46ead7ba6716c04bdb368fce109106b142fc9849470bebdfba4cd0d264d2bdd2"
+
+[[files]]
+file = "kubejs/server_scripts/nailong_blocks_recipes.js"
+hash = "68696dd4326ade878cc1df092362ed3f28ba134405b688960a13402b21f8db88"
+
+[[files]]
+file = "kubejs/server_scripts/occult_neovitae_ae2_integration.js"
+hash = "728bdbb73452c7b0f2f919e8d4caf216e7020b8b1c52c5454d2f366976119245"
+
+[[files]]
+file = "kubejs/server_scripts/simcreative_progression_recipes.js"
+hash = "fb2daf689f8e185869203886bde9dc0858e63747e02f9e81d2245ced41bbaef5"
+
+[[files]]
+file = "kubejs/startup_scripts/alien_music_disc.js"
+hash = "3a643fbf331eae15dd9a1041f7fbf6164b27e37e7cff3cfe597a10391d938b21"
+
+[[files]]
+file = "kubejs/startup_scripts/early_game_expansion.js"
+hash = "dd2cb5ef60fac2815078046f4bf64baa66600833cb7f40b7b1b2929abd76523e"
+
+[[files]]
+file = "kubejs/startup_scripts/main.js"
+hash = "5c4659e7bb368960801ccfce24ac3493fa14aae88a7e17b2a9cdfe1931985ffe"
+
+[[files]]
+file = "kubejs/startup_scripts/mbd2_machines.js"
+hash = "d43c9452aec325a2f5d4adaf79f4661eaea84cb1c9e57e04669ca2b98aabc0c5"
+
+[[files]]
+file = "kubejs/startup_scripts/nailong_blocks.js"
+hash = "c34d1beb9854a8523981a45b06b25ad0ea36b4cec1e43c1f80d261d7782ac6ef"
+
+[[files]]
+file = "mods/3dskinlayers.pw.toml"
+hash = "6282c1f27f8320afc980f1bfe7ac05f761b9213387a42aad4014733c8d8690e0"
+metafile = true
+
+[[files]]
+file = "mods/CMNHcore-0.12.3.jar"
+hash = "540408caf450c38f8772c94b5503950a9ab90104e24801a0a60dead7f10c83a9"
+
+[[files]]
+file = "mods/[空中厕所] poopsky-2.2+NeoForge1.21.1-Hotfix2.jar"
+hash = "50daed962b8c6418bb4079de1fb40e37ed98f0fec3f58ca8953e473a823fc07f"
+
+[[files]]
+file = "mods/aces-spell-utils.pw.toml"
+hash = "f91bf2ea39e715386705ba3be4014d3f6f406027e4dd21862fa55378e6778b43"
+metafile = true
+
+[[files]]
+file = "mods/ae2-jei-integration.pw.toml"
+hash = "491974dc6adba0e893fb755f55dfe833a1076ba49fdf9e4f92b8b9fa069ce9b5"
+metafile = true
+
+[[files]]
+file = "mods/ae2.pw.toml"
+hash = "1f58194e0d7d5a1b8c8c4dc698510f2ecea8644cf6ad5dc0db5684b3be97456f"
+metafile = true
+
+[[files]]
+file = "mods/alexs-caves-continued.pw.toml"
+hash = "a071ac0f39664600e4ca5e01366a30b1298df75050e232738e9a6fef7f757024"
+metafile = true
+
+[[files]]
+file = "mods/almanac.pw.toml"
+hash = "a6fc3d0743622779dd24fb469492f1dd468af06430a09cc13832830296ef44f9"
+metafile = true
+
+[[files]]
+file = "mods/animus.pw.toml"
+hash = "eb876c7e8271d506947fd641e4736e4173f9314b14725cbfa8c5775971e8496a"
+metafile = true
+
+[[files]]
+file = "mods/apotheosis.pw.toml"
+hash = "6e51ee39e6778f02b8da7dde55a27464ecb8a6e85d4fb47e0af2fe03146720a3"
+metafile = true
+
+[[files]]
+file = "mods/apothic-attributes.pw.toml"
+hash = "63bd4b7da5cefdfb81a58f4638d75320a4dc1f95fb9625982f3e17179c99fe74"
+metafile = true
+
+[[files]]
+file = "mods/appbot-1.6.0-alpha.4.jar"
+hash = "7e7329201f2c90aed1b76cc8b8ece818920f299f81f97dc2c437479b09f76757"
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "73996b92359ea11ad5776d05ce398f9c172636adef835cd43325e21d30d5ac2f"
+metafile = true
+
+[[files]]
+file = "mods/applied-mekanistics.pw.toml"
+hash = "a0036a80611f0283beffdd2cd53a3502876786b9add13bd0d918838937ecf437"
+metafile = true
+
+[[files]]
+file = "mods/applied-oritech.pw.toml"
+hash = "943e3e5d3fb7f1aafe33e71094ae23d41ca8782d441dfcbe3840e7d4460e1db7"
+metafile = true
+
+[[files]]
+file = "mods/applied-pneumatics.pw.toml"
+hash = "12a99aae798cb81f1ddcd17194cfd3d4ca1b4ba5d3c8bc67510c95b0099b176d"
+metafile = true
+
+[[files]]
+file = "mods/architectury.pw.toml"
+hash = "06b3af67ec7e479d4f78a97d0f1d469ab84d795389f9aac6b957e9ec0a9e895a"
+metafile = true
+
+[[files]]
+file = "mods/ars-energistique.pw.toml"
+hash = "4bef4edbd2c36b53a14af1eef51d5eb1132f3d9a186ba40c427f27acec0a229e"
+metafile = true
+
+[[files]]
+file = "mods/ars-nouveau.pw.toml"
+hash = "ccce337585ad3bbb9dafd5c7d04f13bf666c6548b0b09f2c2266d6d9d493bf2a"
+metafile = true
+
+[[files]]
+file = "mods/artifacts.pw.toml"
+hash = "d3494090698aa0ccc04a43b93ed1198316000e3b68ff4ad0f9f1ca73bc238070"
+metafile = true
+
+[[files]]
+file = "mods/athena-ctm.pw.toml"
+hash = "f712ebb7e876e1e4c967828b1d88801e76225ab51a90b9cd35538fd0eff4fae3"
+metafile = true
+
+[[files]]
+file = "mods/attributefix.pw.toml"
+hash = "4df8d1e7e98dc6754a6d11ade716a845485adc525be72d47cf72ace65abad422"
+metafile = true
+
+[[files]]
+file = "mods/avaritia-expand.pw.toml"
+hash = "8929d21bad663f72a18ed201d521d0b626ad5230ec687fd2e169dfa60c817533"
+metafile = true
+
+[[files]]
+file = "mods/avaritia-integration.pw.toml"
+hash = "7452cd8887722523fda678fe364b7aaaa8839daed9d9fe6ada81143f8644a50f"
+metafile = true
+
+[[files]]
+file = "mods/azurelib.pw.toml"
+hash = "6df5554e50a7a48c9c7ad3ff9aa6188c13a73218e0270a722527f9092e156515"
+metafile = true
+
+[[files]]
+file = "mods/backpackplus.pw.toml"
+hash = "269be6ce1c6ece2463c7a5eaa3ec525d495a916da00731cf8a1a78391bc99aa7"
+metafile = true
+
+[[files]]
+file = "mods/badoptimizations.pw.toml"
+hash = "0c2ba9cbfd4fcb19c756e66c5b45d76cd0e94d9f7f0b25a0d1165f947a504ac7"
+metafile = true
+
+[[files]]
+file = "mods/balm.pw.toml"
+hash = "8533bac3137780dc014917885fdd389ee1a61544eb1c258d2ec3b671e1ae7885"
+metafile = true
+
+[[files]]
+file = "mods/better_modlist.pw.toml"
+hash = "a92c0ccd7a19751bd16e0297401156eb326df1081577c5caf9408e4869787414"
+metafile = true
+
+[[files]]
+file = "mods/betteradvancedtooltips.pw.toml"
+hash = "6652a3e6f2a3aa3494c833ba0ad8ccbdd94f73a2d32c540d4877e1fa3a7c528d"
+metafile = true
+
+[[files]]
+file = "mods/betterf3.pw.toml"
+hash = "d6c9e1e58f9352921509c9a430d93b696170dee66b2848edab4baeceec445e26"
+metafile = true
+
+[[files]]
+file = "mods/betterfpsdist.pw.toml"
+hash = "7dd4220e3ab3de5c2044676610c8bd461b57420d0546e07ad79e87f05ea6f0bf"
+metafile = true
+
+[[files]]
+file = "mods/bookshelf-lib.pw.toml"
+hash = "313b09698a33c6448e7ce5c10291c95be9140ccf566f14d08c861c25a9e236d2"
+metafile = true
+
+[[files]]
+file = "mods/botania-neoforge-1.21.1-457-20260917.083205-1.jar"
+hash = "b8fd6ecb0ba6287e977ea9624fbfb04c93a50c1365849cfdccc7f8387d5d4ecf"
+
+[[files]]
+file = "mods/caelus.pw.toml"
+hash = "1c32fbbc9325f091b5d93348a2058bdd640e889602a0e39aa50ebc91a50cada0"
+metafile = true
+
+[[files]]
+file = "mods/cataclysm-spellbooks.pw.toml"
+hash = "53f0159358e707c4eea692cf008bfb5a2b58644b54a9a16a679afd997ad7b35b"
+metafile = true
+
+[[files]]
+file = "mods/chat-heads.pw.toml"
+hash = "86bacdd1181464751a6471c716556a3a7ada3c271b7baf53147dc5489405d47a"
+metafile = true
+
+[[files]]
+file = "mods/chunky.pw.toml"
+hash = "894a6f3f33d1bfb1a7b44d58b91929e0744280f9e5ec8f58f03f501df9d2213d"
+metafile = true
+
+[[files]]
+file = "mods/clientsort.pw.toml"
+hash = "7a1c8d88867e66de2a48f386193502685162d951d6ea4b518030ee0d709a3398"
+metafile = true
+
+[[files]]
+file = "mods/cloth_config.pw.toml"
+hash = "a225b18668836061e1680367ca9f2e46722d4bc4cd3a9bd616c20d0f26cf0cea"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "8832de5e807fd8b7b776b51de5321ce3ec342bab21130ad1499de6919477b108"
+metafile = true
+
+[[files]]
+file = "mods/codxlib.pw.toml"
+hash = "cb134cce5bd48bd0d48480cb9c07915182de6ffbed0c855d61692bedcd2dce7d"
+metafile = true
+
+[[files]]
+file = "mods/conditional-mixin-neoforge-0.6.5.jar"
+hash = "389c38e5d7e10ffd306c309f0e2a9d96db7010fbe2f8d439a64c6a8d867417c6"
+
+[[files]]
+file = "mods/controlling.pw.toml"
+hash = "92a09cbc1ee05aebc10fd1f16a50453f21fd144b04c4d5aa5fed8097d09b521d"
+metafile = true
+
+[[files]]
+file = "mods/crafting-tweaks.pw.toml"
+hash = "f7f1a72b61178f6129cfad7bb46da84cac190e2517acadef996e3e4858f5e5fc"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "62fcbaff63f88d1d63315680f20552be11cb46ff4193b497183b0b1509784f2d"
+metafile = true
+
+[[files]]
+file = "mods/cubes-without-borders.pw.toml"
+hash = "c401cf1237f80829865d51effbc735522422e949bbf12a17ecdff6dab7358324"
+metafile = true
+
+[[files]]
+file = "mods/cucumber.pw.toml"
+hash = "dbc2502ad6c6524238980e7e8b8bb47d500440c05dad378355377c7cc29bbe69"
+metafile = true
+
+[[files]]
+file = "mods/cupboard.pw.toml"
+hash = "9955d8573f763c8615e6ce14d3dce93adef03c61cf7513f052ee9663e32cbd47"
+metafile = true
+
+[[files]]
+file = "mods/curios.pw.toml"
+hash = "36553aec87058cdcd503f40df817bf01bcb6a791abd308affd419ecb09f16ab2"
+metafile = true
+
+[[files]]
+file = "mods/curvy-pipes.pw.toml"
+hash = "47bc67da47cf802b7d8dae1890354eb866cc14e5a53d3fcbb96deccfe693bc08"
+metafile = true
+
+[[files]]
+file = "mods/cyanide.pw.toml"
+hash = "2ff287ccb0fb9c549868a06c92de3441cb31bbcc81b364b2a76cd5fe7a95b873"
+metafile = true
+
+[[files]]
+file = "mods/diorama-map.pw.toml"
+hash = "05ac8ae179ef3b59d22c24d40ed939b2cba86592e4fc85d83c0d0f47263b2367"
+metafile = true
+
+[[files]]
+file = "mods/drippy-loading-screen.pw.toml"
+hash = "be4d052e018368b142d59c08631e922a055bf4fc9cbd54d9c3b5cc5801ea2ac0"
+metafile = true
+
+[[files]]
+file = "mods/dungeonconfig.pw.toml"
+hash = "e793c9215869a48616e37458fe3c2b642ac12043e17cedcfe96ba0971edce63e"
+metafile = true
+
+[[files]]
+file = "mods/dynamic_fps.pw.toml"
+hash = "972ec38530063beb88f3b684968349848aa670bc7357007bcc2eea149b1b0ee4"
+metafile = true
+
+[[files]]
+file = "mods/endrem.pw.toml"
+hash = "ba903657640f6ce5e82ddfa9e13e35019758cb948a799bc485ee2e5ab62c7e27"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "81bd529e2ed432aa865ff90fcb529302acbb63439da93b52d49dfe8f2257403b"
+metafile = true
+
+[[files]]
+file = "mods/entityguardian.pw.toml"
+hash = "746f41e1505045fb86ea2c681628bec4cbb7b74a4ca2fa9d8fecbd7bed95c7ac"
+metafile = true
+
+[[files]]
+file = "mods/explorers-compass.pw.toml"
+hash = "2bc737ed509e0050ca15f3aaba209ec81114e4011d02b0e75716aa197c4a918a"
+metafile = true
+
+[[files]]
+file = "mods/f3_mixin-1.1.0+1.21.1.jar"
+hash = "3eb28c5fdecb09248ccdfc032959c3145166e48523057b670396e526af9638b9"
+
+[[files]]
+file = "mods/fancymenu.pw.toml"
+hash = "a70bc6afcda51a25ad7bfcd4a76c949b6fdabc5fcdc56b4d99ba95f06679ad65"
+metafile = true
+
+[[files]]
+file = "mods/fast-ip-ping-v1-0-12.pw.toml"
+hash = "f01441e7a8979436a0a0d3e96ce0b6d271fb2e339e3a6fb580bc5a50c6baafed"
+metafile = true
+
+[[files]]
+file = "mods/fast-leaf-decay.pw.toml"
+hash = "e5c471aaab9047178ad25e91d28240fefd7b6e48d52af4274bc53239eb1da8c6"
+metafile = true
+
+[[files]]
+file = "mods/fastfurnace.pw.toml"
+hash = "9e42fea3a1b728382347589c0990f9c831f713bd1548f99a2c97f540e67e9c1a"
+metafile = true
+
+[[files]]
+file = "mods/fastsuite.pw.toml"
+hash = "83e60a73e109258def123fbcab5cf606857f36feca621a4c40c9d7c10b285bca"
+metafile = true
+
+[[files]]
+file = "mods/fastworkbench.pw.toml"
+hash = "1694470468aa2819922fb4eeb5229c21958f1f9f38fbd8969720b8c3d781d5f7"
+metafile = true
+
+[[files]]
+file = "mods/ferritecore.pw.toml"
+hash = "cb007fd45a17c3511c52f10f7f7d56e24239fd5a331e06f027fda02f47585318"
+metafile = true
+
+[[files]]
+file = "mods/flyimpact.pw.toml"
+hash = "cddf397de5cb2361216c021dcd0ac80e234be548bedeb87586005bc5ee991e35"
+metafile = true
+
+[[files]]
+file = "mods/flywheel-neoforge-1.21.1-1.0.6.jar"
+hash = "31dda15c205eb596d3b3449ef03f6af7363a6cd35b3da4bfe916b304f9e5337e"
+
+[[files]]
+file = "mods/forgified-fabric-api.pw.toml"
+hash = "f47dd1d4183be4788913c741f48620094c89bc8b556852d15ca48818a9f0a17d"
+metafile = true
+
+[[files]]
+file = "mods/ftb-backups-2.pw.toml"
+hash = "2a75b3fb887f2b973ce82a1881ac811eea35dfe194d4e321f3e2565815e94448"
+metafile = true
+
+[[files]]
+file = "mods/ftb-chunks-forge.pw.toml"
+hash = "fb08c651a13d41fc8512e6cddff76ff5acc06aa8bf453930c769cdfabadf1242"
+metafile = true
+
+[[files]]
+file = "mods/ftb-essentials.pw.toml"
+hash = "6fa984dc1b5905ae909b417ed1cd92d6b536ba4832ed8c8d95aa9d424ad789df"
+metafile = true
+
+[[files]]
+file = "mods/ftb-library-forge.pw.toml"
+hash = "7b6106fe1b2d49a4ef126c49bdc59259734ff6f0c69911aac9c45f6c1c86c4f1"
+metafile = true
+
+[[files]]
+file = "mods/ftb-quests-forge.pw.toml"
+hash = "3917248ee66d098492b2cb91160a28d3ae3c4b52485611e788c76444461721c1"
+metafile = true
+
+[[files]]
+file = "mods/ftb-ranks-forge.pw.toml"
+hash = "f860732e050a8a317084ab8b23410a48c29d17f7e00fe8d7d31f11242fc6986d"
+metafile = true
+
+[[files]]
+file = "mods/ftb-teams-forge.pw.toml"
+hash = "d1665d3000a0857df2d4ea5d3b3a6c5e2b0a60b0c83f8c0f30f05b5305b1878f"
+metafile = true
+
+[[files]]
+file = "mods/ftb-ultimine-forge.pw.toml"
+hash = "50002e4863112fe8eca89cf23247453639dc1f5d4d237aeaa37253a22e6f4c8b"
+metafile = true
+
+[[files]]
+file = "mods/ftb-xmod-compat.pw.toml"
+hash = "a5d8d95f1b4cf8420e7e44ba3f607db4b2de41c8bde6084fc28cf3ad1552fcd2"
+metafile = true
+
+[[files]]
+file = "mods/fzzy_config.pw.toml"
+hash = "b9e69a72a0112d853e7d84e21883386788e69fcff9f312fdff7b44ab48eb3f15"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "625a272df0a3aff288f5ca038aea1094544864039d9e84129717d893d65c2d93"
+metafile = true
+
+[[files]]
+file = "mods/goety-cataclysm.pw.toml"
+hash = "232c6764bb3807f21a72dff11c037663cd288171d0ebe30a48180c4c0bdb8bbe"
+metafile = true
+
+[[files]]
+file = "mods/goety-hostility.pw.toml"
+hash = "efe0f3df77c7902c840c8b1ae0628a73a6d22e6e6dc122fd05714386284833cb"
+metafile = true
+
+[[files]]
+file = "mods/goety-owned-crash-fix.pw.toml"
+hash = "305e45528e3002c1898b57090a2f5ea3547a365314a3d6cf53787e2a0d65b0ee"
+metafile = true
+
+[[files]]
+file = "mods/goety.pw.toml"
+hash = "3e33c44c9805041377ff4cdfe2c1377ea1915118786fe601f20faf636389dff3"
+metafile = true
+
+[[files]]
+file = "mods/goetyiron.pw.toml"
+hash = "31da9b76e66e7f3d29dd2737ed6de4bac3ab4d7aac46a6dbc4d5004c78e11001"
+metafile = true
+
+[[files]]
+file = "mods/guideme.pw.toml"
+hash = "7775d2d98c0190d54a8278deee9c40077b7b43fc5c6ee98d5702b30bbba8f8a3"
+metafile = true
+
+[[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "95406778ce4e0650fe0da90a485472ee85b7f38ce490879dab93412d873a16a2"
+metafile = true
+
+[[files]]
+file = "mods/iris.pw.toml"
+hash = "e92e58451c8f57f78ac237502a4225e7042df14590239b750bd44424e0a49111"
+metafile = true
+
+[[files]]
+file = "mods/irons-lib.pw.toml"
+hash = "f7c0422403719c290840fb9e7b0025e9aac9d68d3f8cf47a7ba3ca871910b31c"
+metafile = true
+
+[[files]]
+file = "mods/irons-spells-n-spellbooks.pw.toml"
+hash = "fecfa77f989acbeaf92afccb716ec644bbbba35fe7bebadcbe809c588609d264"
+metafile = true
+
+[[files]]
+file = "mods/jade-addons-forge.pw.toml"
+hash = "a7cc8d1916615971be28fbf63f826035ade2fffea5853a6da60f7dad5ddf1397"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "25d28974356ef4d1b5d13c3906d43f326d7d89eed5febb7f567ac8c7344d1148"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "e7a744b55f7940ee3c362cdd3a84056cfb5bb54aec8f482db5e0934a7f9276b1"
+metafile = true
+
+[[files]]
+file = "mods/just-zoom.pw.toml"
+hash = "78c16a7594b27775b8b267a998422fd2e096b3294a72121adaf5015e2ca20a85"
+metafile = true
+
+[[files]]
+file = "mods/justenoughcharacters.pw.toml"
+hash = "99de7a9ea10b4d5325f264b65a03d7fcf394f31bbd64be9916c89a9775b934ea"
+metafile = true
+
+[[files]]
+file = "mods/kilagraph.pw.toml"
+hash = "5f0b072eea052cfbc677ff093f55f93bc41c27dac595299f9251f340bb27294c"
+metafile = true
+
+[[files]]
+file = "mods/kjs-oritech.pw.toml"
+hash = "cb703d4b77e7a50fe979de91813e8c07650d8782bd09a9eb69e56a5668c009ae"
+metafile = true
+
+[[files]]
+file = "mods/konkrete.pw.toml"
+hash = "35a26e2daa6ad47e20d3da0d87fe78aead517b31bfb1d902ee97b83a09b1ff19"
+metafile = true
+
+[[files]]
+file = "mods/kotlinforforge.pw.toml"
+hash = "ef05cb052f80c1c70328524def0fd55b738ce67412fc9186f2eefea3c4a52d11"
+metafile = true
+
+[[files]]
+file = "mods/ksyxis.pw.toml"
+hash = "b4cc98f21ed427996ef733da2fff46f68a4d8f462be3b7e2b31bd5c83ba060b9"
+metafile = true
+
+[[files]]
+file = "mods/kubejs-pneumaticcraft.pw.toml"
+hash = "bc04d60d8ef55d81dd99fb0c63611a97bad4bfcdd2acbd2a95d385ce46c17d47"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "031e809b62d4d70a66be3e68ab7deeffba17027bb785c83b95c6dcfd4a4e6a8d"
+metafile = true
+
+[[files]]
+file = "mods/l2-complements.pw.toml"
+hash = "713b6ff94a0480fd5c54d6d039238147cda8fe19aa02eab950e0c88dbe5f2f59"
+metafile = true
+
+[[files]]
+file = "mods/l2archery.pw.toml"
+hash = "ed1f06d283dfc84cce30ff46bbc63007e11bfbc72870377e0107e1bc6a23c56c"
+metafile = true
+
+[[files]]
+file = "mods/l2artifacts.pw.toml"
+hash = "365d998b148c794b48b8c79161e1c1baf220cdb17e37d8f8e484cda5207038ab"
+metafile = true
+
+[[files]]
+file = "mods/l2hostility.pw.toml"
+hash = "dd0ef086d4ecfec336b5dda0cb53935c60286bec0e59f94314451f03367b395f"
+metafile = true
+
+[[files]]
+file = "mods/l2library.pw.toml"
+hash = "3d3cee7eaaca500b81386ffe6a1481ac62e539e4788fb7c66fbd8f91a779dd9e"
+metafile = true
+
+[[files]]
+file = "mods/l2weaponry.pw.toml"
+hash = "ce66495e5348ee9fcba4fcbd543f18e04f617a37d3e7b2544b5096392f5b8c64"
+metafile = true
+
+[[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "9d5645620f14f0e840856bdea4617fb5f5642a492ca9a220efadfc06bd59689d"
+metafile = true
+
+[[files]]
+file = "mods/ldlib2.pw.toml"
+hash = "63d18b4f7adc5535760365bae0a498866e5bf1a2b9cfc7b160d7d105a5353ce5"
+metafile = true
+
+[[files]]
+file = "mods/letmedespawn.pw.toml"
+hash = "ae5b2f91c234a7ae571c850df452c829a2aa04475bcd2950f5d71b979f238f0f"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "6d6dd8a332e4f5760b8ced743a381942cff6059549d19376d06ff2e352517d1c"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "bdaeca91419adbc235b8274befab3b59d8ee84f107ad15f86d04d72e90a303c5"
+metafile = true
+
+[[files]]
+file = "mods/lithostitched.pw.toml"
+hash = "2c7908ba5b5160aad4f3e476a1ddb8c2a43208530fe56ea3d007bfee17de421c"
+metafile = true
+
+[[files]]
+file = "mods/lodestone.pw.toml"
+hash = "b87b80076f9d21e2b48a8c6f37345b02009387fa487961f5360eb2c4be2c56d9"
+metafile = true
+
+[[files]]
+file = "mods/lootr.pw.toml"
+hash = "2dc78be08e82a5dd746527eef988a6ccdc13529f27dec01a30f13fd5b3d53a8f"
+metafile = true
+
+[[files]]
+file = "mods/malstone.pw.toml"
+hash = "b9b69965758968da5ca545fa85e8b76c208713e625de110aeb89add1faa0cbdf"
+metafile = true
+
+[[files]]
+file = "mods/malum.pw.toml"
+hash = "5e5b5611e375c1380cb92e351f1f02c4162bb723091d144e5322c071136e1423"
+metafile = true
+
+[[files]]
+file = "mods/mekanism.pw.toml"
+hash = "15e0a549ad4c5671236d5cea4d6bab2b6df01fa9477b0a58db2edafca68e98fe"
+metafile = true
+
+[[files]]
+file = "mods/mekanismgenerators.pw.toml"
+hash = "2af46213e5baa285d99fd86d74d89ef04910ceeff20b33fb66c45448f45881d2"
+metafile = true
+
+[[files]]
+file = "mods/mekanismpoop.pw.toml"
+hash = "376bfdb2ef9e81645ea33a0a1075a285b772f608bb2d405fb4772a71935ddc03"
+metafile = true
+
+[[files]]
+file = "mods/mekanismtools.pw.toml"
+hash = "cbd398b4aeec8f0436ecced64740fdc05ed1d6c34bf4f9a0e61137c64e102cb4"
+metafile = true
+
+[[files]]
+file = "mods/melody.pw.toml"
+hash = "7eb5db59f3d01ba56ce74b7b7cdd7173e06840f953273671690051712e56448a"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "b14b909344cfb0901291c8e04be54251db04c73771cd7e8892d0c423e26c88bb"
+metafile = true
+
+[[files]]
+file = "mods/midnightlib.pw.toml"
+hash = "42c7ec68381ef42591ef5796771bf9c0e0de211c9ff44a15dee77a7a5022efad"
+metafile = true
+
+[[files]]
+file = "mods/modern-industrialization.pw.toml"
+hash = "8751e1fc6d9cea93c4d6a04166ae057f6712f258a505a8ec7d87b206bc6f179b"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "4049ac3c9f324678e02fc39ab0efc445c908fe56b1fbe09245109b3f81635238"
+metafile = true
+
+[[files]]
+file = "mods/modonomicon.pw.toml"
+hash = "09370bff7e2ce99fe3191ba45c3a6846981cef6e9767695429d46b497dbc9982"
+metafile = true
+
+[[files]]
+file = "mods/moreculling.pw.toml"
+hash = "8e303dca3ac46299d988a7537afec6abf19a9060215a5e96ff4f5380848ddbd8"
+metafile = true
+
+[[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "88636753c4763521f2ce1fdb60ec623e1b071adef898ee5cea80fd034a00a444"
+metafile = true
+
+[[files]]
+file = "mods/mowzies-mobs.pw.toml"
+hash = "3cd42c940cdb0ddc7e7309cc1463afda489ac174d7f8c0adfa8d45b2c669c259"
+metafile = true
+
+[[files]]
+file = "mods/multiblocked2.pw.toml"
+hash = "9cdfa3c04d8e50d74f86db2adc9e48c67adccaa51af50653742f8d8cc44cc0dd"
+metafile = true
+
+[[files]]
+file = "mods/mystical-agradditions.pw.toml"
+hash = "f3478f25aaf138b3d9ab95a19980528aa55f465547e9ce12d43d6d81fdd6dc76"
+metafile = true
+
+[[files]]
+file = "mods/mystical-agriculture.pw.toml"
+hash = "a8f19fd0b85164a6e6b57817bceca75908e61a2a960685dd7855394379ea6435"
+metafile = true
+
+[[files]]
+file = "mods/mystical-customization.pw.toml"
+hash = "7d409921a10b19c5e40565dcd208b950a4be5d22b676318e6b9ea05ae09a4836"
+metafile = true
+
+[[files]]
+file = "mods/neovitae.pw.toml"
+hash = "50c481a59492e41e86d37c5acf6acd92e24885f9d43384d7cbffc52155efac3d"
+metafile = true
+
+[[files]]
+file = "mods/netherportalfix.pw.toml"
+hash = "78cf82fda4c8a7ea9556cf4481b43f38762151bcac0a09fd412f82d5f0883cc7"
+metafile = true
+
+[[files]]
+file = "mods/noisium.pw.toml"
+hash = "0dfde6ed35b41dfc06398f35a71ae42235fd9cb4471d7c100b964b77a336b864"
+metafile = true
+
+[[files]]
+file = "mods/occult-engineering.pw.toml"
+hash = "c9c011e1ef9be4d27ff16614addabb907a0336d29ae453ca687b47de5f904906"
+metafile = true
+
+[[files]]
+file = "mods/occultism-kubejs.pw.toml"
+hash = "f79e42c63abd4ce3f97831eae24bac4ea9fb82a50acc1119e3cd8bfd5d2b580c"
+metafile = true
+
+[[files]]
+file = "mods/occultism.pw.toml"
+hash = "a6bce9b983e8b15c323624be21e9a94f5af30a25fc918d1fa00e0da6a11e82af"
+metafile = true
+
+[[files]]
+file = "mods/oritech-things.pw.toml"
+hash = "8d8df7123d7f7ff6a99e69e544fdb957af573967777b0b9211502e0d8330b2b3"
+metafile = true
+
+[[files]]
+file = "mods/oritech.pw.toml"
+hash = "ac720df126583bc7c1a57a67f244483061cfc1c43c5f5d2b9fc7ea61a31c5fb9"
+metafile = true
+
+[[files]]
+file = "mods/owo-lib.pw.toml"
+hash = "504f61bb00cb7acea6bbc782cfb756c313503a9c2fce7657326e52781992bec2"
+metafile = true
+
+[[files]]
+file = "mods/packetfixer.pw.toml"
+hash = "50c19f5fd2df39552803f055dcd2b6635acd84b49ebefd75e6a6928f55945e60"
+metafile = true
+
+[[files]]
+file = "mods/particle_core.pw.toml"
+hash = "217209f3905cfdb310546c26573ba3ea20a1e302d961ed7302b7c46aebcaec5f"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "a3adbc4d9e1b6d1cf42dafa01113b37b2a28c604bfcc622c4697920f8c2b0ced"
+metafile = true
+
+[[files]]
+file = "mods/placebo.pw.toml"
+hash = "fc80c2d391b7988e58681e21ed9eeff496f74514d5d74ae9485968c253326007"
+metafile = true
+
+[[files]]
+file = "mods/playeranimator.pw.toml"
+hash = "84611a26b6b1f49aad56035d5191a461e6111962ea1b9cfe6c96bd5b40e948be"
+metafile = true
+
+[[files]]
+file = "mods/pneumaticcraft-repressurized.pw.toml"
+hash = "04ebcebe3b6bca55c4b0d5292837e25ee459a104b1cb0075ff1285e606372b87"
+metafile = true
+
+[[files]]
+file = "mods/polylib.pw.toml"
+hash = "bb53e2c30a71e477476f8964b9a8c5294207969659c755b5c9993bca94139385"
+metafile = true
+
+[[files]]
+file = "mods/polymorph.pw.toml"
+hash = "eb2e0908f4bc96ebae107dcf67889b202212ee1f043748c51f76d7c1286e9088"
+metafile = true
+
+[[files]]
+file = "mods/portaltransform.pw.toml"
+hash = "58c8ff447c3661cb11d9f904dfe939e23993036d27e3a8f9ec8325adcb82468d"
+metafile = true
+
+[[files]]
+file = "mods/prickle.pw.toml"
+hash = "877ae9feb08a030db84cbeb810f4581fd6bb2688879ea52276d1009dbccfbb3d"
+metafile = true
+
+[[files]]
+file = "mods/re-avaritia.pw.toml"
+hash = "9e1b60ac6d1db6268984d2b66bd25eedceba40b41ae719a3302f743cd6b655a5"
+metafile = true
+
+[[files]]
+file = "mods/reeses_sodium_options.pw.toml"
+hash = "4ebdefc5768aee56d0e04c80434b481b08c674a3d5082fe8a061a1107cb3034c"
+metafile = true
+
+[[files]]
+file = "mods/relics-mod.pw.toml"
+hash = "244a218e824ce273d23a3cbd15c0ed6cdce14db4c377af81de1381a1d3f39c77"
+metafile = true
+
+[[files]]
+file = "mods/reliquified-irons-spells-n-spellbooks.pw.toml"
+hash = "043fa57ffa79962524e7c8a4ad439bce16bb309fe6fba9a6e6e37efab0999225"
+metafile = true
+
+[[files]]
+file = "mods/rhino.pw.toml"
+hash = "2e84e944cf129711ae466456842d07667ea5f7c59b256103ed0c490454cd9ecb"
+metafile = true
+
+[[files]]
+file = "mods/saturn.pw.toml"
+hash = "2ba44b7eaf1f308ac36da7444b683ea70a27046ebbf899c1daa255107b52278e"
+metafile = true
+
+[[files]]
+file = "mods/searchables.pw.toml"
+hash = "fc7301c30e3400762fbe9a43a33559f8e1c63d61e73eb27b307fa75e7c20b5d5"
+metafile = true
+
+[[files]]
+file = "mods/servercore.pw.toml"
+hash = "16bc06c51c64b6dfc92d5112d1ad33a029f12da3188890c8fb82fc054af364f9"
+metafile = true
+
+[[files]]
+file = "mods/shatterbyte-lib.pw.toml"
+hash = "9e9aa9d37d347b08d365a704b84b86322aa7e73341800f42e9c62fbd3d38c291"
+metafile = true
+
+[[files]]
+file = "mods/simple-quick-keys.pw.toml"
+hash = "23f98ebc483b4287f190cdf0c80085dcc69ba097ac6a0f6eee6bd81519fba257"
+metafile = true
+
+[[files]]
+file = "mods/smartbrainlib.pw.toml"
+hash = "d3c5e20be7f4465b7c10f834fcf63d96f54a5e2e1bf6e6d7edebe97ae1fd99f7"
+metafile = true
+
+[[files]]
+file = "mods/smoothboot.pw.toml"
+hash = "81d6fc18104ca580e99d3e740c9f8eaec5cbdd4bd8e9c330508c32e3bb9e4927"
+metafile = true
+
+[[files]]
+file = "mods/sodium-extra.pw.toml"
+hash = "5bfecfa5a53de2de2f85b46f09d896e2fb756548d31e23d24722f181d5f8ad1a"
+metafile = true
+
+[[files]]
+file = "mods/sodium-shadowy-path-blocks.pw.toml"
+hash = "7269dc27d5264d4faffcb26eb180e0eaa78211cfa315286dc579925253ecbfe0"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "ed1a982f22565153f7a0f70fa18a1742887e99421fd1da77c23562f056e37c69"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "15ad2ded0f4396add5c0174129d8e6ce8660ceffda560b734a7bdd04ad102809"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "082d6240dde738b17d1d928400884455e3e5c04c2f67e25af131d89bcd871628"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-storage.pw.toml"
+hash = "ae5639680eb173a9d319191a58fc858e77b5f73d1080b8d5bfe3df77074edbc0"
+metafile = true
+
+[[files]]
+file = "mods/spark.pw.toml"
+hash = "40dc890720009c42fecf0adbfc5df4d3561908c7afd78527036cba2e476cacbd"
+metafile = true
+
+[[files]]
+file = "mods/spear-core.pw.toml"
+hash = "c8ea8a3484da1468d5afe70af8723b0cb78b133da6eb48f53508f4a72bb827ef"
+metafile = true
+
+[[files]]
+file = "mods/storage-drawers.pw.toml"
+hash = "9f0cd1d096b591cb49077fbe4f95a1e24a93354cd9b4d77e74c49af2d29381cf"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-config-lib.pw.toml"
+hash = "1010822521d8947b0eed48dd65a12b5a2fbfe018dd6cb4605c3f6125d70928c2"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-core-lib.pw.toml"
+hash = "ed723964836be844ac754c576fe6afff10de33a9579bebffe6cd6c6b2fb69aae"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "e8d614004545fe1ab5ce68d37e74ffd15b711135fde2a03a8f8e2938a7ba778a"
+metafile = true
+
+[[files]]
+file = "mods/torchmaster.pw.toml"
+hash = "c3525ea43e10e04a33895c2b8316e9d11405830e97929cdaea0cd1543ff4511d"
+metafile = true
+
+[[files]]
+file = "mods/trash-cans.pw.toml"
+hash = "ae8e942644cfd00027f1872189e469e9aaa875f7ae185836d57590a2606e32c7"
+metafile = true
+
+[[files]]
+file = "mods/trashslot.pw.toml"
+hash = "b1908d3251d722ec5c18f2483b8c56743d7cae91f644caa6d82e1b3b5b64f604"
+metafile = true
+
+[[files]]
+file = "mods/txnilib.pw.toml"
+hash = "3d7043b35a6648b99974ba4c0871a46833abd2a8e8716f115563927c31428ebd"
+metafile = true
+
+[[files]]
+file = "mods/vanillin.pw.toml"
+hash = "571021ec8f4cd29341ce4ace03a6d8b9e516b6558613ebc2129458caee9fb9f5"
+metafile = true
+
+[[files]]
+file = "mods/when-dungeons-arise-seven-seas.pw.toml"
+hash = "18dd8dd90ddaccf395c1a1194532bdee8f81a2ace248076d7690117df13a516c"
+metafile = true
+
+[[files]]
+file = "mods/when-dungeons-arise.pw.toml"
+hash = "63c4abf286203fd4d9731002f2f08a4d56847f5a8d0f576d5243cb89f0500820"
+metafile = true
+
+[[files]]
+file = "mods/yungs-api.pw.toml"
+hash = "7f7672825fcc34f6f8c535b81e3e8417c165969457e6bccead7cec020c9887c2"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-dungeons.pw.toml"
+hash = "353df6d36f9b11bb1d3a301eeb614cafb8be009b10722e8409c0652f6670fe5c"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-end-island.pw.toml"
+hash = "bcc4d47d31dfbc5775771afdb3d815a4f2ca6b4afcf8c0a79ec8db5f7c731bae"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-nether-fortresses.pw.toml"
+hash = "1caec906d1da76fd7124959b5f8a98d73557ff87be646ed519bc82c021ee7c67"
+metafile = true
+
+[[files]]
+file = "mods/yungs-better-strongholds.pw.toml"
+hash = "a35345235a5bb9e66b3efa20ceaf292becbf7d82c1f8ed86c5f30f06d83d5ac4"
+metafile = true
+
+[[files]]
+file = "options.txt"
+hash = "306582e548c51ee0b60c33c1cd90172aaec20a9578321ee68f6a1e0ee6fcaebe"
+
+[[files]]
+file = "resourcepacks/CMNH-汉化补充包-1.21.1.zip"
+hash = "38f9f4475e03e7fd7ee61933fe8d04e75b9f77216cf1eb7b9b5630b265a6fd86"
+
+[[files]]
+file = "resourcepacks/Minecraft-Mod-Language-Modpack-Converted-1.21.1.zip"
+hash = "2950bb907375801976a35698d4b8a1033d57bc35f0367ffe6b060da67b928066"
+
+[[files]]
+file = "shaderpacks/photon_v1.4.zip"
+hash = "da0929b38f5fd99befaaa8cd141cbf60e1fad05b92d916d0eeeee7c79f86c0fd"

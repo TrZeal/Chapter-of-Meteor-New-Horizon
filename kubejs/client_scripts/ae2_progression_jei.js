@@ -18,6 +18,17 @@ RecipeViewerEvents.addInformation('item', function (event) {
         '• 25% 概率：消耗 1 张外星唱片，将母岩转化为神秘方块，挖掘即可一次集齐全部四块压印模板。',
         '• 75% 概率：无瑕母岩崩碎，外星唱片不消耗。'
     ])
+    ;[
+        'ae2:logic_processor_press',
+        'ae2:calculation_processor_press',
+        'ae2:engineering_processor_press',
+        'ae2:silicon_press'
+    ].forEach(function (pressId) {
+        event.add(pressId, [
+            '获取方式：手持「外星唱片」右键无瑕赛特斯石英母岩（25% 概率转化为神秘方块），挖掘神秘方块即可一次集齐全部四块压印模板。',
+            '复制方式：获得后可在 AE2 压印器中配合铁块无限复制，并用于压印逻辑/运算/工程处理器与硅板。'
+        ])
+    })
     event.add('kubejs:alien_music_disc', [
         '1. 用于合成 AE2 充能器、压印器与能源接收器，合成后保留在工作台中不消耗。',
         '2. 手持右键「无瑕的赛特斯石英母岩」：25% 概率消耗 1 张唱片转化为神秘方块，75% 概率母岩崩碎且不消耗唱片。',

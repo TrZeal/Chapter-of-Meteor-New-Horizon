@@ -8,6 +8,9 @@ hash = "e5610fba9678de94866ca7d934d748c4a7bdca1f199e4cdd6b983947014a9cadeaa837db
 url = "https://cdn.modrinth.com/data/ncAcdgk7/versions/C6xCLJPt/pneumaticcraft-repressurized-8.2.24%2Bmc1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 9363728
+project-id = 281849
 [update.modrinth]
 mod-id = "ncAcdgk7"
-version = "8.2.24"
+version = "C6xCLJPt"

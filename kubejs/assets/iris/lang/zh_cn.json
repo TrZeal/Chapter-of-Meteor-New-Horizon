@@ -1,0 +1,8 @@
+{
+  "iris.keybind.wireframe": "线框模式 (仅限单人)",
+  "iris.load.failure.generic": "Iris 在尝试加载光影时遇到问题，请向 Iris 开发者报告此问题。 ",
+  "iris.load.failure.shader": "光影包加载失败！请将此错误报告给光影包开发者。 ",
+  "iris.shaders.debug.restartNoDebug": "光影调试已启用；NeoForge 不支持 OpenGL 调试。",
+  "options.iris.colorSpace": "色彩空间",
+  "options.iris.colorSpace.sodium_tooltip": "将屏幕画面转换到的色彩空间。会在光影包的基础上生效。如果不确定，请使用 SRGB。"
+}

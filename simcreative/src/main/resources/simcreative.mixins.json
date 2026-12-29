@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.simcreative.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PlayerDropMixin",
+    "DomainBlockGuardMixin",
+    "LivingEntityDamageStackMixin"
+  ],
+  "client": [
+    "FontMixin",
+    "BrandingControlMixin",
+    "MinecraftTitleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

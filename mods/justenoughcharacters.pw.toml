@@ -8,6 +8,9 @@ hash = "d6ea4900dcbd6f3364a0b35e5d01f2ee75adbdd7757d06051e509474c34423ae0a1c0cd1
 url = "https://cdn.modrinth.com/data/I7k4B65h/versions/uRGUPEfb/jecharacters-1.21.1-neoforge-5.0.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 10273962
+project-id = 250702
 [update.modrinth]
 mod-id = "I7k4B65h"
-version = "5.0.1"
+version = "uRGUPEfb"

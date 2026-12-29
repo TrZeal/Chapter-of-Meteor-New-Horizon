@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "kubejs:item/incomplete_botania_flask"
+    "layer0": "botania:item/alfglass_flask"
   }
 }

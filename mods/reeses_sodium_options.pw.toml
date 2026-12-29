@@ -8,6 +8,9 @@ hash = "e0010f560e6afd4a6fe0ffcf82e3f7d853c4569e03dc7f6e1f78da9131b6c8f9066de3f9
 url = "https://cdn.modrinth.com/data/Bh37bMuy/versions/j25gmOs5/reeses-sodium-options-neoforge-2.2.9%2Bmc1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 10158855
+project-id = 511319
 [update.modrinth]
 mod-id = "Bh37bMuy"
-version = "mc1.21.1-2.2.9+neoforge"
+version = "j25gmOs5"

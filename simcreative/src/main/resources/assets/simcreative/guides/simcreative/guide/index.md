@@ -22,6 +22,17 @@ item_ids:
   - simcreative:module_revival
   - simcreative:module_insight
   - simcreative:module_voidstep
+  - simcreative:domain_gate
+  - simcreative:auto_domain_gate
+  - simcreative:domain_bot
+  - simcreative:domain_pylon
+  - simcreative:domain_simulator
+  - simcreative:domain_memory_chip
+  - simcreative:domain_key_1
+  - simcreative:domain_key_2
+  - simcreative:domain_key_3
+  - simcreative:domain_key_4
+  - simcreative:domain_key_5
 ---
 
 # 千机星穹 精简教程

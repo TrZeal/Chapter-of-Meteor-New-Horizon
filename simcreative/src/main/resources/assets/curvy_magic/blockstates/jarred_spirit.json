@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,half=lower": { "model": "curvy_magic:block/jarred_spirit_lower" },
+    "facing=east,half=lower": { "model": "curvy_magic:block/jarred_spirit_lower", "y": 90 },
+    "facing=south,half=lower": { "model": "curvy_magic:block/jarred_spirit_lower", "y": 180 },
+    "facing=west,half=lower": { "model": "curvy_magic:block/jarred_spirit_lower", "y": 270 },
+    "facing=north,half=upper": { "model": "curvy_magic:block/jarred_spirit_upper" },
+    "facing=east,half=upper": { "model": "curvy_magic:block/jarred_spirit_upper", "y": 90 },
+    "facing=south,half=upper": { "model": "curvy_magic:block/jarred_spirit_upper", "y": 180 },
+    "facing=west,half=upper": { "model": "curvy_magic:block/jarred_spirit_upper", "y": 270 }
+  }
+}

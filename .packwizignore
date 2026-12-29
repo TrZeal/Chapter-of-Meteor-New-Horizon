@@ -1,0 +1,44 @@
+# Repository / CI / Docs / Dev files excluded from packwiz index & exports
+.git/
+.github/
+.gitignore
+.packwizignore
+.DS_Store
+Thumbs.db
+desktop.ini
+**/.gitkeep
+
+# Repo documentation & branding
+README.md
+CONTRIBUTING.md
+LICENSE
+icon.png
+docs/
+
+# Server runtime & configuration (kept in Git repo, excluded from client modpack)
+server/
+
+# Custom mod sources, quest generators, packaging scripts & build outputs
+simcreative/
+tools/
+scripts/
+dist/
+**/__pycache__/
+*.py
+*.pyc
+*.ps1
+*.bat
+*.log
+*.log.gz
+*.tmp
+*.bak
+
+# Local runtime directories
+logs/
+crash-reports/
+screenshots/
+saves/
+run/
+cache/
+.cache/
+caches/

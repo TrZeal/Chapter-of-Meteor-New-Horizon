@@ -26,8 +26,8 @@ ServerEvents.recipes(event => {
     // 3. 4:1 升阶 / 降阶转换链（与 Curvy Pipes 原版管道一致）
     const registerTierChain = (prefix, items) => {
         for (let i = 0; i < items.length - 1; i++) {
-            const lower = items[i]
-            const upper = items[i + 1]
+            var lower = items[i]
+            var upper = items[i + 1]
             // 4 个低阶 → 1 个高阶
             event.shapeless(upper, [lower, lower, lower, lower])
                 .id(`cmnh:curvy_magic/${prefix}_up_${i}`)

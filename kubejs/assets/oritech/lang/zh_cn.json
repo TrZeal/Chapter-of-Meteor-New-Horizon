@@ -1,0 +1,21 @@
+{
+  "block.oritech.hangar_door": "工业机库门",
+  "block.oritech.hangar_door_helper": "工业机库门",
+  "message.oritech.target_designator.pole_dist_invalid": "电线杆距离无效。最小：%s，最大：%s，当前：%s。标识器已清空。",
+  "message.oritech.target_designator.pole_position_invalid": "电线杆目标无效 (未找到)。标识器已清空。",
+  "message.oritech.target_designator.removing_pole_connection": "电线杆连接已断开。标识器已清空。",
+  "oritech.configuration.fluidPipeExtractAmountBuckets": "流体管道提取量（以桶计）",
+  "oritech.configuration.interaction": "交互设置",
+  "oritech.configuration.speed": "飞行速度倍率",
+  "title.oritech.item_filter.nbt": "NBT",
+  "title.oritech.machine.capacitor_added_capacity": "🔋 %d RF ",
+  "tooltip.oritech.energy_capacity": "%d RF",
+  "tooltip.oritech.energy_indicator": "%d/%d RF",
+  "tooltip.oritech.fluid_content": "%f mB %s",
+  "tooltip.oritech.hangar_door.1": "可与相邻的机库门级联联动。",
+  "tooltip.oritech.jetpack_fuel": "%f/%f mB %s",
+  "tooltip.oritech.power_pole_connection_disabled": "电线杆尚未连接。请使用目标标识器将其连接。",
+  "tooltip.oritech.tainted_refinery.factor_blocks": "可见方块：%s (必须在 13 格范围内可见)",
+  "tooltip.oritech.tainted_refinery.output_slot": "坍染精炼厂使用常规精炼厂配方运作，但只会输出其中一种产物流体。\n点击此按钮可选择要输出的槽位。",
+  "key.oritech.hotkey_category": "奥瑞科技"
+}

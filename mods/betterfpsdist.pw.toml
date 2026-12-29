@@ -5,4 +5,9 @@ side = "both"
 [download]
 hash-format = "sha1"
 hash = "9c499f5133ebeed43da4ce42d48bf747cead6d24"
-url = "https://mediafilez.forgecdn.net/files/8319/712/betterfpsdist-1.21.1-6.1.jar"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8319712
+project-id = 551520

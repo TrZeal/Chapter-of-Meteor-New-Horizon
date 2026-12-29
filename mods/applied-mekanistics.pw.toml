@@ -8,10 +8,9 @@ hash = "1a693c3c05862805bd88cf1265fd4b9b98b2da4efe986c9ff26efa0e675df14373983ffd
 url = "https://cdn.modrinth.com/data/IiATswDj/versions/TpUCzFaW/Applied-Mekanistics-1.6.3.jar"
 
 [update]
-[update.modrinth]
-mod-id = "IiATswDj"
-version = "TpUCzFaW"
-
 [update.curseforge]
 file-id = 7096962
 project-id = 574300
+[update.modrinth]
+mod-id = "IiATswDj"
+version = "TpUCzFaW"

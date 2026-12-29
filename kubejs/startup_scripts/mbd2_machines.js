@@ -2557,7 +2557,6 @@
                     'ars_nouveau:purple_archwood_sapling',
                     'occultism:datura_seeds',
                     'animusnv:blood_sapling',
-                    'animusnv:bloodwood_seed',
                     'neovitae:weak_tau',
                     'neovitae:strong_tau'
                 ]

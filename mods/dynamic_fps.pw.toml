@@ -8,6 +8,9 @@ hash = "8eb18a280b265e598540306275b51a165836f4b14c6c703b6ced11fcac50bfab439e4deb
 url = "https://cdn.modrinth.com/data/LQ3K71Q1/versions/T238FZpQ/dynamic-fps-3.11.4%2Bminecraft-1.21.0-neoforge.jar"
 
 [update]
+[update.curseforge]
+file-id = 7546938
+project-id = 335493
 [update.modrinth]
 mod-id = "LQ3K71Q1"
-version = "3.11.4"
+version = "T238FZpQ"

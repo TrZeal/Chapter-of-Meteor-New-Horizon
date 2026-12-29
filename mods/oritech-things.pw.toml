@@ -8,6 +8,9 @@ hash = "a6276ba6e9e57c63d97ba520f37e798cf3c32e08ecbf418c27dc26c2a9b4b0cdc9030224
 url = "https://cdn.modrinth.com/data/C7tBAibK/versions/Ol9VrRCt/oritechthings-0.0.48.jar"
 
 [update]
+[update.curseforge]
+file-id = 9254766
+project-id = 1166849
 [update.modrinth]
 mod-id = "C7tBAibK"
-version = "0.0.48"
+version = "Ol9VrRCt"

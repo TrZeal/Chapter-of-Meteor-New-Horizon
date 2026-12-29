@@ -8,6 +8,9 @@ hash = "b214afd0fefb5253b1324e9f6668793fa296e5b44e35bf52645c1eb6db8f852fecc625e5
 url = "https://cdn.modrinth.com/data/zV5r3pPn/versions/OoBtZ9io/skinlayers3d-neoforge-1.12.0-mc1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 10172942
+project-id = 521480
 [update.modrinth]
 mod-id = "zV5r3pPn"
-version = "1.12.0"
+version = "OoBtZ9io"

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/platinum"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.platinum",
+  "ingredient": {
+    "tag": "c:storage_blocks/platinum"
+  },
+  "name": "avaritia:platinum",
+  "overlayColor": 7334639,
+  "underlayColor": 5748924,
+  "count": 64
+}

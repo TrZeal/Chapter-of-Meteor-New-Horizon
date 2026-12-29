@@ -8,6 +8,9 @@ hash = "b50c37d2f69d51742d4407d272cea525b428784d2a39338d34b692937320495cd77d47b2
 url = "https://cdn.modrinth.com/data/KuNKN7d2/versions/nJBE6tif/noisium-neoforge-2.3.0%2Bmc1.21-1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 5650508
+project-id = 930207
 [update.modrinth]
 mod-id = "KuNKN7d2"
 version = "nJBE6tif"

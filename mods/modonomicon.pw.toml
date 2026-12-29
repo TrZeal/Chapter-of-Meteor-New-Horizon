@@ -8,10 +8,9 @@ hash = "f39a9e6d656e3d58ecd83fc10cb261d3161ea137e5bfa8f26fd0ffe460944c5ba5b11690
 url = "https://cdn.modrinth.com/data/692GClaE/versions/joDGkXo9/modonomicon-1.21.1-neoforge-1.124.1.jar"
 
 [update]
-[update.modrinth]
-mod-id = "692GClaE"
-version = "joDGkXo9"
-
 [update.curseforge]
 file-id = 10570522
 project-id = 538392
+[update.modrinth]
+mod-id = "692GClaE"
+version = "joDGkXo9"

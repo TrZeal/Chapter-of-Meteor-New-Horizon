@@ -1,0 +1,16 @@
+name = "Goety Owned Crash Fix"
+filename = "goetyownedfix-2.1.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "d18bef33eaedb13ca35006e023daff846138e9a7243fb99d8334c38206128176ba423da3732f96d8389daef85a72cb8c019ea75db3aa6518e7a8d3fc068583fb"
+url = "https://cdn.modrinth.com/data/ht6VFI7R/versions/Y4hio9cu/goetyownedfix-2.1.0-neoforge-1.21.1.jar"
+
+[update]
+[update.curseforge]
+file-id = 9824346
+project-id = 1659920
+[update.modrinth]
+mod-id = "ht6VFI7R"
+version = "Y4hio9cu"

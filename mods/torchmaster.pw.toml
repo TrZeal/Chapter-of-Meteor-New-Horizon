@@ -8,6 +8,9 @@ hash = "bfd009d48bef914c200b37395773372cec9bd2686eb8c726d2071d9799a13382f0c588c0
 url = "https://cdn.modrinth.com/data/Tl8ESrhX/versions/JmlakQNo/torchmaster-neoforge-1.21.1-21.1.13.jar"
 
 [update]
+[update.curseforge]
+file-id = 8949981
+project-id = 254268
 [update.modrinth]
 mod-id = "Tl8ESrhX"
-version = "21.1.13-release"
+version = "JmlakQNo"

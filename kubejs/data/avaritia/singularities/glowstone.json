@@ -1,0 +1,10 @@
+{
+  "displayName": "singularity.avaritia.glowstone",
+  "ingredient": {
+    "item": "minecraft:glowstone"
+  },
+  "name": "avaritia:glowstone",
+  "overlayColor": 16765839,
+  "underlayColor": 10510645,
+  "count": 64
+}

@@ -8,6 +8,9 @@ hash = "05b5cdad948d1735eab7a67a16aaf32814678c392014ec2ada61b8341c0ed1c1ac181cab
 url = "https://cdn.modrinth.com/data/iHLDc0eo/versions/uPFbnD32/better-advanced-tooltips-2101.1.0-build.5.jar"
 
 [update]
+[update.curseforge]
+file-id = 8576077
+project-id = 1637623
 [update.modrinth]
 mod-id = "iHLDc0eo"
-version = "2101.1.0-build.5"
+version = "uPFbnD32"

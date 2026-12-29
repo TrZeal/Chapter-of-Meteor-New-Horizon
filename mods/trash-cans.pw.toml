@@ -8,6 +8,9 @@ hash = "77596fa36ed03564bdd290871d4987f8e7b24a626de99b1e23536a00e6400d0c6d4a6c52
 url = "https://cdn.modrinth.com/data/4QrnfueM/versions/TbzPls06/trashcans-1.1.2-neoforge-mc1.21.jar"
 
 [update]
+[update.curseforge]
+file-id = 9289326
+project-id = 394535
 [update.modrinth]
 mod-id = "4QrnfueM"
-version = "1.1.2-neoforge-mc1.21"
+version = "TbzPls06"

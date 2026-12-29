@@ -15,9 +15,24 @@
 但是，由于遗留了太多万机星穹的[真爱粉](https://baike.baidu.com/item/%E4%B8%B2%E5%AD%90/2410737)，那些不舍得这[个优](https://baike.baidu.com/item/%E8%91%9B%E4%BC%98?fromModule=lemma_search-box)秀整合包就此[落幕](https://www.mcmod.cn/modpack/1133.html)的人，这个故事并没有就此[完结](https://www.bilibili.com/video/BV1hPfiBYE81/?vd_source=59f56b902741a19978c9eba11edef359)。TrZeal召集了[前万机星穹SVIP+工会](https://baike.baidu.com/item/EDG%E7%94%B5%E5%AD%90%E7%AB%9E%E6%8A%80%E4%BF%B1%E4%B9%90%E9%83%A8/18714812?fromtitle=EDG&fromid=15092333)成员，投身于这个新整合包《新视野》的[制作](https://baike.baidu.com/item/%E8%B5%A4%E7%9F%B3?fromModule=lemma_search-box)。于是，它出现了。
 
 
-## [诅咒铁砧](https://www.curseforge.com/) 打包
+## Packwiz 打包
 
-按 [诅咒铁砧](https://www.curseforge.com/) 提交标准打包：`蟒蛇 脚本/建造_诅咒铁砧_包.蟒`，生成的 `分发/篇章-由-流星-新-眼界-0.0.0.拉链` 只包含 `主要节日.杰森` 和 `过渡骑行/`。模组 ID 映射、第三方模组披露清单和校验记录见 [文档/诅咒铁砧.妈的](docs/curseforge.md)。
+本仓库采用标准 **packwiz** 结构（`pack.toml`、`index.toml`、`.packwizignore` 与 `mods/*.pw.toml`），同时支持导出 **Modrinth（`.mrpack`）** 和 **CurseForge（`.zip`）** 客户端包。服务端配置保留在 `server/` 目录中，不会被打入客户端包。
+
+本地可直接运行：
+
+```bash
+packwiz refresh
+packwiz modrinth export --restrictDomains=false -o dist/Chapter-of-Meteor-New-Horizon.mrpack
+packwiz curseforge export -o dist/Chapter-of-Meteor-New-Horizon.zip
+```
+
+或通过仓库脚本一次性校验并双格式打包（输出至 `dist/`）：
+
+```bash
+python -m unittest discover -s scripts -p test_modpack.py -b
+python scripts/validate_modpack.py --packwiz packwiz
+```
 
 ## 流程
 
@@ -64,9 +79,9 @@ git push origin refs/tags/v1.2.3
 
 ## 魔改
 
+- **[v0.1.5 整合包更新记录](docs/整合包更新记录.md)**：192 模组标准 packwiz 双格式打包（`.mrpack` + CurseForge `.zip`），自研三合一 `CMNHcore 0.12.3`、星穹秘境竞技场重构与秘境自动化、武器直镶整套莱特兰古遗物、背倍加锻造模板、神化 + 三大秘术（灵灾/诡厄/铁魔法）+ 莱特兰/灾变/洞穴/YUNG 遗迹接入与深度平衡修复、FTB Quests 扩容至 27 章 730 任务与全量汉化补齐。
 - **[v0.1.0 整合包更新记录](docs/整合包更新记录.md)**：160 模组全量对齐，自研 `CurvyMagic 1.2.21` + `CMNHcore 0.11.3` + MBD2 多方块体系全面取代 MMCR（小/中/大型星穹温室 1:1 种植仓与逐格指数结算、四阶五合一星穹输入总成、星穹双祭坛、双奶龙与奶豆三巨构）、星隙裂口与万机星穹双光幕传送门及原生 JEI 页、机械动力/通用机械/神秘学/血魔法与全部附属深度联动（2.4× 绯红命血秘药产魔、无尽 33 件纯轮廓装备链）、FTB Quests 21 章 488 任务全覆盖与定制像素风星门主界面。
 - **[v0.0.4 整合包更新记录](docs/整合包更新记录.md)**：MMCR 多方块「小型星穹温室」（1–6 阶耕土结构识别与阶位限制、运行亮铜灯/氧化停机维护）、神秘农业全家桶接入、去除通用机械全家桶并强化 Oritech 为发电主力、融合 `0.0.3 fall` 模组与性能优化清理、FTB Quests 11 章 227 任务阶段制重构、权能卡三阶工作台与通用创造单元无尽配方、背包×MI×强化箱联动、灾变 BOSS 100% 掉唱片与动态闪电外星唱片。
-- **[KubeJS 进度、配方与任务书改动](KubeJS改动说明.md)**：MI → 气动 → 灾变外星唱片 → 神秘方块/AE2 → 权能纪元 → 新视野的完整 KubeJS 魔改与配方明细。
 - **[FTB Quests 任务书实装说明](docs/FTBQuests任务书实装说明.md)**：按游戏阶段推进的 11 章 227 任务与排版说明（`CMNHcore 0.10.15` 提供四个隐藏见证进度）。
 
 ## 理念

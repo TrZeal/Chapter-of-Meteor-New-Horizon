@@ -8,6 +8,9 @@ hash = "e7ec278db2954c9a89300b3b4f1c0f96f45102c2b40ef9633a9bdaa1084c5abf5cbb6c42
 url = "https://cdn.modrinth.com/data/4sYI62kA/versions/tFKESmg1/oritech-neoforge-1.21.1-1.2.14.jar"
 
 [update]
+[update.curseforge]
+file-id = 9872030
+project-id = 1030830
 [update.modrinth]
 mod-id = "4sYI62kA"
-version = "1.2.14"
+version = "tFKESmg1"

@@ -8,6 +8,9 @@ hash = "e328d85d449bf61a0ba90e7ca801db0aea4ef4e1f8fbdc0cb774d21892bd65ae3f1546aa
 url = "https://cdn.modrinth.com/data/2eT495vq/versions/V5lIEjKs/saturn-mc1.21.1-0.1.5.jar"
 
 [update]
+[update.curseforge]
+file-id = 6139965
+project-id = 670986
 [update.modrinth]
 mod-id = "2eT495vq"
 version = "V5lIEjKs"

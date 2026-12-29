@@ -8,10 +8,9 @@ hash = "fce7abb0e7606965161bd4a98d38e84c5a7aedc064cc394aa9183efa4b7fde3f7ed0745a
 url = "https://cdn.modrinth.com/data/u5J68aYW/versions/785rsUjd/occultism_kubejs-1.21.1-neoforge-1.11.0.jar"
 
 [update]
-[update.modrinth]
-mod-id = "u5J68aYW"
-version = "785rsUjd"
-
 [update.curseforge]
 file-id = 7472859
 project-id = 525693
+[update.modrinth]
+mod-id = "u5J68aYW"
+version = "785rsUjd"

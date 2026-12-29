@@ -8,6 +8,9 @@ hash = "fc843ef350c4af6748d9fd6ecd3c28f96262cf46d46a8329029f49ea4f9eb87238113a8a
 url = "https://cdn.modrinth.com/data/ccKDOlHs/versions/wbdHEItB/owo-lib-neoforge-0.12.15.6-beta.1%2B1.21.jar"
 
 [update]
+[update.curseforge]
+file-id = 9215303
+project-id = 532610
 [update.modrinth]
 mod-id = "ccKDOlHs"
-version = "0.12.15.6-beta.1+1.21"
+version = "wbdHEItB"

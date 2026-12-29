@@ -8,6 +8,9 @@ hash = "f86ce34f2759c69df82578c397ff55b666c84626229a98f598458b960c21b38c95d6bfef
 url = "https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar"
 
 [update]
+[update.curseforge]
+file-id = 6225208
+project-id = 361579
 [update.modrinth]
 mod-id = "l6YH9Als"
-version = "1.10.124-neoforge"
+version = "v5qtqRQi"

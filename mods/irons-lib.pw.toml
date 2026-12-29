@@ -1,0 +1,16 @@
+name = "Iron's Lib"
+filename = "irons_lib-1.21.1-2.5.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "38a3ca43d4056e5d80be54893049bef6d3418af4b6027e94833e2a3cecbae841dcfe77597e99047b9dd334c9b6c5a3898b561466e4e598fb59a83dc7d34ba3ee"
+url = "https://cdn.modrinth.com/data/9nfaJPtX/versions/UhUo5Pkj/irons_lib-1.21.1-2.5.0.jar"
+
+[update]
+[update.curseforge]
+file-id = 10346678
+project-id = 1492763
+[update.modrinth]
+mod-id = "9nfaJPtX"
+version = "UhUo5Pkj"

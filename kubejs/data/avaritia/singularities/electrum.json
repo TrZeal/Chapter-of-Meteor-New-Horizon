@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/electrum"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.electrum",
+  "ingredient": {
+    "tag": "c:storage_blocks/electrum"
+  },
+  "name": "avaritia:electrum",
+  "overlayColor": 16118158,
+  "underlayColor": 10390846,
+  "count": 64
+}

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/bronze"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.bronze",
+  "ingredient": {
+    "tag": "c:storage_blocks/bronze"
+  },
+  "name": "avaritia:bronze",
+  "overlayColor": 14262083,
+  "underlayColor": 12282683,
+  "count": 64
+}

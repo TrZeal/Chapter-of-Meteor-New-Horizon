@@ -49,3 +49,12 @@ StartupEvents.registry('item', function (event) {
         .displayName('植魔精酿烧瓶半成品')
         .maxStackSize(1)
 })
+
+// 序列装配过渡半成品不占用创造模式物品栏（与机械动力原版 incomplete_* 保持一致）
+StartupEvents.modifyCreativeTab('kubejs:tab', function (event) {
+    event.remove([
+        'kubejs:incomplete_analog_circuit',
+        'kubejs:incomplete_botania_vial',
+        'kubejs:incomplete_botania_flask'
+    ])
+})

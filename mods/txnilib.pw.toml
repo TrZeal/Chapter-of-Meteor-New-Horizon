@@ -8,6 +8,9 @@ hash = "7aaa18856b781e50339fd407795d1b42aa2fa78308bb3db1ad7ffd259cfa2f7156437247
 url = "https://cdn.modrinth.com/data/vBbPDuOs/versions/fqFbbxlH/txnilib-2.1.0%2B1.21.1-neoforge.jar"
 
 [update]
+[update.curseforge]
+file-id = 10297730
+project-id = 1104882
 [update.modrinth]
 mod-id = "vBbPDuOs"
-version = "2.1.0+1.21.1-neoforge"
+version = "fqFbbxlH"

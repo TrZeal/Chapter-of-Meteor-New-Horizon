@@ -4,6 +4,7 @@ const CMNH_BANNED_JEI_ITEMS = [
     'oritech:nuke',
     'oritech:low_yield_nuke',
     'oritech:black_hole_block',
+    'alexscaves:nuclear_bomb',
     'mysticalagriculture:infusion_altar',
     'mysticalagriculture:awakening_altar',
     'sophisticatedbackpacks:inception_upgrade',
@@ -26,6 +27,22 @@ const CMNH_BANNED_JEI_ITEMS = [
     'ars_nouveau:mycelial_sourcelink',
     'ars_nouveau:vitalic_sourcelink',
     'ars_nouveau:agronomic_sourcelink',
+    'modern_industrialization:lv_steam_turbine',
+    'modern_industrialization:mv_steam_turbine',
+    'modern_industrialization:hv_steam_turbine',
+    'oritech:powered_furnace_block',
+    'oritech:fragment_forge_block',
+]
+
+const CMNH_BANNED_MI_TURBINES = [
+    'modern_industrialization:lv_steam_turbine',
+    'modern_industrialization:mv_steam_turbine',
+    'modern_industrialization:hv_steam_turbine',
+]
+
+const CMNH_BANNED_ORITECH_OVERLAP = [
+    'oritech:powered_furnace_block',
+    'oritech:fragment_forge_block',
 ]
 
 const CMNH_BANNED_ARS_SOURCELINKS = [
@@ -52,6 +69,19 @@ RecipeViewerEvents.removeEntriesCompletely('item', function (event) {
     }
 })
 
+// 序列装配过渡半成品仅在 JEI 右侧索引栏隐藏（保留序列装配配方内的步骤展示）
+RecipeViewerEvents.removeEntries('item', function (event) {
+    [
+        'kubejs:incomplete_analog_circuit',
+        'kubejs:incomplete_botania_vial',
+        'kubejs:incomplete_botania_flask'
+    ].forEach(function (id) {
+        if (Item.exists(id)) {
+            event.remove(id)
+        }
+    })
+})
+
 // 仅在客户端 JEI 隐藏神秘农业原版注魔/觉醒分页（保留服务端配方供星穹双祭坛仪式引擎读取）
 RecipeViewerEvents.removeCategories(function (event) {
     if (Platform.isLoaded('mysticalagriculture')) {
@@ -65,9 +95,21 @@ ItemEvents.modifyTooltips(function (event) {
             id !== 'mysticalagriculture:infusion_altar' &&
             id !== 'mysticalagriculture:awakening_altar' &&
             CMNH_BANNED_ARS_SOURCELINKS.indexOf(id) === -1 &&
+            CMNH_BANNED_MI_TURBINES.indexOf(id) === -1 &&
+            CMNH_BANNED_ORITECH_OVERLAP.indexOf(id) === -1 &&
             Item.exists(id)
         ) {
             event.add(id, ['§c已禁用：防炸档与平衡保护'])
+        }
+    })
+    CMNH_BANNED_MI_TURBINES.forEach(function (id) {
+        if (Item.exists(id)) {
+            event.add(id, ['§c已禁用：MI 电气时代请接入奥瑞科技发电体系供电（支持 1 EU = 10 FE 直供）。'])
+        }
+    })
+    CMNH_BANNED_ORITECH_OVERLAP.forEach(function (id) {
+        if (Item.exists(id)) {
+            event.add(id, ['§c已禁用：基础熔炼与矿石精加工请使用现代工业化（MI）机器体系。'])
         }
     })
     CMNH_BANNED_ARS_SOURCELINKS.forEach(function (id) {
@@ -80,13 +122,7 @@ ItemEvents.modifyTooltips(function (event) {
             '§a炼金产魔核心',
             '§7· 前期：可投入魔源果实或低阶药水进行产魔。',
             '§7· 中后期：可从流体储罐抽取药水流体高速产魔。',
-            '§b· 植魔联动：经机械动力序列装配并分液得到的植物魔法药水流体享有 1.8× 产魔加成。',
-        ])
-    }
-    if (Item.exists('botania:botanical_brewery')) {
-        event.add('botania:botanical_brewery', [
-            '§e植物酿造台直出已关闭。',
-            '§7请使用机械动力序列装配制作植魔精酿小瓶与烧瓶，再经分液池转为药水流体。',
+            '§b· 植魔联动：经植物酿造台酿制并由分液池倒出的植物魔法药水流体享有 1.8× 产魔加成。',
         ])
     }
     if (Platform.isLoaded('more_tier_upgrade')) {

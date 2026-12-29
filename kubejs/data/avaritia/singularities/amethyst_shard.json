@@ -1,0 +1,10 @@
+{
+  "displayName": "singularity.avaritia.amethyst_shard",
+  "ingredient": {
+    "item": "minecraft:amethyst_block"
+  },
+  "name": "avaritia:amethyst_shard",
+  "overlayColor": 13607155,
+  "underlayColor": 9267916,
+  "count": 64
+}

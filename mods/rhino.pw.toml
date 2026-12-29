@@ -8,6 +8,9 @@ hash = "e3d92f663bc07872a83b0a6474b30a75230e9f92a2844fd98da1842ec9a79712bcb7d8e7
 url = "https://cdn.modrinth.com/data/sk9knFPE/versions/SqkDvOLG/rhino-2101.2.8-build.91.jar"
 
 [update]
+[update.curseforge]
+file-id = 8463898
+project-id = 416294
 [update.modrinth]
 mod-id = "sk9knFPE"
-version = "2101.2.8-build.91+Rhino-1.21"
+version = "SqkDvOLG"

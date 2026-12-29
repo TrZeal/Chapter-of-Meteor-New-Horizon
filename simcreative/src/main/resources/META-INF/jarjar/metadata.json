@@ -1,0 +1,16 @@
+{
+  "jars": [
+    {
+      "identifier": {
+        "group": "top.purpletears",
+        "artifact": "arcanegrid"
+      },
+      "version": {
+        "range": "[1.0.0,)",
+        "artifactVersion": "1.0.0"
+      },
+      "path": "META-INF/jarjar/arcanegrid-1.0.1.jar",
+      "isObfuscated": false
+    }
+  ]
+}

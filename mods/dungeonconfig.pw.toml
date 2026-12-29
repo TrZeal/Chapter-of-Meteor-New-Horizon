@@ -3,6 +3,14 @@ filename = "DungeonConfig-1.21.1-neoforge-1.26.11.2.jar"
 side = "both"
 
 [download]
-hash-format = "sha1"
-hash = "b3b022a604ef2498d02180bebce08f67969366f6"
-url = "https://mediafilez.forgecdn.net/files/9848/935/DungeonConfig-1.21.1-neoforge-1.26.11.2.jar"
+hash-format = "sha512"
+hash = "45f10c185de3a305ec78a558e0f4ef095c267d9b9725891c8340c21bed0f92e75865f47cca9e7c390c86831b92e6d02eea447290189035eff30b80a6a759667b"
+url = "https://cdn.modrinth.com/data/7C0Yf4dy/versions/uyf0CuBJ/DungeonConfig-1.21.1-neoforge-1.26.11.2.jar"
+
+[update]
+[update.curseforge]
+file-id = 9848935
+project-id = 1745540
+[update.modrinth]
+mod-id = "7C0Yf4dy"
+version = "uyf0CuBJ"

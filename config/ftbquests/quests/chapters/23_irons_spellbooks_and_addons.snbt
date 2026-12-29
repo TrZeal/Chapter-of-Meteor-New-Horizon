@@ -1,0 +1,1289 @@
+{
+  id: "7E24000000000000",
+  filename: "23_irons_spellbooks_and_addons",
+  title: "铁魔法：灾变法典与秘术遗物",
+  icon: {
+    id: "irons_spellbooks:netherite_spell_book"
+  },
+  group: "552D27335CDA8FE3",
+  order_index: 23,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7E24000000000010",
+      title: "铁魔法：灾变法典总览",
+      description: [
+        "&6铁魔法&r以高速瞬发与蓄力战斗法术、卷轴撰写升阶、奥术铁砧法球强化与十大秘术遗迹为核心，并与灾变法术书、铁魔法遗物深度交融。",
+        "",
+        "本章拆分为三条独立清晰路线，每节点专注一项器物或流派：",
+        "1、&e第一行 · 铁魔法本体&r：从初学者日志、抄写台与卷轴撰写台起步，精通炼金锅、奥术铁砧、魔导三金冶炼、秘术遗迹与永恒浆液再生循环；",
+        "2、&b第二行 · 灾变法术书&r：研习拉莱耶、沙漠、焰魔与恶意四大魔典，解码九大知识手稿与奇异光盘，精通机械秘术与深渊学派，铸就卓越战甲与机械融合神兵；",
+        "3、&4第三行 · 铁魔法遗物&r：按嗜血续航、反击召唤、封印剑阵、远程战技、反法闪避、龙血传送与星海坍缩七大流派逐一解析 24 件 Relics 成长型遗物。"
+      ],
+      icon: {
+        id: "irons_spellbooks:netherite_spell_book"
+      },
+      tasks: [
+        {
+          id: "7E24000000000011",
+          type: "checkmark",
+          title: "开启铁魔法之路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000012"
+        }
+      ],
+      x: -10.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 410,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7E24000000000020",
+      title: "铁魔法工业与主线汇流",
+      description: [
+        "铁魔法与灾变法术书同现代工业化、奥瑞科技及主线权能深度联动：",
+        "",
+        "·&d主线核心锚点&r：秘银锭（MI 量子机械框架）、机械秘术符文（自动化秘境之门）、机械秘术升级法球（权能卡·军械）、炽金锭与深渊升级法球（无尽催化剂）；",
+        "·&b奥瑞铸造炉倍产&r：金锭 + 奥术源质 → 2× 奥术锭；秘银碎片 + 奥术锭 → 2× 秘银锭；下界合金锭 + 灰烬源质 → 2× 炽金锭；远古金属锭 + 骸龙骨 → 2× 远古琥珀；",
+        "·&6MI 装配机红利&r：省料量产 4× 奥术齿轮、折扣合成机械秘术符文；2× 奥术齿轮 + 电子电路板 + 奥瑞硅片可直跳 &e2× MV 电子电路&r；奥术锭可高效合成 &e2× MI 进阶超频升级&r；",
+        "·&5MI 化学反应釜&r：诡厄灵质/暗影精粹配奥术源质直产稀有/史诗墨水，炼狱冷却岩浆块配灵质直提 4× 灰烬源质。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:arcane_cog"
+      },
+      tasks: [
+        {
+          id: "7E24000000000021",
+          type: "checkmark",
+          title: "了解联动回路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7E24000000000022"
+        }
+      ],
+      x: -10.50,
+      y: 3.20,
+      shape: "circle",
+      min_width: 410,
+      dependencies: ["7E24000000000010"],
+      optional: true
+    },
+    {
+      id: "7E24000000000030",
+      title: "铁魔法跨脉秘术联动",
+      description: [
+        "铁魔法与灾变法术书同灵灾、诡厄及四大经典魔法之间贯通多条原生捷径：",
+        "",
+        "·&d灵灾精魂与雕符&r：精魂祭坛可直炼空白符文、冰封之骨、奥术源质与灰烬源质；符文工作台仅用 4 份结晶珊瑚或 4 枚奥术齿轮即可半价雕刻深渊符文与机械秘术符文，还可借莫西冰晶、娜迦毒牙及莱特兰坚冰、风暴核心、烈阳薄膜高效铸符；",
+        "·&8诡厄仪轨补链&r：死灵祭坛可用铁头盔与灵质奥术源质原生合铸「黯淡王冠」，死灵火盆可用龙息 + 疣猪皮 + 邪术精魂炼制龙皮；暗影精粹上灾变紫水晶祭坛可直接净化为神圣灵魂碎片；",
+        "·&c命血术猩红互通&r：1 级命血祭坛投入奥术源质（1000 LP）可直凝猩红精华瓶，命血炼金台亦可用玻璃瓶 + 原生灵质 + 腐肉 + 红石批量酿出 2× 猩红精华瓶；",
+        "·&a魔艺与植魔量产&r：新生魔艺灌注室（魔源宝石 + 紫水晶 + 青金石 + 精制灵魂石）直出 4× 奥术源质；紫水晶祭坛赐福魔源宝石亦可转奥术源质；植魔召唤催化器支持 1→2 增殖奥术源质，炼金催化器可将闪电瓶转为诡厄烈风核心。"
+      ],
+      icon: {
+        id: "irons_spellbooks:blank_rune"
+      },
+      tasks: [
+        {
+          id: "7E24000000000031",
+          type: "checkmark",
+          title: "了解跨脉联动"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7E24000000000032"
+        }
+      ],
+      x: -10.50,
+      y: -3.20,
+      shape: "circle",
+      min_width: 410,
+      dependencies: ["7E24000000000010"],
+      optional: true
+    },
+    {
+      id: "7E24000000000101",
+      title: "初学者日志与法术抄写台",
+      description: [
+        "铁魔法以「法术书 + 法术卷轴 + 法力值」构成施法循环，上手只需三步：",
+        "",
+        "1、&e佩戴法术书&r：把&6初学者日志&r装入 Curios 的「法术书」饰品槽，界面旁即出现法术轮盘，按施法键耗蓝施法；",
+        "2、&b自由抄录与迁移&r：建起&b法术抄写台&r，左槽放法术书，把探索箱子、击败法师或撰写获得的法术卷轴抄入书内——已抄录的法术随时可以无损取出换书，前期尽管大胆装配。"
+      ],
+      icon: {
+        id: "irons_spellbooks:inscription_table"
+      },
+      tasks: [
+        {
+          id: "7E24000000000102",
+          type: "item",
+          item: "irons_spellbooks:copper_spell_book",
+          title: "初学者日志"
+        },
+        {
+          id: "7E24000000000103",
+          type: "item",
+          item: "irons_spellbooks:inscription_table",
+          title: "法术抄写台"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000104"
+        }
+      ],
+      x: -6.50,
+      y: -4.20,
+      shape: "gear",
+      size: 1.4,
+      min_width: 390,
+      dependencies: ["7E24000000000010"],
+      optional: true
+    },
+    {
+      id: "7E24000000000111",
+      title: "法术书逐阶升华",
+      description: [
+        "更高级的法术书能提供更多同时携带的法术槽位，并抬高被动法强与法力上限：",
+        "",
+        "·常规主线沿&7初学者日志 → 铁箍书卷 → 学徒法术书（金） → 附魔法术书（钻） → 龙鳞法术书 / 远古法典&r稳步进阶；",
+        "·换新书时只需在法术抄写台把旧书里的卷轴逐张取下抄进新书即可，零损耗无缝衔接。"
+      ],
+      icon: {
+        id: "irons_spellbooks:diamond_spell_book"
+      },
+      tasks: [
+        {
+          id: "7E24000000000112",
+          type: "item",
+          item: "irons_spellbooks:iron_spell_book",
+          title: "铁箍书卷"
+        },
+        {
+          id: "7E24000000000113",
+          type: "item",
+          item: "irons_spellbooks:diamond_spell_book",
+          title: "附魔法术书"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E24000000000114"
+        }
+      ],
+      x: -3.70,
+      y: -4.20,
+      min_width: 390,
+      dependencies: ["7E24000000000101"],
+      optional: true
+    },
+    {
+      id: "7E24000000000121",
+      title: "卷轴撰写台与五阶墨水",
+      description: [
+        "建起&e卷轴撰写台&r即可精准定制任意已解锁学派的指定法术卷轴，无需纯靠开箱赌运：",
+        "",
+        "1、&b三料成卷&r：依次放入「纸 + 学派聚焦材料（烈焰棒、末影珍珠、避雷针、猩红精华瓶、神圣灵魂碎片、奥术齿轮、结晶珊瑚等）+ 对应阶位墨水」，在右侧列表直接勾选目标法术撰写；",
+        "2、&d五阶墨水&r：普通 → 卓越 → 稀有 → 史诗 → 传说，墨水品阶决定可手写出的最高法术等级；",
+        "3、&a工业量产&r：在 &bMI 化学反应釜&r用诡厄灵质配奥术源质直出 2× 稀有墨水，用暗影精粹配奥术源质直出 2× 史诗墨水。"
+      ],
+      icon: {
+        id: "irons_spellbooks:scroll_forge"
+      },
+      tasks: [
+        {
+          id: "7E24000000000122",
+          type: "item",
+          item: "irons_spellbooks:scroll_forge",
+          title: "卷轴撰写台"
+        },
+        {
+          id: "7E24000000000123",
+          type: "item",
+          item: "irons_spellbooks:common_ink",
+          title: "普通墨水"
+        },
+        {
+          id: "7E24000000000124",
+          type: "item",
+          item: "irons_spellbooks:rare_ink",
+          title: "稀有墨水"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E24000000000125"
+        }
+      ],
+      x: -0.90,
+      y: -4.20,
+      min_width: 400,
+      dependencies: ["7E24000000000111"],
+      optional: true
+    },
+    {
+      id: "7E24000000000131",
+      title: "炼金锅与猩红精华",
+      description: [
+        "&6炼金锅&r是铁魔法的魔药熬煮与墨水提炼中枢——在锅底生火或放营火，注满清水即可开工：",
+        "",
+        "·&b卷轴融墨与墨水提纯&r：把多余低阶卷轴丢进沸水煮化成墨水，再投入高阶催化料把低阶墨水向上提纯，并用玻璃瓶舀出；",
+        "·&c猩红精华瓶&r：把生物引入滚烫炼金锅即可提取猩红流体灌瓶；也可走本包血魔法捷径——1 级命血祭坛投入奥术源质（1000 LP）直凝猩红精华瓶，或用命血炼金台批量酿出 2× 猩红精华瓶。"
+      ],
+      icon: {
+        id: "irons_spellbooks:alchemist_cauldron"
+      },
+      tasks: [
+        {
+          id: "7E24000000000132",
+          type: "item",
+          item: "irons_spellbooks:alchemist_cauldron",
+          title: "炼金锅"
+        },
+        {
+          id: "7E24000000000133",
+          type: "item",
+          item: "irons_spellbooks:blood_vial",
+          title: "猩红精华瓶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E24000000000134"
+        }
+      ],
+      x: 1.90,
+      y: -4.20,
+      min_width: 400,
+      dependencies: ["7E24000000000121"],
+      optional: true
+    },
+    {
+      id: "7E24000000000141",
+      title: "奥术铁砧与升级法球",
+      description: [
+        "&d奥术铁砧&r承担铁魔法全部卷轴升阶与装备法球强化三大核心功能：",
+        "",
+        "1、&e卷轴合阶&r：两张相同法术且同等级的卷轴合并为更高一级；",
+        "2、&b镶嵌升级法球&r：用灰烬源质与奥术锭合出&b空白升级法球&r（打通诡厄铁魔法后可用 4 邪术手稿 + 4 神圣灵魂碎片 + 1 秘银织物一次合出 &e16 枚&r），围 8 枚学派符文制成专精法球后镶入法袍、法术书或武器（每件最多 3 枚，可用忏悔石在锻造台无损洗掉重镶）；",
+        "3、&a武器法术灌注&r：把任意法术卷轴直接灌进刀剑或法杖中，实现手持右键直接施法。"
+      ],
+      icon: {
+        id: "irons_spellbooks:arcane_anvil"
+      },
+      tasks: [
+        {
+          id: "7E24000000000142",
+          type: "item",
+          item: "irons_spellbooks:arcane_anvil",
+          title: "奥术铁砧"
+        },
+        {
+          id: "7E24000000000143",
+          type: "item",
+          item: "irons_spellbooks:upgrade_orb",
+          title: "空白升级法球"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E24000000000144"
+        }
+      ],
+      x: 4.70,
+      y: -4.20,
+      shape: "gear",
+      size: 1.4,
+      min_width: 410,
+      dependencies: ["7E24000000000131"],
+      optional: true
+    },
+    {
+      id: "7E24000000000151",
+      title: "魔导三金：奥术、秘银与炽金",
+      description: [
+        "铁魔法的三档魔导金属同时深度贯通本包工业线，且全线支持&6奥瑞铸造炉翻倍冶炼&r：",
+        "",
+        "·&d奥术锭&r：奥术源质配金锭（或黑钢/远古金属锭）制成；奥瑞铸造炉产 2×，并可高效合成 2× MI 进阶超频升级；",
+        "·&b秘银锭&r：深层地下开采秘银矿提炼（奥瑞铸造炉用秘银碎片 + 奥术锭产 2×），是打造 &bMI 量子机械框架&r的主线锚点；",
+        "·&6炽金锭&r：下界挖掘奥术残骸配灰烬源质炼成（奥瑞铸造炉用下界合金锭 + 灰烬源质产 2×），直通终局 9×9 「&d无尽催化剂&r」。"
+      ],
+      icon: {
+        id: "irons_spellbooks:pyrium_ingot"
+      },
+      tasks: [
+        {
+          id: "7E24000000000152",
+          type: "item",
+          item: "irons_spellbooks:arcane_ingot",
+          title: "奥术锭"
+        },
+        {
+          id: "7E24000000000153",
+          type: "item",
+          item: "irons_spellbooks:mithril_ingot",
+          title: "秘银锭"
+        },
+        {
+          id: "7E24000000000154",
+          type: "item",
+          item: "irons_spellbooks:pyrium_ingot",
+          title: "炽金锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E24000000000155"
+        }
+      ],
+      x: 7.50,
+      y: -4.20,
+      min_width: 410,
+      dependencies: ["7E24000000000141"],
+      optional: true
+    },
+    {
+      id: "7E24000000000161",
+      title: "归途指南针与十大秘术遗迹",
+      description: [
+        "主世界与下界分布着十座铁魔法专属结构，配合结构罗盘或&b归途指南针&r即可精准探索：",
+        "",
+        "·&6地表结构&r：炽焰法师塔、雪山冰塔、唤魔者要塞、红树林巫屋、沉没破冰船与冰蛛巢穴，藏有各学派法袍、卷轴与法师首领；",
+        "·&5地下陵墓&r：循&b归途指南针&r深入地下陵墓击败「死者之王」夺取猩红神杖与高阶典籍；",
+        "·&c下界遗迹&r：远古战场埋藏大量奥术残骸与远古骑士，下界堡垒出产灰烬源质；沿途收集&d奥术布匹&r与&7疣猪皮&r即可裁制专精法袍。"
+      ],
+      icon: {
+        id: "irons_spellbooks:wayward_compass"
+      },
+      tasks: [
+        {
+          id: "7E24000000000162",
+          type: "item",
+          item: "irons_spellbooks:wayward_compass",
+          title: "归途指南针"
+        },
+        {
+          id: "7E24000000000163",
+          type: "item",
+          item: "irons_spellbooks:magic_cloth",
+          title: "奥术布匹"
+        },
+        {
+          id: "7E24000000000164",
+          type: "item",
+          item: "irons_spellbooks:hogskin",
+          title: "疣猪皮"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E24000000000165"
+        }
+      ],
+      x: 10.30,
+      y: -4.20,
+      min_width: 400,
+      dependencies: ["7E24000000000151"],
+      optional: true
+    },
+    {
+      id: "7E24000000000171",
+      title: "邪术手稿与永恒浆液再生",
+      description: [
+        "解锁远古学派法术并搭建无限再生远古知识碎片的秘术循环：",
+        "",
+        "1、&5邪术手稿&r：集齐 9 枚远古知识碎片（深暗之域古城宝箱或由诡厄禁书碎片合成）拼成邪术手稿，右键研读永久解锁远古学派法术；",
+        "2、&b永恒浆液再生循环&r：在沸腾炼金锅内把邪术手稿或任意灾变知识手稿投入 250 mB 永恒浆液，即可将其扩增为 750 mB；再把纸张浸入永恒浆液，就能稳定再生&e远古知识碎片&r。"
+      ],
+      icon: {
+        id: "irons_spellbooks:timeless_slurry"
+      },
+      tasks: [
+        {
+          id: "7E24000000000172",
+          type: "item",
+          item: "irons_spellbooks:eldritch_manuscript",
+          title: "邪术手稿"
+        },
+        {
+          id: "7E24000000000173",
+          type: "item",
+          item: "irons_spellbooks:timeless_slurry",
+          title: "永恒浆液"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7E24000000000174"
+        }
+      ],
+      x: 13.10,
+      y: -4.20,
+      min_width: 400,
+      dependencies: ["7E24000000000161"],
+      optional: true
+    },
+    {
+      id: "7E24000000000181",
+      title: "远古法典",
+      description: [
+        "以奥术残骸、毁灭法典基底与炽金级素材打造出铁魔法本体顶级法术书&5远古法典&r：",
+        "",
+        "·坐拥充裕法术槽位与高额基础法强，再配合奥术铁砧镶满 3 枚专精升级法球与神化神话词缀重铸，足以稳居终局毕业法术书行列。"
+      ],
+      icon: {
+        id: "irons_spellbooks:netherite_spell_book"
+      },
+      tasks: [
+        {
+          id: "7E24000000000182",
+          type: "item",
+          item: "irons_spellbooks:netherite_spell_book",
+          title: "远古法典"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 45,
+          id: "7E24000000000183"
+        }
+      ],
+      x: 15.90,
+      y: -4.20,
+      shape: "hexagon",
+      size: 1.6,
+      min_width: 390,
+      dependencies: ["7E24000000000171"],
+      optional: true
+    },
+    {
+      id: "7E24000000000201",
+      title: "拉莱耶之书与沙漠法术书",
+      description: [
+        "&b灾变：法术书&r将灾变深海与荒漠首领之力凝铸为两本强力专精魔典与实用饰品：",
+        "",
+        "·&3拉莱耶之书&r（深渊专精）：将&7颓残之书&r放上灾变&d紫水晶祭坛&r赐福 250 tick 获得；",
+        "·&e沙漠法术书&r（沙尘专精）：讨伐远古遗魂直接掉落；",
+        "·&d配套饰品&r：同时可制作「利维坦的祝福」（免疫深渊负面）、「托特项链」（强力法强增幅）以及「&6适配器&r」（让雷电与机械秘术法术强度互通叠加）。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:abyss_spell_book"
+      },
+      tasks: [
+        {
+          id: "7E24000000000202",
+          type: "item",
+          item: "cataclysm_spellbooks:abyss_spell_book",
+          title: "拉莱耶之书"
+        },
+        {
+          id: "7E24000000000203",
+          type: "item",
+          item: "cataclysm_spellbooks:desert_spell_book",
+          title: "沙漠法术书"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E24000000000204"
+        }
+      ],
+      x: -6.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.4,
+      min_width: 400,
+      dependencies: ["7E24000000000010"],
+      optional: true
+    },
+    {
+      id: "7E24000000000211",
+      title: "焰魔法术书与恶意法典",
+      description: [
+        "攻克灾变烈焰竞技场与霜冻监狱后，可在原版锻造台升华另外两本顶阶元素魔典：",
+        "",
+        "·&6焰魔法术书&r（炽焰专精）：锻造台以炎魔升级模板将炽焰术士典籍配炎魔锭升华；",
+        "·&b恶意法典&r（寒冰专精）：锻造台以咒魂升级模板将冰霜法术书配咒魂锭升华。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:ignis_spell_book"
+      },
+      tasks: [
+        {
+          id: "7E24000000000212",
+          type: "item",
+          item: "cataclysm_spellbooks:ignis_spell_book",
+          title: "焰魔法术书"
+        },
+        {
+          id: "7E24000000000213",
+          type: "item",
+          item: "cataclysm_spellbooks:codex_of_malice_spell_book",
+          title: "恶意法典"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E24000000000214"
+        }
+      ],
+      x: -3.70,
+      y: 0.00,
+      min_width: 390,
+      dependencies: ["7E24000000000201"],
+      optional: true
+    },
+    {
+      id: "7E24000000000221",
+      title: "首领知识手稿研读",
+      description: [
+        "灾变各大首领与地牢藏有失落的「知识手稿」，右键研读即可解锁并学习对应首领招牌法术：",
+        "",
+        "·&6炽燃手稿&r：8 炽燃知识碎片（炽燃狂魂/遗魂掉落）+ 炎魔锭；",
+        "·&b冰封石板&r：8 冰封知识碎片（冰封监狱宝箱）+ 咒魂锭；",
+        "·&a受祝福的结晶手稿&r：紫水晶巢穴宝箱获取结晶手稿后放上紫水晶祭坛赐福；",
+        "·&e象形文字手稿 / 残破手稿 / 编码图纸 / 神谕潜影壳残卷&r：分别掉落自远古遗魂、利维坦、下界合金巨兽与末影守卫。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:burning_manuscript"
+      },
+      tasks: [
+        {
+          id: "7E24000000000222",
+          type: "item",
+          item: "cataclysm_spellbooks:burning_manuscript",
+          title: "炽燃手稿"
+        },
+        {
+          id: "7E24000000000223",
+          type: "item",
+          item: "cataclysm_spellbooks:frozen_tablet",
+          title: "冰封石板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E24000000000224"
+        }
+      ],
+      x: -0.90,
+      y: 0.00,
+      min_width: 400,
+      dependencies: ["7E24000000000211"],
+      optional: true
+    },
+    {
+      id: "7E24000000000231",
+      title: "奇异光盘与光盘驱动器",
+      description: [
+        "先驱者古代工厂的失落机械秘术法术藏在数据光盘之中，解锁方式别具一格：",
+        "",
+        "1、&d奇异光盘&r：收集徘徊者与观测者掉落的 8 枚奇异光盘碎片围住凋灵合金锭合成；&e潜行右键放进原版唱片机播放&r即可破译先驱者失落法术；",
+        "2、&6光盘驱动器&r：由唱片机、唱片与机械秘术符文合铸，装入 Curios 法术书槽即可充当机械秘术专精魔导书施展先驱者火力。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:disc_driver"
+      },
+      tasks: [
+        {
+          id: "7E24000000000232",
+          type: "item",
+          item: "cataclysm_spellbooks:strange_disc",
+          title: "奇异光盘"
+        },
+        {
+          id: "7E24000000000233",
+          type: "item",
+          item: "cataclysm_spellbooks:disc_driver",
+          title: "光盘驱动器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E24000000000234"
+        }
+      ],
+      x: 1.90,
+      y: 0.00,
+      min_width: 400,
+      dependencies: ["7E24000000000221"],
+      optional: true
+    },
+    {
+      id: "7E24000000000241",
+      title: "奥术齿轮与机械秘术符文",
+      description: [
+        "&d机械秘术&r的工业基材与核心符文，同时是整条科技线的强力加速器：",
+        "",
+        "1、&6奥术齿轮&r：工作台 4 奥术锭基底 + 4 红石 + 1 奥术源质产 2 个；&bMI 装配机&r仅用 2 奥术锭 + 2 红石 + 1 奥术源质直产 &e4 个&r；2 奥术齿轮 + 电子电路板 + 奥瑞硅片更可在 MI 装配机跳产 &e2× MV 电子电路&r；",
+        "2、&b机械秘术符文&r：工作台 8 奥术齿轮 + 空白符文；&bMI 装配机&r仅需 3 奥术齿轮 + 电子电路 + 空白符文折扣成型，灵灾符文工作台也支持 4 齿轮半价雕刻；它同时是建造&d自动化秘境之门&r的核心演算符文。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:technomancy_rune"
+      },
+      tasks: [
+        {
+          id: "7E24000000000242",
+          type: "item",
+          item: "cataclysm_spellbooks:arcane_cog",
+          title: "奥术齿轮"
+        },
+        {
+          id: "7E24000000000243",
+          type: "item",
+          item: "cataclysm_spellbooks:technomancy_rune",
+          title: "机械秘术符文"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E24000000000244"
+        }
+      ],
+      x: 4.70,
+      y: 0.00,
+      shape: "gear",
+      size: 1.4,
+      min_width: 410,
+      dependencies: ["7E24000000000231"],
+      optional: true
+    },
+    {
+      id: "7E24000000000251",
+      title: "工程师护甲",
+      description: [
+        "以机械秘术符文在工作台或锻造台转化基础法师护甲，即可打造全套&7工程师护甲&r：",
+        "",
+        "·大幅强化机械秘术法术强度与冷却缩减；",
+        "·更重要的是，这套护甲是后续以凋灵合金模板升格终局&6卓越战甲&r三形态的直接基底，一套装备贯穿中后期。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:engineer_suit"
+      },
+      tasks: [
+        {
+          id: "7E24000000000252",
+          type: "item",
+          item: "cataclysm_spellbooks:engineer_hood",
+          title: "工程师兜帽"
+        },
+        {
+          id: "7E24000000000253",
+          type: "item",
+          item: "cataclysm_spellbooks:engineer_suit",
+          title: "工程师防护服"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E24000000000254"
+        }
+      ],
+      x: 7.50,
+      y: 0.00,
+      min_width: 390,
+      dependencies: ["7E24000000000241"],
+      optional: true
+    },
+    {
+      id: "7E24000000000261",
+      title: "远古琥珀与沙漠秘宝",
+      description: [
+        "打造古埃及沙暴施法体系所需的核心秘宝材料与装备：",
+        "",
+        "·&e远古琥珀&r：原途径需在高炉烧毁沙漠法术书或荒漠项链；在&6奥瑞铸造炉&r用 1 远古金属锭 + 1 骸龙骨即可稳定熔铸 &e2 枚远古琥珀&r，不再心疼法术书；",
+        "·&6琥珀法杖、过往项链与法老套装&r：以远古琥珀搭配远古金属铸成，与沙漠法术书及象形文字手稿构筑完整的荒漠法术流派。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:ancient_amber"
+      },
+      tasks: [
+        {
+          id: "7E24000000000262",
+          type: "item",
+          item: "cataclysm_spellbooks:ancient_amber",
+          title: "远古琥珀"
+        },
+        {
+          id: "7E24000000000263",
+          type: "item",
+          item: "cataclysm_spellbooks:amber_staff",
+          title: "琥珀法杖"
+        },
+        {
+          id: "7E24000000000264",
+          type: "item",
+          item: "cataclysm_spellbooks:necklace_of_the_past",
+          title: "过往项链"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E24000000000265"
+        }
+      ],
+      x: 10.30,
+      y: 0.00,
+      min_width: 400,
+      dependencies: ["7E24000000000251"],
+      optional: true
+    },
+    {
+      id: "7E24000000000271",
+      title: "深渊术士与双学派法球",
+      description: [
+        "收集沉没之城的结晶珊瑚铸就深渊术士路线，并凝炼两枚直通主线的顶阶升级法球：",
+        "",
+        "·&3深渊符文与深渊术士套&r：8 结晶珊瑚 + 空白符文合成（灵灾符文工作台 4 份半价雕符），搭配基础法师护甲与奥术源质铸成深渊术士全套；",
+        "·&6机械秘术升级法球&r（8 机械秘术符文 + 空白升级法球）：7×7 终末工作台锻造「&b权能卡·军械&r」的核心法球；",
+        "·&3深渊升级法球&r（8 深渊符文 + 空白升级法球）：9×9 终焉工作台凝炼「&d无尽催化剂&r」的必需结晶。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:abyssal_upgrade_orb"
+      },
+      tasks: [
+        {
+          id: "7E24000000000272",
+          type: "item",
+          item: "cataclysm_spellbooks:abyssal_rune",
+          title: "深渊符文"
+        },
+        {
+          id: "7E24000000000273",
+          type: "item",
+          item: "cataclysm_spellbooks:abyssal_warlock_chestplate",
+          title: "深渊术士长袍"
+        },
+        {
+          id: "7E24000000000274",
+          type: "item",
+          item: "cataclysm_spellbooks:technomancy_upgrade_orb",
+          title: "机械秘术升级法球"
+        },
+        {
+          id: "7E24000000000275",
+          type: "item",
+          item: "cataclysm_spellbooks:abyssal_upgrade_orb",
+          title: "深渊升级法球"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7E24000000000276"
+        }
+      ],
+      x: 13.10,
+      y: 0.00,
+      min_width: 410,
+      dependencies: ["7E24000000000261"],
+      optional: true
+    },
+    {
+      id: "7E24000000000281",
+      title: "卓越战甲与机械融合神兵",
+      description: [
+        "灾变法术书的终局毕业武装——集无限鞘翅机动、目标制导与顶尖法强于一身：",
+        "",
+        "1、&6卓越战甲三形态&r：锻造台以凋灵合金锭为模板，把工程师护甲配法力/冷却/抗性升级法球升格为&c卓越强敌&r（爆发）、&b卓越疾速&r（低冷却）或&a卓越镇压&r（生存）；护目镜制导令弹射物翻倍、胸甲无燃料无限鞘翅飞行、护腿免摔落、护胫双推跳跃；",
+        "2、&c机械融合砧神兵&r：&6狱火熔炉&r（炼狱锻炉+地狱剃刀）、&5窃法者&r（破法者+镰刀）、&4碎魂魔杖&r（猩红神杖+歼灭者）、&3虚空法杖&r（匠师之杖+虚空核心），外加炎魔/咒金鞘翅融接法师套。"
+      ],
+      icon: {
+        id: "cataclysm_spellbooks:excelsius_power_chestplate"
+      },
+      tasks: [
+        {
+          id: "7E24000000000282",
+          type: "item",
+          item: "cataclysm_spellbooks:excelsius_power_chestplate",
+          title: "卓越强敌胸甲"
+        },
+        {
+          id: "7E24000000000283",
+          type: "item",
+          item: "cataclysm_spellbooks:hellfire_forge",
+          title: "狱火熔炉"
+        },
+        {
+          id: "7E24000000000284",
+          type: "item",
+          item: "cataclysm_spellbooks:spirit_sunderer",
+          title: "碎魂魔杖"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 50,
+          id: "7E24000000000285"
+        }
+      ],
+      x: 15.90,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.6,
+      min_width: 410,
+      dependencies: ["7E24000000000271"],
+      optional: true
+    },
+    {
+      id: "7E24000000000301",
+      title: "铁魔法遗物：寻宝与养成",
+      description: [
+        "&4铁魔法遗物&r将铁魔法的鲜血、召唤、维度与星海意象化为 &e24 件 Relics 体系成长型遗物&r，全部遵循纯粹探索寻宝规则：",
+        "",
+        "1、&6获取方式&r：没有合成配方，统一并入遗迹宝箱与地下露营地&c拟态宝箱&r战利品池；攻略地牢浮现之时、YUNG 重构遗迹与地下营地最高效；",
+        "2、&d专属经验升级&r：装入 Curios 饰品栏后，按每件遗物面板写明的触发条件持续积累经验，消耗玩家经验等级逐项升级词条；",
+        "3、&e星级重铸&r：右键打开遗物界面借助研究功能重骰星级，养满 5 星可带来质变级战力飞跃。"
+      ],
+      icon: {
+        id: "reliquified_irons_spells_and_spellbooks:living_flesh"
+      },
+      tasks: [
+        {
+          id: "7E24000000000302",
+          type: "checkmark",
+          title: "了解铁魔法遗物法则"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000303"
+        }
+      ],
+      x: -6.50,
+      y: 4.20,
+      shape: "gear",
+      size: 1.4,
+      min_width: 400,
+      dependencies: ["7E24000000000010"],
+      optional: true
+    },
+    {
+      id: "7E24000000000311",
+      title: "嗜血续航遗物",
+      description: [
+        "主打血肉吞噬、危急吸血与险境避死的 3 件鲜血续航核心遗物：",
+        "",
+        "·&c活体血肉&r：攻击命中会标记敌人，目标远离 16 格即遭血肉吞噬，升阶后吞噬同时为你回血并补充饱食度；",
+        "·&4饥饿面具&r：生命危急时自动向周边目标射出汲取射线疯狂吸血，升阶附加麻痹并在击杀目标时立刻重置冷却；",
+        "·&4红雾之瓶&r：遭遇致命打击的瞬间自动瞬移至袭击者身后规避险境。"
+      ],
+      icon: {
+        id: "reliquified_irons_spells_and_spellbooks:mask_of_hunger"
+      },
+      tasks: [
+        {
+          id: "7E24000000000312",
+          type: "checkmark",
+          title: "了解嗜血续航遗物"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000313"
+        }
+      ],
+      x: -3.70,
+      y: 4.20,
+      min_width: 400,
+      dependencies: ["7E24000000000301"],
+      optional: true
+    },
+    {
+      id: "7E24000000000321",
+      title: "鲜血反击与亡者召唤遗物",
+      description: [
+        "主打召唤亡者分伤与受击反打的 5 件鲜血进攻遗物：",
+        "",
+        "·&8罪人之冠&r：击杀类人尺寸敌怪即唤出亡者为你作战，升阶后亡者替主人分担伤害且阵亡自爆；",
+        "·&c血羽披风&r：受击时积蓄血针，片刻后向四周齐射反击；",
+        "·&6利刃之戒&r：挥空斩击时射出追踪血刃远程追击；",
+        "·&5染血巫毒娃娃&r（巫毒反伤）与&c心搏陷阱&r（濒死保命反打）。"
+      ],
+      icon: {
+        id: "reliquified_irons_spells_and_spellbooks:sinner_crown"
+      },
+      tasks: [
+        {
+          id: "7E24000000000322",
+          type: "checkmark",
+          title: "了解鲜血反击遗物"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000323"
+        }
+      ],
+      x: -0.90,
+      y: 4.20,
+      min_width: 400,
+      dependencies: ["7E24000000000311"],
+      optional: true
+    },
+    {
+      id: "7E24000000000331",
+      title: "封印三剑浮游剑阵",
+      description: [
+        "三件可随时开关、剑灵损毁后自动重召的自动作战剑阵遗物，刷怪与拉仇恨极其省心：",
+        "",
+        "·&e封印之剑&r：泛用均衡型浮游剑灵，主动集火你攻击的目标；",
+        "·&b封印细剑&r：高速突刺型剑灵，自带灵活闪避与高频穿刺；",
+        "·&c封印大剑&r：重装坦克型剑灵，挥动重斩挑衅周围敌怪并为主人提供伤害吸收护盾。"
+      ],
+      icon: {
+        id: "reliquified_irons_spells_and_spellbooks:sealed_sword"
+      },
+      tasks: [
+        {
+          id: "7E24000000000332",
+          type: "checkmark",
+          title: "了解封印三剑"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000333"
+        }
+      ],
+      x: 1.90,
+      y: 4.20,
+      min_width: 390,
+      dependencies: ["7E24000000000321"],
+      optional: true
+    },
+    {
+      id: "7E24000000000341",
+      title: "远程狙击与近战连击遗物",
+      description: [
+        "直接拔高武器普攻、溅射与狙击精度的 4 件战技遗物：",
+        "",
+        "·&d末影之弓&r：拉弓蓄力时穿墙高亮前方所有生物，满蓄射出超高速精准末影之箭；",
+        "·&b回响手套&r：攻击命中时把部分伤害镜像复制给附近另一名敌怪，大幅加强群战清场；",
+        "·&7切裂者&r与&8暗影之爪&r：越战越勇的近身格斗指虎与暗影撕裂利爪。"
+      ],
+      icon: {
+        id: "reliquified_irons_spells_and_spellbooks:ender_bow"
+      },
+      tasks: [
+        {
+          id: "7E24000000000342",
+          type: "checkmark",
+          title: "了解战技遗物"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000343"
+        }
+      ],
+      x: 4.70,
+      y: 4.20,
+      min_width: 390,
+      dependencies: ["7E24000000000331"],
+      optional: true
+    },
+    {
+      id: "7E24000000000351",
+      title: "反法术与闪避奇物",
+      description: [
+        "专克法师首领与高爆发弹幕的两件防御机动奇物：",
+        "",
+        "·&5虚无消散器&r：周边敌怪施法时有概率强行打断其吟唱，并驱散敌方召唤物；",
+        "·&a缥缈之戒&r：消耗自带充能直接抵消一次致命伤害并向周边随机闪现脱离险地。"
+      ],
+      icon: {
+        id: "reliquified_irons_spells_and_spellbooks:immaterial_disperser"
+      },
+      tasks: [
+        {
+          id: "7E24000000000352",
+          type: "checkmark",
+          title: "了解反法闪避奇物"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000353"
+        }
+      ],
+      x: 7.50,
+      y: 4.20,
+      min_width: 390,
+      dependencies: ["7E24000000000341"],
+      optional: true
+    },
+    {
+      id: "7E24000000000361",
+      title: "龙血池与空间传送遗物",
+      description: [
+        "兼顾阵地战与长途赶路的 3 件顶级龙血/空间遗物：",
+        "",
+        "·&4龙血药瓶&r：受击概率抛洒龙血形成灼伤敌怪的龙血池，升阶后站入池中高速回血，龙血还能自动追踪分裂；",
+        "·&3维度之钥&r：先后两次使用在两点间开辟双向传送门（潜行右键清除），升阶赋予门旁加速回血与穿越短暂无敌；",
+        "·&d越界之镜&r：引导归乡倒影传回重生点，升阶支持跨维度回城且引导期减伤。"
+      ],
+      icon: {
+        id: "reliquified_irons_spells_and_spellbooks:dragon_blood_vial"
+      },
+      tasks: [
+        {
+          id: "7E24000000000362",
+          type: "checkmark",
+          title: "了解龙血与空间遗物"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E24000000000363"
+        }
+      ],
+      x: 10.30,
+      y: 4.20,
+      min_width: 400,
+      dependencies: ["7E24000000000351"],
+      optional: true
+    },
+    {
+      id: "7E24000000000371",
+      title: "星海坍缩与收藏秘宝",
+      description: [
+        "掌控引力黑洞、脉冲弹幕与星象奥秘的 4 件终局收藏遗珍：",
+        "",
+        "·&5噬星冠冕&r：击杀敌怪概率凝出引力黑洞，升阶后黑洞坍缩按累计伤害范围引爆，两个黑洞相撞更会互相吞噬继承增幅；",
+        "·&9脉冲星斗篷&r：低血量时倾泻带引力推击与吸血的脉冲弹幕逆转危局；",
+        "·&e望月六分仪&r与收藏至宝&e全知之帽&r：助你洞察天象与秘术奥秘。"
+      ],
+      icon: {
+        id: "reliquified_irons_spells_and_spellbooks:galaxy_devourer_diadem"
+      },
+      tasks: [
+        {
+          id: "7E24000000000372",
+          type: "checkmark",
+          title: "了解星海终局遗珍"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E24000000000373"
+        }
+      ],
+      x: 13.10,
+      y: 4.20,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 400,
+      dependencies: ["7E24000000000361"],
+      optional: true
+    },
+    {
+      id: "7E24000000000401",
+      title: "忏悔石洗点",
+      description: [
+        "想把法袍、法术书或武器上已经镶嵌的升级法球清空重配时，在原版锻造台放入装备与&e忏悔石&r即可无损洗掉全部法球强化（亦可潜行右键诡厄铁魔法的术士仆从退回全部卷轴）。"
+      ],
+      icon: {
+        id: "irons_spellbooks:shriving_stone"
+      },
+      tasks: [
+        {
+          id: "7E24000000000402",
+          type: "item",
+          item: "irons_spellbooks:shriving_stone",
+          title: "忏悔石"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000403"
+        }
+      ],
+      x: 4.70,
+      y: -6.50,
+      shape: "circle",
+      size: 1.15,
+      min_width: 370,
+      dependencies: ["7E24000000000141"],
+      optional: true
+    },
+    {
+      id: "7E24000000000411",
+      title: "紫水晶祭坛与颓残之书",
+      description: [
+        "制作&3拉莱耶之书&r、&a受祝福的结晶手稿&r以及跨脉净化神圣精魂、神圣灵魂碎片的核心祭坛：",
+        "",
+        "·在地下紫水晶巢穴寻获&d紫水晶祭坛&r（可挖回据点摆放），右键放上&7颓残之书&r静待 250 tick 赐福即得拉莱耶之书。"
+      ],
+      icon: {
+        id: "cataclysm:altar_of_amethyst"
+      },
+      tasks: [
+        {
+          id: "7E24000000000412",
+          type: "item",
+          item: "cataclysm:altar_of_amethyst",
+          title: "紫水晶祭坛"
+        },
+        {
+          id: "7E24000000000413",
+          type: "item",
+          item: "irons_spellbooks:ruined_book",
+          title: "颓残之书"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E24000000000414"
+        }
+      ],
+      x: -6.50,
+      y: 2.10,
+      shape: "circle",
+      size: 1.15,
+      min_width: 370,
+      dependencies: ["7E24000000000201"],
+      optional: true
+    },
+    {
+      id: "7E24000000000421",
+      title: "炎魔与咒魂升级模板",
+      description: [
+        "在原版锻造台升华&6焰魔法术书&r、&b恶意法典&r以及炎魔/咒魂系列装备所需的灾变专属锻造模板（点图标按 &eR&r 查看复制与升级配方）。"
+      ],
+      icon: {
+        id: "cataclysm:ignitium_upgrade_smithing_template"
+      },
+      tasks: [
+        {
+          id: "7E24000000000422",
+          type: "item",
+          item: "cataclysm:ignitium_upgrade_smithing_template",
+          title: "炎魔升级锻造模板"
+        },
+        {
+          id: "7E24000000000423",
+          type: "item",
+          item: "cataclysm:cursium_upgrade_smithing_template",
+          title: "咒魂升级锻造模板"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E24000000000424"
+        }
+      ],
+      x: -3.70,
+      y: 2.10,
+      shape: "circle",
+      size: 1.15,
+      min_width: 370,
+      dependencies: ["7E24000000000211"],
+      optional: true
+    },
+    {
+      id: "7E24000000000431",
+      title: "机械融合砧",
+      description: [
+        "锻造灾变法术书终局融合神兵（&6狱火熔炉、窃法者、碎魂魔杖、虚空法杖&r）以及为炎魔/咒金法师胸甲融接鞘翅的专属工作台（点图标按 &eR&r 查看合成与全部融合配方）。"
+      ],
+      icon: {
+        id: "cataclysm:mechanical_fusion_anvil"
+      },
+      tasks: [
+        {
+          id: "7E24000000000432",
+          type: "item",
+          item: "cataclysm:mechanical_fusion_anvil",
+          title: "机械融合砧"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E24000000000433"
+        }
+      ],
+      x: 15.90,
+      y: 2.10,
+      shape: "circle",
+      size: 1.15,
+      min_width: 370,
+      dependencies: ["7E24000000000281"],
+      optional: true
+    }
+  ]
+}

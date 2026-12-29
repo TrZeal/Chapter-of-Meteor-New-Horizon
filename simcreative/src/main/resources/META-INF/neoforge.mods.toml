@@ -4,18 +4,23 @@ license="All Rights Reserved"
 
 [[mods]]
 modId="simcreative"
-version="0.11.3"
-displayName="千机星穹"
+version="0.12.3"
+displayName="千机星穹 · 星之篇章核心"
 authors="Chapter of Meteor: New Horizon"
 logoFile="simcreative_logo.png"
 description='''
-A standalone pack-focused mod that splits the power of creative mode into creation units,
-driven by external multiblock authority cores (Naidou Core for learning, activation, and
-sealing Authority Cards; Chubby Nailong Core for Creative Resource Units and the General
-Creative Unit; Muscular Nailong Core for Creation Authority Units), while the portable
-Authority Terminal opens the vanilla creative catalog wirelessly when linked to an active
-bound Chubby Nailong Core.
+Unified core mod for Chapter of Meteor: New Horizon (CMNHcore), combining SimCreative
+(Creation Units, Authority Cards, Astral Domains, Auto Domain Gates & Bots), Curvy Magic
+(Botania/Ars Curvy Pipes, Dual Nailong & Naidou Engines, 4-Tier Starlight Hatches,
+Greenhouse Crop Sync, Starlight Portals & Backpack Plus Smithing Upgrades), and bundled
+Arcane Grid (five-fold Arcane ME Controller & Arcane Cables).
 '''
+
+[[mixins]]
+config="simcreative.mixins.json"
+
+[[mixins]]
+config="curvy_magic.mixins.json"
 
 [[dependencies.simcreative]]
 modId="neoforge"
@@ -35,5 +40,54 @@ side="BOTH"
 modId="avaritia"
 type="required"
 versionRange="[1.4.5,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="curvy_pipes"
+type="required"
+versionRange="[1.15,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="botania"
+type="optional"
+versionRange="[1.21.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="ars_nouveau"
+type="optional"
+versionRange="[5.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="jei"
+type="optional"
+versionRange="[19.0,)"
+ordering="AFTER"
+side="CLIENT"
+
+[[dependencies.simcreative]]
+modId="portaltransform"
+type="optional"
+versionRange="[0.7,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="sophisticatedbackpacks"
+type="optional"
+versionRange="[1.21.1,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.simcreative]]
+modId="l2artifacts"
+type="optional"
+versionRange="[3.0,)"
 ordering="AFTER"
 side="BOTH"

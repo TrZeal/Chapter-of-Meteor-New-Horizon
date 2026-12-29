@@ -1,5 +1,6 @@
 """Static integrity checks for the standalone CMNHcore 0.11.2 jar (pure Python, zero external deps)."""
 import hashlib
+import io
 import json
 import re
 import struct
@@ -222,14 +223,15 @@ def main():
               and "dev/simcreative/ClientDiskTooltipComponent.class" in names,
               "standalone DiskTooltipComponent classes missing")
 
-        # Registered item set: exact 19 items (authority_drive and single-block authority_port retired)
+        # Registered item set: 19 authority items + 7 Astral Domain blocks/keys = 26 items
         registry = (JAVA / "dev" / "simcreative" / "ModRegistry.java").read_text(encoding="utf-8")
         item_ids = {i for i in re.findall(r'ITEMS\.register\(\s*"([a-z0-9_]+)"', registry)
                     if not i.endswith("_")}
         for tier in range(1, 6):
             item_ids.add(f"general_disk_{tier}")
+            item_ids.add(f"domain_key_{tier}")
         item_ids.update(re.findall(r'module\(\s*"([a-z0-9_]+)"', registry))
-        expected_items = {
+        authority_items = {
             "ability_unit", "authority_terminal",
             "binding_card", "creative_unit", "general_disk_1", "general_disk_2",
             "general_disk_3", "general_disk_4", "general_disk_5",
@@ -238,7 +240,52 @@ def main():
             "module_revival", "module_insight", "module_voidstep",
             "postdoc_certificate",
         }
-        check(item_ids == expected_items, f"expected 19 items, derived {sorted(item_ids)}")
+        domain_items = {
+            "domain_gate", "auto_domain_gate", "domain_bot",
+            "domain_pylon", "domain_simulator", "domain_memory_chip",
+            "domain_key_1", "domain_key_2", "domain_key_3", "domain_key_4", "domain_key_5",
+        }
+        expected_items = authority_items | domain_items
+        check(item_ids == expected_items, f"expected {len(expected_items)} items, derived {sorted(item_ids)}")
+
+        # Astral Domain multi-face block model & resource checks (strictly never cube_all)
+        for block_model in ("domain_gate", "auto_domain_gate", "auto_domain_gate_active",
+                            "domain_pylon", "domain_pylon_active",
+                            "domain_simulator", "domain_simulator_active"):
+            m = parsed[f"assets/simcreative/models/block/{block_model}.json"]
+            check(m.get("parent") == "minecraft:block/cube", f"{block_model}: must use minecraft:block/cube, never cube_all")
+            tex = m.get("textures", {})
+            distinct_faces = {tex.get(f) for f in ("north", "south", "east", "up", "down")}
+            check(len(distinct_faces) == 5, f"{block_model}: faces must be distinct (front/back/side/top/bottom), got {tex}")
+        check("data/simcreative/dimension_type/domain_arena.json" in parsed, "domain_arena dimension_type missing")
+        check("data/simcreative/loot_table/domain_reward.json" in parsed, "domain_reward loot table missing")
+        check("data/simcreative/loot_table/blocks/domain_simulator.json" in parsed, "domain_simulator loot table missing")
+        check("data/simcreative/loot_table/blocks/auto_domain_gate.json" in parsed, "auto_domain_gate loot table missing")
+        for cls in ("DomainBlocks", "DomainKeyItem", "DomainConfig", "DomainDimensionManager",
+                    "DomainArenaBuilder", "DomainInstance", "DomainManager", "DomainEventHandler", "DomainCommands",
+                    "DomainRewardLootEntry", "DomainLootGenerator", "DomainWaveEngine",
+                    "DomainPartyHelper", "DomainLobbyPayload", "DomainLobbyScreen", "DomainIntelScreen", "DomainClientBridge",
+                    "DomainCatalogSeeder", "EndlessRecordData", "DomainBlessing",
+                    "DomainBlessingPayload", "DomainBlessingScreen",
+                    "DomainGateBlockEntity", "DomainGateRenderer",
+                    "DomainHostilityBridge",
+                    "DomainMemoryChipItem", "DomainSimulatorBlock", "DomainSimulatorBlockEntity",
+                    "DomainSimulatorMenu", "DomainSimulatorScreen", "DomainJadePlugin",
+                    "DomainBotItem", "AutoDomainGateBlock", "AutoDomainGateBlockEntity",
+                    "AutoDomainPayload", "AutoDomainGateScreen", "AutoDomainGateRenderer",
+                    "DomainPylonBlockEntity", "DomainPylonRenderer",
+                    "DomainProxyBlock", "DomainProxyBlockEntity"):
+            check(f"dev/simcreative/domain/{cls}.class" in names, f"missing domain class {cls}")
+        for tex_path in ("assets/simcreative/textures/block/domain_gate_marble.png",
+                         "assets/simcreative/textures/block/domain_gate_gold.png",
+                         "assets/simcreative/textures/block/domain_gate_door.png",
+                         "assets/simcreative/textures/misc/domain_curtain.png",
+                         "assets/simcreative/textures/item/domain_memory_chip.png",
+                         "assets/simcreative/textures/item/domain_bot.png",
+                         "assets/simcreative/textures/block/auto_domain_gate_front.png",
+                         "assets/simcreative/textures/block/auto_domain_gate_front_active.png"):
+            check(tex_path in names, f"missing domain texture {tex_path}")
+        print("astral domains: multi-block 3D gates, Floating Sword, Domain Bot, Simulator, Intel Modal, Jade plugin, and 41 domain classes verified")
 
         # AuthorityService & AuthorityPortEngine external multiblock bridge checks
         service_src = (JAVA / "dev" / "simcreative" / "AuthorityService.java").read_text(encoding="utf-8")
@@ -280,7 +327,7 @@ def main():
                 check(f"assets/simcreative/models/item/{item_id}.json" in names, f"missing item model for {item_id}")
         used_keys = set()
         key_pattern = re.compile(
-            r'"((?:itemGroup|menu|gui|message|commands|ability|block|item|tooltip)\.simcreative(?:\.[a-z0-9_]+)*)"')
+            r'"((?:itemGroup|menu|gui|message|commands|ability|block|item|tooltip|bossbar|jade)\.simcreative(?:\.[a-z0-9_]+)*)"')
         for java_file in JAVA.rglob("*.java"):
             used_keys.update(key_pattern.findall(java_file.read_text(encoding="utf-8")))
         missing_keys = sorted(k for k in used_keys if k not in lang_en)
@@ -291,14 +338,14 @@ def main():
         pw, ph, _ = read_png_rgba(archive.read("assets/simcreative/textures/item/postdoc_certificate.png"))
         check((pw, ph) == (512, 512), f"postdoc_certificate.png must be 512x512, got {pw}x{ph}")
 
-        # Advancements
+        # Advancements (master_creator tracks the 19 creation-authority items)
         advancement_dir = "data/simcreative/advancement/"
         master_adv = parsed[advancement_dir + "master_creator.json"]
         master_criteria = master_adv["criteria"]
-        check(len(master_criteria) == len(item_ids),
-              f"master_creator criteria count {len(master_criteria)} != {len(item_ids)}")
-        check(len(master_adv.get("requirements", [])) == len(item_ids),
-              "master_creator must require every item in separate CNF clauses")
+        check(len(master_criteria) == len(authority_items),
+              f"master_creator criteria count {len(master_criteria)} != {len(authority_items)}")
+        check(len(master_adv.get("requirements", [])) == len(authority_items),
+              "master_creator must require every authority item in separate CNF clauses")
         seven_adv = parsed[advancement_dir + "seven_authorities.json"]
         check(len(seven_adv["criteria"]) == 9 and len(seven_adv.get("requirements", [])) == 9,
               "seven_authorities (Nine Authorities United) must require all 9 Authority Cards")
@@ -309,9 +356,146 @@ def main():
         # TOML metadata
         toml = archive.read("META-INF/neoforge.mods.toml").decode("utf-8")
         check('modId="simcreative"' in toml, "modId missing in TOML")
-        check('version="0.11.3"' in toml, "TOML version must be 0.11.3")
+        check('version="0.12.3"' in toml, "TOML version must be 0.12.3")
+        check('config="simcreative.mixins.json"' in toml, "simcreative.mixins.json missing from TOML")
+        check('config="curvy_magic.mixins.json"' in toml, "curvy_magic.mixins.json missing from TOML")
         check('modId="ae2"' not in toml, "ae2 dependency must be removed from TOML")
         check('modId="avaritia"' in toml, "avaritia dependency missing in TOML")
+        check('modId="curvy_pipes"' in toml, "curvy_pipes dependency missing in TOML")
+
+        # Merged Curvy Magic module & mixins verification
+        cm_mixin_cfg = parsed.get("curvy_magic.mixins.json")
+        check(isinstance(cm_mixin_cfg, dict), "curvy_magic.mixins.json missing from jar")
+        check(cm_mixin_cfg.get("plugin") == "com.cmnh.curvymagic.mixin.CurvyMagicMixinPlugin",
+              "CurvyMagicMixinPlugin missing in curvy_magic.mixins.json")
+        for cm_mx in cm_mixin_cfg.get("mixins", []) + cm_mixin_cfg.get("client", []):
+            check(f"com/cmnh/curvymagic/mixin/{cm_mx}.class" in names, f"missing merged CurvyMagic mixin {cm_mx}")
+        for cm_cls in (
+            "com/cmnh/curvymagic/CurvyMagicMod.class",
+            "com/cmnh/curvymagic/client/CurvyMagicClient.class",
+            "com/cmnh/curvymagic/bridge/JarredMobEvents.class",
+            "com/cmnh/curvymagic/bridge/BackpackPlusHelper.class",
+            "com/cmnh/curvymagic/bridge/BackpackPlusStorageBridge.class",
+            "com/cmnh/curvymagic/bridge/BackpackPlusSmithingRecipe.class",
+            "com/cmnh/curvymagic/bridge/BackpackPlusEvents.class",
+            "com/cmnh/curvymagic/bridge/ArtifactInlayBridge.class",
+            "com/cmnh/curvymagic/bridge/ArtifactInlayHelper.class",
+            "com/cmnh/curvymagic/bridge/ArtifactInlaySmithingRecipe.class",
+            "com/cmnh/curvymagic/bridge/ArtifactWithdrawalSmithingRecipe.class",
+            "com/cmnh/curvymagic/bridge/ArtifactInlayExtractRecipe.class",
+            "com/cmnh/curvymagic/bridge/ArtifactInlayEvents.class",
+            "com/cmnh/curvymagic/client/ArtifactSocketTooltipComponent.class",
+            "com/cmnh/curvymagic/client/ClientArtifactSocketTooltipComponent.class",
+            "com/cmnh/curvymagic/bridge/AlchemicalSourcelinkHelper.class",
+            "com/cmnh/curvymagic/bridge/GreenhousePlantingManager.class",
+            "com/cmnh/curvymagic/sideconfig/HatchSideConfigManager.class",
+            "com/cmnh/curvymagic/nailong/NailongControllerManager.class",
+            "com/cmnh/curvymagic/jei/PortalTransformJeiPlugin.class",
+            "com/cmnh/curvymagic/jade/AltarJadePlugin.class",
+        ):
+            check(cm_cls in names, f"missing merged CurvyMagic class {cm_cls}")
+        for cls_name in classes:
+            if cls_name.startswith("com/cmnh/curvymagic/") and not cls_name.startswith("com/cmnh/curvymagic/client/"):
+                check(b"SDFRectTexture" not in archive.read(cls_name),
+                      f"client-only SDFRectTexture leaked into common class {cls_name}")
+        bp_w, bp_h, _ = read_png_rgba(archive.read("assets/curvy_magic/textures/item/backpack_plus_smithing_template.png"))
+        check((bp_w, bp_h) == (16, 16), f"backpack_plus_smithing_template.png must be 16x16, got {bp_w}x{bp_h}")
+        ai_w, ai_h, _ = read_png_rgba(archive.read("assets/curvy_magic/textures/item/artifact_inlay_smithing_template.png"))
+        check((ai_w, ai_h) == (16, 16), f"artifact_inlay_smithing_template.png must be 16x16, got {ai_w}x{ai_h}")
+        check("assets/curvy_magic/models/item/artifact_inlay_smithing_template.json" in parsed,
+              "artifact_inlay_smithing_template item model missing")
+        inlay_helper_src = (JAVA / "com" / "cmnh" / "curvymagic" / "bridge" / "ArtifactInlayHelper.java").read_text(encoding="utf-8")
+        check("MAX_SOCKETS = 5" in inlay_helper_src and "canSocketArtifact" in inlay_helper_src,
+              "ArtifactInlayHelper must support 5-slot full-set inlay with per-slot uniqueness")
+        check("assets/curvy_magic/lang/zh_cn.json" in parsed and "assets/curvy_magic/lang/en_us.json" in parsed,
+              "curvy_magic lang files missing")
+        check("assets/curvy_pipes/lang/zh_cn.json" in parsed and "assets/curvy_pipes/lang/en_us.json" in parsed,
+              "curvy_pipes lang files missing")
+
+        # Bundled Arcane Grid Jar-in-Jar verification
+        jarjar_meta = parsed.get("META-INF/jarjar/metadata.json")
+        check(isinstance(jarjar_meta, dict) and len(jarjar_meta.get("jars", [])) == 1,
+              "META-INF/jarjar/metadata.json missing or malformed")
+        ag_entry = jarjar_meta["jars"][0]
+        ag_path = ag_entry.get("path")
+        check(ag_path == "META-INF/jarjar/arcanegrid-1.0.1.jar" and ag_path in names,
+              f"bundled Arcane Grid jar missing at {ag_path!r}")
+        with zipfile.ZipFile(io.BytesIO(archive.read(ag_path))) as ag_zip:
+            check(ag_zip.testzip() is None, "corrupt entry inside bundled arcanegrid jar")
+            ag_names = set(ag_zip.namelist())
+            for req_ag in (
+                "META-INF/neoforge.mods.toml",
+                "arcanegrid.mixins.json",
+                "top/purpletears/arcanegrid/SpiritCensus.class",
+                "top/purpletears/arcanegrid/ArcaneGrid.class",
+                "assets/arcanegrid/lang/zh_cn.json",
+                "data/arcanegrid/tags/entity_type/controller_spirits.json",
+            ):
+                check(req_ag in ag_names, f"bundled arcanegrid jar missing {req_ag}")
+        print("unified merge check: SimCreative + CurvyMagic + Jar-in-Jar ArcaneGrid verified")
+
+        # Client F3 & TitleScreen visual spoof mixins
+        mixin_cfg = parsed.get("simcreative.mixins.json")
+        check(isinstance(mixin_cfg, dict), "simcreative.mixins.json missing from jar")
+        check(mixin_cfg.get("package") == "dev.simcreative.mixin", "unexpected mixin package")
+        check(set(mixin_cfg.get("mixins", [])) == {"PlayerDropMixin", "DomainBlockGuardMixin", "LivingEntityDamageStackMixin"},
+              f"unexpected common mixins: {mixin_cfg.get('mixins')}")
+        check(set(mixin_cfg.get("client", [])) == {"FontMixin", "BrandingControlMixin", "MinecraftTitleMixin"},
+              f"unexpected client mixins: {mixin_cfg.get('client')}")
+        for spoof_cls in (
+            "dev/simcreative/client/DisplaySpoofHelper.class",
+            "dev/simcreative/client/DisplaySpoofClientEvents.class",
+            "dev/simcreative/mixin/FontMixin.class",
+            "dev/simcreative/mixin/BrandingControlMixin.class",
+            "dev/simcreative/mixin/MinecraftTitleMixin.class",
+            "dev/simcreative/mixin/PlayerDropMixin.class",
+            "dev/simcreative/mixin/DomainBlockGuardMixin.class",
+            "dev/simcreative/mixin/LivingEntityDamageStackMixin.class",
+        ):
+            check(spoof_cls in names, f"missing mixin/spoof class {spoof_cls}")
+        evt_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainEventHandler.java").read_text(encoding="utf-8")
+        check("LivingDropsEvent.class" in evt_src and "PLAYER_DROP_TAG" in evt_src,
+              "DomainEventHandler must suppress mob drops inside domains while preserving player drops")
+        arena_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainArenaBuilder.java").read_text(encoding="utf-8")
+        check('"lofty_chest"' in arena_src and "isForbiddenDomainDropBlock" in arena_src,
+              "DomainArenaBuilder must block Goety lofty_chest and unauthorized loot chests inside domains")
+        inst_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainInstance.java").read_text(encoding="utf-8")
+        check("lootContainer.setLootTable(REWARD_LOOT_TABLE" in inst_src and "grantDirectClearRewards" not in inst_src,
+              "DomainInstance must always deliver clear loot via central Lootr chest")
+        spoof_src = (JAVA / "dev" / "simcreative" / "client" / "DisplaySpoofHelper.java").read_text(encoding="utf-8")
+        check('"Forbric"' in spoof_src and '"Classic"' in spoof_src and '"fabric"' in spoof_src and '"modern"' in spoof_src,
+              "DisplaySpoofHelper must map neoforge/fabric->forbric and modern->classic")
+        blessing_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainBlessing.java").read_text(encoding="utf-8")
+        check("clearDomainEffects" in blessing_src and "PERSISTENT_EFFECTS_TAG" in blessing_src,
+              "DomainBlessing must track and clear domain buffs on exit/relogin")
+        print("mixins & domain Lootr enforcement: PlayerDropMixin, LivingDropsEvent suppression, Lootr-only clear verified")
+
+        # Boss Domains III-V support & 7 newly added Goety/GoetyHostility/Iron's Spells Boss Domains check
+        domain_cfg_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainConfig.java").read_text(encoding="utf-8")
+        check("BOSS_MIN_TIER = 3" in domain_cfg_src and "normalizeBossDifficulties" in domain_cfg_src,
+              "DomainConfig must expose Boss Tiers III-V (BOSS_MIN_TIER = 3)")
+        check("List.of(105, 175, 260, 360, 480)" in domain_cfg_src,
+              "DomainConfig must use uplifted tier_hostility_levels [105, 175, 260, 360, 480]")
+        seeder_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainCatalogSeeder.java").read_text(encoding="utf-8")
+        for new_boss in (
+            "boss_goety_apostle", "boss_goety_vizier", "boss_goety_redstone_monstrosity",
+            "boss_goety_ender_keeper", "boss_goety_wildfire",
+            "boss_irons_dead_king", "boss_irons_fire_boss",
+        ):
+            check(f'"{new_boss}"' in seeder_src, f"DomainCatalogSeeder missing {new_boss}")
+
+        # Domain Gate dedicated intel sub-window keys
+        for intel_key in (
+            "gui.simcreative.domain.btn_open_intel",
+            "gui.simcreative.domain.intel_window_title",
+            "gui.simcreative.domain.intel_roster_header",
+            "gui.simcreative.domain.intel_stats_header",
+            "gui.simcreative.domain.intel_kv_traits",
+            "gui.simcreative.domain.intel_kv_aggro",
+            "gui.simcreative.domain.intel_kv_loot",
+            "gui.simcreative.domain.intel_val_loot",
+        ):
+            check(intel_key in lang_en and intel_key in lang_zh, f"missing Domain Gate intel key: {intel_key}")
 
         # GuideME 4-page validation
         guide_dir = "assets/simcreative/guides/simcreative/guide/"

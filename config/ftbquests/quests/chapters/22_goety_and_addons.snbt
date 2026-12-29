@@ -1,0 +1,1393 @@
+{
+  id: "7E23000000000000",
+  filename: "22_goety_and_addons",
+  title: "诡厄巫法：黑暗仪轨与群魔联动",
+  icon: {
+    id: "goety:dark_wand"
+  },
+  group: "552D27335CDA8FE3",
+  order_index: 22,
+  default_quest_shape: "diamond",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7E23000000000010",
+      title: "诡厄巫法：黑暗仪轨总览",
+      description: [
+        "&8诡厄巫法&r是一套以灵魂能量、诅咒注入、八大黑暗仪式场地、女巫坩埚与庞大仆从军团为核心的黑魔法体系，并与三大拓展深度融合。",
+        "",
+        "本章拆分为四条清晰进度线，每节点聚焦单一机制：",
+        "1、&7第一行 · 诡厄本体&r：从黑书与图腾起步，依次攻克诅咒注入、黑暗祭坛、八大场地、灵魂方舟、魔杖聚晶、女巫坩埚、卷轴研究、贤者之石与不洁巫妖；",
+        "2、&5第二行 · 诡厄灾变&r：锻造机械铁与镀层下界合金，收集渊没精华与原始精粹，驾驭灾变召唤/元素聚晶、器械加工厂与灾变首领仆从；",
+        "3、&6第三行 · 诡厄铁魔法&r：打通禁书与邪术典籍、16× 升级法球量产、黯淡/受火聚晶、术士与双王转化及卷轴教学洗点；",
+        "4、&c第四行 · 诡厄敌意&r：收集三大装饰砖瓦、狩猎野外变体敌怪并远征下界「炽焰炼狱」讨伐敌对野火。"
+      ],
+      icon: {
+        id: "goety:totem_of_souls"
+      },
+      tasks: [
+        {
+          id: "7E23000000000011",
+          type: "checkmark",
+          title: "开启诡厄之路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E23000000000012"
+        }
+      ],
+      x: -11.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 410,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7E23000000000020",
+      title: "诡厄工业与主线汇流",
+      description: [
+        "诡厄体系与主线工业、权能及铁魔法之间有多条高收益互通回路：",
+        "",
+        "·&d主线核心锚点&r：诅咒金属锭（MI 电力高炉）、黑暗金属锭（奥瑞核反应堆控制器）、渊没精华（权能卡·踏虚）、贤者之石 + 原始精粹 + 黯淡聚晶（无尽催化剂）；",
+        "·&b奥瑞铸造炉倍产&r：MI 钢锭 + 灵质 → 2× 诅咒金属锭；诅咒金属锭 + 暗影精粹 → 2× 黑暗金属锭；",
+        "·&6MI 装配机与气动增殖&r：机械铁块与镀层下界合金块省料双倍压合；气动压力室 3.5 bar 使渊没精华 1 变 3；原始精粹 + 钛板 + 数字电路直产 &e4× MI 涡轮超频升级&r；",
+        "·&eMI 化学精炼&r：灵质与暗影精粹配奥术源质可分别量产稀有/史诗墨水；下界炽焰炼狱「冷却的岩浆块」配灵质与烈焰粉可直提 &e4× 铁魔法灰烬源质&r。"
+      ],
+      icon: {
+        id: "goety:dark_ingot"
+      },
+      tasks: [
+        {
+          id: "7E23000000000021",
+          type: "checkmark",
+          title: "了解联动回路"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7E23000000000022"
+        }
+      ],
+      x: -11.00,
+      y: 3.30,
+      shape: "circle",
+      min_width: 400,
+      dependencies: ["7E23000000000010"],
+      optional: true
+    },
+    {
+      id: "7E23000000000030",
+      title: "诡厄跨脉秘术联动",
+      description: [
+        "诡厄的灵魂网络、注入器、祭坛与死灵火盆与全包魔法体系深度贯通：",
+        "",
+        "·&d灵魂吸收器扩容&r：灵灾八种精魂（15–40 魂能）、精制灵魂石（20 魂能）与莱特兰「灵魂火」（80 魂能）皆可直接投入灵魂吸收器，轻松为灵魂方舟蓄能；",
+        "·&5诅咒注入器跨脉&r：灵灾枯萎粘液→2× 灵质、魂染钢锭→2× 诅咒金属锭、星辰织物与铁魔法奥术布匹→2× 魔法织物，莱特兰「诅咒液滴」→2× 暗影精粹；",
+        "·&8死灵祭坛与火盆秘术&r：死灵祭坛可用铁头盔 + 诅咒金属锭 + 灵质 + 奥术源质 + 骨头原生合成「&e黯淡王冠&r」；死灵火盆可融合龙息 + 疣猪皮 + 邪术精魂炼制龙皮，或融合灵质 + 邪恶精魂 + 奥术源质直出暗影精粹；",
+        "·&a多脉转化&r：暗影精粹上灾变紫水晶祭坛可净化为铁魔法神圣灵魂碎片；灵质可用植魔召唤催化器增殖或投入哭泣之井化为虚空盐；铁魔法闪电瓶经植魔炼金催化器可转为烈风核心；诡厄玉投入神秘学灵魂火可得 2× 灵气调谐宝石。"
+      ],
+      icon: {
+        id: "goety:soul_absorber"
+      },
+      tasks: [
+        {
+          id: "7E23000000000031",
+          type: "checkmark",
+          title: "了解跨脉联动"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 10,
+          id: "7E23000000000032"
+        }
+      ],
+      x: -11.00,
+      y: -3.30,
+      shape: "circle",
+      min_width: 410,
+      dependencies: ["7E23000000000010"],
+      optional: true
+    },
+    {
+      id: "7E23000000000101",
+      title: "黑书与根之图腾",
+      description: [
+        "诡厄巫法的一切法术与仪式均以「灵魂能量」为驱动，启程先备好百科与入门图腾：",
+        "",
+        "1、&5黑书&r：内置全套图文百科，可随时查看八大仪式场地 3D 结构预览、聚晶机制以及诡厄灾变、诡厄铁魔法全部条目；",
+        "2、&a根之图腾&r：放在背包或 Curios 饰品槽中，击杀任意生物都会自动汲取灵魂能量，作为前期第一桶魂能储备。"
+      ],
+      icon: {
+        components: {
+          "patchouli:book": "goety:black_book"
+        },
+        id: "patchouli:guide_book"
+      },
+      tasks: [
+        {
+          id: "7E23000000000102",
+          type: "item",
+          item: {
+            components: {
+              "patchouli:book": "goety:black_book"
+            },
+            count: 1,
+            id: "patchouli:guide_book"
+          },
+          title: "黑书"
+        },
+        {
+          id: "7E23000000000103",
+          type: "item",
+          item: "goety:totem_of_roots",
+          title: "根之图腾"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E23000000000104"
+        }
+      ],
+      x: -7.00,
+      y: -5.50,
+      shape: "gear",
+      size: 1.4,
+      min_width: 390,
+      dependencies: ["7E23000000000010"],
+      optional: true
+    },
+    {
+      id: "7E23000000000111",
+      title: "灵魂图腾",
+      description: [
+        "用根之图腾攒满初期灵魂能量后，立刻升级为容量大增的&b灵魂图腾&r：",
+        "",
+        "·容量远超根之图腾，是早期随身施法、为诅咒之笼供能以及启动黑暗祭坛仪式的核心电池；",
+        "·放入 Curios 饰品槽同样自动吸魂，不用占用快捷栏。"
+      ],
+      icon: {
+        id: "goety:totem_of_souls"
+      },
+      tasks: [
+        {
+          id: "7E23000000000112",
+          type: "item",
+          item: "goety:totem_of_souls",
+          title: "灵魂图腾"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E23000000000113"
+        }
+      ],
+      x: -4.20,
+      y: -5.50,
+      min_width: 380,
+      dependencies: ["7E23000000000101"],
+      optional: true
+    },
+    {
+      id: "7E23000000000121",
+      title: "诅咒注入器",
+      description: [
+        "&8诅咒注入器&r是诡厄第一台核心转化装置，无需先做昂贵供能设施即可开局白嫖：",
+        "",
+        "1、&e零成本起手&r：直接把诅咒注入器摆在野外地牢的&b刷怪笼正上方&r（切勿挖掉刷怪笼），就能无限借用刷怪笼的灵魂波动运转；",
+        "2、&b核心转化&r：放入铁锭得诅咒金属锭、绿宝石得觉醒绿宝石；同时支持本包跨脉配方（灵灾枯萎粘液→2× 灵质、魂染钢→2× 诅咒金属、莱特兰诅咒液滴→2× 暗影精粹、铁魔法邪术手稿→禁书片段）。"
+      ],
+      icon: {
+        id: "goety:cursed_infuser"
+      },
+      tasks: [
+        {
+          id: "7E23000000000122",
+          type: "item",
+          item: "goety:cursed_infuser",
+          title: "诅咒注入器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E23000000000123"
+        }
+      ],
+      x: -1.40,
+      y: -5.50,
+      min_width: 400,
+      dependencies: ["7E23000000000111"],
+      optional: true
+    },
+    {
+      id: "7E23000000000131",
+      title: "诅咒金属锭与诅咒之笼",
+      description: [
+        "通过诅咒注入器获得首批&7诅咒金属锭&r后，就能摆脱野外地牢束缚，在据点自建&5诅咒之笼&r：",
+        "",
+        "·&5诅咒之笼&r：右键放入充能灵魂图腾即可为正上方的诅咒注入器、黑暗祭坛与灵魂修补器供能（建好灵魂方舟后还可直接接入方舟无线供能）；",
+        "·&a工业与主线&r：诅咒金属锭与灵灾魂染钢锭共同解锁 MI 电力高炉；拿到灵质后可在&6奥瑞铸造炉&r用 MI 钢锭翻倍炼出 2× 诅咒金属锭。"
+      ],
+      icon: {
+        id: "goety:cursed_cage"
+      },
+      tasks: [
+        {
+          id: "7E23000000000132",
+          type: "item",
+          item: "goety:cursed_ingot",
+          title: "诅咒金属锭"
+        },
+        {
+          id: "7E23000000000133",
+          type: "item",
+          item: "goety:cursed_cage",
+          title: "诅咒之笼"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E23000000000134"
+        }
+      ],
+      x: 1.40,
+      y: -5.50,
+      min_width: 390,
+      dependencies: ["7E23000000000121"],
+      optional: true
+    },
+    {
+      id: "7E23000000000141",
+      title: "黑暗祭坛与祭坛基座",
+      description: [
+        "&8黑暗祭坛&r是诡厄本体、诡厄灾变与诡厄铁魔法全部仪式与仆从转化的核心中枢：",
+        "",
+        "1、&e中心叠放&r：先放下供能的诅咒之笼，再把黑暗祭坛紧贴摆在其正上方；",
+        "2、&b基座摆料&r：在祭坛四周 8 格范围内摆放若干&7祭坛基座&r（建议备齐 8–12 座），右键放上配方所需的全部副材料；",
+        "3、&a发动仪式&r：场地满足对应仪式条件后，手持中心激活物右键黑暗祭坛即可启动（若未响应，检查魂能是否足够、场地条件或前置卷轴是否已读）。"
+      ],
+      icon: {
+        id: "goety:dark_altar"
+      },
+      tasks: [
+        {
+          id: "7E23000000000142",
+          type: "item",
+          item: "goety:dark_altar",
+          title: "黑暗祭坛"
+        },
+        {
+          id: "7E23000000000143",
+          type: "item",
+          item: "goety:pedestal",
+          title: "祭坛基座"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E23000000000144"
+        }
+      ],
+      x: 4.20,
+      y: -5.50,
+      shape: "gear",
+      size: 1.4,
+      min_width: 400,
+      dependencies: ["7E23000000000131"],
+      optional: true
+    },
+    {
+      id: "7E23000000000151",
+      title: "八大仪式场地条件速查",
+      description: [
+        "黑暗祭坛周围 8 格半径内的环境方块决定可发动哪种仪式（黑书内亦支持投影预览）：",
+        "",
+        "·&6锻造仪式&r：1 满熔岩炼药锅 + 2 熔炉/高炉 + 1 铁砧；",
+        "·&d魔法仪式&r：16 书架 + 1 附魔台 + 1 放有书的讲台；",
+        "·&8死灵仪式&r：须在夜晚 + 16 非木台阶 + 16 幽匿块或坟壤 + 8 非空花盆；",
+        "·&c下界 / 专家下界&r：须在下界维度；常规需 8 玄武岩 + 16 黑石 + 4 荧石，专家需 4 凋灵骷髅头 + 32 下界砖 + 8 下界疣；",
+        "·&b大地 / 天空 / 风暴 / 深海&r：大地需 y<32 且封顶（或 1 锻造台+8 紫水晶块+16 深板岩）；天空需 y>128（或大理石+玉瓦+平滑金块）；风暴需雷暴露天配避雷针锁链铜块；深海需水下配海晶灯海晶石花岗岩。"
+      ],
+      icon: {
+        id: "goety:dark_anvil"
+      },
+      tasks: [
+        {
+          id: "7E23000000000152",
+          type: "checkmark",
+          title: "熟记八大场地条件"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7E23000000000153"
+        }
+      ],
+      x: 7.00,
+      y: -5.50,
+      shape: "circle",
+      min_width: 420,
+      dependencies: ["7E23000000000141"],
+      optional: true
+    },
+    {
+      id: "7E23000000000161",
+      title: "灵魂方舟与灵魂吸收器",
+      description: [
+        "建起&d灵魂方舟&r后，你的灵魂能源将从「随身小电池」升级为「全维度无限电网」：",
+        "",
+        "1、&b远程供能&r：放下灵魂方舟并右键绑定自己，此后背包无需再带图腾，全维度随身魔杖与饰品全部直接从方舟抽能；将诅咒之笼与方舟相连亦可直接给黑暗祭坛供能；",
+        "2、&a全自动蓄能&r：把&d灵魂吸收器&r紧贴方舟，即可投喂图腾、灵灾全部八种精魂（15–40 魂能）、精制灵魂石（20）或莱特兰灵魂火（80）高效充能；也可在刷怪塔旁接幽匿吞噬器自动吸魂。"
+      ],
+      icon: {
+        id: "goety:arca"
+      },
+      tasks: [
+        {
+          id: "7E23000000000162",
+          type: "item",
+          item: "goety:arca",
+          title: "灵魂方舟"
+        },
+        {
+          id: "7E23000000000163",
+          type: "item",
+          item: "goety:soul_absorber",
+          title: "灵魂吸收器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E23000000000164"
+        }
+      ],
+      x: 9.80,
+      y: -5.50,
+      min_width: 400,
+      dependencies: ["7E23000000000151"],
+      optional: true
+    },
+    {
+      id: "7E23000000000171",
+      title: "暗影精粹与黑暗金属锭",
+      description: [
+        "收集幽魂与强敌掉落的&5暗影精粹&r（也可通过诅咒注入莱特兰诅咒液滴或死灵火盆炼制），经锻造仪式炼出诡厄核心高阶金属&8黑暗金属锭&r：",
+        "",
+        "·&6主线锚点&r：黑暗金属锭是打造&6奥瑞核反应堆控制器&r的必备核心材料；",
+        "·&a双线倍产与转化&r：在奥瑞铸造炉用诅咒金属锭配暗影精粹可翻倍炼出 2× 黑暗金属锭；把暗影精粹摆上灾变紫水晶祭坛则可直接净化为铁魔法「神圣灵魂碎片」。"
+      ],
+      icon: {
+        id: "goety:dark_ingot"
+      },
+      tasks: [
+        {
+          id: "7E23000000000172",
+          type: "item",
+          item: "goety:shadow_essence",
+          title: "暗影精粹"
+        },
+        {
+          id: "7E23000000000173",
+          type: "item",
+          item: "goety:dark_ingot",
+          title: "黑暗金属锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E23000000000174"
+        }
+      ],
+      x: 12.60,
+      y: -5.50,
+      min_width: 400,
+      dependencies: ["7E23000000000161"],
+      optional: true
+    },
+    {
+      id: "7E23000000000181",
+      title: "魔杖、聚晶与聚晶包",
+      description: [
+        "诡厄战斗以「魔杖 + 聚晶」为核心架构：",
+        "",
+        "1、&5装晶施法&r：将&7空法术聚晶&r经仪式制成各系聚晶并装入&5黑暗魔杖&r即可右键施法；佩戴&6聚晶包&r后按快捷键可呼出轮盘瞬切聚晶；",
+        "2、&b专精魔杖&r：升级为&8死灵魔杖、地卜魔杖、风之魔杖、风暴魔杖、霜冻魔杖、深渊魔杖或虚空魔杖&r可显著提高对应学派的法术威力、召唤上限与冷却效率；搭配死灵长袍与王冠还能为亡灵与灾变仆从持续回血。"
+      ],
+      icon: {
+        id: "goety:necro_staff"
+      },
+      tasks: [
+        {
+          id: "7E23000000000182",
+          type: "item",
+          item: "goety:dark_wand",
+          title: "黑暗魔杖"
+        },
+        {
+          id: "7E23000000000183",
+          type: "item",
+          item: "goety:focus_bag",
+          title: "聚晶包"
+        },
+        {
+          id: "7E23000000000184",
+          type: "item",
+          item: "goety:necro_staff",
+          title: "死灵魔杖"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E23000000000185"
+        }
+      ],
+      x: 15.40,
+      y: -5.50,
+      min_width: 400,
+      dependencies: ["7E23000000000171"],
+      optional: true
+    },
+    {
+      id: "7E23000000000191",
+      title: "女巫坩埚炼药教程",
+      description: [
+        "&5女巫坩埚&r支持自由配伍远超原版极限的复合药剂与功能奇酿：",
+        "",
+        "1、&e点火注水&r：坩埚正下方生火、摆营火或岩浆，锅内灌水至沸腾，旁边摆好诅咒之笼或连通灵魂方舟；",
+        "2、&b三步投料&r：依次丢入容量增幅催化料（地狱疣、绯红菌等）→ 想要的各类药效主料 → 延长/增幅辅料，最后手持&6坩埚巨勺&r右键搅拌收汁，用玻璃瓶灌装并放入&e药酿包&r随身携行；",
+        "3、&7查方指南&r：JEI 与女巫药酿手册均详列每种投料对应的具体效果与魂能消耗。"
+      ],
+      icon: {
+        id: "goety:witch_cauldron"
+      },
+      tasks: [
+        {
+          id: "7E23000000000192",
+          type: "item",
+          item: "goety:witch_cauldron",
+          title: "女巫坩埚"
+        },
+        {
+          id: "7E23000000000193",
+          type: "item",
+          item: "goety:cauldron_ladle",
+          title: "坩埚巨勺"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E23000000000194"
+        }
+      ],
+      x: 18.20,
+      y: -5.50,
+      min_width: 400,
+      dependencies: ["7E23000000000181"],
+      optional: true
+    },
+    {
+      id: "7E230000000001A1",
+      title: "卷轴研究、仆从契约与修补",
+      description: [
+        "推进至诡厄高阶前，先备齐解锁仪轨的卷轴与管理仆从军团的三件实用器具：",
+        "",
+        "·&d研究卷轴&r：探索墓穴、暗黑庄园、灾厄要塞等结构，右键研读&5禁书卷轴、作祟卷轴、黑暗卷轴&r解锁死灵大君、诡厄灾变与诡厄铁魔法高阶仪轨；",
+        "·&a仆从契约书&r：&b亲善之书&r登记队友避免仆从误伤，怨恨之书指定敌对目标，坚守之书管理巡逻守卫；",
+        "·&6灵魂修补器&r：放在诅咒之笼上方，消耗魂能自动修复一切带耐久的武器与装备。"
+      ],
+      icon: {
+        id: "goety:forbidden_scroll"
+      },
+      tasks: [
+        {
+          id: "7E230000000001A2",
+          type: "item",
+          item: "goety:forbidden_scroll",
+          title: "禁书卷轴"
+        },
+        {
+          id: "7E230000000001A3",
+          type: "item",
+          item: "goety:grimoire_of_goodwill",
+          title: "亲善之书"
+        },
+        {
+          id: "7E230000000001A4",
+          type: "item",
+          item: "goety:soul_mender",
+          title: "灵魂修补器"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E230000000001A5"
+        }
+      ],
+      x: 21.00,
+      y: -5.50,
+      min_width: 400,
+      dependencies: ["7E23000000000191"],
+      optional: true
+    },
+    {
+      id: "7E230000000001B1",
+      title: "贤者之石与安息仪式",
+      description: [
+        "炼成诡厄炼金至宝&c贤者之石&r并迎战黑魔法终极首领「使徒」：",
+        "",
+        "1、&c贤者之石&r：汇集高阶下界与秘术核心经仪式炼成，它既能启动诸多禁忌转化，更是终局 9×9 「&d无尽催化剂&r」的必需结晶；",
+        "2、&4安息仪式召唤使徒&r：在黑暗祭坛周围布置 8 哭泣黑曜石 + 16 黑曜石 + 4 灵魂火发动安息仪式，击败使徒夺取不洁之血与不洁套装（在下界召唤实力更强、掉落也更丰厚；亦可在星穹秘境首领征讨直接挑战使徒）。"
+      ],
+      icon: {
+        id: "goety:philosophers_stone"
+      },
+      tasks: [
+        {
+          id: "7E230000000001B2",
+          type: "item",
+          item: "goety:philosophers_stone",
+          title: "贤者之石"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 45,
+          id: "7E230000000001B3"
+        }
+      ],
+      x: 23.80,
+      y: -5.50,
+      min_width: 400,
+      dependencies: ["7E230000000001A1"],
+      optional: true
+    },
+    {
+      id: "7E230000000001C1",
+      title: "满月万灵药与巫妖化",
+      description: [
+        "拥有灵魂方舟并读完禁忌研究后，可在&e满月之夜&r饮下&b万灵药&r，正式蜕变为不死巫妖：",
+        "",
+        "·&a核心恩赐&r：彻底免除饥饿与溺水、常驻夜视、免疫中毒与凋灵、常规亡灵转为中立，并且直接抽取灵魂方舟能量高速回血；",
+        "·&c日常注意&r：白天暴露在直射阳光下会灼烧，出门务必佩戴防晒兜帽/头盔，或在据点点亮暗夜信标。"
+      ],
+      icon: {
+        id: "goety:undeath_potion"
+      },
+      tasks: [
+        {
+          id: "7E230000000001C2",
+          type: "item",
+          item: "goety:undeath_potion",
+          title: "万灵药"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 50,
+          id: "7E230000000001C3"
+        }
+      ],
+      x: 26.60,
+      y: -5.50,
+      shape: "hexagon",
+      size: 1.6,
+      min_width: 400,
+      dependencies: ["7E230000000001B1"],
+      optional: true
+    },
+    {
+      id: "7E23000000000201",
+      title: "诡厄灾变：机械铁与合金镀板",
+      description: [
+        "&5诡厄灾变&r将灾变七大强敌生态、构装傀儡与元素法术完整接入诡厄仪式，起步先准备两块工业基材：",
+        "",
+        "·&7机械铁块&r：铁锭与红石交叉合成，用于造器械加工厂并投料召唤观测者仆从；在 &bMI 装配机&r用 4 铁板 + 4 红石 + 1 诅咒金属锭可直接压出 2 块；",
+        "·&8镀层下界合金块&r：下界合金锭、烈焰棒与黑曜石合成；在 &bMI 装配机&r用 2 下界合金锭 + 2 烈焰棒 + 1 黑曜石即可压出 2 块，节省一半下界合金。"
+      ],
+      icon: {
+        id: "goety_cataclysm:mechanized_iron_block"
+      },
+      tasks: [
+        {
+          id: "7E23000000000202",
+          type: "item",
+          item: "goety_cataclysm:mechanized_iron_block",
+          title: "机械铁块"
+        },
+        {
+          id: "7E23000000000203",
+          type: "item",
+          item: "goety_cataclysm:netherite_plating",
+          title: "镀层下界合金块"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E23000000000204"
+        }
+      ],
+      x: -7.00,
+      y: -1.80,
+      shape: "gear",
+      size: 1.4,
+      min_width: 400,
+      dependencies: ["7E23000000000010"],
+      optional: true
+    },
+    {
+      id: "7E23000000000211",
+      title: "渊没精华",
+      description: [
+        "&3渊没精华&r是讨伐灾变深海首领「利维坦」掉落的核心深渊结晶（也可直接打星穹秘境利维坦首领本稳定获取）：",
+        "",
+        "·&b双倍与三倍增殖&r：拿到首份后可在工作台用 4 黑曜石 + 4 哭泣黑曜石复制为 2 份；放进&e气动压力室 3.5 bar&r中只需 2 黑曜石 + 2 哭泣黑曜石即可直接增殖为 &e3 份&r；",
+        "·&6主线锚点&r：用于深渊系聚晶仪式，同时是 7×7 终末工作台锻造「&b权能卡·踏虚&r」的深渊核心。"
+      ],
+      icon: {
+        id: "goety_cataclysm:abyss_essence"
+      },
+      tasks: [
+        {
+          id: "7E23000000000212",
+          type: "item",
+          item: "goety_cataclysm:abyss_essence",
+          title: "渊没精华"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E23000000000213"
+        }
+      ],
+      x: -4.20,
+      y: -1.80,
+      min_width: 400,
+      dependencies: ["7E23000000000201"],
+      optional: true
+    },
+    {
+      id: "7E23000000000221",
+      title: "原始精粹",
+      description: [
+        "&6原始精粹&r由「远古金属块 + 镀层下界合金块 + 嗅探兽蛋 + 鹦鹉螺壳」无序合成，兼具召唤升格与终局科技双重地位：",
+        "",
+        "·&e仆从升格&r：是后续死灵仪式唤醒巨型「远古遗骸」首领仆从的必需祭品；",
+        "·&b工业加速与终局&r：在 &bMI 装配机&r配 4 钛板与 2 数字电路可直接量产 &e4× MI 涡轮超频升级&r；同时也是终局 9×9 「&d无尽催化剂&r」的必需结晶。"
+      ],
+      icon: {
+        id: "goety_cataclysm:primordial_essence"
+      },
+      tasks: [
+        {
+          id: "7E23000000000222",
+          type: "item",
+          item: "goety_cataclysm:primordial_essence",
+          title: "原始精粹"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E23000000000223"
+        }
+      ],
+      x: -1.40,
+      y: -1.80,
+      min_width: 400,
+      dependencies: ["7E23000000000211"],
+      optional: true
+    },
+    {
+      id: "7E23000000000231",
+      title: "灾变召唤系聚晶",
+      description: [
+        "诡厄灾变为魔杖加入了四大阵营的强力召唤聚晶，均在黑暗祭坛仪式铸成：",
+        "",
+        "·&6沙漠强袭&r（召唤骸龙部队） · &b咒陵 / 咒碑 / 咒冢&r（召唤皇家、再行与精英魂尸）；",
+        "·&3渊没领头 / 浪涌 / 暗流&r（召唤深海渊灵军团） · &a罪行者 / 淑女 / 自辩 / 战墟&r（召唤卫城军团）；",
+        "·&e实战操作&r：手持任意仆从召唤聚晶&a潜行右键施法&r，可瞬间把已召唤的同类仆从召回或传送到自己身旁重新列阵。"
+      ],
+      icon: {
+        id: "goety_cataclysm:desert_raid_focus"
+      },
+      tasks: [
+        {
+          id: "7E23000000000232",
+          type: "item",
+          item: "goety_cataclysm:desert_raid_focus",
+          title: "沙漠强袭聚晶"
+        },
+        {
+          id: "7E23000000000233",
+          type: "item",
+          item: "goety_cataclysm:cursed_tomb_focus",
+          title: "咒陵聚晶"
+        },
+        {
+          id: "7E23000000000234",
+          type: "item",
+          item: "goety_cataclysm:sunken_tribune_focus",
+          title: "渊没领头聚晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E23000000000235"
+        }
+      ],
+      x: 1.40,
+      y: -1.80,
+      min_width: 400,
+      dependencies: ["7E23000000000221"],
+      optional: true
+    },
+    {
+      id: "7E23000000000241",
+      title: "灾变元素攻击聚晶",
+      description: [
+        "搭配对应专精魔杖使用，可打出堪比灾变首领本尊的五大元素攻伐技：",
+        "",
+        "·&d地系&r：紫晶簇、地动、沙漠朽碎；&6下界火系&r：燃光弹、烬息、焰迹；",
+        "·&e风暴雷系&r：死亡激光、雷槊、雷霆之怒、风暴巨蛇；",
+        "·&5虚空系&r：虚空符文、虚空漩涡；&9深渊系&r：深渊迸射、深渊鱼雷、深渊灵珠。"
+      ],
+      icon: {
+        id: "goety_cataclysm:storm_serpent_focus"
+      },
+      tasks: [
+        {
+          id: "7E23000000000242",
+          type: "item",
+          item: "goety_cataclysm:storm_serpent_focus",
+          title: "风暴巨蛇聚晶"
+        },
+        {
+          id: "7E23000000000243",
+          type: "item",
+          item: "goety_cataclysm:abyssal_beam_focus",
+          title: "深渊迸射聚晶"
+        },
+        {
+          id: "7E23000000000244",
+          type: "item",
+          item: "goety_cataclysm:death_laser_focus",
+          title: "死亡激光聚晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E23000000000245"
+        }
+      ],
+      x: 4.20,
+      y: -1.80,
+      min_width: 400,
+      dependencies: ["7E23000000000231"],
+      optional: true
+    },
+    {
+      id: "7E23000000000251",
+      title: "器械加工厂",
+      description: [
+        "在锻造仪式以火球聚晶激活，投入诅咒之笼 + 凋灵合金锭 + 2 机械铁块 + 铁砧，即可造出全自动生产观测者仆从的&6器械加工厂&r：",
+        "",
+        "·往加工厂内放入&7机械铁块&r就会源源不断产出忠诚的观测者仆从；",
+        "·手持法杖右键可切换「仅发现敌人时开工」的节能模式，潜行右键可切换出产观测者的巡逻或跟随行为。"
+      ],
+      icon: {
+        id: "goety_cataclysm:fabricator"
+      },
+      tasks: [
+        {
+          id: "7E23000000000252",
+          type: "item",
+          item: "goety_cataclysm:fabricator",
+          title: "器械加工厂"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E23000000000253"
+        }
+      ],
+      x: 7.00,
+      y: -1.80,
+      min_width: 400,
+      dependencies: ["7E23000000000241"],
+      optional: true
+    },
+    {
+      id: "7E23000000000261",
+      title: "大型灾变构装傀儡",
+      description: [
+        "直接在世界中按黑书图样拼出躯体，即可激活三尊巨型灾变构装保镖：",
+        "",
+        "1、&5末影傀儡&r：用虚空晶体、黑曜石与钻石合成&5虚空模具块&r拼好躯体，手持活力核心右键中心虚空石激活（可用虚空石回血，战损掉落头颅可低成本原主复活）；",
+        "2、&b珊瑚巨像&r：用同种珊瑚块拼出躯体并以活力核心激活；",
+        "3、&8下界合金巨兽&r：以黑石与强化红石块参照红石巨兽格局拼出躯体，手持炼狱锻锤右键中心激活，用熔岩桶或下界合金块治疗。"
+      ],
+      icon: {
+        id: "goety_cataclysm:void_mold_block"
+      },
+      tasks: [
+        {
+          id: "7E23000000000262",
+          type: "item",
+          item: "goety_cataclysm:void_mold_block",
+          title: "虚空模具块"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E23000000000263"
+        }
+      ],
+      x: 9.80,
+      y: -1.80,
+      min_width: 400,
+      dependencies: ["7E23000000000251"],
+      optional: true
+    },
+    {
+      id: "7E23000000000271",
+      title: "灾变首领仆从转化",
+      description: [
+        "在黑暗祭坛上可将灾变原体生物直接升格为忠于你的精英与首领级仆从（完整摆料见黑书「灾变」分栏）：",
+        "",
+        "·&6骸龙斗士与瓦吉特&r：死灵仪式转化骸龙仆从，战损掉残魂右键骸龙复生；",
+        "·&c炽燃狂魂与炽燃遗魂&r：下界仪式转化烈焰人/野火仆从，喂骨头或烈焰棒回血；",
+        "·&e远古遗骸&r：死灵仪式以沙漠项链激活、投入 4 原始精粹与骸龙装将现世遗魂返祖为巨型远古遗骸仆从；",
+        "·&9利维坦仆从、魂尸死灵法师与徘徊者&r：幼体利维坦深渊晋升，徘徊者战损掉机械核心右键机械铁块原地重建。"
+      ],
+      icon: {
+        id: "goety_cataclysm:mechanized_core"
+      },
+      tasks: [
+        {
+          id: "7E23000000000272",
+          type: "checkmark",
+          title: "了解灾变首领转化"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E23000000000273"
+        }
+      ],
+      x: 12.60,
+      y: -1.80,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 410,
+      dependencies: ["7E23000000000261"],
+      optional: true
+    },
+    {
+      id: "7E23000000000301",
+      title: "诡厄铁魔法：典籍互通",
+      description: [
+        "&6诡厄铁魔法&r首先打通了诡厄与铁魔法最稀缺的两类典籍碎片：",
+        "",
+        "1、&b禁书转远古知识&r：工作台用 8 枚诡厄&7禁书碎片&r围住 1 份奥术源质，可直接合成铁魔法&b远古知识碎片&r；",
+        "2、&5邪术手稿转禁书片段&r：把铁魔法&d邪术手稿&r放进诡厄&8诅咒注入器&r，即可反炼出诡厄&5禁书片段&r；",
+        "3、&a工业制墨加速&r：在 MI 化学反应釜中，灵质配奥术源质直产 2× 稀有墨水，暗影精粹配奥术源质直产 2× 史诗墨水。"
+      ],
+      icon: {
+        id: "irons_spellbooks:ancient_knowledge_fragment"
+      },
+      tasks: [
+        {
+          id: "7E23000000000302",
+          type: "item",
+          item: "irons_spellbooks:ancient_knowledge_fragment",
+          title: "远古知识碎片"
+        },
+        {
+          id: "7E23000000000303",
+          type: "item",
+          item: "goety:forbidden_fragment",
+          title: "禁书片段"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E23000000000304"
+        }
+      ],
+      x: -7.00,
+      y: 2.00,
+      shape: "gear",
+      size: 1.4,
+      min_width: 400,
+      dependencies: ["7E23000000000010"],
+      optional: true
+    },
+    {
+      id: "7E23000000000311",
+      title: "16倍升级法球与仪式魔典",
+      description: [
+        "打通诡厄铁魔法后，铁魔法强化最吃紧的空白升级法球可实现爆发式量产：",
+        "",
+        "·&e16× 空白升级法球&r：工作台用 &d4 邪术手稿 + 4 神圣灵魂碎片 + 1 秘银织物&r一次合成 &e16 枚空白升级法球&r，轻松把全套法袍与术士仆从全部喂满法球；",
+        "·&5拓展仪式武器&r：同时解锁魔法仪式合成「破败法术书」，以及工作台以秘银锭、武器部件、猩红精华瓶与凋灵骷髅头打造的「苦难」。"
+      ],
+      icon: {
+        id: "irons_spellbooks:upgrade_orb"
+      },
+      tasks: [
+        {
+          id: "7E23000000000312",
+          type: "item",
+          item: "irons_spellbooks:upgrade_orb",
+          title: "空白升级法球"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E23000000000313"
+        }
+      ],
+      x: -4.20,
+      y: 2.00,
+      min_width: 400,
+      dependencies: ["7E23000000000301"],
+      optional: true
+    },
+    {
+      id: "7E23000000000321",
+      title: "黯淡聚晶",
+      description: [
+        "&7黯淡聚晶&r经死灵仪式铸成（需先研读禁书卷轴，骨质聚晶激活，配黯淡王冠、腐朽聚晶、奥术源质、黑暗金属锭、冰封之骨与猩红精华瓶等）：",
+        "",
+        "·&a本包便捷补料&r：黯淡王冠可直接在诡厄死灵祭坛用铁头盔 + 诅咒金属锭 + 灵质 + 奥术源质 + 骨头合铸，冰封之骨可在灵灾精魂祭坛直接灌注，无需硬刷低概率掉落；",
+        "·&b核心功效与主线&r：装入魔杖可召唤&b亡灵术士仆从&r（也是晋升死者之王仆从的基底）；同时黯淡聚晶汇入终局 9×9 「&d无尽催化剂&r」。"
+      ],
+      icon: {
+        id: "goetyiron:tarnished_focus"
+      },
+      tasks: [
+        {
+          id: "7E23000000000322",
+          type: "item",
+          item: "goetyiron:tarnished_focus",
+          title: "黯淡聚晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E23000000000323"
+        }
+      ],
+      x: -1.40,
+      y: 2.00,
+      min_width: 410,
+      dependencies: ["7E23000000000311"],
+      optional: true
+    },
+    {
+      id: "7E23000000000331",
+      title: "受火聚晶与溶血之戒",
+      description: [
+        "诡厄铁魔法另外两件特色高阶魔导具，均在黑暗祭坛打造：",
+        "",
+        "1、&6受火聚晶&r（专家下界仪式，需读作祟卷轴，活力核心激活，配守卫者焰形大剑、下界合金锭、3 灰烬源质与永恒浆液）：召唤重装近战&6远古骑士仆从&r（后续可晋升为原初受火者）；",
+        "2、&c溶血之戒&r（死灵仪式，邪骨之戒激活，配 4 猩红精华瓶）：佩戴后所召唤亡灵获得&c献祭印记&r，牺牲时尸骨自爆并强化猩红献祭法术。"
+      ],
+      icon: {
+        id: "goetyiron:fiery_focus"
+      },
+      tasks: [
+        {
+          id: "7E23000000000332",
+          type: "item",
+          item: "goetyiron:fiery_focus",
+          title: "受火聚晶"
+        },
+        {
+          id: "7E23000000000333",
+          type: "item",
+          item: "goetyiron:hemolytic_ring",
+          title: "溶血之戒"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7E23000000000334"
+        }
+      ],
+      x: 1.40,
+      y: 2.00,
+      min_width: 400,
+      dependencies: ["7E23000000000321"],
+      optional: true
+    },
+    {
+      id: "7E23000000000341",
+      title: "常规铁魔法术士转化",
+      description: [
+        "在黑暗祭坛旁备齐对应学派符文、法袍与奥术源质，可将原版与模组基础生物转化为会施放铁魔法的术士军团：",
+        "",
+        "·&b冰术师&r → 冰霜术士 · &c异教徒&r → 炽焰术士 · &5唤魔者&r → 高位唤魔者；",
+        "·&6猪灵&r → 药剂师（可投掷你递给它的药水） · &e村民&r → 牧师或异教徒 · &4独行者&r → 邪教徒 · &3冰蜘蛛&r → 冰霜巨蛛；",
+        "·&a核心复生&r：任意术士仆从阵亡都会掉落专属魔力核心，手持该核心右键对应基础生物即可让它带着全部习得法术原地复活。"
+      ],
+      icon: {
+        id: "goetyiron:pyromancer_core"
+      },
+      tasks: [
+        {
+          id: "7E23000000000342",
+          type: "checkmark",
+          title: "了解术士转化与复生"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E23000000000343"
+        }
+      ],
+      x: 4.20,
+      y: 2.00,
+      shape: "circle",
+      min_width: 400,
+      dependencies: ["7E23000000000331"],
+      optional: true
+    },
+    {
+      id: "7E23000000000351",
+      title: "死者之王与原初受火者",
+      description: [
+        "诡厄铁魔法军团的两尊终极首领级仆从，支持进一步激发不祥形态：",
+        "",
+        "1、&5死者之王仆从&r：在死灵仪式中手持&c猩红神杖&r激活（需禁书研究），把黯淡聚晶唤出的亡灵术士直接晋升为死者之王，阵亡掉死亡精华核心可复生；",
+        "2、&6原初受火者仆从&r：在专家下界仪式中把受火聚晶唤出的远古骑士晋升为原初受火者，阵亡掉返魂烬铃可复生；",
+        "3、&d不祥形态觉醒&r：把诡厄&d不祥核心&r交给这两尊首领仆从，即可令它们晋升为火力更猛的不祥形态。"
+      ],
+      icon: {
+        id: "goetyiron:deadking_core"
+      },
+      tasks: [
+        {
+          id: "7E23000000000352",
+          type: "item",
+          item: "irons_spellbooks:blood_staff",
+          title: "猩红神杖"
+        },
+        {
+          id: "7E23000000000353",
+          type: "item",
+          item: "goety:ominous_orb",
+          title: "不祥核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7E23000000000354"
+        }
+      ],
+      x: 7.00,
+      y: 2.00,
+      min_width: 400,
+      dependencies: ["7E23000000000341"],
+      optional: true
+    },
+    {
+      id: "7E23000000000361",
+      title: "术士法术教学与忏悔洗点",
+      description: [
+        "所有铁魔法术士仆从都支持按你的战斗需求自由定制技能池与属性：",
+        "",
+        "1、&d教授与升级法术&r：手持铁魔法&e法术卷轴&r右键术士仆从即可让它学会该法术，投入同法术更高等级卷轴可直接升级（普通术士限学本亲和学派，&5死者之王&r可兼修猩红、炽焰、自然、唤魔与远古五系）；",
+        "2、&6升级法球强化&r：手持任意属性&b升级法球&r右键术士仆从即可赋予永久属性加成；",
+        "3、&b忏悔石无损洗点&r：手持&e忏悔石&r潜行右键术士仆从，即可清空它的技能列表并将先前投入的全部卷轴完整掉回背包。"
+      ],
+      icon: {
+        id: "irons_spellbooks:shriving_stone"
+      },
+      tasks: [
+        {
+          id: "7E23000000000362",
+          type: "item",
+          item: "irons_spellbooks:shriving_stone",
+          title: "忏悔石"
+        },
+        {
+          id: "7E23000000000363",
+          type: "item",
+          item: "irons_spellbooks:mana_upgrade_orb",
+          title: "最大法力值升级法球"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7E23000000000364"
+        }
+      ],
+      x: 9.80,
+      y: 2.00,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 400,
+      dependencies: ["7E23000000000351"],
+      optional: true
+    },
+    {
+      id: "7E23000000000401",
+      title: "诡厄敌意：花岗岩与海晶石砖系",
+      description: [
+        "&7诡厄敌意&r带来了两套色彩温润的地上与浅海装饰建材（全部支持工作台合成、切石机细分为台阶楼梯墙，裂纹与苔生变体可烧制或转化）：",
+        "",
+        "·&6花岗岩系列&r：花岗岩砖、花岗岩瓦、裂纹/含沙/苔生变体，自带沙漠神殿与古代工坊质感；",
+        "·&b含沙海晶石系列&r：含沙海晶石、重度含沙海晶石与含沙海晶石砖，兼顾海晶石青绿与暖沙色调。"
+      ],
+      icon: {
+        id: "goetyhostility:granite_bricks"
+      },
+      tasks: [
+        {
+          id: "7E23000000000402",
+          type: "item",
+          item: "goetyhostility:granite_bricks",
+          title: "花岗岩砖"
+        },
+        {
+          id: "7E23000000000403",
+          type: "item",
+          item: "goetyhostility:sandy_prismarine_bricks",
+          title: "含沙的海晶石砖"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E23000000000404"
+        }
+      ],
+      x: -7.00,
+      y: 5.50,
+      shape: "gear",
+      size: 1.4,
+      min_width: 390,
+      dependencies: ["7E23000000000010"],
+      optional: true
+    },
+    {
+      id: "7E23000000000411",
+      title: "下界与玄武岩瓦砖系",
+      description: [
+        "诡厄敌意还专门扩充了全套暗黑与下界主题建筑砖瓦：",
+        "",
+        "·&8玄武岩与黑石系&r：玄武岩瓦、镶金玄武岩瓦、磨制/破损/腐坏黑石瓦；",
+        "·&4下界砖瓦与金砖&r：下界砖瓦、红色下界砖瓦（含长疣、破损、毁坏变体）以及华丽的&e金砖&r，极其适合修建黑暗祭坛殿堂与工业发电厂房。"
+      ],
+      icon: {
+        id: "goetyhostility:basalt_tiles"
+      },
+      tasks: [
+        {
+          id: "7E23000000000412",
+          type: "item",
+          item: "goetyhostility:basalt_tiles",
+          title: "玄武岩瓦"
+        },
+        {
+          id: "7E23000000000413",
+          type: "item",
+          item: "goetyhostility:golden_bricks",
+          title: "金砖"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7E23000000000414"
+        }
+      ],
+      x: -4.20,
+      y: 5.50,
+      min_width: 390,
+      dependencies: ["7E23000000000401"],
+      optional: true
+    },
+    {
+      id: "7E23000000000421",
+      title: "野外敌对变体生态",
+      description: [
+        "诡厄敌意将诸多原本只存在于诡厄仆从或稀有事件中的敌怪自然分布进主世界与下界各群系，成为随手可刷的素材补给点：",
+        "",
+        "·&b寒冷群系&r：霜冻僵尸、冰术师；&a热带雨林&r：青苔骷髅、丛林僵尸、唤藤者、腾跃之叶（掉落藤蔓与&d大王花&r）；",
+        "·&3海洋与暖海&r：沉溺骷髅、唤浪者、热带史莱姆；",
+        "·&e草原、沙漠与山地&r：地卜师（紫水晶碎片）、骷髅先锋、唤风者（掉落绿宝石、&a玉&r与&b烈风核心&r）、登山者、僵尸暗卫、卫道士厨师与僵尸猪灵蛮兵。"
+      ],
+      icon: {
+        id: "goety:wind_core"
+      },
+      tasks: [
+        {
+          id: "7E23000000000422",
+          type: "item",
+          item: "goety:jade",
+          title: "玉"
+        },
+        {
+          id: "7E23000000000423",
+          type: "item",
+          item: "goety:wind_core",
+          title: "烈风核心"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7E23000000000424"
+        }
+      ],
+      x: -1.40,
+      y: 5.50,
+      min_width: 400,
+      dependencies: ["7E23000000000411"],
+      optional: true
+    },
+    {
+      id: "7E23000000000431",
+      title: "下界炽焰炼狱探索",
+      description: [
+        "在下界的灵魂沙峡谷、诡异森林、绯红森林与下界荒地（高度约 y=33，可用结构罗盘直接搜索「炽焰炼狱」）矗立着宏伟的熔岩塔桥遗迹&4炽焰炼狱&r：",
+        "",
+        "·遗迹内游荡着成群火焰敌怪「狱焰」，桥面与塔壁可采回专属方块&c冷却的岩浆块&r与珍稀装饰&e野火雕像&r；",
+        "·&a本包工业提纯&r：将 4 块冷却的岩浆块配 2 份灵质与 2 份烈焰粉送入 &bMI 化学反应釜&r，即可直接提纯出 &e4× 铁魔法灰烬源质&r！"
+      ],
+      icon: {
+        id: "goetyhostility:cooled_magma_block"
+      },
+      tasks: [
+        {
+          id: "7E23000000000432",
+          type: "item",
+          item: "goetyhostility:cooled_magma_block",
+          title: "冷却的岩浆块"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7E23000000000433"
+        }
+      ],
+      x: 1.40,
+      y: 5.50,
+      min_width: 400,
+      dependencies: ["7E23000000000421"],
+      optional: true
+    },
+    {
+      id: "7E23000000000441",
+      title: "讨伐敌对野火",
+      description: [
+        "炽焰炼狱顶层坐镇着高阶火焰首领&c敌对野火&r（同样可在星穹秘境首领征讨反复挑战）：",
+        "",
+        "1、&e战术要点&r：野火周身环绕旋转盾牌并周期发射连珠火球，开战前务必备好抗火药水或抗火药水护符与防击退装备，趁护盾间隙集中破盾爆发；",
+        "2、&6丰厚保底&r：击杀野火&e必掉 3 块下界合金碎片与 1 个诡厄宝藏袋&r，并有概率掉落&6燃烧之盔&r与野火音乐唱片。"
+      ],
+      icon: {
+        id: "goetyhostility:wildfire_statue"
+      },
+      tasks: [
+        {
+          id: "7E23000000000442",
+          type: "kill",
+          entity: "goetyhostility:wildfire",
+          value: 1L,
+          title: "击败敌对野火"
+        },
+        {
+          id: "7E23000000000443",
+          type: "item",
+          item: "goety:treasure_pouch",
+          title: "宝藏袋"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 45,
+          id: "7E23000000000444"
+        }
+      ],
+      x: 4.20,
+      y: 5.50,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 400,
+      dependencies: ["7E23000000000431"],
+      optional: true
+    }
+  ]
+}

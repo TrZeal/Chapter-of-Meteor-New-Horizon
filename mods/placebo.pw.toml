@@ -8,6 +8,9 @@ hash = "4f3a9c5974132f3638c262c56b0c2886df2bc58027c961aa11d06d0ae2e608b63f24f949
 url = "https://cdn.modrinth.com/data/tCkE8p2N/versions/B5zbSVlT/Placebo-1.21.1-9.9.4.jar"
 
 [update]
+[update.curseforge]
+file-id = 9153039
+project-id = 283644
 [update.modrinth]
 mod-id = "tCkE8p2N"
-version = "1.21.1-9.9.4"
+version = "B5zbSVlT"

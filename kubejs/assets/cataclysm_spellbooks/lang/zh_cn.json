@@ -1,0 +1,546 @@
+{
+    "cs_items_tab": "灾变：法术书",
+    "creative_tab.cataclysm_spellbooks.items": "灾变：法术书",
+
+    "attribute.cataclysm_spellbooks.abyssal_magic_resist": "深渊魔法抗性",
+    "attribute.cataclysm_spellbooks.abyssal_spell_power": "深渊法术强度",
+    "attribute.cataclysm_spellbooks.specified_sand_spell_power": "特定沙尘法术强度",
+
+    "msg.cataclysm_spellbooks.knowledge.learnt_single": "习得了 %s",
+    "msg.cataclysm_spellbooks.knowledge.learnt": "习得了 %s 个新法术",
+    "msg.cataclysm_spellbooks.knowledge.fail": "已无法从此物品中习得更多法术",
+
+    "effect.cataclysm_spellbooks.abyssal_predator_effect": "深渊掠食者",
+    "effect.cataclysm_spellbooks.abyssal_predator_effect.description": "在水中或雨中时提升移动速度、游泳速度与伤害。",
+    "effect.cataclysm_spellbooks.incapacitated_effect": "行动受限",
+    "effect.cataclysm_spellbooks.incapacitated_effect.description": "玩家无法转动视角，且移动速度减缓。",
+    "effect.cataclysm_spellbooks.abyssal_gnawer_timer": "唤出的深渊啃噬者",
+    "effect.cataclysm_spellbooks.abyssal_gnawer_timer.description": "深渊啃噬者在世界中存留的时间。",
+    "effect.cataclysm_spellbooks.wrathful_effect": "盛怒",
+    "effect.cataclysm_spellbooks.wrathful_effect.description": "玩家充满怒火，每次命中都会提升自身伤害。",
+    "effect.cataclysm_spellbooks.crab_timer": "唤出的紫水晶巨蟹",
+    "effect.cataclysm_spellbooks.crab_timer.description": "召唤出的紫水晶巨蟹在世界中存留的时间。",
+    "effect.cataclysm_spellbooks.shutdown_effect": "停机",
+    "effect.cataclysm_spellbooks.shutdown_effect.description": "玩家无法使用物品或进行攻击，并在此期间持续受到伤害。",
+    "effect.cataclysm_spellbooks.rewired_effect": "线路重构",
+    "effect.cataclysm_spellbooks.rewired_effect.description": "提升伤害与移动速度，但会相应降低护甲值与盔甲韧性。",
+    "effect.cataclysm_spellbooks.hardware_update_effect": "硬件升级",
+    "effect.cataclysm_spellbooks.hardware_update_effect.description": "提升伤害与护甲值。",
+    "effect.cataclysm_spellbooks.software_update_effect": "软件升级",
+    "effect.cataclysm_spellbooks.software_update_effect.description": "提升移动速度并缩短法术冷却时间。",
+    "effect.cataclysm_spellbooks.intrusion_defense_system_software": "入侵防御系统软件",
+    "effect.cataclysm_spellbooks.intrusion_defense_system_software.description": "降低弹射物伤害，并防止召唤物被法术反制。",
+    "effect.cataclysm_spellbooks.disabled_effect": "瘫痪",
+    "effect.cataclysm_spellbooks.disabled_effect.description": "阻止任何形式的治疗。每级使受到的伤害提高 1%。",
+    "effect.cataclysm_spellbooks.mana_overcharged_effect": "过载：法力",
+    "effect.cataclysm_spellbooks.mana_overcharged_effect.description": "提升法力值上限与机械秘术法术强度。",
+    "effect.cataclysm_spellbooks.spell_res_overcharged_effect": "过载：抗性",
+    "effect.cataclysm_spellbooks.spell_res_overcharged_effect.description": "提升法术抗性与机械秘术法术强度。",
+    "effect.cataclysm_spellbooks.cooldown_overcharged_effect": "过载：冷却",
+    "effect.cataclysm_spellbooks.cooldown_overcharged_effect.description": "缩短法术冷却时间并提升机械秘术法术强度。",
+    "effect.cataclysm_spellbooks.sniper": "狙击手之眼",
+    "effect.cataclysm_spellbooks.sniper.description": "弹射物伤害翻倍。",
+    "effect.cataclysm_spellbooks.hemophilia": "血友病",
+    "effect.cataclysm_spellbooks.hemophilia.description": "受到的伤害提升至 2.5 倍。",
+    "effect.cataclysm_spellbooks.immunity_effect": "免疫",
+    "effect.cataclysm_spellbooks.immunity_effect.description": "使你免疫所有伤害。",
+    "effect.cataclysm_spellbooks.kings_wrath": "王者之怒",
+    "effect.cataclysm_spellbooks.kings_wrath.description": "玩家充满怒火，受到攻击时会提升自身伤害。",
+    "effect.cataclysm_spellbooks.targeted": "被锁定",
+    "effect.cataclysm_spellbooks.targeted.description": "每级使受到的召唤物伤害提高 10%。",
+
+
+    "school.cataclysm_spellbooks.abyssal": "深渊",
+    "school.cataclysm_spellbooks.technomancy": "机械秘术",
+    "school.cataclysm_spellbooks.sand": "沙尘",
+
+
+    "item.cataclysm_spellbooks.abyss_spell_book": "拉莱耶之书",
+    "item.cataclysm_spellbooks.desert_spell_book": "沙漠法术书",
+    "item.cataclysm_spellbooks.ignis_spell_book": "焰魔法术书",
+    "item.cataclysm_spellbooks.codex_of_malice_spell_book": "恶意法典",
+    "item.cataclysm_spellbooks.disc_driver": "光盘驱动器",
+    "item.cataclysm_spellbooks.disc_driver_description": "装备时解锁先驱者法术",
+
+    "item.cataclysm_spellbooks.bloom_stone_staff": "绽放石法杖",
+    "item.cataclysm_spellbooks.coral_staff": "珊瑚法杖",
+    "item.cataclysm_spellbooks.amber_staff": "琥珀法杖",
+    "item.cataclysm_spellbooks.void_staff": "虚空法杖",
+    "item.cataclysm_spellbooks.spirit_sunderer": "碎魂魔杖",
+    "item.cataclysm_spellbooks.spirit_sunderer.desc": "副手持有时仍可获得属性加成",
+    "item.cataclysm_spellbooks.gauntlet_of_power": "严酷试炼",
+    "item.cataclysm_spellbooks.gauntlet_of_gattling": "征服者",
+    "item.cataclysm_spellbooks.engineers_power_glove": "工程师动力手套",
+    "item.cataclysm_spellbooks.soul_brazier": "灵魂火盆",
+    "item.cataclysm_spellbooks.the_nightstalker": "暗夜潜行者",
+    "item.cataclysm_spellbooks.the_berserker": "狂战士",
+    "item.cataclysm_spellbooks.the_combuster": "燃爆者",
+
+    "item.cataclysm_spellbooks.monstrous_flamberge": "巨兽焰形大剑",
+    "item.cataclysm_spellbooks.hellfire_forge": "狱火熔炉",
+    "item.cataclysm_spellbooks.hellfire_forge.desc": "手持时右键施放蕴含其中的法术",
+    "item.cataclysm_spellbooks.hellfire_forge.desc2": "（归根结底，这是一把镐子）",
+    "item.cataclysm_spellbooks.spellstealer": "窃法者",
+    "item.cataclysm_spellbooks.murasama_blade": "村正",
+    "item.cataclysm_spellbooks.murasama_blade.desc": "你难道要否定自己武器的使命吗？",
+
+    "item.cataclysm_spellbooks.abyssal_rune": "深渊符文",
+    "item.cataclysm_spellbooks.technomancy_rune": "机械秘术符文",
+    "item.cataclysm_spellbooks.mechanical_scrap": "机械废料",
+    "item.cataclysm_spellbooks.excel_upgrade_mana": "卓越升级模块：法力",
+    "item.cataclysm_spellbooks.excel_upgrade_resistence": "卓越升级模块：法术抗性",
+    "item.cataclysm_spellbooks.excel_upgrade_cooldown": "卓越升级模块：冷却",
+
+    "item.cataclysm_spellbooks.burning_knowledge_fragment": "炽燃知识碎片",
+    "item.cataclysm_spellbooks.burning_knowledge_fragment_description": "使用以随机习得一个炽燃法术",
+    "item.cataclysm_spellbooks.burning_manuscript": "炽燃手稿",
+    "item.cataclysm_spellbooks.burning_manuscript_description": "使用以习得焰魔所掌握的烈焰法术",
+    "item.cataclysm_spellbooks.frozen_knowledge_fragment": "冰封知识碎片",
+    "item.cataclysm_spellbooks.frozen_knowledge_fragment_description": "使用以随机习得一个封印于冰封监狱的法术",
+    "item.cataclysm_spellbooks.frozen_tablet": "冰封石板",
+    "item.cataclysm_spellbooks.frozen_tablet_description": "使用以习得封印于冰封监狱的诅咒法术",
+    "item.cataclysm_spellbooks.strange_disc": "奇异光盘",
+    "item.cataclysm_spellbooks.strange_disc_description": "潜行时将其放入唱片机播放，以习得加密于远古工厂的失落法术",
+    "item.cataclysm_spellbooks.strange_disc_fragment": "奇异光盘碎片",
+    "item.cataclysm_spellbooks.strange_disc_fragment.desc": "奇异媒体",
+    "item.cataclysm_spellbooks.hieroglyph_manuscript": "象形文字手稿",
+    "item.cataclysm_spellbooks.hieroglyph_manuscript_description": "使用以习得埋藏于诅咒金字塔中的失落法术",
+    "item.cataclysm_spellbooks.abyssal_manuscript": "残破手稿",
+    "item.cataclysm_spellbooks.abyssal_manuscript_description": "使用以习得沉没之城中由渊灵守护的深渊法术",
+    "item.cataclysm_spellbooks.encoded_print": "编码图纸",
+    "item.cataclysm_spellbooks.encoded_print_description": "使用以习得刻入下界合金巨兽体内的炼狱法术",
+    "item.cataclysm_spellbooks.crystallized_manuscript": "结晶手稿",
+    "item.cataclysm_spellbooks.crystallized_manuscript_description": "使用以习得留存于紫水晶巢穴中的结晶法术",
+    "item.cataclysm_spellbooks.blessed_crystallized_manuscript": "受祝福的结晶手稿",
+    "item.cataclysm_spellbooks.blessed_crystallized_manuscript_description": "使用以习得紫水晶祭坛赐福予你的结晶法术",
+    "item.cataclysm_spellbooks.oracle_shulker_shell_script": "神谕潜影壳残卷",
+    "item.cataclysm_spellbooks.oracle_shulker_shell_script_description": "使用以习得铭刻在此末影守卫外壳上的虚空法术",
+
+    "item.cataclysm_spellbooks.arcane_cog": "奥术齿轮",
+    "item.cataclysm_spellbooks.ancient_amber": "远古琥珀",
+    "item.cataclysm_spellbooks.mechanical_weapon_parts": "机械武器零件",
+
+    "item.cataclysm_spellbooks.ignis_helmet": "焰魔法师帽",
+    "item.cataclysm_spellbooks.ignis_chestplate": "焰魔法师长袍",
+    "item.cataclysm_spellbooks.ignis_chestplate_elytra": "振翼焰魔长袍",
+    "item.cataclysm_spellbooks.ignis_leggings": "焰魔法师护腿",
+    "item.cataclysm_spellbooks.ignis_boots": "焰魔法师护胫",
+
+    "item.cataclysm_spellbooks.abyssal_warlock_helmet": "深渊术士兜帽",
+    "item.cataclysm_spellbooks.abyssal_warlock_mask": "深渊术士面具",
+    "item.cataclysm_spellbooks.abyssal_warlock_chestplate": "深渊术士长袍",
+    "item.cataclysm_spellbooks.abyssal_warlock_leggings": "深渊术士护腿",
+    "item.cataclysm_spellbooks.abyssal_warlock_boots": "深渊术士护胫",
+
+    "item.cataclysm_spellbooks.cursium_mage_circlet": "咒金法师头环",
+    "item.cataclysm_spellbooks.cursium_mage_chestplate": "咒金法师胸甲",
+    "item.cataclysm_spellbooks.cursium_mage_elytra": "咒金法师振翼胸甲",
+    "item.cataclysm_spellbooks.cursium_mage_skirt": "咒金法师裙甲",
+    "item.cataclysm_spellbooks.cursium_mage_boots": "咒金法师护胫",
+    "item.cataclysm_spellbooks.cursium_chestplate.desc4": "可与鞘翅合成",
+
+    "item.cataclysm_spellbooks.pharaoh_helmet": "法老圣冠",
+    "item.cataclysm_spellbooks.pharaoh_chestplate": "法老圣铠",
+    "item.cataclysm_spellbooks.pharaoh_leggings": "法老圣裙甲",
+    "item.cataclysm_spellbooks.pharaoh_greaves": "法老圣胫甲",
+
+    "item.cataclysm_spellbooks.bloom_stone_hat": "绽放石面具",
+    "item.cataclysm_spellbooks.bloom_stone_chestplate": "绽放石胸甲",
+    "item.cataclysm_spellbooks.bloom_stone_skirt": "绽放石护腿",
+    "item.cataclysm_spellbooks.bloom_stone_greaves": "绽放石靴子",
+
+    "item.cataclysm_spellbooks.monstrous_wizard_hat": "巨兽巫师帽",
+
+    "item.cataclysm_spellbooks.excelsius_speed_visors": "卓越疾速护目镜",
+    "item.cataclysm_spellbooks.excelsius_speed_chestplate": "卓越疾速胸甲",
+    "item.cataclysm_spellbooks.excelsius_power_visors": "卓越强敌护目镜",
+    "item.cataclysm_spellbooks.excelsius_power_chestplate": "卓越强敌胸甲",
+    "item.cataclysm_spellbooks.excelsius_resist_visors": "卓越镇压护目镜",
+    "item.cataclysm_spellbooks.excelsius_resist_chestplate": "卓越镇压胸甲",
+    "item.cataclysm_spellbooks.excelsius_leggings": "卓越推进护腿",
+    "item.cataclysm_spellbooks.excelsius_greaves": "卓越推进护胫",
+
+    "item.cataclysm_spellbooks.excelsius_helmet.desc": "自动追踪瞄准镜",
+    "item.cataclysm_spellbooks.excelsius_helmet.desc2": "按下 %s 为附近实体施加制导效果，并使你的弹射物伤害翻倍",
+    "item.cataclysm_spellbooks.excelsius_chestplate.desc": "无限飞行",
+    "item.cataclysm_spellbooks.excelsius_chestplate.desc2": "拥有不受燃料或推进限制的鞘翅飞行能力",
+    "item.cataclysm_spellbooks.excelsius_leggings.desc": "摔落免疫",
+    "item.cataclysm_spellbooks.excelsius_leggings.desc2": "免疫所有即将受到的摔落伤害",
+    "item.cataclysm_spellbooks.excelsius_boots.desc": "双重推进器",
+    "item.cataclysm_spellbooks.excelsius_boots.desc_shift": "按住 Shift 键查看更多详情",
+    "item.cataclysm_spellbooks.excelsius_boots.desc2": "按下 %s 获得跳跃推进，并点燃附近的实体",
+    "item.cataclysm_spellbooks.excelsius_boots.desc3": "潜行时按下 %s 进入悬停模式",
+    "item.cataclysm_spellbooks.excelsius_boots.desc4": "飞行时按下 %s 引燃周围空气，点燃附近的实体",
+
+    "item.cataclysm_spellbooks.engineer_hood": "工程师兜帽",
+    "item.cataclysm_spellbooks.engineer_suit": "工程师防护服",
+    "item.cataclysm_spellbooks.engineer_leggings": "工程师长裤",
+    "item.cataclysm_spellbooks.engineer_boots": "工程师靴子",
+
+    "item.cataclysm_spellbooks.leviathans_blessing": "利维坦的祝福",
+    "item.cataclysm_spellbooks.leviathans_blessing.desc": "使你免疫深渊类效果",
+    "item.cataclysm_spellbooks.adapter": "适配器",
+    "item.cataclysm_spellbooks.adapter.desc": "你的雷电或机械秘术法术强度加成会同时作用于另一项",
+    "item.cataclysm_spellbooks.necklace_of_thoth": "托特项链",
+    "item.cataclysm_spellbooks.necklace_of_thoth.desc": "使你免疫沙漠诅咒",
+    "item.cataclysm_spellbooks.burst_sheath": "爆发刀鞘",
+    "item.cataclysm_spellbooks.burst_sheath.desc": "对实体造成双倍伤害，冷却时间 15 秒",
+    "item.cataclysm_spellbooks.mechanical_brace": "机械护腕",
+    "item.cataclysm_spellbooks.mechanical_brace.desc": "提高冷却缩减，并可灌注一道法术",
+
+    "item.cataclysm_spellbooks.necklace_of_the_past": "往昔项链",
+
+    "item.cataclysm_spellbooks.abyssal_upgrade_orb": "深渊升级法球",
+    "item.cataclysm_spellbooks.technomancy_upgrade_orb": "机械秘术升级法球",
+
+    "item.cataclysm_spellbooks.ancient_ancient_remnant_spawn_egg": "远古·远古遗魂刷怪蛋",
+
+    "display.cataclysm_spellbooks.hover_disabled": "悬停模式：已禁用",
+    "display.cataclysm_spellbooks.hover_enabled": "悬停模式：已启用",
+
+    "jukebox_song.cataclysm_spellbooks.strange_disc": "??? - 奇异媒体",
+
+    "spell.cataclysm_spellbooks.void_beam": "深渊光束",
+    "spell.cataclysm_spellbooks.void_beam.guide": "向选定目标发射一道深渊光束",
+
+    "spell.cataclysm_spellbooks.void_rune": "召唤：虚空符文",
+    "spell.cataclysm_spellbooks.void_rune.guide": "在选定目标处施放虚空符文",
+
+    "spell.cataclysm_spellbooks.dimensional_rift": "次元裂隙",
+    "spell.cataclysm_spellbooks.dimensional_rift.guide": "施放一道次元裂隙",
+
+    "spell.cataclysm_spellbooks.abyssal_slash": "潮汐撕裂",
+    "spell.cataclysm_spellbooks.abyssal_slash.guide": "挥砍你的目标并造成近战伤害",
+
+    "spell.cataclysm_spellbooks.abyssal_blast": "深渊轰击",
+    "spell.cataclysm_spellbooks.abyssal_blast.guide": "释放毁灭性的冲击波，破坏方块并施加深渊灼烧",
+
+    "spell.cataclysm_spellbooks.abyssal_predator": "深渊掠食者",
+    "spell.cataclysm_spellbooks.abyssal_predator.guide": "施放法术以提升你的游泳速度、攻击伤害与攻击速度。在水下时可获得更高的伤害加成",
+
+    "spell.cataclysm_spellbooks.depth_charge": "深水炸弹",
+    "spell.cataclysm_spellbooks.depth_charge.guide": "在自身周围半径范围内召唤多个深水炸弹水雷",
+
+    "spell.cataclysm_spellbooks.conjure_abyssal_gnawer": "召唤：深渊啃噬者",
+    "spell.cataclysm_spellbooks.conjure_abyssal_gnawer.guide": "从异次元召唤一群深渊啃噬者协助作战",
+
+    "spell.cataclysm_spellbooks.tidal_grab": "触手撕扯",
+    "spell.cataclysm_spellbooks.tidal_grab.guide": "从掌中伸出触手对目标造成伤害",
+
+    "spell.cataclysm_spellbooks.infernal_strike": "炼狱打击",
+    "spell.cataclysm_spellbooks.infernal_strike.guide": "射出一柄微型焚灭巨剑伤害目标，并对其施加炽焰烙印",
+
+    "spell.cataclysm_spellbooks.incineration": "焚化",
+    "spell.cataclysm_spellbooks.incineration.guide": "在施法者前方沿直线召唤烈焰冲击",
+
+    "spell.cataclysm_spellbooks.conjure_ignited_reinforcement": "炽燃援军",
+    "spell.cataclysm_spellbooks.conjure_ignited_reinforcement.guide": "召唤炽燃遗魂与炽燃狂魂协助作战",
+
+    "spell.cataclysm_spellbooks.ashen_breath": "灰烬吐息",
+    "spell.cataclysm_spellbooks.ashen_breath.guide": "向对手喷吐灼热的灰烬吐息",
+
+    "spell.cataclysm_spellbooks.bone_storm": "白骨风暴",
+    "spell.cataclysm_spellbooks.bone_storm.guide": "从自身释放旋转的白骨风暴。弹速越高，扩散范围越广",
+
+    "spell.cataclysm_spellbooks.piercing_bone": "穿刺骨矛",
+    "spell.cataclysm_spellbooks.piercing_bone.guide": "向对手射出一根炽燃骸骨，随后从自身迸发扩散出 3 根骸骨",
+
+    "spell.cataclysm_spellbooks.hellish_blade": "地狱之刃",
+    "spell.cataclysm_spellbooks.hellish_blade.guide": "在对手头顶召唤焚灭的幻影，斩击目标并在命中时施加眩晕与炽焰烙印",
+
+    "spell.cataclysm_spellbooks.abyss_fireball": "绽放煌炎",
+    "spell.cataclysm_spellbooks.abyss_fireball.guide": "召唤一连串弹跳火球，火球形态随你的生命值变化，命中时施加炽焰烙印",
+
+    "spell.cataclysm_spellbooks.amethyst_puncture": "紫晶穿刺",
+    "spell.cataclysm_spellbooks.amethyst_puncture.guide": "向对手发射一簇紫水晶簇",
+
+    "spell.cataclysm_spellbooks.gravity_storm": "重力风暴",
+    "spell.cataclysm_spellbooks.gravity_storm.guide": "在你的视线落点处召唤虚空漩涡摧毁目标",
+
+    "spell.cataclysm_spellbooks.void_bulwark": "虚空壁垒",
+    "spell.cataclysm_spellbooks.void_bulwark.guide": "在自身周围召唤虚空符文，伤害范围内的攻击者",
+
+    "spell.cataclysm_spellbooks.gravitation_pull": "重力牵引",
+    "spell.cataclysm_spellbooks.gravitation_pull.guide": "操控周围的重力，将实体拉向自己",
+
+    "spell.cataclysm_spellbooks.sandstorm": "沙尘暴",
+    "spell.cataclysm_spellbooks.sandstorm.guide": "召唤环绕自身的沙尘暴",
+
+    "spell.cataclysm_spellbooks.desert_winds": "沙漠狂风",
+    "spell.cataclysm_spellbooks.desert_winds.guide": "召唤一道小型沙尘暴，对前方的生物造成伤害",
+
+    "spell.cataclysm_spellbooks.monolith_crash": "巨碑坠击",
+    "spell.cataclysm_spellbooks.monolith_crash.guide": "在头顶召唤数座巨碑，砸向你与你的敌人周围",
+
+    "spell.cataclysm_spellbooks.malevolent_battlefield": "怨魂战墟",
+    "spell.cataclysm_spellbooks.malevolent_battlefield.guide": "在自身周围召唤数柄幻影戟，对附近被波及的实体造成巨额伤害",
+
+    "spell.cataclysm_spellbooks.forgone_rage": "往昔狂怒",
+    "spell.cataclysm_spellbooks.forgone_rage.guide": "使自己充满凛冽的怒意，攻击实体时不断提升伤害。怒火消退后自身会陷入虚弱",
+
+    "spell.cataclysm_spellbooks.conjure_koboldiator": "召唤：骸龙斗士",
+    "spell.cataclysm_spellbooks.conjure_koboldiator.guide": "召唤强大的骸龙斗士协助作战",
+
+    "spell.cataclysm_spellbooks.pilfer": "掠夺",
+    "spell.cataclysm_spellbooks.pilfer.guide": "施放法术，强行夺走目标手中持有的物品",
+
+    "spell.cataclysm_spellbooks.summon_koboleton": "召唤：骸龙",
+    "spell.cataclysm_spellbooks.summon_koboleton.guide": "召唤一群骸龙与你并肩作战",
+
+    "spell.cataclysm_spellbooks.cursed_rush": "诅咒突袭",
+    "spell.cataclysm_spellbooks.cursed_rush.guide": "向视线方向猛冲，在起点与终点同时召唤幻影戟。沿途被卷入的任何实体都将受到伤害",
+
+    "spell.cataclysm_spellbooks.conjure_thralls": "召唤：亡灵奴仆",
+    "spell.cataclysm_spellbooks.conjure_thralls.guide": "召唤一群亡灵再行魂尸与你并肩作战",
+
+    "spell.cataclysm_spellbooks.tectonic_tremble": "地壳震颤",
+    "spell.cataclysm_spellbooks.tectonic_tremble.guide": "震撼大地，点燃附近的实体并将其击退",
+
+    "spell.cataclysm_spellbooks.conjure_amethyst_crab": "召唤：紫水晶巨蟹",
+    "spell.cataclysm_spellbooks.conjure_amethyst_crab.guide": "召唤传说中的紫水晶巨蟹与你并肩作战",
+
+    "spell.cataclysm_spellbooks.laserbolt": "激光弹",
+    "spell.cataclysm_spellbooks.laserbolt.guide": "锁定一个实体，朝其方向发射一发小型激光弹",
+
+    "spell.cataclysm_spellbooks.atomic_laser": "原子激光",
+    "spell.cataclysm_spellbooks.atomic_laser.guide": "朝视线方向发射一道毁灭性激光，期间自身将行动受限",
+
+    "spell.cataclysm_spellbooks.emp_blast": "电磁脉冲",
+    "spell.cataclysm_spellbooks.emp_blast.guide": "从自身释放一道电磁脉冲，眩晕附近的生物",
+
+    "spell.cataclysm_spellbooks.lock_on": "锁定",
+    "spell.cataclysm_spellbooks.lock_on.guide": "锁定一个实体，在其头顶显示准星标记并使其短暂眩晕",
+
+    "spell.cataclysm_spellbooks.construct_watchers": "构筑：观测者",
+    "spell.cataclysm_spellbooks.construct_watchers.guide": "构筑一群观测者协助你战斗",
+
+    "spell.cataclysm_spellbooks.construct_prowler": "构筑：徘徊者",
+    "spell.cataclysm_spellbooks.construct_prowler.guide": "构筑一台徘徊者协助你战斗",
+
+    "spell.cataclysm_spellbooks.ddos": "分布式拒绝服务",
+    "spell.cataclysm_spellbooks.ddos.guide": "干扰周围的系统服务，驱散召唤物并清除附近实体的魔法效果",
+
+    "spell.cataclysm_spellbooks.dos_swarm": "拒绝服务蜂群",
+    "spell.cataclysm_spellbooks.dos_swarm.guide": "召唤一群观测者攻击视野内的任何生物，驱散目标的魔法属性并在撞击时爆炸",
+
+    "spell.cataclysm_spellbooks.shutdown": "强制停机",
+    "spell.cataclysm_spellbooks.shutdown.guide": "终止目标的运行进程，使其无法攻击或使用物品",
+
+    "spell.cataclysm_spellbooks.rewire": "线路重构",
+    "spell.cataclysm_spellbooks.rewire.guide": "重构召唤物的内部线路，提升其速度与伤害，但相应降低护甲与韧性",
+
+    "spell.cataclysm_spellbooks.hardware_update": "硬件升级",
+    "spell.cataclysm_spellbooks.hardware_update.guide": "使用新硬件升级自身内部，提升护甲与攻击伤害。不与充能、急迫或软件升级叠加",
+
+    "spell.cataclysm_spellbooks.software_update": "软件升级",
+    "spell.cataclysm_spellbooks.software_update.guide": "使用新软件升级自身内部，提升速度并缩短法术冷却时间。不与充能、急迫或硬件升级叠加",
+
+    "spell.cataclysm_spellbooks.missile_launch": "导弹齐射",
+    "spell.cataclysm_spellbooks.missile_launch.guide": "锁定一个实体，向其发射一轮追踪凋灵导弹",
+
+    "spell.cataclysm_spellbooks.aerial_assault": "空中打击",
+    "spell.cataclysm_spellbooks.aerial_assault.guide": "在自身周围发动凋灵导弹的空中打击",
+
+    "spell.cataclysm_spellbooks.intrusion_prevention_system": "入侵防御系统",
+    "spell.cataclysm_spellbooks.intrusion_prevention_system.guide": "为自身及附近的召唤物加装入侵防御系统，降低弹射物伤害并防止召唤物被法术反制",
+
+    "spell.cataclysm_spellbooks.overcharged": "系统过载",
+    "spell.cataclysm_spellbooks.overcharged.guide": "使你的系统进入过载状态，将性能提升至常规上限之上。与特定物品搭配时会有独特联动",
+
+    "spell.cataclysm_spellbooks.parting_shot": "临别一击",
+    "spell.cataclysm_spellbooks.parting_shot.guide": "为武器蓄能，释放两道强力激光，命中时施加凋灵效果",
+
+    "spell.cataclysm_spellbooks.surveillance_drone": "构筑：监视无人机",
+    "spell.cataclysm_spellbooks.surveillance_drone.guide": "在你的召唤物上方构筑一架监视无人机，治疗你与附近的召唤物",
+
+    "spell.cataclysm_spellbooks.flash_bang": "闪光弹",
+    "spell.cataclysm_spellbooks.flash_bang.guide": "投掷一枚非致命闪光弹，致盲附近的实体",
+
+    "spell.cataclysm_spellbooks.disabling_swipe": "瘫痪横扫",
+    "spell.cataclysm_spellbooks.disabling_swipe.guide": "挥击目标的硬件核心，命中时短暂阻止其接受任何治疗",
+
+    "spell.cataclysm_spellbooks.gear_shift": "换挡冲刺",
+    "spell.cataclysm_spellbooks.gear_shift.guide": "站立时向前短距离冲刺；潜行时向上冲刺",
+
+    "spell.cataclysm_spellbooks.reboot": "系统重启",
+    "spell.cataclysm_spellbooks.reboot.guide": "重启你的系统，治疗自身与附近的友方单位",
+
+    "spell.cataclysm_spellbooks.phantasmal_blade": "幻影飞刃",
+    "spell.cataclysm_spellbooks.phantasmal_blade.guide": "将武器猛砸向地面，向四周射出幻影斧刃",
+
+    "spell.cataclysm_spellbooks.comet_shower": "彗星骤雨",
+    "spell.cataclysm_spellbooks.comet_shower.guide": "从自身泼洒燃光弹，在落点处生成炽燃光柱",
+
+    "spell.cataclysm_spellbooks.meteor_spew": "熔岩喷涌",
+    "spell.cataclysm_spellbooks.meteor_spew.guide": "朝视线方向喷射熔岩块与岩浆，撞击后生成熔岩",
+
+    "spell.cataclysm_spellbooks.conjure_coral_golem": "召唤：珊瑚傀儡",
+    "spell.cataclysm_spellbooks.conjure_coral_golem.guide": "召唤一群珊瑚傀儡与你并肩作战",
+
+    "spell.cataclysm_spellbooks.conjure_coralssus": "召唤：珊瑚巨像",
+    "spell.cataclysm_spellbooks.conjure_coralssus.guide": "召唤一尊可供骑乘并与你并肩作战的珊瑚巨像",
+
+    "spell.cataclysm_spellbooks.thoths_witness": "托特的见证",
+    "spell.cataclysm_spellbooks.thoths_witness.guide": "承蒙托特赐福，短暂唤出远古遗魂之灵与你并肩作战",
+
+    "spell.cataclysm_spellbooks.pharaohs_wrath": "法老之怒",
+    "spell.cataclysm_spellbooks.pharaohs_wrath.guide": "使自己充满炽热的怒意，受到攻击时提升伤害与法术强度。怒火消退后自身会陷入虚弱",
+
+    "spell.cataclysm_spellbooks.hemorrhaging_impact": "大出血冲击",
+    "spell.cataclysm_spellbooks.hemorrhaging_impact.guide": "为武器蓄能，射出一柄强力血矛与数根血针。血矛命中时施加血友病，且你会恢复相当于造成伤害 75% 的生命值",
+
+    "spell.cataclysm_spellbooks.scorched_earth": "焦土弹幕",
+    "spell.cataclysm_spellbooks.scorched_earth.guide": "为武器蓄能，倾泻一轮熔融子弹。每发子弹都会留下一片烈焰区域，对其中的实体造成高额火焰伤害",
+
+    "spell.cataclysm_spellbooks.cryopiercer": "凛冰穿刺",
+    "spell.cataclysm_spellbooks.cryopiercer.guide": "为武器蓄能，倾泻一轮冰冻子弹。子弹命中实体后会将其封入坚冰之中",
+
+    "spell.cataclysm_spellbooks.quick_strike": "爆发连斩",
+    "spell.cataclysm_spellbooks.quick_strike.guide": "连续斩击目标多次，命中时施加瘫痪与斩裂效果，并为你恢复相当于造成伤害 35% 的生命值",
+
+    "spell.cataclysm_spellbooks.final_rend": "终焉裂斩",
+    "spell.cataclysm_spellbooks.final_rend.guide": "蓄力挥出一记强力斩击，湮灭范围内被卷入的实体。命中时施加瘫痪与斩裂效果，并为你恢复相当于造成伤害 100% 的生命值。",
+
+    "spell.cataclysm_spellbooks.conjure_clawdian": "召唤：巨钳守卫",
+    "spell.cataclysm_spellbooks.conjure_clawdian.guide": "召唤一名巨钳守卫与你并肩作战",
+
+    "spell.cataclysm_spellbooks.hijack": "劫持",
+    "spell.cataclysm_spellbooks.hijack.guide": "夺取他人的召唤物。",
+
+
+    "ui.cataclysm_spellbooks.void_beam": "召唤一道类似于渊灵术士的深渊光束",
+    "ui.cataclysm_spellbooks.void_rune": "在目标位置召唤一枚虚空符文",
+    "ui.cataclysm_spellbooks.dimensional_rift_spell.lifespan": "召唤一道持续 %d 秒的次元裂隙",
+    "ui.cataclysm_spellbooks.gnawer_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.range": "%d 格施法距离",
+    "ui.cataclysm_spellbooks.incinerator_damage": "主手持有焚灭时造成 %d 点伤害",
+    "ui.cataclysm_spellbooks.incineration_duration": "持续 %d 秒",
+    "ui.cataclysm_spellbooks.ignited_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.bone_speed_1": "%d 弹射物速度",
+    "ui.cataclysm_spellbooks.bone_speed_2": "%d 弹射物速度",
+    "ui.cataclysm_spellbooks.bone_speed_3": "%d 弹射物速度",
+    "ui.cataclysm_spellbooks.blazing_bone_speed": "%d 弹射物速度",
+    "ui.cataclysm_spellbooks.fireball_details": "生命值低于一半时转化为灵魂火球，低于 30% 时转化为深渊火球",
+    "ui.cataclysm_spellbooks.recast_count": "进入冷却前可连续施放 %d 次",
+    "ui.cataclysm_spellbooks.amethyst_speed": "以 %d 弹射物速度发射紫水晶簇",
+    "ui.cataclysm_spellbooks.gravity_storm.lifespan": "召唤一个持续 %d 秒的虚空漩涡",
+    "ui.cataclysm_spellbooks.difference": "以 %d 速度影响范围内的实体",
+    "ui.cataclysm_spellbooks.gravitation": "站立时拉近实体，潜行时推开实体",
+    "ui.cataclysm_spellbooks.sandstorm.lifespan": "召唤持续 %d 秒的沙尘暴",
+    "ui.cataclysm_spellbooks.sandstorm_amount": "召唤 %d 道环绕施法者的沙尘暴",
+    "ui.cataclysm_spellbooks.windmill_rings": "%d 环",
+    "ui.cataclysm_spellbooks.windmill_amount": "每环 %d 座巨碑",
+    "ui.cataclysm_spellbooks.halberd_rings": "%d 环",
+    "ui.cataclysm_spellbooks.halberd_amount": "每环 %d 柄幻影戟",
+    "ui.cataclysm_spellbooks.soul_render_damage": "主手持有裂魂者时造成 %d 点伤害",
+    "ui.cataclysm_spellbooks.forgone_rage_strikes": "每次连续攻击使伤害提高 20%，最多叠加四次",
+    "ui.cataclysm_spellbooks.pilfer_priority": "优先窃取副手物品，其次为主手物品",
+    "ui.cataclysm_spellbooks.koboleton_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.koboldiator_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.thrall_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.halberd_rush": "在起点生成幻影戟，并在终点概率生成幻影戟",
+    "ui.cataclysm_spellbooks.maledictus_armory_bonus": "主手持有裂魂者或寂灭时造成 %d 点伤害",
+    "ui.cataclysm_spellbooks.crab_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.underwater_damage_bonus": "在水下或雨中造成额外伤害",
+    "ui.cataclysm_spellbooks.watcher_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.prowler_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.forward_acceleration": "%d 向前加速度",
+    "ui.cataclysm_spellbooks.upward_acceleration": "%d 向上加速度",
+    "ui.cataclysm_spellbooks.summon_healing": "%d 友方治疗量",
+    "ui.cataclysm_spellbooks.recast_bonus_damage": "%d 额外伤害（每次连发 +1 伤害）",
+    "ui.cataclysm_spellbooks.effect_percentage": "过载状态属性加成 +%d%",
+    "ui.cataclysm_spellbooks.howitzer_crouching": "潜行施法时改为召唤榴弹炮型",
+    "ui.cataclysm_spellbooks.phantom_blades": "%d 把幻影飞刃",
+    "ui.cataclysm_spellbooks.coral_golem_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.coralssus_count": "%d 个召唤物",
+    "ui.cataclysm_spellbooks.remnant_count": "%d 个遗魂之灵",
+    "ui.cataclysm_spellbooks.kings_wrath_strikes": "每次连续受击使伤害提高 20%、法术强度提高 5%，最多叠加四次",
+    "ui.cataclysm_spellbooks.thoths_witness_scroll_failure": "托特不允许你区区用卷轴就施放此法术",
+    "ui.cataclysm_spellbooks.thoths_witness_armor_failure": "你缺乏承载托特神迹所需的武装；请穿戴法老圣铠",
+    "ui.cataclysm_spellbooks.quake_damage": "%d 地震伤害",
+    "ui.cataclysm_spellbooks.needle_damage": "%d 血针伤害",
+    "ui.cataclysm_spellbooks.clawdian_count": "%d 个召唤物",
+
+
+    "entity.cataclysm_spellbooks.abyssal_gnawers": "深渊啃噬者",
+    "entity.cataclysm_spellbooks.infernal_blade": "炼狱之刃",
+    "entity.cataclysm_spellbooks.hellish_blade": "地狱之刃",
+    "entity.cataclysm_spellbooks.blazing_aoe": "炽焰领域",
+    "entity.cataclysm_spellbooks.summoned_ignited_revenant": "炽燃遗魂",
+    "entity.cataclysm_spellbooks.summoned_ignited_berserker": "炽燃狂魂",
+    "entity.cataclysm_spellbooks.summoned_koboldiator": "骸龙斗士",
+    "entity.cataclysm_spellbooks.summoned_koboleton": "骸龙",
+    "entity.cataclysm_spellbooks.summoned_draugr": "再行魂尸",
+    "entity.cataclysm_spellbooks.summoned_royal_draugr": "皇家魂尸",
+    "entity.cataclysm_spellbooks.summoned_elite_draugr": "精英魂尸",
+    "entity.cataclysm_spellbooks.summoned_aptrgangr": "冥行武弁",
+    "entity.cataclysm_spellbooks.summoned_amethyst_crab": "紫水晶巨蟹",
+    "entity.cataclysm_spellbooks.extended_laser_beam": "激光束",
+    "entity.cataclysm_spellbooks.summoned_watcher": "观测者",
+    "entity.cataclysm_spellbooks.summoned_prowler": "徘徊者",
+    "entity.cataclysm_spellbooks.summoned_counterspell_watcher": "拒绝服务观测者",
+    "entity.cataclysm_spellbooks.parting_shot": "临别一击",
+    "entity.cataclysm_spellbooks.flash_bang": "闪光弹",
+    "entity.cataclysm_spellbooks.surveillance_drone": "监视无人机",
+    "entity.cataclysm_spellbooks.disabling_swipe": "瘫痪横扫",
+    "entity.cataclysm_spellbooks.no_man_zone_aoe": "无人禁区",
+    "entity.cataclysm_spellbooks.summoned_coral_golem": "珊瑚傀儡",
+    "entity.cataclysm_spellbooks.summoned_coralssus": "珊瑚巨像",
+    "entity.cataclysm_spellbooks.phantom_ancient_remnant": "幻影遗魂",
+    "entity.cataclysm_spellbooks.blood_crystal": "结晶血矛",
+    "entity.cataclysm_spellbooks.molten_bullet": "熔融弹",
+    "entity.cataclysm_spellbooks.scorched_earth_aoe": "焦土领域",
+    "entity.cataclysm_spellbooks.frozen_bullet": "凛冰弹",
+    "entity.cataclysm_spellbooks.glacial_block": "冰川巨块",
+    "entity.cataclysm_spellbooks.summoned_clawdian": "巨钳守卫",
+
+    "entity.cataclysm_spellbooks.ancient_ancient_remnant": "远古·远古遗魂",
+    "entity.cataclysm_spellbooks.nameless_sorcerer": "无名巫师（未完成）",
+
+    "death.attack.cataclysm_spellbooks.conjure_abyssal_gnawer": "%1$s被%2$s的深渊啃噬者撕碎了",
+    "death.attack.cataclysm_spellbooks.blazing_aoe": "%1$s在%2$s的炽焰领域中化为灰烬",
+    "death.attack.cataclysm_spellbooks.hellish_blade": "%1$s被%2$s的地狱之刃贯穿了",
+    "death.attack.cataclysm_spellbooks.infernal_strike": "%1$s被%2$s的炼狱之刃刺穿了",
+    "death.attack.cataclysm_spellbooks.summoned_ignited_revenant": "%1$s被%2$s的炽燃遗魂猛击致死",
+    "death.attack.cataclysm_spellbooks.summoned_ignited_berserker": "%1$s被%2$s的炽燃狂魂劈碎了",
+    "death.attack.cataclysm_spellbooks.summoned_koboldiator": "%1$s被%2$s的骸龙斗士碾碎了",
+    "death.attack.cataclysm_spellbooks.summoned_koboleton": "%1$s被%2$s的骸龙砍死了",
+    "death.attack.cataclysm_spellbooks.summoned_draugr": "%1$s被%2$s的魂尸大军淹没了",
+    "death.attack.cataclysm_spellbooks.summoned_royal_draugr": "%1$s被%2$s的魂尸大军淹没了",
+    "death.attack.cataclysm_spellbooks.summoned_elite_draugr": "%1$s被%2$s的魂尸大军淹没了",
+    "death.attack.cataclysm_spellbooks.summoned_aptrgangr": "%1$s被%2$s的冥行武弁劈成了两半",
+    "death.attack.cataclysm_spellbooks.summoned_amethyst_crab": "%1$s被%2$s的紫水晶巨蟹用巨钳夹碎了",
+    "death.attack.cataclysm_spellbooks.parting_shot": "%1$s被%2$s的临别一击原子化了",
+    "death.attack.cataclysm_spellbooks.surveillance_drone": "%1$s不知为何被%2$s的监视无人机杀死了",
+    "death.attack.cataclysm_spellbooks.disabling_swipe": "%1$s被%2$s的瘫痪横扫撕裂了硬件",
+    "death.attack.cataclysm_spellbooks.no_man_zone_aoe": "%1$s在%2$s的无人禁区中灰飞烟灭",
+    "death.attack.cataclysm_spellbooks.blood_crystal": "%1$s被%2$s的结晶血矛刺穿了",
+    "death.attack.cataclysm_spellbooks.molten_bullet": "%1$s被%2$s的熔融弹烧焦了",
+    "death.attack.cataclysm_spellbooks.scorched_earth_aoe": "%1$s被%2$s的焦土焚烧殆尽",
+    "death.attack.cataclysm_spellbooks.frozen_bullet": "%1$s被%2$s的凛冰弹冻死了",
+    "death.attack.cataclysm_spellbooks.glacial_block": "%1$s在%2$s的冰川巨块中冻死了",
+    "death.attack.cataclysm_spellbooks.summoned_clawdian": "%1$s被%2$s的巨钳守卫用巨钳砸碎了",
+
+    "death.attack.blazing_aoe.item": "%1$s在%2$s使用%3$s展开的炽焰领域中化为灰烬",
+    "death.attack.no_man_zone_aoe.item": "%1$s在%2$s使用%3$s展开的无人禁区中灰飞烟灭",
+    "death.attack.cataclysm_spellbooks.scorched_earth_aoe.item": "%1$s被%2$s使用%3$s制造的焦土焚烧殆尽",
+
+    "death.attack.cataclysm_spellbooks.conjure_abyssal_gnawer.item": "%1$s被%2$s使用%3$s召唤的深渊啃噬者撕碎了",
+    "death.attack.cataclysm_spellbooks.hellish_blade.item": "%1$s被%2$s使用%3$s释放的地狱之刃贯穿了",
+    "death.attack.cataclysm_spellbooks.infernal_strike.item": "%1$s被%2$s使用%3$s释放的炼狱之刃刺穿了",
+    "death.attack.cataclysm_spellbooks.summoned_ignited_revenant.item": "%1$s被%2$s使用%3$s召唤的炽燃遗魂猛击致死",
+    "death.attack.cataclysm_spellbooks.summoned_ignited_berserker.item": "%1$s被%2$s使用%3$s召唤的炽燃狂魂劈碎了",
+    "death.attack.cataclysm_spellbooks.parting_shot.item": "%1$s被%2$s使用%3$s释放的临别一击原子化了",
+    "death.attack.cataclysm_spellbooks.surveillance_drone.item": "%1$s不知为何被%2$s使用%3$s召唤的监视无人机杀死了",
+    "death.attack.cataclysm_spellbooks.disabling_swipe.item": "%1$s被%2$s使用%3$s施展的瘫痪横扫撕裂了硬件",
+    "death.attack.cataclysm_spellbooks.blood_crystal.item": "%1$s被%2$s使用%3$s发射的结晶血矛刺穿了",
+    "death.attack.cataclysm_spellbooks.molten_bullet.item": "%1$s被%2$s使用%3$s发射的熔融弹烧焦了",
+    "death.attack.cataclysm_spellbooks.frozen_bullet.item": "%1$s被%2$s使用%3$s发射的凛冰弹冻死了",
+    "death.attack.cataclysm_spellbooks.glacial_block.item": "%1$s在%2$s使用%3$s生成的冰川巨块中冻死了",
+    "death.attack.cataclysm_spellbooks.summoned_clawdian.item": "%1$s被%2$s使用%3$s召唤的巨钳守卫用巨钳砸碎了",
+
+    "the_nightwarden_adaptation.damage_type.cataclysm_spellbooks.abyssal_magic": "深渊伤害",
+    "the_nightwarden_adaptation.damage_type.cataclysm_spellbooks.technomancy_magic": "机械秘术伤害",
+
+    "ui.cataclysm_spellbooks.sand_spell": "沙尘法术"
+}

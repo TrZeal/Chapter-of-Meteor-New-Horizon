@@ -8,6 +8,9 @@ hash = "97ec4a08ffe54917591e7e05ba5ed9359e591719e4f3246745de36923a8080e68332aff2
 url = "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/ZPylso9i/chat_heads-0.15.7-neoforge-1.21.jar"
 
 [update]
+[update.curseforge]
+file-id = 8642154
+project-id = 407206
 [update.modrinth]
 mod-id = "Wb5oqrBJ"
-version = "0.15.7"
+version = "ZPylso9i"

@@ -8,6 +8,9 @@ hash = "2849abb565d028e4a38f9ba53bd646023e46750fd0a3bbfc068354a60273ad9596a8fcef
 url = "https://cdn.modrinth.com/data/OCJRPujW/versions/S9OA78Jl/relics-1.21.1-0.12.14.jar"
 
 [update]
+[update.curseforge]
+file-id = 10309306
+project-id = 445274
 [update.modrinth]
 mod-id = "OCJRPujW"
-version = "0.12.14"
+version = "S9OA78Jl"

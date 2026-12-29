@@ -1,0 +1,7 @@
+{
+  "options.button.sodium": "Sodium 视频设置",
+  "options.horizontalstretch": "水平拉伸",
+  "options.horizontalstretch.tooltip": "控制你在左右边角处能看到多远的区块分段。0% 为完整的圆形（原版），数值越高，边角处跳过渲染的区块分段就越多，从而提升性能。",
+  "options.verticalstretch": "垂直拉伸",
+  "options.verticalstretch.tooltip": "控制你在上下边角处能看到多远的区块分段。100% 为完整的圆形，数值越高，边角处跳过渲染的区块分段就越多，从而提升性能。"
+}

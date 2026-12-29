@@ -8,6 +8,9 @@ hash = "b0b378a1178cd339f0278cce2352a950300738510efb3070b9c91cd3df420948fd35f7c6
 url = "https://cdn.modrinth.com/data/TKB6INcv/versions/QdnXYimH/ars_nouveau-1.21.1-5.14.0.jar"
 
 [update]
+[update.curseforge]
+file-id = 9924713
+project-id = 401955
 [update.modrinth]
 mod-id = "TKB6INcv"
-version = "5.14.0"
+version = "QdnXYimH"

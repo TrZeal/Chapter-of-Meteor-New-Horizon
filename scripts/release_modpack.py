@@ -1,6 +1,7 @@
-"""Select builds and publish verified GitHub Release assets."""
+"""Select builds and publish verified GitHub Release assets (.mrpack + CurseForge .zip)."""
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -8,7 +9,7 @@ import subprocess
 from pathlib import Path
 from urllib.parse import quote
 
-from validate_modpack import verify_assets
+from validate_modpack import verify_release_assets
 
 NUMBER = r"(?:0|[1-9][0-9]*)"
 IDENTIFIER = rf"(?:{NUMBER}|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
@@ -41,8 +42,10 @@ def release_tag(event: str, ref: str, requested: str, deleted: bool = False) -> 
 
 
 def github_get(endpoint: str) -> dict | None:
-    result = subprocess.run(["gh", "api", "repos/{owner}/{repo}/" + endpoint],
-                            capture_output=True, text=True, encoding="utf-8")
+    result = subprocess.run(
+        ["gh", "api", "repos/{owner}/{repo}/" + endpoint],
+        capture_output=True, text=True, encoding="utf-8",
+    )
     if result.returncode:
         if "(HTTP 404)" in result.stderr:
             return None
@@ -66,14 +69,47 @@ def resolve_tag(tag: str) -> str:
 
 START = "<!-- cmnh:build:start -->"
 END = "<!-- cmnh:build:end -->"
+CHANGELOG_PATH = Path(__file__).resolve().parent.parent / "docs" / "整合包更新记录.md"
 
 
-def release_notes(body: str, version: str, sha: str, path: Path, digest: str) -> str:
+def changelog_section(version: str, sha: str = "", path: Path = CHANGELOG_PATH) -> str:
+    text = ""
+    if path.is_file():
+        text = path.read_text(encoding="utf-8")
+    elif sha:
+        try:
+            endpoint = f"contents/docs/{quote('整合包更新记录.md', safe='')}?ref={quote(sha, safe='')}"
+            data = github_get(endpoint)
+            if data and data.get("content"):
+                text = base64.b64decode(data["content"]).decode("utf-8")
+        except Exception:
+            text = ""
+    if not text:
+        return ""
+    pattern = re.compile(
+        rf"^## v{re.escape(version)}(?:\b|（|\s).*?(?=^## v|\Z)",
+        re.MULTILINE | re.DOTALL,
+    )
+    match = pattern.search(text)
+    return match.group(0).strip() if match else ""
+
+
+def release_notes(
+    body: str,
+    version: str,
+    sha: str,
+    mrpack: Path,
+    mrpack_digest: str,
+    cf_zip: Path,
+    cf_digest: str,
+) -> str:
     block = (
-        f"{START}\n### CurseForge 客户端 {version}\n\n"
+        f"{START}\n### Packwiz 客户端构建 {version}\n\n"
         f"- 提交 `{sha}`\n"
-        f"- 文件 `{path.name}`（{path.stat().st_size} 字节）\n"
-        f"- SHA-256 `{digest}`\n{END}"
+        f"- Modrinth 包 `{mrpack.name}`（{mrpack.stat().st_size} 字节）\n"
+        f"  - SHA-256 `{mrpack_digest}`\n"
+        f"- CurseForge 包 `{cf_zip.name}`（{cf_zip.stat().st_size} 字节）\n"
+        f"  - SHA-256 `{cf_digest}`\n{END}"
     )
     if START not in body and END not in body:
         return body + ("\n\n" if body else "") + block
@@ -82,15 +118,24 @@ def release_notes(body: str, version: str, sha: str, path: Path, digest: str) ->
     return body.partition(START)[0] + block + body.partition(END)[2]
 
 
-def publish(tag: str, sha: str, directory: Path, digest: str) -> None:
+def publish(
+    tag: str,
+    sha: str,
+    directory: Path,
+    mrpack_digest: str,
+    cf_digest: str,
+) -> None:
     version, prerelease = version_info(tag)
-    path = verify_assets(directory, version, digest)
+    mrpack, cf_zip = verify_release_assets(directory, version, mrpack_digest, cf_digest)
     if resolve_tag(tag) != sha:
         raise ValueError(f"Tag {tag} 已移动，拒绝发布提交 {sha}")
     existing = github_get("releases/tags/" + quote(tag, safe=""))
-    body = (existing or {}).get("body") or ""
-    notes = release_notes(body, version, sha, path, digest)
-    assets = [str(path), str(path) + ".sha256"]
+    body = (existing or {}).get("body") or changelog_section(version, sha)
+    notes = release_notes(body, version, sha, mrpack, mrpack_digest, cf_zip, cf_digest)
+    assets = [
+        str(mrpack), str(mrpack) + ".sha256",
+        str(cf_zip), str(cf_zip) + ".sha256",
+    ]
     if existing is None:
         command = ["gh", "release", "create", tag, "--verify-tag", "--target", sha, *assets]
         if prerelease:
@@ -120,7 +165,21 @@ def main() -> None:
     else:
         if not tag:
             raise ValueError("当前事件不能发布")
-        publish(tag, os.environ["BUILD_SHA"], Path(os.environ["ASSETS"]), os.environ["DIGEST"])
+        if "MRPACK_DIGEST" in os.environ and "CF_DIGEST" in os.environ:
+            mrpack_digest = os.environ["MRPACK_DIGEST"]
+            cf_digest = os.environ["CF_DIGEST"]
+        else:
+            raw_digest = os.environ["DIGEST"]
+            if ":" not in raw_digest:
+                raise ValueError(f"DIGEST 应包含 mrpack:cf 双摘要，收到 {raw_digest!r}")
+            mrpack_digest, cf_digest = raw_digest.split(":", 1)
+        publish(
+            tag,
+            os.environ["BUILD_SHA"],
+            Path(os.environ["ASSETS"]),
+            mrpack_digest,
+            cf_digest,
+        )
 
 
 if __name__ == "__main__":

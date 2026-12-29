@@ -8,6 +8,9 @@ hash = "2b66428bd98bd5ec0e09f2ec6af801cefb7b9b99cc4f0993daeaffe8d0ccc5ee0c2a73e9
 url = "https://cdn.modrinth.com/data/g96Z4WVZ/versions/S2qthD5S/BadOptimizations-2.4.1-1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 7338300
+project-id = 949555
 [update.modrinth]
 mod-id = "g96Z4WVZ"
 version = "S2qthD5S"

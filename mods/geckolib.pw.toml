@@ -8,6 +8,9 @@ hash = "71c0a40068fcaeae30d22aae098de107a50d3584aac38f38e0479bd299e7bc1529c8bbdc
 url = "https://cdn.modrinth.com/data/8BmcQJ2H/versions/k7D9pAsm/geckolib-neoforge-1.21.1-4.9.6.jar"
 
 [update]
+[update.curseforge]
+file-id = 9939003
+project-id = 388172
 [update.modrinth]
 mod-id = "8BmcQJ2H"
-version = "4.9.6"
+version = "k7D9pAsm"

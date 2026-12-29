@@ -1,0 +1,22 @@
+{
+  "attribute.name.alexscaves.swim_speed": "游泳速度",
+  "attribute.name.alexscaves.entity_gravity": "重力",
+  "block.alexscaves.hologram_projector.scale": "全息缩放：%sx",
+  "block.alexscaves.ambersol_light": "琥珀阳光",
+  "block.alexscaves.potted_underweed": "幽藻盆栽",
+  "block.alexscaves.potted_thornwood_branch": "荆木枝盆栽",
+  "item.alexscaves.icon_item": "进度图标",
+  "item.alexscaves.effect_item": "效果图标",
+  "entity.alexscaves.depth_charge": "深水炸弹",
+  "entity.alexscaves.thrown_ice_cream_scoop": "投掷的冰淇淋球",
+  "item.minecraft.tipped_arrow.effect.strong_hunger": "饥饿之箭",
+  "item.alexscaves.polarity_armor_trim_smithing_template": "磁极盔甲纹饰锻造模板",
+  "alexscaves.sound.subtitle.luxtructosaurus_snort": "熔岩巨龙：喷气",
+  "alexscaves.sound.subtitle.licowitch_idle": "甘草女巫：咯咯笑",
+  "alexscaves.sound.subtitle.licowitch_hurt": "甘草女巫：闷哼",
+  "alexscaves.sound.subtitle.licowitch_death": "甘草女巫：哀嚎",
+  "alexscaves.sound.subtitle.licowitch_cast_hex": "甘草女巫：施放诅咒",
+  "alexscaves.sound.subtitle.licowitch_cast_peppermint": "甘草女巫：召唤薄荷糖",
+  "alexscaves.sound.subtitle.licowitch_cast_summon": "甘草女巫：召唤怪物",
+  "alexscaves.sound.subtitle.licowitch_celebrate": "甘草女巫：欢呼"
+}

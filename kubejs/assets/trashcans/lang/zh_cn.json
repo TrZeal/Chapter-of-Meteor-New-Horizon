@@ -1,0 +1,5 @@
+{
+  "trashcans.gui.energy_trash_can.limit.change3": "Ctrl + Shift %s",
+  "trashcans.gui.item_trash_can.deleted_items.hide": "隐藏已销毁的物品",
+  "trashcans.gui.item_trash_can.deleted_items.show": "显示已销毁的物品"
+}

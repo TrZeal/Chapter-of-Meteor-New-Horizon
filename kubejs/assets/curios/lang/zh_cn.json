@@ -1,0 +1,6 @@
+{
+  "curios.tooltip.inactive": "未激活槽位",
+  "gui.curios.toggle.cosmetics": "切换装饰显示",
+  "gui.curios.page": "第 %d / %d 页",
+  "curios.networking.failed": "饰品栏网络同步失败"
+}

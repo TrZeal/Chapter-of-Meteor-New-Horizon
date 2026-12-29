@@ -1,0 +1,15 @@
+{
+  "guideme.configuration.adaptiveScaling": "自适应界面缩放",
+  "guideme.configuration.debug": "调试",
+  "guideme.configuration.debug.tooltip": "指南开发高级调试选项",
+  "guideme.configuration.fullWidthLayout": "全宽布局",
+  "guideme.configuration.gui": "用户界面",
+  "guideme.configuration.guide": "指南",
+  "guideme.configuration.ignoreTranslatedGuides": "忽略指南翻译",
+  "guideme.configuration.ignoreTranslatedGuides.tooltip": "无视当前游戏语言设置，始终加载原版语言指南",
+  "guideme.configuration.showDebugGuiOverlays": "显示调试界面叠加层",
+  "guideme.configuration.title": "GuideME 配置",
+  "item.guideme.guide": "指南",
+  "key.guideme.category": "GuideME 指南",
+  "key.guideme.guide": "打开物品指南"
+}

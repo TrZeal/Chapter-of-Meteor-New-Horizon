@@ -8,6 +8,9 @@ hash = "f79514cb6788eca9e96e4823a8e66189aa89b2dc70f9ddb5f40d8864c0fe26dda6e72ebf
 url = "https://cdn.modrinth.com/data/V8rh24lv/versions/vLRoVjLY/spearcore-1.21.1-neo-3.3.0.jar"
 
 [update]
+[update.curseforge]
+file-id = 10302846
+project-id = 1560727
 [update.modrinth]
 mod-id = "V8rh24lv"
-version = "3.3.0"
+version = "vLRoVjLY"

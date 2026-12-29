@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "cmnh:block/nailong_arcane_side",
+    "particle": "cmnh:block/naidou_side",
     "north": "cmnh:block/naidou_front",
-    "south": "cmnh:block/nailong_arcane_back",
-    "east": "cmnh:block/nailong_arcane_side",
-    "west": "cmnh:block/nailong_arcane_side",
+    "south": "cmnh:block/naidou_back",
+    "east": "cmnh:block/naidou_side",
+    "west": "cmnh:block/naidou_side",
     "up": "cmnh:block/naidou_top",
-    "down": "cmnh:block/nailong_arcane_bottom"
+    "down": "cmnh:block/naidou_bottom"
   }
 }

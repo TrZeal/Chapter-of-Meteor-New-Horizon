@@ -8,6 +8,9 @@ hash = "fbc63f23f827061b2a45f33a3867e105268b5a51d9ca92ba3bacd2e2a0af847eb4c367e7
 url = "https://cdn.modrinth.com/data/Rw1NrDzF/versions/8421rqFF/Cucumber-1.21.1-8.0.16.jar"
 
 [update]
+[update.curseforge]
+file-id = 8035802
+project-id = 272335
 [update.modrinth]
 mod-id = "Rw1NrDzF"
 version = "8421rqFF"

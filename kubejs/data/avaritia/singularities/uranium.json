@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/uranium"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.uranium",
+  "ingredient": {
+    "tag": "c:storage_blocks/uranium"
+  },
+  "name": "avaritia:uranium",
+  "overlayColor": 13826513,
+  "underlayColor": 10929572,
+  "count": 64
+}

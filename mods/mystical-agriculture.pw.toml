@@ -8,6 +8,9 @@ hash = "eb5e8c16c5367b709ca2d4465e70242b928b821b69a948f2337e281b626e6624711a73b6
 url = "https://cdn.modrinth.com/data/C95ReXie/versions/5ujEK1jL/MysticalAgriculture-1.21.1-8.0.30.jar"
 
 [update]
+[update.curseforge]
+file-id = 10120346
+project-id = 246640
 [update.modrinth]
 mod-id = "C95ReXie"
 version = "5ujEK1jL"

@@ -8,6 +8,9 @@ hash = "f4ea46273e407334b63e262e2555c9a8204f7b5e60f23f272fbaa83ad9e88800e0ee186a
 url = "https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar"
 
 [update]
+[update.curseforge]
+file-id = 7854442
+project-id = 248787
 [update.modrinth]
 mod-id = "EsAfCjCV"
-version = "3.0.9+mc1.21"
+version = "uAKA6Laj"

@@ -8,6 +8,9 @@ hash = "c115cad7b060373fc597aae08c685e2d56f173b88b792a4a2c229e222f8da293b99865e9
 url = "https://cdn.modrinth.com/data/5ZwdcRci/versions/EJzmEPZV/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 9165518
+project-id = 686911
 [update.modrinth]
 mod-id = "5ZwdcRci"
 version = "EJzmEPZV"

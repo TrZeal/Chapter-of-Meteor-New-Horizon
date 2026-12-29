@@ -1,5 +1,6 @@
 package dev.simcreative;
 
+import dev.simcreative.domain.DomainEventHandler;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.common.NeoForge;
@@ -21,6 +22,7 @@ public final class ModEvents {
     private static int tickCounter;
 
     public static void register() {
+        DomainEventHandler.register();
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, ModCommands::register);
         NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, e -> {
             UnitTierConfig.reload();

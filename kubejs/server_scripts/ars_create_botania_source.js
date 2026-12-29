@@ -1,17 +1,13 @@
-// 植物魔法精酿 × 机械动力序列装配 × 新生魔艺炼金产魔联动脚本
-// 1. 屏蔽植物魔法原版植物酿造台（botania:brew）直出配方，保留魔法玻璃小瓶与精灵玻璃烧瓶瓶胚
-// 2. 改由机械动力序列装配（create:sequenced_assembly）生产 14 种核心植魔精酿小瓶与烧瓶
-// 3. 为全部 14 种精酿小瓶（250 mB）与烧瓶（500 mB）提供机械动力分液池（create:emptying）配方：
+// 植物魔法原版植物酿造台 × 机械动力分液池 × 新生魔艺炼金产魔联动脚本
+// 1. 完整保留植物魔法原版植物酿造台（botania:brew）全部 20 种精酿（支持小瓶、精灵烧瓶、薰香棒与污血坠饰）
+// 2. 为全部 20 种精酿小瓶（250 mB）与烧瓶（500 mB）提供机械动力分液池（create:emptying）配方：
 //    产出携带真实颜色/效果（minecraft:potion_contents）与植魔标记（minecraft:custom_data.cmnh_botania_brew = true）
 //    的 create:potion 流体，供 CurvyMagic 增强后的炼金魔源通道抽取并触发 1.8× 植魔酿造产魔加成
-// 4. 补充「魔源果实 + 水 → 机械动力搅拌 → 低阶魔源果实微光药水流体」，作为前期微量炼金产魔过渡
+// 3. 补充「魔源果实 + 水 → 机械动力搅拌 → 低阶魔源果实微光药水流体」与「绯红命血秘药」炼金产魔配方
 
 const CMNH_BOTANIA_BREWS = [
     {
         id: 'fleetfeet',
-        firstDeploy: 'minecraft:sugar',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:redstone',
         color: 0x33EBFF,
         effects: [
             { id: 'minecraft:speed', duration: 1800, amplifier: 1 },
@@ -19,9 +15,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'vigor',
-        firstDeploy: 'minecraft:blaze_powder',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:glowstone_dust',
         color: 0xFFC700,
         effects: [
             { id: 'minecraft:strength', duration: 1800, amplifier: 1 },
@@ -29,9 +22,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'revitalization',
-        firstDeploy: 'minecraft:ghast_tear',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:glowstone_dust',
         color: 0xCD5CAB,
         effects: [
             { id: 'minecraft:regeneration', duration: 500, amplifier: 1 },
@@ -39,9 +29,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'restoration',
-        firstDeploy: 'minecraft:nether_wart',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:ghast_tear',
         color: 0xCD5CAB,
         effects: [
             { id: 'minecraft:regeneration', duration: 2400, amplifier: 0 },
@@ -49,9 +36,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'magmaskin',
-        firstDeploy: 'minecraft:magma_cream',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:netherrack',
         color: 0xFF9900,
         effects: [
             { id: 'minecraft:fire_resistance', duration: 9600, amplifier: 0 },
@@ -59,9 +43,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'fortitude',
-        firstDeploy: 'minecraft:iron_ingot',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:leather',
         color: 0x9146F0,
         effects: [
             { id: 'minecraft:resistance', duration: 1800, amplifier: 1 },
@@ -69,9 +50,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'shielding',
-        firstDeploy: 'minecraft:golden_apple',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:baked_potato',
         color: 0xE7CC5E,
         effects: [
             { id: 'minecraft:absorption', duration: 1800, amplifier: 3 },
@@ -79,9 +57,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'owlsight',
-        firstDeploy: 'minecraft:golden_carrot',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:spider_eye',
         color: 0xC2FF66,
         effects: [
             { id: 'minecraft:night_vision', duration: 9600, amplifier: 0 },
@@ -89,9 +64,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'gills',
-        firstDeploy: 'minecraft:prismarine_crystals',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:glowstone_dust',
         color: 0x98DAC0,
         effects: [
             { id: 'minecraft:water_breathing', duration: 9600, amplifier: 0 },
@@ -99,9 +71,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'adrenaline',
-        firstDeploy: 'minecraft:gold_nugget',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:sugar',
         color: 0xD9C043,
         effects: [
             { id: 'minecraft:haste', duration: 1800, amplifier: 1 },
@@ -109,9 +78,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'mending',
-        firstDeploy: 'minecraft:glistering_melon_slice',
-        manaCatalyst: 'botania:mana_powder',
-        secondDeploy: 'minecraft:potato',
         color: 0xF82423,
         effects: [
             { id: 'minecraft:instant_health', duration: 1, amplifier: 1 },
@@ -119,9 +85,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'crimson_shade',
-        firstDeploy: 'minecraft:fermented_spider_eye',
-        manaCatalyst: 'botania:mana_pearl',
-        secondDeploy: 'minecraft:fire_charge',
         color: 0xC30000,
         effects: [
             { id: 'botania:bloodthirst', duration: 7200, amplifier: 0 },
@@ -129,9 +92,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'vanitys_emptiness',
-        firstDeploy: 'minecraft:ender_pearl',
-        manaCatalyst: 'botania:mana_pearl',
-        secondDeploy: 'minecraft:gunpowder',
         color: 0xFCE8FA,
         effects: [
             { id: 'botania:emptiness', duration: 7200, amplifier: 0 },
@@ -139,9 +99,6 @@ const CMNH_BOTANIA_BREWS = [
     },
     {
         id: 'overload',
-        firstDeploy: 'botania:manasteel_ingot',
-        manaCatalyst: 'botania:mana_diamond',
-        secondDeploy: 'minecraft:blaze_powder',
         color: 0x47453D,
         effects: [
             { id: 'minecraft:strength', duration: 1800, amplifier: 3 },
@@ -150,23 +107,61 @@ const CMNH_BOTANIA_BREWS = [
             { id: 'minecraft:hunger', duration: 200, amplifier: 2 },
         ],
     },
+    {
+        id: 'upsurging',
+        color: 0x786297,
+        effects: [
+            { id: 'minecraft:jump_boost', duration: 1800, amplifier: 1 },
+        ],
+    },
+    {
+        id: 'cloaking',
+        color: 0x7F8392,
+        effects: [
+            { id: 'minecraft:invisibility', duration: 1800, amplifier: 0 },
+        ],
+    },
+    {
+        id: 'absolution',
+        color: 0xFFFFFF,
+        effects: [
+            { id: 'botania:absolution', duration: 1, amplifier: 0 },
+        ],
+    },
+    {
+        id: 'feather_feet',
+        color: 0x26A5FF,
+        effects: [
+            { id: 'botania:feather_feet', duration: 1800, amplifier: 0 },
+        ],
+    },
+    {
+        id: 'crossed_souls',
+        color: 0x47453D,
+        effects: [
+            { id: 'botania:soul_cross', duration: 1800, amplifier: 0 },
+        ],
+    },
+    {
+        id: 'marine_allure',
+        color: 0x00547F,
+        effects: [
+            { id: 'botania:allure', duration: 4800, amplifier: 0 },
+        ],
+    },
 ]
 
 const CMNH_BREW_VESSELS = [
     {
         suffix: 'vial',
         emptyItem: 'botania:managlass_vial',
-        transitionalItem: 'kubejs:incomplete_botania_vial',
         filledItem: 'botania:brew_vial',
-        waterAmount: 250,
         fluidAmount: 250,
     },
     {
         suffix: 'flask',
         emptyItem: 'botania:alfglass_flask',
-        transitionalItem: 'kubejs:incomplete_botania_flask',
         filledItem: 'botania:brew_flask',
-        waterAmount: 500,
         fluidAmount: 500,
     },
 ]
@@ -177,83 +172,18 @@ ServerEvents.recipes(function (event) {
     var hasArs = Platform.isLoaded('ars_nouveau')
 
     if (hasBotania && hasCreate) {
-        // 移除植物魔法原版植物酿造台直出配方（保留空小瓶/空烧瓶合成）
-        event.remove({ type: 'botania:brew' })
-
+        // 保留植物魔法原版植物酿造台全部 20 种精酿，仅额外提供机械动力分液池倒空联动
         CMNH_BOTANIA_BREWS.forEach(function (brew) {
             var brewId = 'botania:' + brew.id
 
             CMNH_BREW_VESSELS.forEach(function (vessel) {
-                var emptyId = vessel.emptyItem
-                var transId = Item.exists(vessel.transitionalItem) ? vessel.transitionalItem : emptyId
-                var filledId = vessel.filledItem
-
-                // 1) 机械动力序列装配：唯一首料装配 → 注水 → 植魔催化物装配 → 辅料装配 → 辊压封口
-                event.custom({
-                    type: 'create:sequenced_assembly',
-                    ingredient: { item: emptyId },
-                    transitional_item: { id: transId },
-                    loops: 1,
-                    sequence: [
-                        {
-                            type: 'create:deploying',
-                            ingredients: [
-                                { item: transId },
-                                { item: brew.firstDeploy },
-                            ],
-                            results: [{ id: transId }],
-                        },
-                        {
-                            type: 'create:filling',
-                            ingredients: [
-                                { item: transId },
-                                {
-                                    type: 'neoforge:single',
-                                    amount: vessel.waterAmount,
-                                    fluid: 'minecraft:water',
-                                },
-                            ],
-                            results: [{ id: transId }],
-                        },
-                        {
-                            type: 'create:deploying',
-                            ingredients: [
-                                { item: transId },
-                                { item: brew.manaCatalyst },
-                            ],
-                            results: [{ id: transId }],
-                        },
-                        {
-                            type: 'create:deploying',
-                            ingredients: [
-                                { item: transId },
-                                { item: brew.secondDeploy },
-                            ],
-                            results: [{ id: transId }],
-                        },
-                        {
-                            type: 'create:pressing',
-                            ingredients: [{ item: transId }],
-                            results: [{ id: transId }],
-                        },
-                    ],
-                    results: [
-                        {
-                            id: filledId,
-                            components: {
-                                'botania:brew': brewId,
-                            },
-                        },
-                    ],
-                }).id('cmnh:sequenced_assembly/botania_brew_' + brew.id + '_' + vessel.suffix)
-
-                // 2) 机械动力分液池：清空精酿瓶返还空瓶胚，同时产出带植魔标记的 create:potion 流体
+                // 机械动力分液池：清空精酿瓶返还空瓶胚，同时产出带植魔标记的 create:potion 流体
                 event.custom({
                     type: 'create:emptying',
                     ingredients: [
                         {
                             type: 'neoforge:components',
-                            items: filledId,
+                            items: vessel.filledItem,
                             strict: false,
                             components: {
                                 'botania:brew': brewId,
@@ -261,7 +191,7 @@ ServerEvents.recipes(function (event) {
                         },
                     ],
                     results: [
-                        { id: emptyId },
+                        { id: vessel.emptyItem },
                         {
                             id: 'create:potion',
                             amount: vessel.fluidAmount,

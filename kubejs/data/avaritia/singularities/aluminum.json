@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/aluminum"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.aluminum",
+  "ingredient": {
+    "tag": "c:storage_blocks/aluminum"
+  },
+  "name": "avaritia:aluminum",
+  "overlayColor": 13290714,
+  "underlayColor": 10132646,
+  "count": 64
+}

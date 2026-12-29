@@ -8,6 +8,9 @@ hash = "45234810328b42b9feb5aa4d86c40247d9e8ab1aeaee7aa5c541e0e0a77ca0731034649b
 url = "https://cdn.modrinth.com/data/PtjYWJkn/versions/EFEzBx1v/sodium-extra-neoforge-0.9.7%2Bmc1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 10140836
+project-id = 447673
 [update.modrinth]
 mod-id = "PtjYWJkn"
-version = "mc1.21.1-0.9.7+neoforge"
+version = "EFEzBx1v"

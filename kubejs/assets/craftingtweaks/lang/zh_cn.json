@@ -1,0 +1,20 @@
+{
+  "craftingtweaks.configuration.client": "客户端",
+  "craftingtweaks.configuration.client.disabledAddons": "已禁用的兼容模组",
+  "craftingtweaks.configuration.client.disabledAddons.tooltip": "在此添加你希望禁用合成辅助支持的模组 ID。",
+  "craftingtweaks.configuration.client.hideVanillaCraftingGuide": "隐藏原版配方书",
+  "craftingtweaks.configuration.client.hideVanillaCraftingGuide.tooltip": "咱俩都知道 JEI 好用多了。此选项会直接隐藏原版配方书按钮，而不是移动它的位置。",
+  "craftingtweaks.configuration.client.mode": "模式",
+  "craftingtweaks.configuration.client.mode.tooltip": "设为 'DEFAULT' 同时启用按钮和快捷键。设为 'BUTTONS' 仅启用按钮。设为 'HOTKEYS' 仅启用快捷键。设为 'DISABLED' 完全禁用。",
+  "craftingtweaks.configuration.client.rightClickCraftsStack": "右键合成一组",
+  "craftingtweaks.configuration.client.rightClickCraftsStack.tooltip": "若设为 true，在工作台中右键点击成品槽位将直接合成一整组物品。",
+  "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX": "原版配方书 X 轴偏移",
+  "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetX.tooltip": "重新定位原版配方书按钮时距离右侧的偏移量。",
+  "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY": "原版配方书 Y 轴偏移",
+  "craftingtweaks.configuration.client.vanillaCraftingGuideOffsetY.tooltip": "重新定位原版配方书按钮时距离顶部的偏移量。",
+  "craftingtweaks.configuration.common": "通用",
+  "craftingtweaks.configuration.common.compressDenylist": "压缩黑名单",
+  "craftingtweaks.configuration.common.compressDenylist.tooltip": "不会被压缩快捷键合成的物品列表（格式为 modid:name）。",
+  "craftingtweaks.configuration.common.compressRequiresCraftingGrid": "压缩需要合成网格",
+  "craftingtweaks.configuration.common.compressRequiresCraftingGrid.tooltip": "如果你希望在合成界面之外也能使用压缩/解压功能，请将其设为 false（在玩家物品栏中使用需要服务端也安装本模组）。"
+}

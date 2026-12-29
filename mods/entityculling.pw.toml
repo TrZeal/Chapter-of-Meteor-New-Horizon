@@ -8,6 +8,9 @@ hash = "03d7a4484f4d05ac8ec6dafdadac1de1b7be79580e3ccb5fadc7d04ca3285355826e5f5f
 url = "https://cdn.modrinth.com/data/NNAgCjsB/versions/8uamSG2K/entityculling-neoforge-1.12.2-mc1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 9752280
+project-id = 448233
 [update.modrinth]
 mod-id = "NNAgCjsB"
 version = "8uamSG2K"

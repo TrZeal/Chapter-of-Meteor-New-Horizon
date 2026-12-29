@@ -1,0 +1,7 @@
+{
+  "block.neovitae.revenant_plate_block": "亡魂板方块",
+  "block.neovitae.revenant_plating_block": "亡魂镀层方块",
+  "tooltip.neovitae.revenant_plate_block": "抗爆",
+  "tooltip.neovitae.revenant_plating_block": "抗爆。凋灵与末影龙均无法破坏此方块。",
+  "item_group.neovitae.main": "血魔法：新生"
+}

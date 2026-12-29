@@ -8,6 +8,9 @@ hash = "2735da2088b88a8bdcd4ad02a2b6fffbfd3925557cefd4fa54b5477dfb9e582ea7f52130
 url = "https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 8330365
+project-id = 360438
 [update.modrinth]
 mod-id = "gvQqBUqZ"
 version = "DDUrRVCA"

@@ -15,7 +15,12 @@
     {
       id: "1A8845F3539C1FCE",
       title: "遗迹探索与奇物指南",
-      description: ["本章汇总四条相互独立的野外探索与奇物收集路线，彼此不卡进度，拿到过一次即可点亮：", "", "1、&dRelics遗物&r：带独立技能树与星级品质的可升级神装；", "2、&bArtifacts饰品&r：即戴即用的强力被动饰品，装进饰品栏不占护甲位；", "3、&cCataclysm灾变首领&r：用寻路之眼定位巨型遗迹并讨伐首领（每位灾变首领击败后均&e必定掉落专属唱片&r，集齐即可合成外星唱片）；", "4、&6巨型地牢与战矛&r：遍布主世界地表、海洋与高空的宏伟地牢群落，以及兼具超长攻击距离的战矛武器。", "", "&a跑图贴士&r：搜寻特定地牢建筑可配合&e结构罗盘&r，寻找特定群系可配合&a自然罗盘&r。"],
+      description: [
+        "本章以中央原点分为左右两翼，涵盖本包全部冒险奇物、遗迹首领与莱特兰养成线，与主线工业和星穹秘境深度呼应：",
+        "",
+        "·&d左翼（奇物与灾变）&r：上排 Relics 成长遗物（含 24 件铁魔法遗物同池掉落）、中排 Artifacts 即戴奇物、下排灾变八王与紫水晶祭坛赐福；",
+        "·&6右翼（地牢、莱特兰、洞穴与莫西）&r：地牢浮现之时、莱特兰全套（恶意仅限星穹秘境生效、补充神金与跨脉、古遗物、武器弓箭）、YUNG 重构与末地创世 12 魔眼、Alex 的洞穴六大秘境与莫西野外传奇。"
+      ],
       icon: {
         id: "relics:jellyfish_necklace"
       },
@@ -33,7 +38,7 @@
           id: "0FBDEEE9D1A98FC0"
         }
       ],
-      x: -8.50,
+      x: 0.00,
       y: 0.00,
       shape: "hexagon",
       size: 2.0,
@@ -44,7 +49,12 @@
     {
       id: "6DC9A2980D0E250E",
       title: "Relics 遗物养成教程",
-      description: ["Relics遗物多藏在各类地牢、神殿、沉船、堡垒和村庄宝箱里，装进&eCurios饰品栏&r生效。", "", "&a核心养成机制&r：", "1、&b解锁研究&r：刚开出的遗物部分能力处于锁定状态，放进&e研究台&r（或按物品提示右键打开详情页）消耗经验即可研究解锁；", "2、&e实战升级&r：穿戴使用遗物技能会自动攒技能经验，攒满后花经验等级升级，数值会成倍变强；", "3、&d重铸品质&r：在研究台还能花经验重骰或锁定提升各项属性的星级（最高5星），后期能养出极其离谱的毕业饰品。"],
+      description: [
+        "Relics 遗物藏于各类地牢、神殿、沉船、堡垒宝箱与地下露营地&c拟态宝箱&r中，装备进 Curios 饰品栏生效：",
+        "",
+        "1、&b经验升阶与星级重铸&r：按遗物面板说明触发专属行为积累经验，消费玩家经验解锁并升级词缀，也可重铸冲刺 5 星；",
+        "2、&d本包铁魔法遗物联动&r：新加入的 &e24 件铁魔法遗物（Reliquified）&r同样归入本套遗迹与拟态宝箱战利品池，按同样规则以经验升阶，详表见「铁魔法：灾变法典与秘术遗物」章节。"
+      ],
       icon: {
         id: "relics:jellyfish_necklace"
       },
@@ -62,7 +72,7 @@
           id: "2281CAAC51A57DE2"
         }
       ],
-      x: -4.50,
+      x: -3.50,
       y: -5.00,
       shape: "gear",
       size: 1.5,
@@ -92,7 +102,7 @@
           id: "1A13549C3BB8E896"
         }
       ],
-      x: -1.50,
+      x: -6.50,
       y: -8.00,
       min_width: 320,
       dependencies: ["6DC9A2980D0E250E"],
@@ -120,7 +130,7 @@
           id: "3C982C181E22239B"
         }
       ],
-      x: 1.00,
+      x: -9.00,
       y: -8.00,
       min_width: 320,
       dependencies: ["01230EDE7C2AAF7B"],
@@ -148,7 +158,7 @@
           id: "6614DD55222B685F"
         }
       ],
-      x: -1.50,
+      x: -6.50,
       y: -6.00,
       min_width: 330,
       dependencies: ["6DC9A2980D0E250E"],
@@ -176,7 +186,7 @@
           id: "65E1285451702B16"
         }
       ],
-      x: 1.00,
+      x: -9.00,
       y: -6.00,
       min_width: 320,
       dependencies: ["5272041D37F4A8A7"],
@@ -204,7 +214,7 @@
           id: "31BFD07CC44C755F"
         }
       ],
-      x: -1.50,
+      x: -6.50,
       y: -4.00,
       min_width: 330,
       dependencies: ["6DC9A2980D0E250E"],
@@ -232,7 +242,7 @@
           id: "469014CDD8191B09"
         }
       ],
-      x: 1.00,
+      x: -9.00,
       y: -4.00,
       min_width: 320,
       dependencies: ["77C31E9374C59DB6"],
@@ -260,7 +270,7 @@
           id: "5646DD0E1EA4043D"
         }
       ],
-      x: -1.50,
+      x: -6.50,
       y: -2.00,
       min_width: 320,
       dependencies: ["6DC9A2980D0E250E"],
@@ -288,7 +298,7 @@
           id: "32D221331D3B3670"
         }
       ],
-      x: 1.00,
+      x: -9.00,
       y: -2.00,
       min_width: 330,
       dependencies: ["6B02D0D020C6F58A"],
@@ -315,8 +325,8 @@
           id: "0F96E6ECF463F6BA"
         }
       ],
-      x: -4.50,
-      y: 3.50,
+      x: -3.50,
+      y: 2.00,
       shape: "gear",
       size: 1.5,
       min_width: 360,
@@ -345,8 +355,8 @@
           id: "3D63B96B144BF929"
         }
       ],
-      x: -1.50,
-      y: 0.50,
+      x: -6.50,
+      y: 0.00,
       min_width: 300,
       dependencies: ["2CF10C53C4A2C548"],
       optional: true
@@ -373,8 +383,8 @@
           id: "601AC95E4098A7C5"
         }
       ],
-      x: 1.00,
-      y: 0.50,
+      x: -9.00,
+      y: 0.00,
       min_width: 320,
       dependencies: ["050222D6409FA5E6"],
       optional: true
@@ -401,8 +411,8 @@
           id: "758878A59D24EB1A"
         }
       ],
-      x: -1.50,
-      y: 2.50,
+      x: -6.50,
+      y: 1.75,
       min_width: 320,
       dependencies: ["2CF10C53C4A2C548"],
       optional: true
@@ -429,8 +439,8 @@
           id: "6393C1674C84F4EB"
         }
       ],
-      x: 1.00,
-      y: 2.50,
+      x: -9.00,
+      y: 1.75,
       min_width: 320,
       dependencies: ["63AFDC4346B1CF7F"],
       optional: true
@@ -457,8 +467,8 @@
           id: "4D2543640F345F6A"
         }
       ],
-      x: -1.50,
-      y: 4.50,
+      x: -6.50,
+      y: 3.50,
       min_width: 320,
       dependencies: ["2CF10C53C4A2C548"],
       optional: true
@@ -485,8 +495,8 @@
           id: "2CF264FB80C93B7B"
         }
       ],
-      x: 1.00,
-      y: 4.50,
+      x: -9.00,
+      y: 3.50,
       min_width: 320,
       dependencies: ["3EA1FEE936F468C4"],
       optional: true
@@ -513,8 +523,8 @@
           id: "5181C28DD0AE557F"
         }
       ],
-      x: -1.50,
-      y: 6.50,
+      x: -6.50,
+      y: 5.25,
       min_width: 320,
       dependencies: ["2CF10C53C4A2C548"],
       optional: true
@@ -540,7 +550,7 @@
           id: "11E4005DCFCEDC39"
         }
       ],
-      x: -4.50,
+      x: -3.50,
       y: 9.50,
       shape: "gear",
       size: 1.5,
@@ -570,8 +580,8 @@
           id: "4FEE815933F5B127"
         }
       ],
-      x: -1.50,
-      y: 8.50,
+      x: -6.50,
+      y: 7.25,
       min_width: 340,
       dependencies: ["04B43530BC60EAEA"],
       optional: true
@@ -598,8 +608,8 @@
           id: "55E40DB062B9A490"
         }
       ],
-      x: -1.50,
-      y: 10.50,
+      x: -6.50,
+      y: 8.75,
       min_width: 350,
       dependencies: ["04B43530BC60EAEA"],
       optional: true
@@ -626,8 +636,8 @@
           id: "458BB423657DB87F"
         }
       ],
-      x: -1.50,
-      y: 12.50,
+      x: -6.50,
+      y: 10.25,
       min_width: 350,
       dependencies: ["04B43530BC60EAEA"],
       optional: true
@@ -654,8 +664,8 @@
           id: "7DA4EE904ECF1EC8"
         }
       ],
-      x: -1.50,
-      y: 14.50,
+      x: -6.50,
+      y: 11.75,
       min_width: 350,
       dependencies: ["04B43530BC60EAEA"],
       optional: true
@@ -682,8 +692,8 @@
           id: "002E1C7EA113A477"
         }
       ],
-      x: 1.50,
-      y: 11.50,
+      x: -9.50,
+      y: 9.50,
       shape: "hexagon",
       size: 1.75,
       min_width: 350,
@@ -711,7 +721,7 @@
           id: "7A30000000000022"
         }
       ],
-      x: -4.50,
+      x: 3.50,
       y: 0.00,
       shape: "gear",
       size: 1.5,
@@ -747,10 +757,688 @@
           id: "7C15000000000213"
         }
       ],
-      x: -4.50,
-      y: -2.50,
+      x: 3.50,
+      y: -3.00,
       min_width: 370,
       dependencies: ["7A30000000000020"],
+      optional: true
+    },
+    {
+      id: "7D15000000000401",
+      title: "莱特兰恶意与探测",
+      description: [
+        "本包对&c莱特兰恶意（L2Hostility）&r做了清晰的隔离与平衡定制：",
+        "",
+        "1、&a常规世界完全免疫&r：主世界、下界、末地与野外模组 Boss 均不刷恶意等级与词条，日常探图和建厂零干扰；",
+        "2、&c仅限星穹秘境生效&r：所有动态恶意等级（I–V 阶 Lv.105–480，首领 +25，队友 +15/人）与词条仅在「&b星穹秘境&r」内激活，且&e全局禁用「不死」词条&r；",
+        "3、&6终局衔接&r：在星穹秘境刷取恶意战利品冶炼&6奇迹锭&r，直接汇入 9×9 终焉工作台的&d无尽催化剂&r配方。"
+      ],
+      icon: {
+        id: "l2hostility:hostility_detector"
+      },
+      tasks: [
+        {
+          id: "7D15000000000402",
+          type: "item",
+          item: "l2hostility:hostility_detector",
+          title: "恶意探测器"
+        },
+        {
+          id: "7D15000000000403",
+          type: "item",
+          item: "l2hostility:detector_glasses",
+          title: "侦测眼镜"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7D15000000000404"
+        }
+      ],
+      x: 7.00,
+      y: -2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 350,
+      dependencies: ["7A30000000000020"],
+      optional: true
+    },
+    {
+      id: "7D15000000000411",
+      title: "莱特兰近战兵器",
+      description: ["莱特兰武器提供匕首、刃爪、弯刀、战斧、重锤、长矛、标枪与圆盾等全套近战体系，每种武器都有鲜明的数值机制与连击倍率：", "", "·&b刃爪与匕首&r：高攻速连斩与背刺爆发，双持刃爪可叠加连续伤害加成；", "·&c战斧与重锤&r：高基础面板与破甲重击，适合一击斩杀重甲词条精英。"],
+      icon: {
+        id: "l2weaponry:diamond_battle_axe"
+      },
+      tasks: [
+        {
+          id: "7D15000000000412",
+          type: "item",
+          item: "l2weaponry:iron_claw",
+          title: "铁刃爪"
+        },
+        {
+          id: "7D15000000000413",
+          type: "item",
+          item: "l2weaponry:diamond_battle_axe",
+          title: "钻石战斧"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7D15000000000414"
+        }
+      ],
+      x: 9.50,
+      y: -4.25,
+      min_width: 340,
+      dependencies: ["7D15000000000401"],
+      optional: true
+    },
+    {
+      id: "7D15000000000421",
+      title: "莱特兰古遗物套装",
+      description: [
+        "莱特兰古遗物是本包战斗数值与主线冶金的核心驱动之一：",
+        "",
+        "·&b定向整套速刷&r：前往「&e星穹秘境&r」11 座专题古遗物秘境，通关直接向背包发放 &e1–2 套完整定向套装 + 24/36/48 份对应品阶古遗物经验&r（覆盖全 29 套古遗物，无需盲目赌掉落）；",
+        "·&d主线与工业红利&r：1/3/4 阶古遗物经验分别解锁 MI 电力高炉、奥瑞核反应堆控制器与 MI 量子机械框架；神化词条容器汇入终局无尽催化剂；多余经验还可在工业机合出高倍 MI/奥瑞超频升级。"
+      ],
+      icon: {
+        id: "l2artifacts:random_1"
+      },
+      tasks: [
+        {
+          id: "7D15000000000422",
+          type: "item",
+          item: "l2artifacts:random_1",
+          title: "未鉴定古遗物-常见级"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7D15000000000423"
+        }
+      ],
+      x: 9.50,
+      y: -2.50,
+      min_width: 340,
+      dependencies: ["7D15000000000401"],
+      optional: true
+    },
+    {
+      id: "7D15000000000431",
+      title: "莱特兰精准弓箭",
+      description: ["莱特兰弓箭拓展了完整的远程数值流派，包含不同拉弓速度、视野缩放与伤害倍率的多阶长弓，以及生命箭、海神箭、潜影箭、幽匿箭与永恒箭等特殊箭矢。", "", "根据敌怪特性切换不同功能箭矢，远程狙杀高危词条怪与空中首领极为顺手。"],
+      icon: {
+        id: "l2archery:iron_bow"
+      },
+      tasks: [
+        {
+          id: "7D15000000000432",
+          type: "item",
+          item: "l2archery:starter_bow",
+          title: "基础弓"
+        },
+        {
+          id: "7D15000000000433",
+          type: "item",
+          item: "l2archery:iron_bow",
+          title: "强弓"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7D15000000000434"
+        }
+      ],
+      x: 9.50,
+      y: -0.75,
+      min_width: 340,
+      dependencies: ["7D15000000000401"],
+      optional: true
+    },
+    {
+      id: "7D15000000000441",
+      title: "莱特兰高阶神金",
+      description: [
+        "莱特兰补充（L2Complements）提供五大特色神金——&e生命锭&r（消耗耐久回血/克亡灵）、&b海神锭&r（水雨增幅/克水生）、&d潜影锭&r（极高耐久/增触及距）、&3幽匿锭&r（消音/万用极速掘进）与&5永恒锭&r（永不磨损）：",
+        "",
+        "·&6本包奥瑞铸造炉倍产&r：前四种神金均可在&6奥瑞铸造炉&r以核心素材直接翻倍冶炼，省料高效；",
+        "·&b便捷换材与无损铁砧&r：使用&e材料替换锻造模版&r可保留附魔直接替换工具/护甲材质；&d永恒铁砧&r所有修复合书完全零经验消耗且无惩罚。"
+      ],
+      icon: {
+        id: "l2complements:eternium_ingot"
+      },
+      tasks: [
+        {
+          id: "7D15000000000442",
+          type: "item",
+          item: "l2complements:totemic_gold_ingot",
+          title: "生命锭"
+        },
+        {
+          id: "7D15000000000443",
+          type: "item",
+          item: "l2complements:sculkium_ingot",
+          title: "幽匿锭"
+        },
+        {
+          id: "7D15000000000444",
+          type: "item",
+          item: "l2complements:eternium_ingot",
+          title: "永恒锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7D15000000000445"
+        }
+      ],
+      x: 12.00,
+      y: -3.50,
+      min_width: 350,
+      dependencies: ["7D15000000000411", "7D15000000000421"],
+      optional: true
+    },
+    {
+      id: "7D15000000000451",
+      title: "混沌与奇迹锻造",
+      description: ["击败高阶词条精英并收集瓶装恶意与各类词条掉落物后，即可冶炼&5混沌锭&r与&d奇迹锭&r，锻造莱特兰恶意顶级免伤护符与词条克制饰品。", "", "&d双线主线锚点&r：&5混沌锭&r可在工作台配古遗物经验V、MI量子电路与奥瑞超导体直出&bMI量子升级&r；&d奇迹锭&r则是9×9终焉工作台凝炼&d无尽催化剂&r（30种终极结晶之一）的必交硬通货！想高效刷词条掉落，可直接开启&e星穹秘境&r高阶关卡或无尽模式稳定收割。"],
+      icon: {
+        id: "l2hostility:miracle_ingot"
+      },
+      tasks: [
+        {
+          id: "7D15000000000452",
+          type: "item",
+          item: "l2hostility:bottle_of_curse",
+          title: "瓶装恶意"
+        },
+        {
+          id: "7D15000000000453",
+          type: "item",
+          item: "l2hostility:chaos_ingot",
+          title: "混沌锭"
+        },
+        {
+          id: "7D15000000000454",
+          type: "item",
+          item: "l2hostility:miracle_ingot",
+          title: "奇迹锭"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7D15000000000455"
+        }
+      ],
+      x: 12.00,
+      y: -1.50,
+      min_width: 390,
+      dependencies: ["7D15000000000421", "7D15000000000431"],
+      optional: true
+    },
+    {
+      id: "7D15000000000461",
+      title: "传奇武装与神威烈焰",
+      description: ["莱特兰恶意与莱特兰补充武器线的毕业传奇代表，专为应对满级词条精英、灾变首领与星渊无尽波次而生：", "", "·&6蛮荒圣器&r：自带高额穿透面板与强力战技的传奇近战兵器，配合灵灾魂盾与莱特兰诅咒饰品爆发惊人；", "·&c神威烈焰&r：高倍率烈焰神弓，装填幽匿箭、永恒箭或词条破防箭矢即可远程定点点杀棘手的反伤与再生精英！"],
+      icon: {
+        id: "l2weaponry:barbaric_hallow"
+      },
+      tasks: [
+        {
+          id: "7D15000000000462",
+          type: "item",
+          item: "l2weaponry:barbaric_hallow",
+          title: "蛮荒圣器"
+        },
+        {
+          id: "7D15000000000463",
+          type: "item",
+          item: "l2archery:sun_bow",
+          title: "神威烈焰"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 60,
+          id: "7D15000000000464"
+        }
+      ],
+      x: 14.50,
+      y: -2.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 380,
+      dependencies: ["7D15000000000441", "7D15000000000451"],
+      optional: true
+    },
+    {
+      id: "7D15000000000501",
+      title: "遗迹重构与七海舰队",
+      description: ["主世界、下界与末地的经典结构均由 YUNG 系列全面重构，同时远海新增「地牢浮现之时：七海」系列海盗战船与海岛要塞：", "", "1、&e地下地牢与要塞&r：骷髅墓穴、僵尸地牢、蜘蛛洞窟与多层宏伟要塞，内部藏有更丰富的战利品室与机关；", "2、&c下界要塞与末地主岛&r：下界要塞扩建为完整熔岩堡垒，末地主岛拥有全新的高塔仪式与黑曜石战阵；", "3、&b七海舰队&r：远海海面遍布大型海盗帆船、幽灵船与水上要塞，配合&e结构罗盘&r即可精准寻址。"],
+      icon: {
+        id: "minecraft:spyglass"
+      },
+      tasks: [
+        {
+          id: "7D15000000000502",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7D15000000000503"
+        }
+      ],
+      x: 7.00,
+      y: 2.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7A30000000000020"],
+      optional: true
+    },
+    {
+      id: "7D15000000000511",
+      title: "末地创世与十二魔眼",
+      description: ["进入末地前需要通过「末地创世」机制集齐&e任意 12 枚互不相同的专属魔眼&r（全套共 16 枚，原版末影之眼无法再激活要塞传送门）：", "", "1、&b定位要塞&r：在主世界右键抛出任意一枚末地创世魔眼即可指引最近的要塞方向，且魔眼不会碎裂；", "2、&d开启传送门&r：将 12 枚不同种类的魔眼依次镶入要塞的末地传送门框架即可开启通往末地的通道；", "3、&a科技兜底&r：邪恶之眼与神秘之眼亦可直接在气动压力室（3.5 bar）内高压合成，避免纯靠概率卡关。"],
+      icon: {
+        id: "endrem:old_eye"
+      },
+      tasks: [
+        {
+          id: "7D15000000000512",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7D15000000000513"
+        }
+      ],
+      x: 9.50,
+      y: 2.50,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7D15000000000501"],
+      optional: true
+    },
+    {
+      id: "7D15000000000521",
+      title: "陆海遗迹魔眼",
+      description: ["主世界各类遗迹与探索行为可稳定收获大量魔眼，任选顺手的路线凑数即可：", "", "·&e宝箱寻宝&r：沙漠神殿得&6远古之眼&r、埋藏宝藏与沉船得&7漆黑之眼&r、废弃矿井得&b迷失之眼&r、雪屋得&f寒冰之眼&r、掠夺者前哨站得&5腐化之眼&r、丛林神庙得&a无赖之眼&r；", "·&d战斗与合成&r：击败唤魔者得&d魔力之眼&r、远古守卫者得&3守卫者之眼&r、满级牧师交易得&c邪恶之眼&r、附魔几率得&9神秘之眼&r，亦可合成&a女巫之眼&r与&b异域之眼&r。"],
+      icon: {
+        id: "endrem:black_eye"
+      },
+      tasks: [
+        {
+          id: "7D15000000000522",
+          type: "item",
+          item: "endrem:old_eye",
+          title: "远古之眼"
+        },
+        {
+          id: "7D15000000000523",
+          type: "item",
+          item: "endrem:black_eye",
+          title: "漆黑之眼"
+        },
+        {
+          id: "7D15000000000524",
+          type: "item",
+          item: "endrem:lost_eye",
+          title: "迷失之眼"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 30,
+          id: "7D15000000000525"
+        }
+      ],
+      x: 12.00,
+      y: 1.50,
+      min_width: 360,
+      dependencies: ["7D15000000000511"],
+      optional: true
+    },
+    {
+      id: "7D15000000000531",
+      title: "下界与凋灵魔眼",
+      description: ["前往下界探索与讨伐强敌可再补齐数枚关键魔眼：", "", "·&c下界之眼&r：藏在下界要塞宝箱中；", "·&5诅咒之眼&r：藏在猪灵堡垒遗迹宝库中；", "·&8凋零之眼&r：击败凋灵必定掉落；", "·&7亡灵之眼&r：用骷髅马掉落的亡灵之魂合成。"],
+      icon: {
+        id: "endrem:nether_eye"
+      },
+      tasks: [
+        {
+          id: "7D15000000000532",
+          type: "item",
+          item: "endrem:nether_eye",
+          title: "下界之眼"
+        },
+        {
+          id: "7D15000000000533",
+          type: "item",
+          item: "endrem:cursed_eye",
+          title: "诅咒之眼"
+        },
+        {
+          id: "7D15000000000534",
+          type: "item",
+          item: "endrem:wither_eye",
+          title: "凋零之眼"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7D15000000000535"
+        }
+      ],
+      x: 12.00,
+      y: 3.50,
+      min_width: 350,
+      dependencies: ["7D15000000000511"],
+      optional: true
+    },
+    {
+      id: "7D15000000000541",
+      title: "Alex 的洞穴奇观",
+      description: ["主世界地下深处埋藏着「Alex 的洞穴」六大奇观群系，启程第一步是找到一座&e地下小屋&r：", "", "1、&b寻找地下小屋&r：下矿探索或使用&e结构罗盘&r搜索「地下小屋」，小屋内放有洞穴勘探台、&a洞穴概论&r与随机种类的&d洞穴石板&r；", "2、&e随身百科&r：翻阅&a洞穴概论&r可查阅已解锁洞穴群系的生态、方块机制、首领与装备配方。"],
+      icon: {
+        id: "alexscaves:cave_book"
+      },
+      tasks: [
+        {
+          id: "7D15000000000542",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7D15000000000543"
+        }
+      ],
+      x: 7.00,
+      y: 6.25,
+      shape: "gear",
+      size: 1.5,
+      min_width: 360,
+      dependencies: ["7A30000000000020"],
+      optional: true
+    },
+    {
+      id: "7D15000000000551",
+      title: "破译洞穴手稿",
+      description: ["将收集到的&d洞穴石板&r与纸张放入&e洞穴勘探台&r，使用放大镜工具按网格提示拼出完整词条即可破译出对应群系的&b洞穴手稿&r：", "", "1、右键使用&b洞穴手稿&r即可在&a洞穴概论&r中解锁该洞穴的全部章节说明；", "2、用 1 份&b洞穴手稿&r加 8 张纸在工作台合成&6洞穴生物群系地图&r，就能循着地图标记直达该地下奇观。"],
+      icon: {
+        id: "alexscaves:spelunkery_table"
+      },
+      tasks: [
+        {
+          id: "7D15000000000552",
+          type: "item",
+          item: "alexscaves:spelunkery_table",
+          title: "洞穴勘探台"
+        },
+        {
+          id: "7D15000000000553",
+          type: "item",
+          item: "alexscaves:cave_book",
+          title: "洞穴概论"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7D15000000000554"
+        }
+      ],
+      x: 9.50,
+      y: 6.25,
+      min_width: 360,
+      dependencies: ["7D15000000000541"],
+      optional: true
+    },
+    {
+      id: "7D15000000000561",
+      title: "探索六大地下秘境",
+      description: [
+        "合成&6洞穴生物群系地图&r后按图索骥征服六大奇观秘境，其中三座洞穴的首领产出直接接入本包主线硬卡（均可在&b星穹秘境 III–V 阶首领本&r保底刷取）：",
+        "",
+        "·&a毒化洞穴（撼地斯拉）&r：&a铀晶&r用于解锁&6奥瑞核反应堆控制器&r，并可在 MI 直接转 4× 黄饼或 2× MI 铀燃料棒（核弹物品已禁用）；",
+        "·&6原始洞穴（暝煌龙）&r：&6地质碎片&r用于铸造 MI &d量子机械框架&r；",
+        "·&5荒芜幽渊（遗弃者）&r：&5纯粹黑暗&r汇入 9×9 终焉工作台凝炼&d无尽催化剂&r；",
+        "·另有&9磁场洞穴&r、&3深渊海沟（碎船兽）&r与&d糖果洞穴&r藏满趣味武器与奇珍。"
+      ],
+      icon: {
+        id: "alexscaves:cave_map"
+      },
+      tasks: [
+        {
+          id: "7D15000000000562",
+          type: "item",
+          item: "alexscaves:cave_codex",
+          title: "洞穴手稿"
+        },
+        {
+          id: "7D15000000000563",
+          type: "item",
+          item: "alexscaves:cave_map",
+          title: "洞穴生物群系地图"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 45,
+          id: "7D15000000000564"
+        }
+      ],
+      x: 12.00,
+      y: 6.25,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["7D15000000000551"],
+      optional: true
+    },
+    {
+      id: "7D15000000000571",
+      title: "莫西怪物与野外传奇",
+      description: [
+        "莫西怪物（Mowzie's Mobs）在主世界各群系加入了四位机制鲜明、招式极具压迫感的野外传奇首领：",
+        "",
+        "·保持纯粹的动作探索与首领刷怪体验——既可在野外按群系寻访单挑，也可在据点「&b星穹秘境&r」消耗 III–V 阶秘钥开启四座首领征讨本稳定刷取千锻巨斧、冰霜结晶、太阳神面具与地裂护手。"
+      ],
+      icon: {
+        id: "mowziesmobs:wrought_helmet"
+      },
+      tasks: [
+        {
+          id: "7D15000000000572",
+          type: "checkmark",
+          title: "确认"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 15,
+          id: "7D15000000000573"
+        }
+      ],
+      x: 3.50,
+      y: 9.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 350,
+      dependencies: ["1A8845F3539C1FCE"],
+      optional: true
+    },
+    {
+      id: "7D15000000000581",
+      title: "钢铁守护者",
+      description: ["盘踞在地下圆形石室中的重甲骑士，正面覆盖厚重板甲几乎免疫所有伤害：", "", "&e攻略要点&r：贴近引诱它使出双手竖劈重斩，趁巨斧深深卡入地面无法拔出的瞬间绕到其&c背后攻击暴露弱点&r，反复数轮即可击破；击败必掉永不磨损的&7千锻巨斧&r（右键震地冲击）与&7精炼头盔&r。"],
+      icon: {
+        id: "mowziesmobs:wrought_axe"
+      },
+      tasks: [
+        {
+          id: "7D15000000000582",
+          type: "item",
+          item: "mowziesmobs:wrought_axe",
+          title: "千锻巨斧"
+        },
+        {
+          id: "7D15000000000583",
+          type: "item",
+          item: "mowziesmobs:wrought_helmet",
+          title: "精炼头盔"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 35,
+          id: "7D15000000000584"
+        }
+      ],
+      x: 6.50,
+      y: 8.50,
+      min_width: 360,
+      dependencies: ["7D15000000000571"],
+      optional: true
+    },
+    {
+      id: "7D15000000000591",
+      title: "太阳酋长与霜冻巨兽",
+      description: ["驰骋地表群系的两大野外强敌与战利品：", "", "·&6太阳鸟酋长&r：栖身热带草原的烈日部落祭坛，穿戴面具献上金块可换取太阳祝福，击败则掉落&6太阳神面具&r（佩戴后召唤太阳守卫协同作战）；", "·&b霜冻巨兽&r：沉睡在积雪平原并怀抱&b冰霜结晶&r，击败或潜行夺取结晶后即可右键喷射大范围冰霜射线冻结强敌。"],
+      icon: {
+        id: "mowziesmobs:sol_visage"
+      },
+      tasks: [
+        {
+          id: "7D15000000000592",
+          type: "item",
+          item: "mowziesmobs:sol_visage",
+          title: "太阳神面具"
+        },
+        {
+          id: "7D15000000000593",
+          type: "item",
+          item: "mowziesmobs:ice_crystal",
+          title: "冰霜结晶"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 40,
+          id: "7D15000000000594"
+        }
+      ],
+      x: 6.50,
+      y: 10.50,
+      min_width: 360,
+      dependencies: ["7D15000000000571"],
+      optional: true
+    },
+    {
+      id: "7D15000000000471",
+      title: "莱特兰补充特殊战利品大全",
+      description: [
+        "莱特兰补充（L2Complements）的珍稀素材需经特定焚烧、特殊击杀或极限生存触发（每项均已在 JEI 写入详细说明页）：",
+        "",
+        "1、&6焚烧转化三材&r：向岩浆/火焰丢入腐肉/下界之星出&8亡魂之泪&r、肉类/不死图腾出&a生命精华&r、绿宝石/块出&2法皇之绿&r；",
+        "2、&c条件击杀掉落&r：魂火恶魂→&c灵魂火种&r；细雪冻死溺尸→&b告死寒霜&r；炸死幻翼→&e烈空结晶&r；y>519 晒伤幻翼→&6逐日之翼&r；虚空下 16 格激怒末影人→&5虚空之眼&r（虚空携带致死！）；雷击远古守卫者→&3守卫者之眼&r；弹射物杀凋灵→&7守护力场&r；禁锢猪灵蛮兵→&8黑石核心&r；亲杀监守者→&3强化骨片&r；",
+        "3、&b特殊交互与跨脉&r：鸡扛音爆存活得共振之羽、硬扛 ≥80 爆炸伤得破灭残片、空速 >10 格/tick 转化捕风瓶得千风精华、空瓶右键潜影导弹得瓶中潜影弹；其中灵魂火种、亡魂之泪、告死寒霜、烈空结晶与逐日之翼还可直供诡厄、灵灾与铁魔法跨脉炼制！"
+      ],
+      icon: {
+        id: "l2complements:eternal_anvil"
+      },
+      tasks: [
+        {
+          id: "7D15000000000472",
+          type: "checkmark",
+          title: "查阅特殊掉落与跨脉用法"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 20,
+          id: "7D15000000000473"
+        }
+      ],
+      x: 12.00,
+      y: -5.75,
+      shape: "circle",
+      min_width: 410,
+      dependencies: ["7D15000000000441"],
+      optional: true
+    },
+    {
+      id: "7D150000000005A1",
+      title: "灾变紫水晶祭坛与外星唱片",
+      description: [
+        "灾变（Cataclysm）在本包不仅提供八王终极战斗，更深度衔接 AE2 启航与三大秘术体系：",
+        "",
+        "1、&d外星唱片与 AE2 启航&r：收集灾变八王唱片合成第九张「灾变远航者」并转化&d外星唱片&r是初中阶段解锁 AE2 起步三机与神秘方块的核心钥匙——在&b星穹秘境 III–V 阶首领征讨&r中每位灾变首领通关均保底掉落对应唱片；",
+        "2、&5紫水晶祭坛六大赐福&r：在灾变&d紫水晶祭坛&r上除赐福紫水晶蟹肉外，还可将颓残之书升华为&3拉莱耶之书&r、结晶手稿升华为&a赐福结晶手稿&r，更能净化灵灾枯萎粘液→神圣精魂、净化诡厄暗影精粹→神圣灵魂碎片、转化魔源宝石→奥术源质！"
+      ],
+      icon: {
+        id: "cataclysm:altar_of_amethyst"
+      },
+      tasks: [
+        {
+          id: "7D150000000005A2",
+          type: "item",
+          item: "cataclysm:altar_of_amethyst",
+          title: "紫水晶祭坛"
+        }
+      ],
+      rewards: [
+        {
+          type: "xp",
+          xp: 25,
+          id: "7D150000000005A3"
+        }
+      ],
+      x: -3.50,
+      y: 12.25,
+      shape: "gear",
+      size: 1.35,
+      min_width: 400,
+      dependencies: ["04B43530BC60EAEA"],
       optional: true
     }
   ]

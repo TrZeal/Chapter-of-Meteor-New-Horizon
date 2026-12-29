@@ -8,6 +8,9 @@ hash = "4e673b1dadfb4c84cf0ad113b4199d8c9ef8677fbc4fc27e403cc2b0ab481e261d8d4b46
 url = "https://cdn.modrinth.com/data/iAiqcykM/versions/Ha3713r0/justzoom_neoforge_3.1.0_MC_1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 9325459
+project-id = 561885
 [update.modrinth]
 mod-id = "iAiqcykM"
-version = "3.1.0-1.21.1-neoforge"
+version = "Ha3713r0"

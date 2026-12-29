@@ -33,4 +33,18 @@ navigation:
 <ItemImage id="simcreative:module_instant_mine" scale="4" /> <ItemImage id="simcreative:module_armament" scale="4" /> <ItemImage id="simcreative:module_purity" scale="4" />
 <ItemImage id="simcreative:module_revival" scale="4" /> <ItemImage id="simcreative:module_insight" scale="4" /> <ItemImage id="simcreative:module_voidstep" scale="4" />
 
+## 星穹秘境与分级秘钥
+
+- **秘境之门**：放置于据点，右键选择专题秘境与 I–V 阶难度，单人或组队进入独立临时维度竞技场；场内怪物不掉落战利品，通关后在场地中央的 Lootr 战利品箱消耗 1 枚秘钥领取整套古遗物、大量古遗物经验与首领战利品。
+- **自动化秘境之门**：中后期自动刷本装置，右键选定古遗物秘境（I–V 阶）或首领征讨本（III–V 阶）；自动检测周围 3 格内容器中的**秘境自动机器人**与对应秘钥并持续出征，产物直接回存附近容器，可选接入 FE 电力获得 2× 超频加速。
+- **秘境自动机器人**：放入自动化秘境之门周围 3 格内任意容器即可出征打本且永不消耗，放入多台（最多 8 台）并联加速并稳定触发 3★ 满额掉落。
+- **星穹启程之剑**：悬浮于秘境中央的 3D 长剑，全身可右键交互且无碰撞箱；右键开启挑战后随光消散。
+- **秘境记忆芯片与星穹演武机**：便携芯片通关刻录后可置入单格星穹演武机进行 FE 自动化挂机。
+- **五阶秘境秘钥**：碎星、秘银、量子、星穹、终焉秘钥分别对应 I–V 阶秘境与五档古遗物品阶，造价覆盖前期至中期材料。
+
+<ItemImage id="simcreative:domain_gate" scale="4" /> <ItemImage id="simcreative:auto_domain_gate" scale="4" /> <ItemImage id="simcreative:domain_bot" scale="4" />
+<ItemImage id="simcreative:domain_pylon" scale="4" /> <ItemImage id="simcreative:domain_simulator" scale="4" /> <ItemImage id="simcreative:domain_memory_chip" scale="4" />
+<ItemImage id="simcreative:domain_key_1" scale="4" /> <ItemImage id="simcreative:domain_key_2" scale="4" /> <ItemImage id="simcreative:domain_key_3" scale="4" />
+<ItemImage id="simcreative:domain_key_4" scale="4" /> <ItemImage id="simcreative:domain_key_5" scale="4" />
+
 详细权能效果见[九种权能](cards.md)。

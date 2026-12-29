@@ -8,10 +8,9 @@ hash = "2fb1610c49708e35c8394faa6a0f80d26a42f203b4d57f5542f0b206c541c98499674ef6
 url = "https://cdn.modrinth.com/data/rvaW4C93/versions/VGoPCKa5/neovitae-1.21.1-1.1.61.jar"
 
 [update]
-[update.modrinth]
-mod-id = "rvaW4C93"
-version = "VGoPCKa5"
-
 [update.curseforge]
 file-id = 10480038
 project-id = 1404763
+[update.modrinth]
+mod-id = "rvaW4C93"
+version = "VGoPCKa5"

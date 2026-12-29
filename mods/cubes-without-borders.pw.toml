@@ -8,6 +8,9 @@ hash = "909b3c8f4351260a3d4e260c5260bf8690a54e6d1b1ea21231b237d6fa5f31554f766aea
 url = "https://cdn.modrinth.com/data/ETlrkaYF/versions/fmf8ZA2N/cwb-5.0.0%2B1.21.0.neoforge.jar"
 
 [update]
+[update.curseforge]
+file-id = 9309036
+project-id = 975120
 [update.modrinth]
 mod-id = "ETlrkaYF"
-version = "5.0.0+1.21.0.neoforge"
+version = "fmf8ZA2N"

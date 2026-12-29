@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.cmnh.curvymagic.mixin",
+  "plugin": "com.cmnh.curvymagic.mixin.CurvyMagicMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FluidInvMixin",
+    "CommonHandlerMixin",
+    "AlchemicalSourcelinkTileMixin",
+    "SimpleCapabilityTraitTypeMixin",
+    "SpiritCensusMixin",
+    "SmithingMenuWithdrawalMixin"
+  ],
+  "client": [
+    "CreativeSearchDedupMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

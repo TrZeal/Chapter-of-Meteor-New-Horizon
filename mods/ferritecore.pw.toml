@@ -8,6 +8,9 @@ hash = "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303
 url = "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar"
 
 [update]
+[update.curseforge]
+file-id = 7524151
+project-id = 429235
 [update.modrinth]
 mod-id = "uXXizFIs"
-version = "7.0.3-neoforge"
+version = "x7kQWVju"

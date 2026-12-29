@@ -1,0 +1,20 @@
+{
+  "item.mbd2.mbd_gadgets.multiblock_debugger.failure.error.not_controller": "这不是一个§c多方块控制器§r",
+  "recipe.capability.create_rotation.value": "数值",
+  "recipe.capability.create_rotation.mode": "模式",
+  "recipe.capability.create_rotation.name": "机械动力旋转",
+  "recipe.capability.item.ingredient.type.data_component": "数据组件类型",
+  "recipe.capability.item.ingredient.data_component.strict": "严格匹配",
+  "recipe.capability.item.ingredient.data_component.strict.tips": "开启严格匹配时须完全一致；关闭时仅要求包含指定数据组件。",
+  "recipe.capability.item.ingredient.data_component.items": "物品",
+  "recipe.capability.item.ingredient.data_component.data_component": "数据组件",
+  "recipe.capability.mek_chemical.ingredient.type": "化学品能力",
+  "recipe.capability.create_rotation.rpm.unit": "%.0f 转速",
+  "recipe.capability.create_rotation.stress.unit": "%.0f 应力",
+  "recipe.capability.create_rotation.torque.unit": "扭矩：%.1f",
+  "recipe.inputs": "输入",
+  "recipe.outputs": "输出",
+  "recipe.conditions": "条件",
+  "recipe.capability.pneumatic_pressure_air.is_air": "按空气量计算",
+  "recipe.capability.pneumatic_pressure_air.is_air.tooltip": "开启时按空气量（mL）计算，关闭时按气压（bar）计算"
+}

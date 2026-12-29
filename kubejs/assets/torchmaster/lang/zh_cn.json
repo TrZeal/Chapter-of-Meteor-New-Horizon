@@ -1,0 +1,12 @@
+{
+  "screen.torchmaster.feral_flare_lantern.description": "光源放置方式",
+  "screen.torchmaster.feral_flare_lantern.line_of_sight.disabled": "照亮包括墙体后方在内的所有空间。",
+  "screen.torchmaster.feral_flare_lantern.line_of_sight.disabled.description": "灯笼不需要无遮挡视线。",
+  "screen.torchmaster.feral_flare_lantern.line_of_sight.enabled": "仅照亮灯笼视线可达的空间。",
+  "screen.torchmaster.feral_flare_lantern.line_of_sight.enabled.description": "不会在墙体后方放置光源。",
+  "screen.torchmaster.feral_flare_lantern.title": "野火灯笼",
+  "screen.torchmaster.volume_gui.range": "各方向有效范围：§a%s§r 格",
+  "screen.torchmaster.volume_gui.title": "不止火把作用范围显示",
+  "screen.torchmaster.volume_gui.toggle_off": "开启范围显示",
+  "screen.torchmaster.volume_gui.toggle_on": "关闭范围显示"
+}

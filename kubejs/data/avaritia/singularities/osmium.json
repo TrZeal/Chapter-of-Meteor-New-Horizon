@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:storage_blocks/osmium"
+      }
+    }
+  ],
+  "displayName": "singularity.avaritia.osmium",
+  "ingredient": {
+    "tag": "c:storage_blocks/osmium"
+  },
+  "name": "avaritia:osmium",
+  "overlayColor": 15134455,
+  "underlayColor": 12633293,
+  "count": 64
+}

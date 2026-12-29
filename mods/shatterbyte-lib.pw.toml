@@ -8,6 +8,9 @@ hash = "f7b2b16890a5c4cc361f2b8352643d29a7608c57099136f27b3320bed0b90ec8013bc2a1
 url = "https://cdn.modrinth.com/data/RH2KUdKJ/versions/aIleBDMN/OctoLib-NEOFORGE-0.6.3.3%2B1.21.jar"
 
 [update]
+[update.curseforge]
+file-id = 9809320
+project-id = 916747
 [update.modrinth]
 mod-id = "RH2KUdKJ"
-version = "0.6.3.3+1.21"
+version = "aIleBDMN"

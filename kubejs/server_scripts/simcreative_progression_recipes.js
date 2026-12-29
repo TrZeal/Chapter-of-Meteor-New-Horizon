@@ -239,6 +239,85 @@ ServerEvents.recipes(event => {
             addition: { item: 'minecraft:netherite_block' },
             result: { count: 1, id: 'sophisticatedbackpacks:netherite_backpack' }
         })
+
+        // 背倍加升级锻造模板（按原版锻造模板轮廓，钻石改为金锭；支持初制与 1→2 原版复制）
+        if (Item.exists('curvy_magic:backpack_plus_smithing_template')) {
+            event.shaped('curvy_magic:backpack_plus_smithing_template', [
+                'GCG',
+                'GLG',
+                'GGG'
+            ], {
+                G: '#c:ingots/gold',
+                C: '#c:chests/wooden',
+                L: '#c:leathers'
+            }).id('cmnh:backpack_plus_smithing_template_initial')
+
+            event.shaped('2x curvy_magic:backpack_plus_smithing_template', [
+                'GTG',
+                'GCG',
+                'GGG'
+            ], {
+                G: '#c:ingots/gold',
+                T: 'curvy_magic:backpack_plus_smithing_template',
+                C: '#c:chests/wooden'
+            }).id('cmnh:backpack_plus_smithing_template_copy')
+
+            // 六阶精妙背包全阶锻造扩容（模板 + 任意阶背包 + 木箱 → 激活永久继承的背倍加属性）
+            ;[
+                ['leather', 'sophisticatedbackpacks:backpack'],
+                ['copper', 'sophisticatedbackpacks:copper_backpack'],
+                ['iron', 'sophisticatedbackpacks:iron_backpack'],
+                ['gold', 'sophisticatedbackpacks:gold_backpack'],
+                ['diamond', 'sophisticatedbackpacks:diamond_backpack'],
+                ['netherite', 'sophisticatedbackpacks:netherite_backpack']
+            ].forEach(pair => {
+                if (Item.exists(pair[1])) {
+                    event.custom({
+                        type: 'curvy_magic:backpack_plus_smithing',
+                        template: { item: 'curvy_magic:backpack_plus_smithing_template' },
+                        base: { item: pair[1] },
+                        addition: { tag: 'c:chests/wooden' },
+                        result: { id: pair[1], count: 1 }
+                    }).id(`cmnh:backpack_plus_smithing_${pair[0]}`)
+                }
+            })
+        }
+    }
+
+    // 武器莱特兰古遗物镶嵌（完全采用神化宝石同款无模板锻造台方式：模板槽留空，直接镶入一整套 5 部位古遗物，仅词条不触发套装效果；用神化摘除符石无损取下）
+    if (Platform.isLoaded('l2artifacts')) {
+        var INLAY_PREVIEW_WEAPONS = [
+            { item: 'minecraft:diamond_sword' },
+            { item: 'minecraft:netherite_sword' },
+            { item: 'minecraft:diamond_axe' },
+            { item: 'minecraft:netherite_axe' },
+            { item: 'minecraft:bow' },
+            { item: 'minecraft:crossbow' },
+            { item: 'minecraft:trident' },
+            { item: 'minecraft:mace' }
+        ]
+
+        event.custom({
+            type: 'curvy_magic:artifact_inlay_smithing',
+            base: INLAY_PREVIEW_WEAPONS,
+            addition: [
+                { tag: 'l2artifacts:head' },
+                { tag: 'l2artifacts:necklace' },
+                { tag: 'l2artifacts:bracelet' },
+                { tag: 'l2artifacts:belt' },
+                { tag: 'l2artifacts:body' }
+            ],
+            result: { id: 'minecraft:netherite_sword', count: 1 }
+        }).id('cmnh:artifact_inlay_smithing')
+
+        if (Item.exists('apotheosis:sigil_of_withdrawal')) {
+            event.custom({
+                type: 'curvy_magic:artifact_withdrawal_smithing',
+                base: INLAY_PREVIEW_WEAPONS,
+                addition: { item: 'apotheosis:sigil_of_withdrawal' },
+                result: { id: 'minecraft:netherite_sword', count: 1 }
+            }).id('cmnh:artifact_withdrawal_smithing')
+        }
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -285,29 +364,8 @@ ServerEvents.recipes(event => {
         T: 'ae2:terminal'
     })
 
-    // 罐装书龙与罐装魔灵（无序直合，或用新生魔艺空遏制罐现场装瓶）
-    if (Platform.isLoaded('ars_nouveau') && Item.exists('curvy_magic:jarred_bookwyrm')) {
-        event.shapeless('curvy_magic:jarred_bookwyrm', [
-            'ars_nouveau:mob_jar',
-            'ars_nouveau:bookwyrm_charm'
-        ]).id('cmnh:jarred_bookwyrm')
-    }
-    if (Platform.isLoaded('ars_nouveau') && Platform.isLoaded('occultism') && Item.exists('curvy_magic:jarred_spirit')) {
-        ;[
-            ['foliot', 'occultism:book_of_binding_bound_foliot'],
-            ['djinni', 'occultism:book_of_binding_bound_djinni'],
-            ['afrit', 'occultism:book_of_binding_bound_afrit'],
-            ['marid', 'occultism:book_of_binding_bound_marid']
-        ].forEach(pair => {
-            if (Item.exists(pair[1])) {
-                event.shapeless('curvy_magic:jarred_spirit', [
-                    'ars_nouveau:mob_jar',
-                    pair[1],
-                    'occultism:spirit_attuned_gem'
-                ]).id(`cmnh:jarred_spirit_${pair[0]}`)
-            }
-        })
-    }
+    // 书龙与魔灵收容统一采用新生魔艺原版收容仪式与收容罐（ars_nouveau:mob_jar），
+    // 奥术 ME 控制器（SpiritCensusMixin）与双奶龙核心（NailongControllerManager）均直接识别原版收容罐内的实体。
 
     // 双独立 1:1 体素奶龙多方块核心配方已上移至炼狱工作台（5×5，tier 2，见下方中后期/一级权能区段）
 
@@ -397,7 +455,7 @@ ServerEvents.recipes(event => {
     event.remove({ id: 'avaritia:extreme_crafting_table' })
 
     const shapedTableTier = (tier, result, pattern, key) => {
-        const jsonKey = {}
+        var jsonKey = {}
         Object.keys(key).forEach(symbol => {
             jsonKey[symbol] = { item: key[symbol] }
         })
@@ -574,6 +632,38 @@ ServerEvents.recipes(event => {
     if (Platform.isLoaded('neovitae')) {
         catalystIngredients.push({ item: 'neovitae:ingot_hellforged' })
     }
+    // 硬卡 4（终局冒险与秘术大汇流）：莱特兰奇迹锭 + V 阶神化词条容器 + 纯粹黑暗 + 灵灾恶念白镴 + 诡厄贤者之石 + 铁魔法炽金锭
+    if (Item.exists('l2hostility:miracle_ingot')) {
+        catalystIngredients.push({ item: 'l2hostility:miracle_ingot' })
+    }
+    if (Item.exists('l2artifacts:stat_container_5')) {
+        catalystIngredients.push({ item: 'l2artifacts:stat_container_5' })
+    }
+    if (Item.exists('alexscaves:pure_darkness')) {
+        catalystIngredients.push({ item: 'alexscaves:pure_darkness' })
+    }
+    if (Item.exists('malum:malignant_pewter_ingot')) {
+        catalystIngredients.push({ item: 'malum:malignant_pewter_ingot' })
+    }
+    if (Item.exists('goety:philosophers_stone')) {
+        catalystIngredients.push({ item: 'goety:philosophers_stone' })
+    }
+    if (Item.exists('irons_spellbooks:pyrium_ingot')) {
+        catalystIngredients.push({ item: 'irons_spellbooks:pyrium_ingot' })
+    }
+    // 硬卡 4 增补（衍生秘术结晶）：灾变深渊升级法球 + 诡厄灾变原始精粹 + 诡厄铁魔法黯淡聚晶 + 异律石永堕灵魂符文
+    if (Item.exists('cataclysm_spellbooks:abyssal_upgrade_orb')) {
+        catalystIngredients.push({ item: 'cataclysm_spellbooks:abyssal_upgrade_orb' })
+    }
+    if (Item.exists('goety_cataclysm:primordial_essence')) {
+        catalystIngredients.push({ item: 'goety_cataclysm:primordial_essence' })
+    }
+    if (Item.exists('goetyiron:tarnished_focus')) {
+        catalystIngredients.push({ item: 'goetyiron:tarnished_focus' })
+    }
+    if (Item.exists('malstone:eternal_fallen_soul')) {
+        catalystIngredients.push({ item: 'malstone:eternal_fallen_soul' })
+    }
 
     event.custom({
         type: 'avaritia:shapeless_table',
@@ -653,7 +743,7 @@ ServerEvents.recipes(event => {
 
     tier2Card(
         'simcreative:module_voidstep',
-        'cataclysm:black_steel_ingot',
+        Item.exists('goety_cataclysm:abyss_essence') ? 'goety_cataclysm:abyss_essence' : 'cataclysm:black_steel_ingot',
         'ae2:quantum_entangled_singularity',
         'ars_nouveau:void_jar',
         'mekanism:quantum_entangloporter'
@@ -670,7 +760,7 @@ ServerEvents.recipes(event => {
     tier2Card(
         'simcreative:module_armament',
         'cataclysm:ancient_metal_ingot',
-        'cataclysm:ignitium_ingot',
+        Item.exists('cataclysm_spellbooks:technomancy_upgrade_orb') ? 'cataclysm_spellbooks:technomancy_upgrade_orb' : 'cataclysm:ignitium_ingot',
         'oritech:exo_chestplate',
         'ars_nouveau:enchanters_sword'
     )
@@ -700,7 +790,7 @@ ServerEvents.recipes(event => {
         E: e
     })
 
-    tier1Card('simcreative:module_invulnerable', 'mekanism:ingot_refined_obsidian', 'minecraft:iron_block', 'minecraft:netherite_ingot')
+    tier1Card('simcreative:module_invulnerable', 'mekanism:ingot_refined_obsidian', Item.exists('malstone:huge_soul') ? 'malstone:huge_soul' : 'minecraft:iron_block', 'minecraft:netherite_ingot')
     tier1Card('simcreative:module_revival', 'minecraft:totem_of_undying', 'botania:mana_pearl', Platform.isLoaded('neovitae') ? 'neovitae:tabula_aetherea' : 'minecraft:golden_apple')
     tier1Card('simcreative:module_purity', 'ars_nouveau:abjuration_essence', 'ars_nouveau:source_gem', 'botania:mana_diamond')
 

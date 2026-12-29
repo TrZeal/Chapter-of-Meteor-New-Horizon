@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "curvy_magic:item/artifact_inlay_smithing_template"
+  }
+}

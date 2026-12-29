@@ -8,6 +8,9 @@ hash = "e1869211c2e037bdaadbe9b9f592d4ccfb7ab94d7ba6803629d6525945edc05db973db6b
 url = "https://cdn.modrinth.com/data/DMu0oBKf/versions/IhkQpEve/craftingtweaks-neoforge-1.21.1-21.1.11.jar"
 
 [update]
+[update.curseforge]
+file-id = 8697050
+project-id = 233071
 [update.modrinth]
 mod-id = "DMu0oBKf"
-version = "21.1.11+neoforge-1.21.1"
+version = "IhkQpEve"

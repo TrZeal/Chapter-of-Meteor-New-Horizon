@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:block/block",
+  "texture_size": [64, 64],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "jar": "ars_nouveau:block/mob_jar",
+    "particle": "ars_nouveau:block/mob_jar"
+  },
+  "elements": [
+    {
+      "name": "tall_jar_upper_glass",
+      "from": [1, 0, 1],
+      "to": [15, 13, 15],
+      "faces": {
+        "north": { "uv": [3.5, 0, 7, 3], "texture": "#jar" },
+        "east": { "uv": [3.5, 3.25, 7, 6.25], "texture": "#jar" },
+        "south": { "uv": [3.5, 6.5, 7, 9.5], "texture": "#jar" },
+        "west": { "uv": [0, 7, 3.5, 10], "texture": "#jar" },
+        "up": { "uv": [3.5, 3.5, 0, 0], "texture": "#jar" }
+      }
+    },
+    {
+      "name": "tall_jar_neck",
+      "from": [4, 13, 4],
+      "to": [12, 14, 12],
+      "faces": {
+        "north": { "uv": [7, 9, 9, 9.25], "texture": "#jar" },
+        "east": { "uv": [9, 7, 11, 7.25], "texture": "#jar" },
+        "south": { "uv": [9, 7.25, 11, 7.5], "texture": "#jar" },
+        "west": { "uv": [9, 7.5, 11, 7.75], "texture": "#jar" },
+        "up": { "uv": [9, 7, 7, 5], "texture": "#jar" },
+        "down": { "uv": [9, 7, 7, 9], "texture": "#jar" }
+      }
+    },
+    {
+      "name": "tall_jar_lid",
+      "from": [3, 14, 3],
+      "to": [13, 16, 13],
+      "faces": {
+        "north": { "uv": [9, 5, 11.5, 5.5], "texture": "#jar" },
+        "east": { "uv": [9, 5.5, 11.5, 6], "texture": "#jar" },
+        "south": { "uv": [9, 6, 11.5, 6.5], "texture": "#jar" },
+        "west": { "uv": [9, 6.5, 11.5, 7], "texture": "#jar" },
+        "up": { "uv": [9.5, 2.5, 7, 0], "texture": "#jar" },
+        "down": { "uv": [9.5, 2.5, 7, 5], "texture": "#jar" }
+      }
+    }
+  ]
+}

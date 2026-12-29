@@ -8,6 +8,9 @@ hash = "dce77fffebae80532fec39d35c9c8b5817ba756bb03569022cc0854a8a6cf1868690f914
 url = "https://cdn.modrinth.com/data/tagwiZkJ/versions/9yWvrF5o/polymorph-neoforge-1.2.0%2B1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 8849478
+project-id = 388800
 [update.modrinth]
 mod-id = "tagwiZkJ"
-version = "1.2.0+1.21.1"
+version = "9yWvrF5o"

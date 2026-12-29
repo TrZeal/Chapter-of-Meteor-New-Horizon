@@ -8,6 +8,9 @@ hash = "7fc0f413a73e11af6463cc246d9390e0cbe14ff46d0778d9893be59bb1dbbf300a745cc5
 url = "https://cdn.modrinth.com/data/xuDOzCLy/versions/O3F6Dkle/JadeAddons-1.21.1-NeoForge-6.1.2.jar"
 
 [update]
+[update.curseforge]
+file-id = 9056575
+project-id = 583345
 [update.modrinth]
 mod-id = "xuDOzCLy"
-version = "6.1.2+neoforge"
+version = "O3F6Dkle"

@@ -1,5 +1,11 @@
 package dev.simcreative;
 
+import dev.simcreative.domain.AutoDomainGateBlockEntity;
+import dev.simcreative.domain.AutoDomainPayload;
+import dev.simcreative.domain.DomainBlessingPayload;
+import dev.simcreative.domain.DomainClientBridge;
+import dev.simcreative.domain.DomainLobbyPayload;
+import dev.simcreative.domain.DomainManager;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -42,6 +48,32 @@ public final class ModNetwork {
                 (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) AuthorityService.takeCreativeItem(sp, payload.itemId(), payload.mode(), false); }));
         registrar.playToClient(CatalogPayload.TYPE, CatalogPayload.STREAM_CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> ClientCatalog.set(payload)));
+        registrar.playToClient(DomainLobbyPayload.OpenLobby.TYPE, DomainLobbyPayload.OpenLobby.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> DomainClientBridge.openLobby(payload)));
+        registrar.playToServer(DomainLobbyPayload.LaunchRequest.TYPE, DomainLobbyPayload.LaunchRequest.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) {
+                        DomainManager.onLobbyLaunch(sp, payload);
+                    }
+                }));
+        registrar.playToClient(DomainBlessingPayload.Offer.TYPE, DomainBlessingPayload.Offer.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> DomainClientBridge.openBlessing(payload)));
+        registrar.playToServer(DomainBlessingPayload.Pick.TYPE, DomainBlessingPayload.Pick.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) {
+                        DomainManager.onBlessingPick(sp, payload);
+                    }
+                }));
+        registrar.playToClient(AutoDomainPayload.OpenScreen.TYPE, AutoDomainPayload.OpenScreen.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> DomainClientBridge.openAutoGate(payload)));
+        registrar.playToServer(AutoDomainPayload.Configure.TYPE, AutoDomainPayload.Configure.STREAM_CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> {
+                    if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp
+                            && sp.distanceToSqr(payload.gatePos().getX() + 0.5, payload.gatePos().getY() + 0.5, payload.gatePos().getZ() + 0.5) <= 144.0
+                            && sp.serverLevel().getBlockEntity(payload.gatePos()) instanceof AutoDomainGateBlockEntity be) {
+                        be.applyConfigure(sp, payload.domainId(), payload.tier(), payload.enabled());
+                    }
+                }));
     }
 
     private static void encode(FriendlyByteBuf b, CatalogPayload p) {

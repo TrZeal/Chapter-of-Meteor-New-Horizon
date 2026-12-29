@@ -8,6 +8,9 @@ hash = "26f0e17ff9b5e7163397b50db4125a0619caf9dfee4343eb3f415fa2857bd8731f114252
 url = "https://cdn.modrinth.com/data/Ns4fCzXQ/versions/GHB9bBEt/curvy_pipes-1.21.1-1.15.10.jar"
 
 [update]
+[update.curseforge]
+file-id = 8884193
+project-id = 1151126
 [update.modrinth]
 mod-id = "Ns4fCzXQ"
-version = "1.21.1-1.15.10"
+version = "GHB9bBEt"

@@ -1,0 +1,10 @@
+{
+  "config.betterf3.title": "BetterF3",
+  "format.betterf3.fps": "%s FPS / %s FPS %s",
+  "text.betterf3.line.fps_tps": "FPS / TPS (Alt+F3)",
+  "text.betterf3.line.fps_tps_new": "FPS / TPS (F3+2)",
+  "text.betterf3.line.java_version": "Rust版本",
+  "text.betterf3.line.minecraft": "MiniWorld",
+  "text.betterf3.line.mood": "情绪值",
+  "text.betterf3.module.minecraft": "MiniWorld"
+}

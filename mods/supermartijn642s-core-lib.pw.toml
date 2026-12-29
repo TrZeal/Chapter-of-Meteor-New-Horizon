@@ -8,6 +8,9 @@ hash = "197cd2ce281683d6010cfc7b8a115562528b6cf0893e526214314d97371ec1405d77f51d
 url = "https://cdn.modrinth.com/data/rOUBggPv/versions/64HIDKO1/supermartijn642corelib-1.1.28-neoforge-mc1.21.jar"
 
 [update]
+[update.curseforge]
+file-id = 10289046
+project-id = 454372
 [update.modrinth]
 mod-id = "rOUBggPv"
-version = "1.1.28-neoforge-mc1.21"
+version = "64HIDKO1"

@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=north,active=false": { "model": "simcreative:block/auto_domain_gate" },
+    "facing=east,active=false":  { "model": "simcreative:block/auto_domain_gate", "y": 90 },
+    "facing=south,active=false": { "model": "simcreative:block/auto_domain_gate", "y": 180 },
+    "facing=west,active=false":  { "model": "simcreative:block/auto_domain_gate", "y": 270 },
+    "facing=north,active=true":  { "model": "simcreative:block/auto_domain_gate_active" },
+    "facing=east,active=true":   { "model": "simcreative:block/auto_domain_gate_active", "y": 90 },
+    "facing=south,active=true":  { "model": "simcreative:block/auto_domain_gate_active", "y": 180 },
+    "facing=west,active=true":   { "model": "simcreative:block/auto_domain_gate_active", "y": 270 }
+  }
+}

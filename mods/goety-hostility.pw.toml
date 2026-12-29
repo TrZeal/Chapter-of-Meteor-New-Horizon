@@ -1,0 +1,16 @@
+name = "Goety Hostility"
+filename = "goetyhostility-1.21.1-1.4.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "f938890d9780a7a24e82117ff1b94b4efa863093444ef4212567286ce2754e2d7b5c62ea97a46a3cb5166407bed785cc5be5ad11ba392f4ec2664d064120bc0c"
+url = "https://cdn.modrinth.com/data/I76oifEM/versions/N7Qs1mS5/goetyhostility-1.21.1-1.4.4.jar"
+
+[update]
+[update.curseforge]
+file-id = 8439206
+project-id = 1458529
+[update.modrinth]
+mod-id = "I76oifEM"
+version = "N7Qs1mS5"

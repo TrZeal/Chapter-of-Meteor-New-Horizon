@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "simcreative:block/domain_gate_side",
+    "north": "simcreative:block/domain_gate_front",
+    "south": "simcreative:block/domain_gate_back",
+    "east": "simcreative:block/domain_gate_side",
+    "west": "simcreative:block/domain_gate_side",
+    "up": "simcreative:block/domain_gate_top",
+    "down": "simcreative:block/domain_gate_bottom"
+  }
+}

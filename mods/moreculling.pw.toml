@@ -8,6 +8,9 @@ hash = "440573d65ac6068aa6adeb4a6851a2a49d40ac86cbb15578e96eeef736fe2967cf12fc0a
 url = "https://cdn.modrinth.com/data/51shyZVL/versions/ucyxnpWe/moreculling-neoforge-1.21.1-1.0.11.jar"
 
 [update]
+[update.curseforge]
+file-id = 9398803
+project-id = 630104
 [update.modrinth]
 mod-id = "51shyZVL"
 version = "ucyxnpWe"

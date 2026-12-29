@@ -8,10 +8,9 @@ hash = "64d7e2461432524748256f516676d3cb98d672fa8ad89eec6f499d873b550b321006d81b
 url = "https://cdn.modrinth.com/data/tL9SPLdV/versions/3sqKbWkN/animusnv-1.21.1-5.2.27.jar"
 
 [update]
-[update.modrinth]
-mod-id = "tL9SPLdV"
-version = "3sqKbWkN"
-
 [update.curseforge]
 file-id = 10514942
 project-id = 229664
+[update.modrinth]
+mod-id = "tL9SPLdV"
+version = "3sqKbWkN"

@@ -8,6 +8,9 @@ hash = "9586940ec144452577455b61fd7c9f7ee123044a47255f9425be1bfcd4e842d5902b66c7
 url = "https://cdn.modrinth.com/data/codAaoxh/versions/vcVnfiCM/midnightlib-neoforge-1.10.0%2B1.21.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 9184487
+project-id = 488090
 [update.modrinth]
 mod-id = "codAaoxh"
 version = "vcVnfiCM"

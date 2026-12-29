@@ -1,5 +1,5 @@
 name = "terralith"
-filename = "Terralith_1.21.x_v2.6.2.jar"
+filename = "Terralith_1.21.1_v2.6.2_Neoforge.jar"
 side = "both"
 
 [download]
@@ -8,6 +8,9 @@ hash = "35298f1682567f63dc16658b04cee5498b30819f1c05f9712b4480d7f5eb17059db3b13a
 url = "https://cdn.modrinth.com/data/8oi3bsk5/versions/IY93YaEe/Terralith_1.21.1_v2.6.2_Neoforge.jar"
 
 [update]
+[update.curseforge]
+file-id = 8222737
+project-id = 513688
 [update.modrinth]
 mod-id = "8oi3bsk5"
 version = "IY93YaEe"

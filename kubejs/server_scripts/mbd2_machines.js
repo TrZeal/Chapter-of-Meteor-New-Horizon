@@ -2762,10 +2762,10 @@
             )
         }
 
-        // 血魔法 × 血魂苏生灵植进阶温室培育（T2 初级耕地：虚弱血命果 & 气血种子产气血核心；T3 中级耕地：饱满血命果）
+        // 血魔法 × 血魂苏生灵植进阶温室培育（T2 初级耕地：虚弱血命果 & 气血树苗产气血核心；T3 中级耕地：饱满血命果）
         var bloodMagicCrops = [
             ['weak_tau', 'neovitae:weak_tau', 'neovitae:weak_tau', 3, 2],
-            ['bloodwood_core', 'animusnv:bloodwood_seed', 'animusnv:blood_core', 1, 2],
+            ['bloodwood_core', 'animusnv:blood_sapling', 'animusnv:blood_core', 1, 2],
             ['strong_tau', 'neovitae:strong_tau', 'neovitae:strong_tau', 2, 3]
         ]
         for (var bmc = 0; bmc < bloodMagicCrops.length; bmc++) {
@@ -3082,11 +3082,15 @@
 
         var infMirrored = 0
         var infMirrorErrors = 0
+        var bootstrapAwakenedMirrored = false
         var tierStats = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 }
         var sampleT2Log = null
         var sampleT4Log = null
         for (var si = 0; si < infusionSnapshots.length; si++) {
             var snap = infusionSnapshots[si]
+            if (snap.id === 'cmnh:infusion/bootstrap_awakened_supremium_gemstone') {
+                bootstrapAwakenedMirrored = true
+            }
             try {
                 var tier = SEED_TIER_BY_ITEM[snap.outId] || 0
                 tierStats[tier] = (tierStats[tier] || 0) + 1
@@ -3168,6 +3172,26 @@
                 }
                 infMirrorErrors++
             }
+        }
+
+        // event.custom 新增的引导注魔配方没有 datapack 原始对象，显式补入星穹注魔祭坛 JEI 展示防止觉醒终极宝石看起来循环锁死
+        if (!bootstrapAwakenedMirrored) {
+            var bootCfg = SEED_TIER_CONFIG[1]
+            var bBoot = event.recipes.cmnh.starlight_infusion_altar()
+                .duration(bootCfg.duration)
+                .inputSource(bootCfg.source)
+                .outputItems('1x mysticalagriculture:awakened_supremium_gemstone')
+            if (manaFluidObj) {
+                bBoot.inputFluids($SizedFluidIngredient.of(manaFluidObj, bootCfg.mana))
+            }
+            bBoot.inputItems('1x mysticalagriculture:supremium_gemstone')
+            bBoot.inputItems('4x mysticalagriculture:cognizant_dust')
+            bBoot.inputItems('1x mysticalagriculture:air_essence')
+            bBoot.inputItems('1x mysticalagriculture:earth_essence')
+            bBoot.inputItems('1x mysticalagriculture:water_essence')
+            bBoot.inputItems('1x mysticalagriculture:fire_essence')
+            bBoot.id('cmnh:mbd2_infusion/cmnh_bootstrap_awakened_supremium_gemstone')
+            infMirrored++
         }
 
         var awkMirrored = 0

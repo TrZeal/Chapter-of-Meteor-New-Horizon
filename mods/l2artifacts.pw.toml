@@ -1,0 +1,16 @@
+name = "L2 Artifacts"
+filename = "l2artifacts-3.0.7.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "2fe60b8a4f9a8197a62f18fcc6b01f8ae575dbc3e1dda216a77c17e3b9dbace1470546eb0cf0eece3d11090f2ed9785b2667541bb5f51be2b9780d54ff07d80a"
+url = "https://cdn.modrinth.com/data/8RtpLoXH/versions/eE9tVLk9/l2artifacts-3.0.7.jar"
+
+[update]
+[update.curseforge]
+file-id = 7473148
+project-id = 659547
+[update.modrinth]
+mod-id = "8RtpLoXH"
+version = "eE9tVLk9"

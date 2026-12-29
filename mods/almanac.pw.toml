@@ -8,6 +8,9 @@ hash = "f7928461882dfa3ebc1d75021b44d75fd9327e2bbc92863a9638907c0d58acdab2413cd6
 url = "https://cdn.modrinth.com/data/Gi02250Z/versions/hvOxynOa/almanac-neoforge-1.21.1-1.26.11.1.jar"
 
 [update]
+[update.curseforge]
+file-id = 9415978
+project-id = 1115285
 [update.modrinth]
 mod-id = "Gi02250Z"
 version = "hvOxynOa"

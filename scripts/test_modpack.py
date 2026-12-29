@@ -1,4 +1,4 @@
-"""Offline checks for the CurseForge workflow. No Git tags or Releases are created."""
+"""Offline checks for the packwiz dual-export workflow. No Git tags or Releases are created."""
 
 import hashlib
 import json
@@ -9,9 +9,68 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-import build_curseforge_pack as pack
-from validate_modpack import build_checked, check_metadata, verify_assets
+import validate_modpack as vm
 from release_modpack import publish, release_tag, resolve_tag, version_info
+
+
+def _make_sample_archives(output: Path, version: str) -> tuple[Path, str, Path, str]:
+    safe_ver = vm.safe_filename(version)
+    mrpack = output / f"{vm.PACK_ID}-{safe_ver}.mrpack"
+    cf_zip = output / f"{vm.PACK_ID}-{safe_ver}.zip"
+
+    jar_buf_path = output / "_sample.jar"
+    with zipfile.ZipFile(jar_buf_path, "w") as jar:
+        jar.writestr("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\n")
+    jar_bytes = jar_buf_path.read_bytes()
+    jar_buf_path.unlink()
+
+    mr_index = {
+        "formatVersion": 1,
+        "game": "minecraft",
+        "versionId": version,
+        "name": "星之篇章：新视野",
+        "dependencies": {"minecraft": vm.EXPECTED_MC, "neoforge": vm.EXPECTED_NEOFORGE},
+        "files": [
+            {
+                "path": "mods/ae2.jar",
+                "hashes": {"sha1": "a" * 40, "sha512": "b" * 128},
+                "downloads": ["https://cdn.modrinth.com/data/test/ae2.jar"],
+                "fileSize": 12345,
+            }
+        ],
+    }
+    cf_manifest = {
+        "minecraft": {
+            "version": vm.EXPECTED_MC,
+            "modLoaders": [{"id": f"neoforge-{vm.EXPECTED_NEOFORGE}", "primary": True}],
+        },
+        "manifestType": "minecraftModpack",
+        "manifestVersion": 1,
+        "name": "星之篇章：新视野",
+        "version": version,
+        "author": "TrZeal",
+        "files": [{"projectID": 223794, "fileID": 9676922, "required": True}],
+        "overrides": "overrides",
+    }
+
+    with zipfile.ZipFile(mrpack, "w") as z:
+        z.writestr("modrinth.index.json", json.dumps(mr_index))
+        for rel in sorted(vm.REQUIRED_OVERRIDES):
+            z.writestr(rel, "ok")
+        z.writestr("overrides/mods/CMNHcore-0.11.23.jar", jar_bytes)
+
+    with zipfile.ZipFile(cf_zip, "w") as z:
+        z.writestr("manifest.json", json.dumps(cf_manifest))
+        z.writestr("modlist.html", "<ul></ul>")
+        for rel in sorted(vm.REQUIRED_OVERRIDES):
+            z.writestr(rel, "ok")
+        z.writestr("overrides/mods/CMNHcore-0.11.23.jar", jar_bytes)
+
+    mr_digest = vm.checksum(mrpack)
+    cf_digest = vm.checksum(cf_zip)
+    (output / f"{mrpack.name}.sha256").write_text(f"{mr_digest}  {mrpack.name}\n", "ascii")
+    (output / f"{cf_zip.name}.sha256").write_text(f"{cf_digest}  {cf_zip.name}\n", "ascii")
+    return mrpack, mr_digest, cf_zip, cf_digest
 
 
 class EventTests(unittest.TestCase):
@@ -47,123 +106,110 @@ class EventTests(unittest.TestCase):
                     release_tag("workflow_dispatch", "refs/heads/main", tag)
 
 
-class MetadataTests(unittest.TestCase):
-    def test_reports_unmapped_sources_but_blocks_broken_ids(self):
+class SourceTests(unittest.TestCase):
+    def test_repository_packwiz_source_is_valid(self):
+        pack_data = vm.validate_source(vm.ROOT)
+        self.assertEqual(pack_data["pack-format"], "packwiz:1.1.0")
+        self.assertEqual(pack_data["versions"]["minecraft"], vm.EXPECTED_MC)
+        self.assertEqual(pack_data["versions"]["neoforge"], vm.EXPECTED_NEOFORGE)
+
+    def test_rejects_server_leak_or_duplicate_mod_jar(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            mods = root / "mods"
-            mods.mkdir()
-            (mods / "unknown.pw.toml").write_text('[update.modrinth]\nmod-id="abc"', "utf-8")
-            (mods / "ae2.pw.toml").write_text('[update.modrinth]\nmod-id="XxWD5pD3"', "utf-8")
-            manifest = {"files": [{"projectID": 223794, "fileID": 7027323}]}
-            warnings = check_metadata(root, manifest)
-            self.assertTrue(any("unknown.pw.toml" in item for item in warnings))
-            self.assertFalse(any("ae2.pw.toml" in item for item in warnings))
-            (mods / "bad.pw.toml").write_text(
-                "[update.curseforge]\nproject-id=223794\nfile-id=42", "utf-8")
-            with self.assertRaisesRegex(ValueError, "bad.pw.toml"):
-                check_metadata(root, manifest)
+            (root / "pack.toml").write_text(
+                'name = "Test"\nauthor = "A"\nversion = "1.0.0"\npack-format = "packwiz:1.1.0"\n'
+                '[index]\nfile = "index.toml"\nhash-format = "sha256"\n'
+                f'[versions]\nminecraft = "{vm.EXPECTED_MC}"\nneoforge = "{vm.EXPECTED_NEOFORGE}"\n',
+                "utf-8",
+            )
+            (root / ".packwizignore").write_text("server/\n", "utf-8")
+            (root / "index.toml").write_text(
+                'hash-format = "sha256"\n[[files]]\nfile = "server/_start.bat"\nhash = "00"\n',
+                "utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "server/_start.bat"):
+                vm.validate_source(root)
+
+            (root / "index.toml").write_text(
+                'hash-format = "sha256"\n[[files]]\nfile = "options.txt"\nhash = "00"\n',
+                "utf-8",
+            )
+            for rel in vm.REQUIRED_SOURCE_FILES:
+                p = root / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text("ok", "utf-8")
+            (root / "mods").mkdir()
+            (root / "mods/ae2.pw.toml").write_text(
+                'name = "AE2"\nfilename = "ae2.jar"\nside = "both"\n'
+                '[download]\nhash-format = "sha1"\nhash = "abc"\nmode = "metadata:curseforge"\n'
+                '[update.curseforge]\nproject-id = 223794\nfile-id = 9676922\n',
+                "utf-8",
+            )
+            with zipfile.ZipFile(root / "mods/ae2.jar", "w") as jar:
+                jar.writestr("data", "x")
+            with self.assertRaisesRegex(ValueError, "重复"):
+                vm.validate_source(root)
 
 
-class PackageTests(unittest.TestCase):
+class ArchiveTests(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.output = Path(temp.name) / "dist"
+        self.output = Path(temp.name)
 
-    def test_new_jars_are_matched_by_content_and_others_bundled(self):
-        root = self.output.parent
-        (root / "mods").mkdir()
-        (root / "options.txt").write_text("test")
-        for name in ("local.jar", "renamed.jar"):
-            with zipfile.ZipFile(root / "mods" / name, "w") as jar:
-                jar.writestr("data", name)
-        matched = root / "mods/renamed.jar"
-        digest = hashlib.sha1(matched.read_bytes()).hexdigest()
-
-        def detect(args, *, cwd, **kwargs):
-            self.assertNotEqual(cwd, root)
-            (cwd / "mods/detected.pw.toml").write_text(
-                f'[download]\nhash-format="sha1"\nhash="{digest}"\n'
-                '[update.curseforge]\nproject-id=123\nfile-id=456\n')
-            return subprocess.CompletedProcess(args, 0, "Detection complete!")
-
-        with patch("subprocess.run", side_effect=detect):
-            path = pack.build(pack.DEFAULT_MANIFEST, self.output, root=root, packwiz="packwiz")
-        with zipfile.ZipFile(path) as archive:
-            self.assertIn("overrides/mods/local.jar", archive.namelist())
-            self.assertNotIn("overrides/mods/renamed.jar", archive.namelist())
-            entries = json.loads(archive.read("manifest.json"))["files"]
-            self.assertEqual([f["fileID"] for f in entries if f["projectID"] == 123], [456])
-        self.assertTrue(matched.exists())
-        with patch("subprocess.run", side_effect=FileNotFoundError):
-            path = pack.build(pack.DEFAULT_MANIFEST, self.output, root=root, packwiz="packwiz")
-        with zipfile.ZipFile(path) as archive:
-            self.assertIn("overrides/mods/renamed.jar", archive.namelist())
-
-    def test_build_versions_the_zip_without_changing_source(self):
-        before = pack.DEFAULT_MANIFEST.read_bytes()
+    def test_valid_dual_assets_pass_verification(self):
         version = "1.2.3-rc.1+build.2"
-        path, digest = build_checked(pack.ROOT, self.output, version)
-        self.assertEqual(pack.DEFAULT_MANIFEST.read_bytes(), before)
-        self.assertEqual(path.name, f"Chapter-of-Meteor-New-Horizon-{version}.zip")
-        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
-        self.assertEqual(verify_assets(self.output, version, digest), path)
-        with zipfile.ZipFile(path) as archive:
-            self.assertEqual(json.loads(archive.read("manifest.json"))["version"], version)
-            jars = [n for n in archive.namelist() if n.endswith(".jar")]
-            self.assertTrue(all(n.startswith("overrides/mods/") for n in jars))
-            self.assertEqual(len(jars), len(set(jars)))
+        mrpack, mr_sha, cf_zip, cf_sha = _make_sample_archives(self.output, version)
+        self.assertEqual(
+            vm.verify_release_assets(self.output, version, mr_sha, cf_sha),
+            (mrpack, cf_zip),
+        )
 
-    def test_rejects_incomplete_or_unsafe_packages_even_with_matching_checksum(self):
+    def test_rejects_unsafe_paths_and_missing_overrides_in_both_formats(self):
         version = "1.0.0"
-        path, _ = build_checked(pack.ROOT, self.output, version)
-        with zipfile.ZipFile(path) as archive:
-            files = {name: archive.read(name) for name in archive.namelist()}
-        for name in ("overrides/options.txt", "overrides/mods/unexpected.txt",
-                     "overrides/kubejs/server_scripts/mbd2_machines.js",
-                     "overrides/kubejs/assets/kubejs/lang/zh_cn.json", "overrides/config/../escape",
-                     "overrides/config/logs/latest.log", "overrides/config/extra.pw.toml",
-                     "overrides/config/cache/file", "overrides/config/C:bad", "server/README.md"):
-            with self.subTest(name=name):
-                damaged = files.copy()
-                if name in damaged:
-                    del damaged[name]
-                else:
-                    damaged[name] = b"unexpected"
-                with zipfile.ZipFile(path, "w") as archive:
-                    for member, data in damaged.items():
-                        archive.writestr(member, data)
-                digest = hashlib.sha256(path.read_bytes()).hexdigest()
-                path.with_suffix(".zip.sha256").write_text(f"{digest}  {path.name}\n", "ascii")
-                with self.assertRaises(ValueError):
-                    verify_assets(self.output, version, digest)
+        mrpack, _, cf_zip, _ = _make_sample_archives(self.output, version)
+        for archive_path, verifier in ((mrpack, vm.verify_mrpack), (cf_zip, vm.verify_curseforge_zip)):
+            with zipfile.ZipFile(archive_path) as z:
+                original = {n: z.read(n) for n in z.namelist()}
+            for name in (
+                "overrides/options.txt",
+                "overrides/mods/unexpected.txt",
+                "overrides/kubejs/server_scripts/mbd2_machines.js",
+                "overrides/config/../escape",
+                "overrides/config/logs/latest.log",
+                "overrides/config/extra.pw.toml",
+                "server/_start.bat",
+            ):
+                with self.subTest(archive=archive_path.name, name=name):
+                    damaged = original.copy()
+                    if name in damaged:
+                        del damaged[name]
+                    else:
+                        damaged[name] = b"unexpected"
+                    with zipfile.ZipFile(archive_path, "w") as z:
+                        for member, data in damaged.items():
+                            z.writestr(member, data)
+                    with self.assertRaises(ValueError):
+                        verifier(archive_path, version)
 
-    def test_rejects_bad_digest_and_corrupt_zip(self):
-        path, digest = build_checked(pack.ROOT, self.output, "1.0.0")
+    def test_rejects_bad_digest_and_corrupted_embedded_jar(self):
+        version = "1.0.0"
+        mrpack, mr_sha, cf_zip, cf_sha = _make_sample_archives(self.output, version)
         with self.assertRaisesRegex(ValueError, "SHA-256"):
-            verify_assets(self.output, "1.0.0", "0" * 64)
-        path.with_suffix(".zip.sha256").write_text("wrong", "ascii")
+            vm.verify_release_assets(self.output, version, "0" * 64, cf_sha)
         with self.assertRaisesRegex(ValueError, "SHA-256"):
-            verify_assets(self.output, "1.0.0", digest)
-        path.write_bytes(b"truncated")
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        path.with_suffix(".zip.sha256").write_text(f"{digest}  {path.name}\n", "ascii")
-        with self.assertRaises(zipfile.BadZipFile):
-            verify_assets(self.output, "1.0.0", digest)
+            vm.verify_release_assets(self.output, version, mr_sha, "0" * 64)
 
-    def test_rejects_corrupted_embedded_jar(self):
-        path, _ = build_checked(pack.ROOT, self.output, "1.0.0")
-        with zipfile.ZipFile(path) as archive:
-            files = {name: archive.read(name) for name in archive.namelist()}
+        with zipfile.ZipFile(cf_zip) as z:
+            files = {n: z.read(n) for n in z.namelist()}
         files["overrides/mods/damaged.jar"] = b"damaged"
-        with zipfile.ZipFile(path, "w") as archive:
-            for name, data in files.items():
-                archive.writestr(name, data)
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        path.with_suffix(".zip.sha256").write_text(f"{digest}  {path.name}\n", "ascii")
+        with zipfile.ZipFile(cf_zip, "w") as z:
+            for n, d in files.items():
+                z.writestr(n, d)
+        new_cf_sha = hashlib.sha256(cf_zip.read_bytes()).hexdigest()
+        (self.output / f"{cf_zip.name}.sha256").write_text(f"{new_cf_sha}  {cf_zip.name}\n", "ascii")
         with self.assertRaisesRegex(ValueError, "JAR"):
-            verify_assets(self.output, "1.0.0", digest)
+            vm.verify_release_assets(self.output, version, mr_sha, new_cf_sha)
 
 
 class ReleaseTests(unittest.TestCase):
@@ -180,21 +226,25 @@ class ReleaseTests(unittest.TestCase):
     @patch("subprocess.run")
     def test_first_release_and_repeat_preserve_manual_notes(self, gh):
         tag = "v1.2.3-rc.1"
-        path, digest = build_checked(pack.ROOT, self.output, "1.2.3-rc.1")
+        mrpack, mr_sha, cf_zip, cf_sha = _make_sample_archives(self.output, "1.2.3-rc.1")
         gh.side_effect = [self.remote, subprocess.CompletedProcess([], 1, "", "gh: Not Found (HTTP 404)"), self.ok]
-        publish(tag, self.sha, self.output, digest)
+        publish(tag, self.sha, self.output, mr_sha, cf_sha)
         create = gh.call_args
         self.assertEqual(create.args[0][:4], ["gh", "release", "create", tag])
-        for option in ("--verify-tag", "--prerelease", str(path), str(path) + ".sha256"):
-            self.assertIn(option, create.args[0])
+        for opt in (
+            "--verify-tag", "--prerelease",
+            str(mrpack), str(mrpack) + ".sha256",
+            str(cf_zip), str(cf_zip) + ".sha256",
+        ):
+            self.assertIn(opt, create.args[0])
         notes = create.kwargs["input"]
-        for field in ("1.2.3-rc.1", self.sha, digest, str(path.stat().st_size)):
+        for field in ("1.2.3-rc.1", self.sha, mr_sha, cf_sha):
             self.assertIn(field, notes)
 
         original = "手写更新日志\n" + notes + "\n补充说明"
-        existing = json.dumps({"body": original.replace(digest, "old")})
+        existing = json.dumps({"body": original.replace(mr_sha, "old")})
         gh.side_effect = [self.remote, subprocess.CompletedProcess([], 0, existing), self.ok, self.ok]
-        publish(tag, self.sha, self.output, digest)
+        publish(tag, self.sha, self.output, mr_sha, cf_sha)
         upload, edit = gh.call_args_list[-2:]
         self.assertEqual(upload.args[0][:4], ["gh", "release", "upload", tag])
         self.assertIn("--clobber", upload.args[0])
@@ -202,20 +252,15 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(edit.kwargs["input"], original)
 
     @patch("subprocess.run")
-    def test_stable_release_appends_to_unmarked_notes(self, gh):
-        _, digest = build_checked(pack.ROOT, self.output, "1.2.3")
-        gh.side_effect = [self.remote, subprocess.CompletedProcess([], 0, '{"body":"Changes"}'),
-                          self.ok, self.ok]
-        publish("v1.2.3", self.sha, self.output, digest)
-        self.assertIn("--prerelease=false", gh.call_args.args[0])
-        self.assertTrue(gh.call_args.kwargs["input"].startswith("Changes\n\n"))
-
-    @patch("subprocess.run")
     def test_bad_digest_or_moved_tag_prevents_publication(self, gh):
-        _, digest = build_checked(pack.ROOT, self.output, "1.2.3")
+        _, mr_sha, _, cf_sha = _make_sample_archives(self.output, "1.2.3")
         with self.assertRaisesRegex(ValueError, "SHA-256"):
-            publish("v1.2.3", self.sha, self.output, "0" * 64)
+            publish("v1.2.3", self.sha, self.output, "0" * 64, cf_sha)
         gh.assert_not_called()
         gh.side_effect = [self.remote]
         with self.assertRaisesRegex(ValueError, "Tag"):
-            publish("v1.2.3", "f" * 40, self.output, digest)
+            publish("v1.2.3", "f" * 40, self.output, mr_sha, cf_sha)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -8,6 +8,9 @@ hash = "4060291c22073df88e5f79e5f458dc9f3b98ac70d4ea4f13f18bf774a8b18edba7e4c2cb
 url = "https://cdn.modrinth.com/data/9s6osm5g/versions/hKRoaPL6/cloth-config-15.0.166-neoforge.jar"
 
 [update]
+[update.curseforge]
+file-id = 10271212
+project-id = 348521
 [update.modrinth]
 mod-id = "9s6osm5g"
-version = "15.0.166+neoforge"
+version = "hKRoaPL6"

@@ -1,5 +1,5 @@
 name = "better_modlist"
-filename = "[更好的模组列表] better_modlist-21.1.5.jar"
+filename = "better_modlist-21.1.5.jar"
 side = "both"
 
 [download]
@@ -8,6 +8,9 @@ hash = "65f47d2e3d72d9411dd07ac0740c771a1ea2693a1e72d69b83ba7edf3b20abf67510abc8
 url = "https://cdn.modrinth.com/data/sbpqhzIG/versions/QRL2q28j/better_modlist-21.1.5.jar"
 
 [update]
+[update.curseforge]
+file-id = 9265342
+project-id = 1089803
 [update.modrinth]
 mod-id = "sbpqhzIG"
 version = "QRL2q28j"

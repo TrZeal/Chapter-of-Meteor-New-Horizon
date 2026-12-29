@@ -1,0 +1,16 @@
+name = "L2 Weaponry"
+filename = "l2weaponry-3.1.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "f54c5e0b50d4e6a2703aa99e16d6249e9d69f270eb3c8686a241fed3b3b7421d506f09f581c7cc58b4f3c945d0e81a9396d5d026fb61c28630ad37ebe8ac8ace"
+url = "https://cdn.modrinth.com/data/7q7kOZix/versions/SxvXBKBF/l2weaponry-3.1.4.jar"
+
+[update]
+[update.curseforge]
+file-id = 8582042
+project-id = 843723
+[update.modrinth]
+mod-id = "7q7kOZix"
+version = "SxvXBKBF"

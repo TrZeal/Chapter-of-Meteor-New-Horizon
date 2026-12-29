@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "simcreative:block/domain_proxy" }
+  }
+}

@@ -7,6 +7,7 @@ hash-format = "sha1"
 hash = "c795402c73988ed0c03ce61767f9606aa1d606d8"
 mode = "metadata:curseforge"
 
+[update]
 [update.curseforge]
-project-id = 238086
 file-id = 9396059
+project-id = 238086

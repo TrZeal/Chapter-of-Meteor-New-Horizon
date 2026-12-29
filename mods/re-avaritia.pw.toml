@@ -8,6 +8,9 @@ hash = "9cb1a81a19fcd36f62a4525ef8062fb9ad4e415231184b7bc4574d9dc200d80e556b846d
 url = "https://cdn.modrinth.com/data/QeB3NRC5/versions/hy0E9Mz3/Re-Avaritia-neoforge-1.21.1-1.4.5.jar"
 
 [update]
+[update.curseforge]
+file-id = 10105989
+project-id = 623969
 [update.modrinth]
 mod-id = "QeB3NRC5"
-version = "1.4.5+neoforge-1.21.1"
+version = "hy0E9Mz3"

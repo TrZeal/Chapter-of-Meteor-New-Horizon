@@ -1,0 +1,13 @@
+name = "星之篇章：新视野"
+author = "TrZeal"
+version = "0.1.5"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "ab9afbaadc54d10ce3181f4b9dac005b48d0900b13ed588f1e32fdeea4d0466a"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.268"
