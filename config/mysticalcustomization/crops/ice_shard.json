@@ -1,0 +1,19 @@
+{
+  "name": "寒冰碎片",
+  "type": "mysticalagriculture:resource",
+  "tier": "mysticalagriculture:3",
+  "ingredient": {
+    "item": "ad_astra:ice_shard"
+  },
+  "color": "8fe3ff",
+  "textures": {
+    "flower": "mysticalagriculture:block/flower_rock",
+    "essence": "mysticalagriculture:item/essence_gem",
+    "seeds": "mysticalagriculture:item/mystical_seeds"
+  },
+  "recipes": {
+    "crafting": false,
+    "infusion": false,
+    "reprocessor": false
+  }
+}

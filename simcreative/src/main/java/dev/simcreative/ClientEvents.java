@@ -6,10 +6,12 @@ import dev.simcreative.domain.DomainGateRenderer;
 import dev.simcreative.domain.DomainPylonRenderer;
 import dev.simcreative.domain.DomainSimulatorScreen;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.common.NeoForge;
 
 /** Client-only screen, model loader, block entity renderer, and tooltip component registrations. */
 public final class ClientEvents {
@@ -24,6 +26,7 @@ public final class ClientEvents {
         modBus.addListener(ClientEvents::registerGeometryLoaders);
         modBus.addListener(ClientEvents::registerTooltipComponents);
         modBus.addListener(ClientEvents::registerRenderers);
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, e -> UnitTierConfig.clearClientSnapshot());
         DisplaySpoofClientEvents.register();
     }
 

@@ -23,7 +23,7 @@ public class BrandingControlMixin {
             ordinal = 0
     )
     private static BiConsumer<Integer, String> cmnh$spoofBrandingLine(BiConsumer<Integer, String> consumer) {
-        if (consumer == null) return null;
+        if (consumer == null || !DisplaySpoofHelper.isTitleScreenActive()) return consumer;
         return (line, text) -> consumer.accept(line, DisplaySpoofHelper.spoofString(text));
     }
 
@@ -34,7 +34,7 @@ public class BrandingControlMixin {
             ordinal = 0
     )
     private static BiConsumer<Integer, String> cmnh$spoofAboveCopyrightLine(BiConsumer<Integer, String> consumer) {
-        if (consumer == null) return null;
+        if (consumer == null || !DisplaySpoofHelper.isTitleScreenActive()) return consumer;
         return (line, text) -> consumer.accept(line, DisplaySpoofHelper.spoofString(text));
     }
 }

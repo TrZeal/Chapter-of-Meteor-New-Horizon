@@ -58,6 +58,30 @@ public final class ModItems {
         @Override
         public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
             addDiskTooltip(stack, tooltip, false, capacity());
+            int restricted = 0;
+            boolean policyInvalid = false;
+            for (String id : DiskData.entries(stack)) {
+                ItemStack bare = AuthorityService.stackForId(id);
+                if (bare.isEmpty()) continue;
+                Optional<UnitTierConfig.Eligibility> opt = UnitTierConfig.checkForClientTooltip(bare, tier);
+                if (opt.isEmpty()) break;
+                UnitTierConfig.Eligibility elig = opt.get();
+                if (elig == UnitTierConfig.Eligibility.CONFIG_INVALID) {
+                    policyInvalid = true;
+                    break;
+                }
+                if (elig != UnitTierConfig.Eligibility.ALLOWED) {
+                    restricted++;
+                }
+            }
+            if (policyInvalid) {
+                tooltip.add(Component.translatable("tooltip.simcreative.disk.policy_invalid")
+                        .withStyle(ChatFormatting.RED));
+            } else if (restricted > 0) {
+                tooltip.add(Component.translatable("tooltip.simcreative.disk.restricted",
+                        Component.literal(String.valueOf(restricted)).withStyle(ChatFormatting.RED))
+                        .withStyle(ChatFormatting.GRAY));
+            }
         }
 
         @Override

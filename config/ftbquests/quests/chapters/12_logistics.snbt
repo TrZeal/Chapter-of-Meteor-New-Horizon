@@ -15,7 +15,7 @@
     {
       id: "25CA5815957EC123",
       title: "物流管网总览",
-      description: ["围绕不同介质与厂房尺度搭配四套各有所长的物流管网，能让全基地传输既清爽又高效：", "", "1、&b顶排·弯曲管道&r：自由曲线走线、单格叠多根，并支持直接输送植物魔法魔力与新生魔艺魔源；", "2、&e中上·工业管网&r：现代工业化同格三合一产线管、奥瑞物流能量管与跨区货运无人机；", "3、&6中下·气动物流&r：全向漏斗、物流框架与压力管物流模块；", "4、&d底排·魔法与ME&r：存储讲台、军团索引网络到奥术ME总线与P2P总网。"],
+      description: ["围绕不同介质与厂房尺度搭配四套各有所长的物流管网，能让全基地传输既清爽又高效：", "", "1、&b顶排·弯曲管道&r：自由曲线走线、单格叠多根，并支持直接输送植物魔法魔力与新生魔艺魔源；", "2、&e中上·工业管网&r：末影接口同格多合一导管、奥瑞物流能量管与跨区货运无人机；", "3、&6中下·气动物流&r：全向漏斗、物流框架与压力管物流模块；", "4、&d底排·魔法与ME&r：存储讲台、军团索引网络到奥术ME总线与P2P总网。"],
       icon: {
         id: "curvy_pipes:medium_item_pipe"
       },
@@ -253,29 +253,29 @@
     },
     {
       id: "61111E61858632C7",
-      title: "MI 同格产线管",
-      description: ["现代工业化最精妙的紧凑物流：&e同一方块内可并存最多3根不同管道&r（例如1物品管+1流体管+1线缆，或不同颜色的同种管道）。", "", "&b扳手操作&r：用扳手右键接口可切输入/输出/双向，空手右键物品管接口可打开过滤白名单与优先级；给管道染色后不同颜色永不串接，非常适合高密度化工厂排管。"],
+      title: "末影接口同格多合一导管",
+      description: ["末影接口的高密度紧凑物流：&e同一方块内可并存物品、流体、能量与红石等多种导管&r，并可贴附导管伪装板完全隐藏在墙面中。", "", "&b扳手与通道管理&r：使用以太扳手右键接口可逐面配置输入/输出、16 色频道与过滤器，且无需拆机即可切换单类导管视图；若铺设 ME 网络干线，则统一使用专用的&d奥术智能线缆&r与&d奥术致密智能线缆&r。"],
       icon: {
-        id: "modern_industrialization:item_pipe"
+        id: "enderio:conduit"
       },
       tasks: [
         {
           id: "32FEC5275EE560BD",
           type: "item",
-          item: "modern_industrialization:item_pipe",
-          title: "物品管道"
+          item: "enderio:conduit_binder",
+          title: "导管粘合剂"
         },
         {
           id: "58AECA2ED483B1D1",
           type: "item",
-          item: "modern_industrialization:fluid_pipe",
-          title: "流体管道"
+          item: "enderio:conduit",
+          title: "末影导管"
         },
         {
           id: "1A7BBB119D4A21F0",
           type: "item",
-          item: "modern_industrialization:wrench",
-          title: "扳手"
+          item: "enderio:yeta_wrench",
+          title: "以太扳手"
         }
       ],
       rewards: [

@@ -35,6 +35,9 @@ public enum DomainBlessing {
 
     private static final int LONG_DURATION = 20 * 60 * 10; // 10 minutes per pick, refreshed across floors
     public static final String PERSISTENT_EFFECTS_TAG = "simcreative_domain_effects";
+    public static final String PERSISTENT_EFFECT_ENTRIES_TAG = "simcreative_domain_effect_entries";
+    public static final String SPEC_INVIS_TAG = "simcreative_domain_spec_invis";
+    public static final String SPEC_ABILITIES_TAG = "simcreative_domain_spec_abilities";
 
     public final String id;
     public final String titleKey;
@@ -99,36 +102,146 @@ public enum DomainBlessing {
     }
 
     /**
-     * Applies a domain-scoped status effect (Endless Blessing or Leyline Disorder) and records its ID
-     * in player persistent NBT so it is always stripped upon leaving, disconnecting, or relogging outside.
+     * Applies a domain-scoped status effect (Endless Blessing or Leyline Disorder) while preserving any
+     * pre-existing native/external potion or curio effect of the same type:
+     * - Records ONLY when player.addEffect(effect) actually returns true.
+     * - Records both the domain grant's expiry timestamp (grantExpireAt) and any overridden external
+     *   effect's real expiry timestamp (prevExpireAt = now + origDuration).
+     * - On clearDomainEffects, never removes an effect that was later replaced by a stronger/newer external
+     *   potion, and restores an overridden external effect ONLY for its remaining unexpired duration.
      */
     public static void grantDomainEffect(ServerPlayer player, MobEffectInstance effect) {
         if (player == null || effect == null) return;
-        player.addEffect(effect);
         ResourceLocation id = BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value());
         if (id == null) return;
         String idStr = id.toString();
+        long now = player.level().getGameTime();
+        long grantExpireAt = effect.isInfiniteDuration() ? -1L : (now + effect.getDuration());
+
         CompoundTag data = player.getPersistentData();
-        ListTag list = data.getList(PERSISTENT_EFFECTS_TAG, Tag.TAG_STRING);
-        for (int i = 0; i < list.size(); i++) {
-            if (idStr.equals(list.getString(i))) return;
+        ListTag entries = data.getList(PERSISTENT_EFFECT_ENTRIES_TAG, Tag.TAG_COMPOUND);
+        for (int i = 0; i < entries.size(); i++) {
+            CompoundTag rec = entries.getCompound(i);
+            if (idStr.equals(rec.getString("id"))) {
+                if (player.addEffect(effect)) {
+                    rec.putInt("grantAmp", effect.getAmplifier());
+                    rec.putLong("grantExpireAt", grantExpireAt);
+                    data.put(PERSISTENT_EFFECT_ENTRIES_TAG, entries);
+                }
+                return;
+            }
         }
-        list.add(StringTag.valueOf(idStr));
-        data.put(PERSISTENT_EFFECTS_TAG, list);
+
+        MobEffectInstance existing = player.getEffect(effect.getEffect());
+        if (existing == null) {
+            if (!player.addEffect(effect)) return;
+            CompoundTag rec = new CompoundTag();
+            rec.putString("id", idStr);
+            rec.putInt("grantAmp", effect.getAmplifier());
+            rec.putLong("grantExpireAt", grantExpireAt);
+            rec.putBoolean("hadPrev", false);
+            entries.add(rec);
+            data.put(PERSISTENT_EFFECT_ENTRIES_TAG, entries);
+            return;
+        }
+
+        // Player already has a native/external effect: only override if domain effect is strictly stronger
+        boolean domainStronger = effect.getAmplifier() > existing.getAmplifier()
+                || (effect.getAmplifier() == existing.getAmplifier()
+                && !existing.isInfiniteDuration()
+                && effect.getDuration() > existing.getDuration());
+        if (!domainStronger) {
+            return;
+        }
+
+        int prevAmp = existing.getAmplifier();
+        boolean prevInf = existing.isInfiniteDuration();
+        long prevExpireAt = prevInf ? -1L : (now + existing.getDuration());
+        boolean prevAmb = existing.isAmbient();
+        boolean prevVis = existing.isVisible();
+        boolean prevIcon = existing.showIcon();
+
+        if (!player.addEffect(effect)) return;
+
+        CompoundTag rec = new CompoundTag();
+        rec.putString("id", idStr);
+        rec.putInt("grantAmp", effect.getAmplifier());
+        rec.putLong("grantExpireAt", grantExpireAt);
+        rec.putBoolean("hadPrev", true);
+        rec.putInt("prevAmp", prevAmp);
+        rec.putBoolean("prevInf", prevInf);
+        rec.putLong("prevExpireAt", prevExpireAt);
+        rec.putBoolean("prevAmb", prevAmb);
+        rec.putBoolean("prevVis", prevVis);
+        rec.putBoolean("prevIcon", prevIcon);
+        entries.add(rec);
+        data.put(PERSISTENT_EFFECT_ENTRIES_TAG, entries);
     }
 
-    /** Removes every domain-granted blessing/leyline effect tracked on this player. */
+    /** Removes only domain-granted effects still owned by this system and restores unexpired external effects. */
     public static void clearDomainEffects(ServerPlayer player) {
         if (player == null) return;
         CompoundTag data = player.getPersistentData();
-        if (!data.contains(PERSISTENT_EFFECTS_TAG, Tag.TAG_LIST)) return;
-        ListTag list = data.getList(PERSISTENT_EFFECTS_TAG, Tag.TAG_STRING);
-        for (int i = 0; i < list.size(); i++) {
-            ResourceLocation loc = ResourceLocation.tryParse(list.getString(i));
-            if (loc == null) continue;
-            Optional<Holder.Reference<MobEffect>> holder = BuiltInRegistries.MOB_EFFECT.getHolder(loc);
-            holder.ifPresent(player::removeEffect);
+        long now = player.level().getGameTime();
+        if (data.contains(PERSISTENT_EFFECT_ENTRIES_TAG, Tag.TAG_LIST)) {
+            ListTag entries = data.getList(PERSISTENT_EFFECT_ENTRIES_TAG, Tag.TAG_COMPOUND);
+            for (int i = 0; i < entries.size(); i++) {
+                CompoundTag rec = entries.getCompound(i);
+                ResourceLocation loc = ResourceLocation.tryParse(rec.getString("id"));
+                if (loc == null) continue;
+                Optional<Holder.Reference<MobEffect>> holder = BuiltInRegistries.MOB_EFFECT.getHolder(loc);
+                if (holder.isEmpty()) continue;
+
+                MobEffectInstance cur = player.getEffect(holder.get());
+                if (cur == null) {
+                    // Domain effect already expired or was cleared externally; do NOT resurrect old external potions
+                    continue;
+                }
+                int grantAmp = rec.getInt("grantAmp");
+                long grantExpireAt = rec.getLong("grantExpireAt");
+                boolean stillDomainOwned;
+                if (cur.getAmplifier() != grantAmp) {
+                    stillDomainOwned = false;
+                } else if (grantExpireAt < 0L) {
+                    stillDomainOwned = cur.isInfiniteDuration();
+                } else {
+                    stillDomainOwned = !cur.isInfiniteDuration()
+                            && Math.abs((now + cur.getDuration()) - grantExpireAt) <= 40L;
+                }
+                if (!stillDomainOwned) {
+                    // Current effect does not match our grant (e.g. cleared and replaced by a shorter/weaker external potion)
+                    continue;
+                }
+                player.removeEffect(holder.get());
+                if (rec.getBoolean("hadPrev")) {
+                    if (rec.getBoolean("prevInf")) {
+                        player.addEffect(new MobEffectInstance(
+                                holder.get(), MobEffectInstance.INFINITE_DURATION,
+                                Math.max(0, rec.getInt("prevAmp")),
+                                rec.getBoolean("prevAmb"), rec.getBoolean("prevVis"), rec.getBoolean("prevIcon")));
+                    } else {
+                        long remaining = rec.getLong("prevExpireAt") - now;
+                        if (remaining > 0L) {
+                            int dur = (int) Math.min(Integer.MAX_VALUE, remaining);
+                            player.addEffect(new MobEffectInstance(
+                                    holder.get(), dur, Math.max(0, rec.getInt("prevAmp")),
+                                    rec.getBoolean("prevAmb"), rec.getBoolean("prevVis"), rec.getBoolean("prevIcon")));
+                        }
+                    }
+                }
+            }
+            data.remove(PERSISTENT_EFFECT_ENTRIES_TAG);
         }
-        data.remove(PERSISTENT_EFFECTS_TAG);
+        // Backwards compatibility: clean up legacy string-list tag if present from older saves
+        if (data.contains(PERSISTENT_EFFECTS_TAG, Tag.TAG_LIST)) {
+            ListTag list = data.getList(PERSISTENT_EFFECTS_TAG, Tag.TAG_STRING);
+            for (int i = 0; i < list.size(); i++) {
+                ResourceLocation loc = ResourceLocation.tryParse(list.getString(i));
+                if (loc == null) continue;
+                Optional<Holder.Reference<MobEffect>> holder = BuiltInRegistries.MOB_EFFECT.getHolder(loc);
+                holder.ifPresent(player::removeEffect);
+            }
+            data.remove(PERSISTENT_EFFECTS_TAG);
+        }
     }
 }

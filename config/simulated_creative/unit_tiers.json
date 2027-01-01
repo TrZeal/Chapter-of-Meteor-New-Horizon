@@ -1,4 +1,1149 @@
 {
-  "_comment": "match: exact item id, namespace:*, *, or #tag; minTier: 1-4; highest matching minTier wins",
-  "rules": []
+  "_comment": "Ordinary Creative Resource Units (I-V) tier & ban policy. General Creative Unit (simcreative:creative_unit) is exempt. minTier is strictly 1-5 (never use 6 for bans); use banned_items / banned_tags / banned_namespaces for ordinary-disk bans.",
+  "banned_items": [
+    "ad_astra:tier_1_rocket",
+    "ad_astra:tier_2_rocket",
+    "ad_astra:tier_3_rocket",
+    "ad_astra:tier_4_rocket",
+    "ae2:creative_energy_cell",
+    "ae2:creative_storage_cell",
+    "ars_nouveau:creative_source_jar",
+    "ars_nouveau:creative_spell_book",
+    "avaritia:infinity",
+    "avaritia:infinity_axe",
+    "avaritia:infinity_boots",
+    "avaritia:infinity_bow",
+    "avaritia:infinity_bucket",
+    "avaritia:infinity_catalyst",
+    "avaritia:infinity_chest",
+    "avaritia:infinity_chestplate",
+    "avaritia:infinity_clock",
+    "avaritia:infinity_crossbow",
+    "avaritia:infinity_elytra",
+    "avaritia:infinity_helmet",
+    "avaritia:infinity_hoe",
+    "avaritia:infinity_ingot",
+    "avaritia:infinity_mace",
+    "avaritia:infinity_nugget",
+    "avaritia:infinity_pants",
+    "avaritia:infinity_pickaxe",
+    "avaritia:infinity_ring",
+    "avaritia:infinity_shield",
+    "avaritia:infinity_shovel",
+    "avaritia:infinity_sword",
+    "avaritia:infinity_totem",
+    "avaritia:infinity_trident",
+    "avaritia:infinity_umbrella",
+    "avaritia:infinity_upgrade",
+    "avaritia_expand:infinity_book",
+    "avaritia_expand:infinity_bottle",
+    "avaritia_expand:infinity_shears",
+    "avaritia_expand:infinity_tnt_block",
+    "avaritia_integration:alloy_infinity",
+    "avaritia_integration:asgard_dandelion",
+    "avaritia_integration:asgard_dandelion_floating",
+    "avaritia_integration:creative_compound",
+    "avaritia_integration:creative_compressed_iron",
+    "avaritia_integration:creative_mechanism",
+    "avaritia_integration:efficiency_addon_infinity",
+    "avaritia_integration:enriched_infinity",
+    "avaritia_integration:infinity_advanced_solar_generator",
+    "avaritia_integration:infinity_bolt",
+    "avaritia_integration:infinity_capacitor",
+    "avaritia_integration:infinity_control_circuit",
+    "avaritia_integration:infinity_crux",
+    "avaritia_integration:infinity_dense_plate",
+    "avaritia_integration:infinity_double_plate",
+    "avaritia_integration:infinity_dust",
+    "avaritia_integration:infinity_energy_tablet",
+    "avaritia_integration:infinity_gear",
+    "avaritia_integration:infinity_grinding_ball",
+    "avaritia_integration:infinity_long_rod",
+    "avaritia_integration:infinity_mana_pool",
+    "avaritia_integration:infinity_me_storage_cell",
+    "avaritia_integration:infinity_me_storage_cell_big",
+    "avaritia_integration:infinity_me_storage_component",
+    "avaritia_integration:infinity_plate",
+    "avaritia_integration:infinity_potato",
+    "avaritia_integration:infinity_ring",
+    "avaritia_integration:infinity_rod",
+    "avaritia_integration:infinity_screw",
+    "avaritia_integration:infinity_solar_generator",
+    "avaritia_integration:infinity_solar_panel",
+    "avaritia_integration:infinity_spring",
+    "avaritia_integration:infinity_wire",
+    "avaritia_integration:processing_addon_infinity",
+    "avaritia_integration:speed_addon_infinity",
+    "botania:black_creative_mana_pool",
+    "botania:blue_creative_mana_pool",
+    "botania:brown_creative_mana_pool",
+    "botania:creative_corporea_spark",
+    "botania:creative_mana_pool",
+    "botania:cyan_creative_mana_pool",
+    "botania:gray_creative_mana_pool",
+    "botania:green_creative_mana_pool",
+    "botania:light_blue_creative_mana_pool",
+    "botania:light_gray_creative_mana_pool",
+    "botania:lime_creative_mana_pool",
+    "botania:magenta_creative_mana_pool",
+    "botania:orange_creative_mana_pool",
+    "botania:pink_creative_mana_pool",
+    "botania:purple_creative_mana_pool",
+    "botania:red_creative_mana_pool",
+    "botania:white_creative_mana_pool",
+    "botania:yellow_creative_mana_pool",
+    "create:creative_blaze_cake",
+    "create:creative_crate",
+    "create:creative_fluid_tank",
+    "create:creative_motor",
+    "embers:creative_ember_source",
+    "enderio:creative_power",
+    "immersiveengineering:capacitor_creative",
+    "kubejs:alien_music_disc",
+    "kubejs:calibrated_infinity_circuit",
+    "kubejs:lunar_coordinates",
+    "kubejs:lunar_martian_star_chart",
+    "kubejs:magic_field_shield_1",
+    "kubejs:magic_field_shield_2",
+    "kubejs:magic_field_shield_3",
+    "kubejs:magic_field_shield_4",
+    "kubejs:proxima_star_chart",
+    "l2magic:creative_wand",
+    "mekanism:creative_bin",
+    "mekanism:creative_chemical_tank",
+    "mekanism:creative_energy_cube",
+    "mekanism:creative_fluid_tank",
+    "minecraft:bedrock",
+    "mysticalagradditions:creative_essence",
+    "mysticalagriculture:creative_soulium_dagger",
+    "mysticalagriculture:infinity_essence",
+    "mysticalagriculture:infinity_seeds",
+    "neovitae:activation_crystal_creative",
+    "oritech:creative_storage_block",
+    "oritech:creative_tank_block",
+    "pneumaticcraft:creative_compressed_iron_block",
+    "pneumaticcraft:creative_compressor",
+    "pneumaticcraft:creative_upgrade",
+    "simcreative:domain_memory_chip",
+    "simcreative:postdoc_certificate",
+    "storagedrawers:creative_storage_upgrade",
+    "storagedrawers:creative_vending_upgrade",
+    "tfmg:creative_generator"
+  ],
+  "banned_tags": [],
+  "banned_namespaces": [],
+  "rules": [
+    {
+      "match": "ae2:calculation_processor",
+      "minTier": 2
+    },
+    {
+      "match": "ae2:engineering_processor",
+      "minTier": 2
+    },
+    {
+      "match": "ae2:fluix_block",
+      "minTier": 2
+    },
+    {
+      "match": "ae2:fluix_crystal",
+      "minTier": 2
+    },
+    {
+      "match": "ae2:fluix_dust",
+      "minTier": 2
+    },
+    {
+      "match": "ae2:logic_processor",
+      "minTier": 2
+    },
+    {
+      "match": "create:electron_tube",
+      "minTier": 2
+    },
+    {
+      "match": "embers:dawnstone_block",
+      "minTier": 2
+    },
+    {
+      "match": "embers:dawnstone_ingot",
+      "minTier": 2
+    },
+    {
+      "match": "embers:dawnstone_nugget",
+      "minTier": 2
+    },
+    {
+      "match": "embers:dawnstone_plate",
+      "minTier": 2
+    },
+    {
+      "match": "embers:molten_dawnstone_bucket",
+      "minTier": 2
+    },
+    {
+      "match": "enderio:basic_capacitor",
+      "minTier": 2
+    },
+    {
+      "match": "industrialforegoing:machine_frame_pity",
+      "minTier": 2
+    },
+    {
+      "match": "industrialforegoing:machine_frame_simple",
+      "minTier": 2
+    },
+    {
+      "match": "industrialforegoing:plastic",
+      "minTier": 2
+    },
+    {
+      "match": "l2artifacts:artifact_experience_1",
+      "minTier": 2
+    },
+    {
+      "match": "l2artifacts:artifact_experience_2",
+      "minTier": 2
+    },
+    {
+      "match": "l2artifacts:boost_main_1",
+      "minTier": 2
+    },
+    {
+      "match": "l2artifacts:boost_main_2",
+      "minTier": 2
+    },
+    {
+      "match": "l2artifacts:boost_sub_1",
+      "minTier": 2
+    },
+    {
+      "match": "l2artifacts:boost_sub_2",
+      "minTier": 2
+    },
+    {
+      "match": "l2artifacts:stat_container_1",
+      "minTier": 2
+    },
+    {
+      "match": "l2artifacts:stat_container_2",
+      "minTier": 2
+    },
+    {
+      "match": "mysticalagriculture:compressed_iron_essence",
+      "minTier": 2
+    },
+    {
+      "match": "mysticalagriculture:compressed_iron_seeds",
+      "minTier": 2
+    },
+    {
+      "match": "mysticalagriculture:fluix_essence",
+      "minTier": 2
+    },
+    {
+      "match": "mysticalagriculture:fluix_seeds",
+      "minTier": 2
+    },
+    {
+      "match": "mysticalagriculture:rubber_essence",
+      "minTier": 2
+    },
+    {
+      "match": "mysticalagriculture:rubber_seeds",
+      "minTier": 2
+    },
+    {
+      "match": "oritech:machine_core_1",
+      "minTier": 2
+    },
+    {
+      "match": "oritech:machine_core_2",
+      "minTier": 2
+    },
+    {
+      "match": "pneumaticcraft:compressed_iron_block",
+      "minTier": 2
+    },
+    {
+      "match": "pneumaticcraft:compressed_iron_gear",
+      "minTier": 2
+    },
+    {
+      "match": "pneumaticcraft:ingot_iron_compressed",
+      "minTier": 2
+    },
+    {
+      "match": "pneumaticcraft:printed_circuit_board",
+      "minTier": 2
+    },
+    {
+      "match": "simcreative:domain_key_1",
+      "minTier": 2
+    },
+    {
+      "match": "simcreative:domain_key_2",
+      "minTier": 2
+    },
+    {
+      "match": "tfmg:steel_casing",
+      "minTier": 2
+    },
+    {
+      "match": "actuallyadditions:empowered_diamatine_crystal",
+      "minTier": 3
+    },
+    {
+      "match": "actuallyadditions:empowered_diamatine_crystal_block",
+      "minTier": 3
+    },
+    {
+      "match": "enderio:double_layer_capacitor",
+      "minTier": 3
+    },
+    {
+      "match": "enderio:vibrant_alloy_block",
+      "minTier": 3
+    },
+    {
+      "match": "enderio:vibrant_alloy_ingot",
+      "minTier": 3
+    },
+    {
+      "match": "enderio:vibrant_alloy_nugget",
+      "minTier": 3
+    },
+    {
+      "match": "kubejs:ribbed_aluminum_skin",
+      "minTier": 3
+    },
+    {
+      "match": "l2artifacts:artifact_experience_3",
+      "minTier": 3
+    },
+    {
+      "match": "l2artifacts:boost_main_3",
+      "minTier": 3
+    },
+    {
+      "match": "l2artifacts:boost_sub_3",
+      "minTier": 3
+    },
+    {
+      "match": "l2artifacts:stat_container_3",
+      "minTier": 3
+    },
+    {
+      "match": "malum:block_of_soul_stained_steel",
+      "minTier": 3
+    },
+    {
+      "match": "malum:soul_stained_steel_ingot",
+      "minTier": 3
+    },
+    {
+      "match": "malum:soul_stained_steel_nugget",
+      "minTier": 3
+    },
+    {
+      "match": "malum:soul_stained_steel_plating",
+      "minTier": 3
+    },
+    {
+      "match": "mekanism:alloy_reinforced",
+      "minTier": 3
+    },
+    {
+      "match": "mekanism:elite_control_circuit",
+      "minTier": 3
+    },
+    {
+      "match": "mekanism:steel_casing",
+      "minTier": 3
+    },
+    {
+      "match": "mysticalagriculture:vibrant_alloy_essence",
+      "minTier": 3
+    },
+    {
+      "match": "mysticalagriculture:vibrant_alloy_seeds",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:adamant_block",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:adamant_dust",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:adamant_ingot",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:biosteel_block",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:biosteel_dust",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:biosteel_ingot",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:duratium_block",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:duratium_dust",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:duratium_ingot",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:machine_core_3",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:machine_core_4",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:magnetic_coil",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:motor",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:processing_unit",
+      "minTier": 3
+    },
+    {
+      "match": "oritech:silicon_wafer",
+      "minTier": 3
+    },
+    {
+      "match": "simcreative:domain_key_3",
+      "minTier": 3
+    },
+    {
+      "match": "tfmg:heavy_machinery_casing",
+      "minTier": 3
+    },
+    {
+      "match": "tfmg:heavy_plate",
+      "minTier": 3
+    },
+    {
+      "match": "tfmg:steel_mechanism",
+      "minTier": 3
+    },
+    {
+      "match": "ad_astra:deepslate_desh_ore",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:deepslate_ostrum_ore",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:desh_block",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:desh_engine",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:desh_ingot",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:desh_nugget",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:desh_plate",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:encased_desh_block",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:encased_ostrum_block",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:mars_ostrum_ore",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:moon_desh_ore",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:ostrum_block",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:ostrum_engine",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:ostrum_ingot",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:ostrum_nugget",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:ostrum_plate",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:raw_desh",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:raw_desh_block",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:raw_ostrum",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:raw_ostrum_block",
+      "minTier": 4
+    },
+    {
+      "match": "alexscaves:tectonic_shard",
+      "minTier": 4
+    },
+    {
+      "match": "enderio:octadic_capacitor",
+      "minTier": 4
+    },
+    {
+      "match": "industrialforegoing:machine_frame_advanced",
+      "minTier": 4
+    },
+    {
+      "match": "industrialforegoing:machine_frame_supreme",
+      "minTier": 4
+    },
+    {
+      "match": "irons_spellbooks:deepslate_mithril_ore",
+      "minTier": 4
+    },
+    {
+      "match": "irons_spellbooks:mithril_ingot",
+      "minTier": 4
+    },
+    {
+      "match": "irons_spellbooks:mithril_ore",
+      "minTier": 4
+    },
+    {
+      "match": "irons_spellbooks:mithril_scrap",
+      "minTier": 4
+    },
+    {
+      "match": "irons_spellbooks:raw_mithril",
+      "minTier": 4
+    },
+    {
+      "match": "kubejs:arcane_printed_matrix",
+      "minTier": 4
+    },
+    {
+      "match": "kubejs:avionics_module",
+      "minTier": 4
+    },
+    {
+      "match": "kubejs:stellar_navigation_wafer",
+      "minTier": 4
+    },
+    {
+      "match": "l2artifacts:artifact_experience_4",
+      "minTier": 4
+    },
+    {
+      "match": "l2artifacts:boost_main_4",
+      "minTier": 4
+    },
+    {
+      "match": "l2artifacts:boost_sub_4",
+      "minTier": 4
+    },
+    {
+      "match": "l2artifacts:stat_container_4",
+      "minTier": 4
+    },
+    {
+      "match": "malum:block_of_malignant_pewter",
+      "minTier": 4
+    },
+    {
+      "match": "malum:malignant_pewter_ingot",
+      "minTier": 4
+    },
+    {
+      "match": "malum:malignant_pewter_nugget",
+      "minTier": 4
+    },
+    {
+      "match": "malum:malignant_pewter_plating",
+      "minTier": 4
+    },
+    {
+      "match": "mekanism:induction_casing",
+      "minTier": 4
+    },
+    {
+      "match": "oritech:advanced_computing_engine",
+      "minTier": 4
+    },
+    {
+      "match": "oritech:framed_superconductor",
+      "minTier": 4
+    },
+    {
+      "match": "oritech:machine_core_5",
+      "minTier": 4
+    },
+    {
+      "match": "oritech:machine_core_6",
+      "minTier": 4
+    },
+    {
+      "match": "oritech:machine_core_7",
+      "minTier": 4
+    },
+    {
+      "match": "oritech:prometheum_ingot",
+      "minTier": 4
+    },
+    {
+      "match": "oritech:superconductor",
+      "minTier": 4
+    },
+    {
+      "match": "oritech:superconductor_duct_block",
+      "minTier": 4
+    },
+    {
+      "match": "simcreative:domain_key_4",
+      "minTier": 4
+    },
+    {
+      "match": "ad_astra:calorite_block",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:calorite_engine",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:calorite_ingot",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:calorite_nugget",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:calorite_plate",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:cryo_fuel_bucket",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:deepslate_calorite_ore",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:deepslate_ice_shard_ore",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:encased_calorite_block",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:glacio_ice_shard_ore",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:ice_shard",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:mars_ice_shard_ore",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:moon_ice_shard_ore",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:raw_calorite",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:raw_calorite_block",
+      "minTier": 5
+    },
+    {
+      "match": "ad_astra:venus_calorite_ore",
+      "minTier": 5
+    },
+    {
+      "match": "ae2:quantum_entangled_singularity",
+      "minTier": 5
+    },
+    {
+      "match": "ae2:singularity",
+      "minTier": 5
+    },
+    {
+      "match": "alexscaves:pure_darkness",
+      "minTier": 5
+    },
+    {
+      "match": "ars_nouveau:manipulation_essence",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:cosmic_meatballs",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:crystal_matrix",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:crystal_matrix_ingot",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:endest_pearl",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:eternal_singularity",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:neutron",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:neutron_gear",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:neutron_ingot",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:neutron_nugget",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:neutron_pile",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:record_fragment",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:singularity",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia:ultimate_stew",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:alloy_neutron",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_bolt",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_capacitor",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_casing",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_crux",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_dense_plate",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_double_plate",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_dust",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_gear",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_long_rod",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_nugget",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_plate",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_ring",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_rod",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_screw",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_spring",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:crystal_matrix_wire",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:enriched_neutron",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:extreme_crushing_wheel",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:molten_crystal_matrix_bucket",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:molten_neutron_bucket",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_bolt",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_capacitor",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_control_circuit",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_dense_plate",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_double_plate",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_dust",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_energy_tablet",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_long_rod",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_plate",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_ring",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_rod",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_screw",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_spring",
+      "minTier": 5
+    },
+    {
+      "match": "avaritia_integration:neutron_wire",
+      "minTier": 5
+    },
+    {
+      "match": "botania:gaia_ingot",
+      "minTier": 5
+    },
+    {
+      "match": "botania:gaia_spirit",
+      "minTier": 5
+    },
+    {
+      "match": "cataclysm_spellbooks:abyssal_upgrade_orb",
+      "minTier": 5
+    },
+    {
+      "match": "dysoncubeproject:beam",
+      "minTier": 5
+    },
+    {
+      "match": "dysoncubeproject:beam_package",
+      "minTier": 5
+    },
+    {
+      "match": "dysoncubeproject:solar_sail",
+      "minTier": 5
+    },
+    {
+      "match": "dysoncubeproject:solar_sail_package",
+      "minTier": 5
+    },
+    {
+      "match": "goety:philosophers_stone",
+      "minTier": 5
+    },
+    {
+      "match": "goety_cataclysm:primordial_essence",
+      "minTier": 5
+    },
+    {
+      "match": "goetyiron:tarnished_focus",
+      "minTier": 5
+    },
+    {
+      "match": "irons_spellbooks:pyrium_ingot",
+      "minTier": 5
+    },
+    {
+      "match": "kubejs:mercury_focusing_lens",
+      "minTier": 5
+    },
+    {
+      "match": "kubejs:quantum_casing",
+      "minTier": 5
+    },
+    {
+      "match": "kubejs:quantum_circuit",
+      "minTier": 5
+    },
+    {
+      "match": "kubejs:thermal_engine_liner",
+      "minTier": 5
+    },
+    {
+      "match": "l2artifacts:artifact_experience_5",
+      "minTier": 5
+    },
+    {
+      "match": "l2artifacts:boost_main_5",
+      "minTier": 5
+    },
+    {
+      "match": "l2artifacts:boost_sub_5",
+      "minTier": 5
+    },
+    {
+      "match": "l2artifacts:stat_container_5",
+      "minTier": 5
+    },
+    {
+      "match": "l2hostility:miracle_block",
+      "minTier": 5
+    },
+    {
+      "match": "l2hostility:miracle_ingot",
+      "minTier": 5
+    },
+    {
+      "match": "l2hostility:miracle_powder",
+      "minTier": 5
+    },
+    {
+      "match": "malstone:eternal_fallen_soul",
+      "minTier": 5
+    },
+    {
+      "match": "mekanism:pellet_antimatter",
+      "minTier": 5
+    },
+    {
+      "match": "mekanism:ultimate_control_circuit",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:gaia_spirit_crux",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:insanium_block",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:insanium_essence",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:insanium_gemstone",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:insanium_gemstone_block",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:insanium_ingot",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:insanium_ingot_block",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:insanium_nugget",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagradditions:neutronium_crux",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagriculture:crystal_matrix_essence",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagriculture:crystal_matrix_seeds",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagriculture:gaia_spirit_essence",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagriculture:gaia_spirit_seeds",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagriculture:neutronium_essence",
+      "minTier": 5
+    },
+    {
+      "match": "mysticalagriculture:neutronium_seeds",
+      "minTier": 5
+    },
+    {
+      "match": "neovitae:demonite_fragment",
+      "minTier": 5
+    },
+    {
+      "match": "neovitae:demonite_gravel",
+      "minTier": 5
+    },
+    {
+      "match": "neovitae:hellforged_block",
+      "minTier": 5
+    },
+    {
+      "match": "neovitae:hellforged_dust",
+      "minTier": 5
+    },
+    {
+      "match": "neovitae:ingot_hellforged",
+      "minTier": 5
+    },
+    {
+      "match": "neovitae:raw_demonite",
+      "minTier": 5
+    },
+    {
+      "match": "neovitae:raw_demonite_block",
+      "minTier": 5
+    },
+    {
+      "match": "occultism:iesnium_block",
+      "minTier": 5
+    },
+    {
+      "match": "occultism:iesnium_dust",
+      "minTier": 5
+    },
+    {
+      "match": "occultism:iesnium_ingot",
+      "minTier": 5
+    },
+    {
+      "match": "occultism:iesnium_nugget",
+      "minTier": 5
+    },
+    {
+      "match": "occultism:iesnium_ore",
+      "minTier": 5
+    },
+    {
+      "match": "occultism:iesnium_ore_natural",
+      "minTier": 5
+    },
+    {
+      "match": "occultism:raw_iesnium",
+      "minTier": 5
+    },
+    {
+      "match": "occultism:raw_iesnium_block",
+      "minTier": 5
+    },
+    {
+      "match": "pneumaticcraft:aerial_interface",
+      "minTier": 5
+    },
+    {
+      "match": "simcreative:domain_key_5",
+      "minTier": 5
+    }
+  ]
 }

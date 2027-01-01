@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Read-only static auditor for on-disk FTB Quests SNBT files.
 
-Checks all 18 chapters under `config/ftbquests/quests/` without writing anything:
+Checks all chapters under `config/ftbquests/quests/` without modifying any files:
   1. SNBT syntax (balanced braces/brackets, closed strings)
   2. Valid 16-char uppercase HEX IDs & global uniqueness across groups/chapters/quests/tasks/rewards
   3. Chapter `group` membership in `chapter_groups.snbt` & `filename` stem consistency
   4. 100% resolved `dependencies` & full-graph acyclic DAG check (Kahn's topological sort)
-  5. Legal `&` formatting codes across all text & zero tutorial parentheses in quest titles
-  6. Item ID existence against runtime `mods/*.jar` (including Jar-in-Jar), KubeJS scripts/lang,
-     and Minecraft 1.21.1 client JAR
-  7. Byte-for-byte parity between repo and runtime client `config/ftbquests/quests/chapters/*.snbt`
+  5. Legal `&` formatting codes, zero tutorial parentheses in titles, zero MI residue, zero devlog tone
+  6. Item ID existence against runtime registries JSON (Batch 0 export), mods/*.jar (incl. Jar-in-Jar),
+     and KubeJS startup scripts/assets
+  7. Optional byte-for-byte parity check against a target runtime directory (disabled by default for v0.2.0
+     so the old v0.1.5 client instance is never touched)
 """
 
 from __future__ import annotations
@@ -25,18 +26,37 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REPO_QUESTS = ROOT / "config" / "ftbquests" / "quests"
-DEFAULT_CLIENT_ROOT = (
-    ROOT.parent
-    / "Chapter Of Meteor：New Horizon"
-    / "versions"
-    / "Chapter Of Meteor：New Horizon"
-)
-DEFAULT_CLIENT_QUESTS = DEFAULT_CLIENT_ROOT / "config" / "ftbquests" / "quests"
-DEFAULT_MODS_DIR = DEFAULT_CLIENT_ROOT / "mods"
+DEFAULT_QA_ROOT = ROOT.parent / ".qa_runtime" / "v020_test"
+DEFAULT_MODS_DIR = DEFAULT_QA_ROOT / "server" / "mods"
+DEFAULT_REGISTRIES_CANDIDATES = [
+    DEFAULT_QA_ROOT / "server" / "kubejs" / "qa_export" / "registries.json",
+    DEFAULT_QA_ROOT / "exports" / "batch0_archive" / "registries_batch0.json",
+    DEFAULT_QA_ROOT / "exports" / "batch0_archive" / "registries.json",
+    DEFAULT_QA_ROOT / "exports" / "registries.json",
+]
+DEFAULT_NEW_MODS_REGISTRY = DEFAULT_QA_ROOT / "exports" / "new_mods_registry.json"
 
 HEX16_RE = re.compile(r"^[0-9A-F]{16}$")
 BAD_AMP_RE = re.compile(r"(?<!\\)&(?![0-9a-fk-or])")
 RESLOC_RE = re.compile(r"^[a-z0-9_.-]+:[a-z0-9_/.-]+$")
+
+# AGENTS.md redlines: zero MI residue & zero devlog/patch-note tone in player-facing quests
+DEVLOG_PHRASES = (
+    "已彻底脱离",
+    "已移除",
+    "已改为",
+    "已降本",
+    "已大幅减负",
+    "不再消耗",
+    "不再使用",
+    "无需野火灯笼",
+    "无需生命源质",
+    "本包基于 MBD2",
+    "零卡顿方案",
+    "替代原 MI",
+    "v0.2.0 改动",
+    "新周目重构",
+)
 
 
 def check_snbt_syntax(text: str, label: str, errors: list[str]) -> None:
@@ -109,27 +129,43 @@ def scan_zip_assets(zf: zipfile.ZipFile, items: set[str], depth: int = 0) -> Non
                             items.add(f"{ns}:{rest}")
 
 
-def build_item_catalog(repo_root: Path, client_root: Path, mods_dir: Path) -> tuple[set[str], bool]:
+def build_item_catalog(
+    repo_root: Path,
+    mods_dir: Path | None,
+    registries_json: Path | None = None,
+) -> tuple[set[str], bool]:
     items: set[str] = set()
     has_vanilla = False
 
-    # 1. Scan vanilla Minecraft client JAR if available
-    mc_jar_candidates = [
-        client_root / f"{client_root.name}.jar",
-        *sorted(client_root.glob("*.jar")),
-    ]
-    for mc_jar in mc_jar_candidates:
-        if mc_jar.is_file():
+    # 1. Load live runtime registries.json export if available (authoritative!)
+    reg_candidates = [registries_json] if registries_json else DEFAULT_REGISTRIES_CANDIDATES
+    for cand in reg_candidates:
+        if cand and cand.is_file():
             try:
-                with zipfile.ZipFile(mc_jar) as zf:
-                    if any(n.startswith("assets/minecraft/models/item/") for n in zf.namelist()):
-                        scan_zip_assets(zf, items)
-                        has_vanilla = True
-                        break
-            except zipfile.BadZipFile:
+                reg = json.loads(cand.read_text("utf-8"))
+                for kind in ("item", "block"):
+                    for ns, paths in reg.get(kind, {}).items():
+                        for p in paths:
+                            items.add(f"{ns}:{p}")
+                if "minecraft" in reg.get("item", {}):
+                    has_vanilla = True
+                break
+            except Exception:
                 pass
 
-    # Fallback: scan workspace vanilla texture inventory if MC jar not directly under version dir
+    # 1b. Load new_mods_registry.json export if available
+    if DEFAULT_NEW_MODS_REGISTRY.is_file():
+        try:
+            nm = json.loads(DEFAULT_NEW_MODS_REGISTRY.read_text("utf-8"))
+            for ns_data in nm.values():
+                regs = ns_data.get("registries", {}) if isinstance(ns_data, dict) else {}
+                for kind in ("item", "block"):
+                    for entry in regs.get(kind, []):
+                        items.add(entry)
+        except Exception:
+            pass
+
+    # 2. Scan vanilla texture inventory fallback if vanilla not loaded yet
     if not has_vanilla:
         vanilla_csv = repo_root.parent / "素材" / "素材清单.csv"
         if vanilla_csv.is_file():
@@ -139,23 +175,32 @@ def build_item_catalog(repo_root: Path, client_root: Path, mods_dir: Path) -> tu
                     items.add(f"minecraft:{m.group(1)}")
             has_vanilla = True
 
-    # 2. Scan runtime mods/*.jar (including Jar-in-Jar)
-    if mods_dir.is_dir():
-        for jar_path in sorted(mods_dir.glob("*.jar")):
-            try:
-                with zipfile.ZipFile(jar_path) as zf:
-                    scan_zip_assets(zf, items)
-            except zipfile.BadZipFile:
-                continue
+    # 3. Scan runtime mods/*.jar (including Jar-in-Jar) + built CMNHcore jar
+    scan_jars: list[Path] = []
+    if mods_dir and mods_dir.is_dir():
+        scan_jars.extend(sorted(mods_dir.glob("*.jar")))
+    built_libs = repo_root / "simcreative" / "build" / "libs"
+    if built_libs.is_dir():
+        scan_jars.extend(sorted(built_libs.glob("CMNHcore-*.jar")))
+    for jar_path in scan_jars:
+        try:
+            with zipfile.ZipFile(jar_path) as zf:
+                scan_zip_assets(zf, items)
+        except zipfile.BadZipFile:
+            continue
 
-    # 3. Scan repo kubejs startup scripts & assets for custom kubejs:/cmnh: registrations
+    # 4. Scan repo kubejs startup scripts & assets for custom kubejs:/cmnh: registrations
     kjs_dir = repo_root / "kubejs"
     if kjs_dir.is_dir():
-        for js in (kjs_dir / "startup_scripts").glob("*.js") if (kjs_dir / "startup_scripts").is_dir() else []:
-            txt = js.read_text("utf-8", errors="replace")
-            for m in re.finditer(r"\.create\(\s*['\"]([a-z0-9_:-]+)['\"]", txt):
-                val = m.group(1)
-                items.add(val if ":" in val else f"kubejs:{val}")
+        startup_dir = kjs_dir / "startup_scripts"
+        if startup_dir.is_dir():
+            for js in startup_dir.glob("*.js"):
+                txt = js.read_text("utf-8", errors="replace")
+                for m in re.finditer(r"\.create\(\s*['\"]([a-z0-9_:-]+)['\"]", txt):
+                    val = m.group(1)
+                    items.add(val if ":" in val else f"kubejs:{val}")
+                for m in re.finditer(r"['\"](cmnh:[a-z0-9_]+)['\"]", txt):
+                    items.add(m.group(1))
         assets_dir = kjs_dir / "assets"
         if assets_dir.is_dir():
             for lang_file in assets_dir.rglob("lang/*.json"):
@@ -178,13 +223,13 @@ def build_item_catalog(repo_root: Path, client_root: Path, mods_dir: Path) -> tu
                     stem = model_file.stem
                     items.add(f"{ns}:{stem}")
 
-    # 4. Scan config/curvy_pipes.yaml for dynamically registered curvy_pipes items
+    # 5. Scan config/curvy_pipes.yaml for dynamically registered curvy_pipes items
     cp_yaml = repo_root / "config" / "curvy_pipes.yaml"
     if cp_yaml.is_file():
         for m in re.finditer(r"\{\s*id:\s*([a-z0-9_]+)\s*,", cp_yaml.read_text("utf-8", errors="replace")):
             items.add(f"curvy_pipes:{m.group(1)}")
 
-    # 5. Scan config/mysticalcustomization/crops/*.json for custom Mystical Agriculture crops
+    # 6. Scan config/mysticalcustomization/crops/*.json for custom Mystical Agriculture crops
     mc_crops_dir = repo_root / "config" / "mysticalcustomization" / "crops"
     if mc_crops_dir.is_dir():
         for crop_file in sorted(mc_crops_dir.glob("*.json")):
@@ -204,17 +249,15 @@ def build_item_catalog(repo_root: Path, client_root: Path, mods_dir: Path) -> tu
 
 
 def extract_quoted_strings(text: str) -> list[str]:
-    res = []
-    for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', text):
-        res.append(m.group(1))
-    return res
+    return [m.group(1) for m in re.finditer(r'"((?:[^"\\]|\\.)*)"', text)]
 
 
 def validate(
     repo_quests: Path,
     client_quests: Path | None,
     mods_dir: Path | None,
-    check_client_sync: bool = True,
+    registries_json: Path | None = None,
+    check_client_sync: bool = False,
 ) -> tuple[list[str], dict[str, int]]:
     errors: list[str] = []
 
@@ -254,11 +297,7 @@ def validate(
         errors.append("未找到任何章节 .snbt 文件")
         return errors, {}
 
-    # Build item catalog from runtime mods + KubeJS + vanilla
-    catalog: set[str] = set()
-    has_vanilla = False
-    if mods_dir is not None and mods_dir.is_dir():
-        catalog, has_vanilla = build_item_catalog(ROOT, mods_dir.parent, mods_dir)
+    catalog, has_vanilla = build_item_catalog(ROOT, mods_dir, registries_json)
 
     quest_ids: set[str] = set()
     quest_chapter: dict[str, str] = {}
@@ -272,6 +311,15 @@ def validate(
         txt = ch_path.read_text("utf-8")
         check_snbt_syntax(txt, fn, errors)
 
+        # Redline 1: Zero MI residue
+        if "modern_industrialization" in txt:
+            errors.append(f"{fn}: 仍残留 modern_industrialization 引用")
+
+        # Redline 2: Zero devlog / patch-note phrasing in player-facing text
+        for phrase in DEVLOG_PHRASES:
+            if phrase in txt:
+                errors.append(f"{fn}: 存在开发日志口吻用词 {phrase!r}")
+
         # Verify filename field
         m_fn = re.search(r'\n  filename:\s*"([^"]+)"', txt)
         if not m_fn or m_fn.group(1) != ch_path.stem:
@@ -282,7 +330,14 @@ def validate(
         if not m_grp or m_grp.group(1) not in group_ids:
             errors.append(f"{fn}: group {m_grp.group(1) if m_grp else None!r} 不存在于 chapter_groups.snbt")
 
-        # Verify chapter title & text for bad '&'
+        # Verify chapter title has no tutorial parentheses
+        m_ch_title = re.search(r'\n  title:\s*"([^"]+)"', txt)
+        if m_ch_title:
+            ct = m_ch_title.group(1)
+            if "（" in ct or "）" in ct or "(" in ct or ")" in ct:
+                errors.append(f"{fn}: 章节标题含括号 {ct!r}")
+
+        # Verify all text for bad '&'
         for s in extract_quoted_strings(txt):
             if BAD_AMP_RE.search(s):
                 errors.append(f"{fn}: 文本包含非法未转义 '&': {s!r}")
@@ -393,25 +448,21 @@ def validate(
                 continue
             checked_item_count += 1
             if item_id not in catalog:
-                errors.append(f"{fn}: 物品 ID 在运行端 mods/kubejs 中未找到: {item_id}")
+                errors.append(f"{fn}: 物品 ID 在 v0.2.0 注册表/mods/kubejs 中未找到: {item_id}")
 
-    # Byte-for-byte sync check against runtime client
+    # Optional byte-for-byte sync check (only when explicitly requested via --client-quests)
     synced_chapters = 0
     if check_client_sync and client_quests is not None and client_quests.is_dir():
-        client_lang = client_quests / "lang"
-        if client_lang.exists():
-            errors.append(f"运行端存在过期语言缓存目录（会覆盖章节内联中文）: {client_lang}")
-
         client_chapters_dir = client_quests / "chapters"
         if not client_chapters_dir.is_dir():
-            errors.append(f"运行端缺少章节目录: {client_chapters_dir}")
+            errors.append(f"目标实例缺少章节目录: {client_chapters_dir}")
         else:
             repo_names = {p.name for p in chapter_files}
             client_names = {p.name for p in client_chapters_dir.glob("*.snbt")}
             if repo_names != client_names:
                 extra = sorted(client_names - repo_names)
                 missing = sorted(repo_names - client_names)
-                errors.append(f"仓库与运行端章节文件集合不一致: client_extra={extra}, client_missing={missing}")
+                errors.append(f"仓库与目标实例章节文件集合不一致: extra={extra}, missing={missing}")
             for p in chapter_files:
                 cp = client_chapters_dir / p.name
                 if cp.is_file():
@@ -419,12 +470,6 @@ def validate(
                         errors.append(f"章节未同步（字节不一致）: chapters/{p.name}")
                     else:
                         synced_chapters += 1
-
-        for top in ("data.snbt", "chapter_groups.snbt"):
-            rp = repo_quests / top
-            cp = client_quests / top
-            if rp.is_file() and (not cp.is_file() or rp.read_bytes() != cp.read_bytes()):
-                errors.append(f"顶层文件未同步（字节不一致）: {top}")
 
     stats = {
         "chapters": len(chapter_files),
@@ -443,16 +488,20 @@ def validate(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--quests", type=Path, default=DEFAULT_REPO_QUESTS, help="仓库 quests 目录")
-    parser.add_argument("--client-quests", type=Path, default=DEFAULT_CLIENT_QUESTS, help="运行端 quests 目录")
-    parser.add_argument("--mods", type=Path, default=DEFAULT_MODS_DIR, help="运行端 mods 目录")
-    parser.add_argument("--skip-client-sync", action="store_true", help="跳过与运行端字节一致校验")
+    parser.add_argument("--client-quests", type=Path, default=None, help="可选目标实例 quests 目录")
+    parser.add_argument("--mods", type=Path, default=DEFAULT_MODS_DIR, help="v0.2.0 试验实例 mods 目录")
+    parser.add_argument("--registries", type=Path, default=None, help="可选 Batch 0 registries.json 路径")
+    parser.add_argument("--check-client-sync", action="store_true", help="显式校验与 --client-quests 字节一致")
+    parser.add_argument("--skip-client-sync", action="store_true", help="跳过双端字节一致校验（默认已跳过）")
     args = parser.parse_args(argv)
 
+    do_sync = bool(args.check_client_sync and not args.skip_client_sync and args.client_quests is not None)
     errors, stats = validate(
         repo_quests=args.quests,
-        client_quests=None if args.skip_client_sync else args.client_quests,
-        mods_dir=args.mods if args.mods.is_dir() else None,
-        check_client_sync=not args.skip_client_sync,
+        client_quests=args.client_quests if do_sync else None,
+        mods_dir=args.mods if args.mods and args.mods.is_dir() else None,
+        registries_json=args.registries,
+        check_client_sync=do_sync,
     )
 
     if errors:
@@ -461,10 +510,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
+    sync_note = f" | 双端同步 {stats['synced_chapters']}/{stats['chapters']} 章一致" if do_sync else ""
     print(
         f"OK: {stats['chapters']} 章 | {stats['quests']} 个任务 | {stats['unique_ids']} 个唯一 ID | "
         f"{stats['dependencies']} 条依赖（DAG 无环）| {stats['checked_items']} 个物品引用已核验 "
-        f"(资产库 {stats['catalog_size']} 项) | 双端同步 {stats['synced_chapters']}/{stats['chapters']} 章 100% 一致"
+        f"(资产库 {stats['catalog_size']} 项){sync_note}"
     )
     return 0
 

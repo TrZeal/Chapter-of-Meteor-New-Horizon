@@ -14,6 +14,15 @@ import java.util.UUID;
 
 /** Network payloads for opening the Domain Gate Lobby Screen (S2C) and launching a domain run (C2S). */
 public final class DomainLobbyPayload {
+    public static final int MAX_DOMAINS = 128;
+    public static final int MAX_CANDIDATES = 32;
+    public static final int MAX_ARTIFACT_SETS = 32;
+    public static final int MAX_TIERS = 16;
+    public static final int MAX_WAVES = 16;
+    public static final int MAX_SPAWNS = 32;
+    public static final int MAX_LEADERBOARD = 20;
+    public static final int MAX_TEAMMATES = 16;
+
     private DomainLobbyPayload() { }
 
     public record SpawnView(String entityId, int count, boolean boss) { }
@@ -58,7 +67,7 @@ public final class DomainLobbyPayload {
     public record LeaderboardView(String playerName, int bestFloor) { }
 
     public record OpenLobby(BlockPos gatePos, List<DomainView> domains, List<CandidateView> candidates,
-                            int personalBestFloor, List<LeaderboardView> leaderboard)
+                            int maxPartySize, int personalBestFloor, List<LeaderboardView> leaderboard)
             implements CustomPacketPayload {
         public static final Type<OpenLobby> TYPE = new Type<>(
                 ResourceLocation.fromNamespaceAndPath(SimCreativeMod.MODID, "domain_open_lobby"));
@@ -169,8 +178,10 @@ public final class DomainLobbyPayload {
         b.writeVarInt(d.categoryOrdinal());
         writeStr(b, d.iconItem());
         b.writeVarInt(d.arenaTypeOrdinal());
-        b.writeVarInt(d.artifactSets().size());
-        for (String s : d.artifactSets()) writeStr(b, s);
+        List<String> sets = d.artifactSets() == null ? List.of() : d.artifactSets();
+        int setCount = Math.min(MAX_ARTIFACT_SETS, sets.size());
+        b.writeVarInt(setCount);
+        for (int i = 0; i < setCount; i++) writeStr(b, sets.get(i));
         writeStr(b, d.leylineTitle());
         writeStr(b, d.leylineDesc());
         b.writeDouble(d.leyMobHpMult());
@@ -180,8 +191,11 @@ public final class DomainLobbyPayload {
         b.writeVarInt(d.hostilityMaxTraits());
         b.writeVarInt(d.partyExtraHostility());
         b.writeVarInt(d.endlessPerFloorHostility());
-        b.writeVarInt(d.tiers().size());
-        for (TierView t : d.tiers()) {
+        List<TierView> tiers = d.tiers() == null ? List.of() : d.tiers();
+        int tierCount = Math.min(MAX_TIERS, tiers.size());
+        b.writeVarInt(tierCount);
+        for (int ti = 0; ti < tierCount; ti++) {
+            TierView t = tiers.get(ti);
             b.writeVarInt(t.tier());
             writeStr(b, t.name());
             b.writeVarInt(t.timeLimitSeconds());
@@ -192,10 +206,16 @@ public final class DomainLobbyPayload {
             b.writeVarInt(t.mobHostilityLevel());
             b.writeVarInt(t.bossHostilityLevel());
             b.writeDouble(t.spawnCountScale());
-            b.writeVarInt(t.waves().size());
-            for (WaveView w : t.waves()) {
-                b.writeVarInt(w.spawns().size());
-                for (SpawnView sv : w.spawns()) {
+            List<WaveView> waves = t.waves() == null ? List.of() : t.waves();
+            int waveCount = Math.min(MAX_WAVES, waves.size());
+            b.writeVarInt(waveCount);
+            for (int wi = 0; wi < waveCount; wi++) {
+                WaveView w = waves.get(wi);
+                List<SpawnView> spawns = w.spawns() == null ? List.of() : w.spawns();
+                int spawnCount = Math.min(MAX_SPAWNS, spawns.size());
+                b.writeVarInt(spawnCount);
+                for (int si = 0; si < spawnCount; si++) {
+                    SpawnView sv = spawns.get(si);
                     writeStr(b, sv.entityId());
                     b.writeVarInt(sv.count());
                     b.writeBoolean(sv.boss());
@@ -210,7 +230,7 @@ public final class DomainLobbyPayload {
         int cat = b.readVarInt();
         String icon = readStr(b);
         int arena = b.readVarInt();
-        int sc = Math.min(32, Math.max(0, b.readVarInt()));
+        int sc = readBoundedCount(b, MAX_ARTIFACT_SETS, "artifactSets");
         List<String> sets = new ArrayList<>(sc);
         for (int j = 0; j < sc; j++) sets.add(readStr(b));
         String leyTitle = readStr(b);
@@ -222,7 +242,7 @@ public final class DomainLobbyPayload {
         int maxTraits = b.readVarInt();
         int partyExtra = b.readVarInt();
         int endlessExtra = b.readVarInt();
-        int tc = Math.min(16, Math.max(0, b.readVarInt()));
+        int tc = readBoundedCount(b, MAX_TIERS, "tiers");
         List<TierView> tiers = new ArrayList<>(tc);
         for (int j = 0; j < tc; j++) {
             int tier = b.readVarInt();
@@ -235,10 +255,10 @@ public final class DomainLobbyPayload {
             int mobLv = b.readVarInt();
             int bossLv = b.readVarInt();
             double countScale = b.readDouble();
-            int wc = Math.min(16, Math.max(0, b.readVarInt()));
+            int wc = readBoundedCount(b, MAX_WAVES, "waves");
             List<WaveView> waves = new ArrayList<>(wc);
             for (int wi = 0; wi < wc; wi++) {
-                int spc = Math.min(32, Math.max(0, b.readVarInt()));
+                int spc = readBoundedCount(b, MAX_SPAWNS, "spawns");
                 List<SpawnView> spawns = new ArrayList<>(spc);
                 for (int si = 0; si < spc; si++) {
                     spawns.add(new SpawnView(readStr(b), b.readVarInt(), b.readBoolean()));
@@ -257,20 +277,29 @@ public final class DomainLobbyPayload {
 
     private static void encodeOpen(FriendlyByteBuf b, OpenLobby p) {
         b.writeBlockPos(p.gatePos());
-        b.writeVarInt(p.domains().size());
-        for (DomainView d : p.domains()) {
-            writeDomainView(b, d);
+        List<DomainView> domains = p.domains() == null ? List.of() : p.domains();
+        int dc = Math.min(MAX_DOMAINS, domains.size());
+        b.writeVarInt(dc);
+        for (int i = 0; i < dc; i++) {
+            writeDomainView(b, domains.get(i));
         }
-        b.writeVarInt(p.candidates().size());
-        for (CandidateView c : p.candidates()) {
+        List<CandidateView> cands = p.candidates() == null ? List.of() : p.candidates();
+        int cc = Math.min(MAX_CANDIDATES, cands.size());
+        b.writeVarInt(cc);
+        for (int i = 0; i < cc; i++) {
+            CandidateView c = cands.get(i);
             b.writeUUID(c.id());
             writeStr(b, c.name());
             b.writeBoolean(c.ftbTeammate());
             b.writeVarInt(c.distance());
         }
+        b.writeVarInt(Math.max(1, Math.min(MAX_TEAMMATES + 1, p.maxPartySize())));
         b.writeVarInt(p.personalBestFloor());
-        b.writeVarInt(p.leaderboard().size());
-        for (LeaderboardView lb : p.leaderboard()) {
+        List<LeaderboardView> lbList = p.leaderboard() == null ? List.of() : p.leaderboard();
+        int lbc = Math.min(MAX_LEADERBOARD, lbList.size());
+        b.writeVarInt(lbc);
+        for (int i = 0; i < lbc; i++) {
+            LeaderboardView lb = lbList.get(i);
             writeStr(b, lb.playerName());
             b.writeVarInt(lb.bestFloor());
         }
@@ -278,41 +307,53 @@ public final class DomainLobbyPayload {
 
     private static OpenLobby decodeOpen(FriendlyByteBuf b) {
         BlockPos gatePos = b.readBlockPos();
-        int dc = Math.min(128, Math.max(0, b.readVarInt()));
+        int dc = readBoundedCount(b, MAX_DOMAINS, "domains");
         List<DomainView> domains = new ArrayList<>(dc);
         for (int i = 0; i < dc; i++) {
             domains.add(readDomainView(b));
         }
-        int cc = Math.min(32, Math.max(0, b.readVarInt()));
+        int cc = readBoundedCount(b, MAX_CANDIDATES, "candidates");
         List<CandidateView> cands = new ArrayList<>(cc);
         for (int i = 0; i < cc; i++) {
             cands.add(new CandidateView(b.readUUID(), readStr(b), b.readBoolean(), b.readVarInt()));
         }
+        int maxParty = Math.max(1, Math.min(MAX_TEAMMATES + 1, b.readVarInt()));
         int personalBest = b.readVarInt();
-        int lbc = Math.min(20, Math.max(0, b.readVarInt()));
+        int lbc = readBoundedCount(b, MAX_LEADERBOARD, "leaderboard");
         List<LeaderboardView> lb = new ArrayList<>(lbc);
         for (int i = 0; i < lbc; i++) {
             lb.add(new LeaderboardView(readStr(b), b.readVarInt()));
         }
-        return new OpenLobby(gatePos, List.copyOf(domains), List.copyOf(cands), personalBest, List.copyOf(lb));
+        return new OpenLobby(gatePos, List.copyOf(domains), List.copyOf(cands), maxParty, personalBest, List.copyOf(lb));
     }
 
     private static void encodeLaunch(FriendlyByteBuf b, LaunchRequest p) {
         b.writeBlockPos(p.gatePos());
         writeStr(b, p.domainId());
         b.writeVarInt(p.tier());
-        b.writeVarInt(p.teammates().size());
-        for (UUID id : p.teammates()) b.writeUUID(id);
+        List<UUID> mates = p.teammates() == null ? List.of() : p.teammates();
+        int count = Math.min(MAX_TEAMMATES, mates.size());
+        b.writeVarInt(count);
+        for (int i = 0; i < count; i++) b.writeUUID(mates.get(i));
     }
 
     private static LaunchRequest decodeLaunch(FriendlyByteBuf b) {
         BlockPos pos = b.readBlockPos();
         String domainId = readStr(b);
         int tier = b.readVarInt();
-        int count = Math.min(16, Math.max(0, b.readVarInt()));
+        int count = readBoundedCount(b, MAX_TEAMMATES, "teammates");
         List<UUID> mates = new ArrayList<>(count);
         for (int i = 0; i < count; i++) mates.add(b.readUUID());
         return new LaunchRequest(pos, domainId, tier, List.copyOf(mates));
+    }
+
+    public static int readBoundedCount(FriendlyByteBuf b, int max, String field) {
+        int n = b.readVarInt();
+        if (n < 0 || n > max) {
+            throw new io.netty.handler.codec.DecoderException(
+                    "DomainLobbyPayload field '" + field + "' count out of bounds: " + n + " (max " + max + ")");
+        }
+        return n;
     }
 
     private static void writeStr(FriendlyByteBuf b, String s) {

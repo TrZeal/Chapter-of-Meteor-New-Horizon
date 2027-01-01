@@ -25,6 +25,7 @@ public final class DomainBlessingScreen extends Screen {
     private static final int TEXT_GOLD = 0xFFF5D57A;
 
     private final DomainBlessingPayload.Offer offer;
+    private boolean submitted = false;
     private int left;
     private int top;
 
@@ -62,36 +63,47 @@ public final class DomainBlessingScreen extends Screen {
             DomainBlessing b = DomainBlessing.byId(offer.blessingIds().get(i));
             if (b == null) continue;
             int cx = startX + i * (CARD_W + 10);
-            boolean hov = inRect(mouseX, mouseY, cx, cardY, CARD_W, CARD_H);
-            g.fill(cx, cardY, cx + CARD_W, cardY + CARD_H, hov ? BG_CARD_HOV : BG_CARD);
+            boolean hov = !submitted && inRect(mouseX, mouseY, cx, cardY, CARD_W, CARD_H);
+            g.fill(cx, cardY, cx + CARD_W, cardY + CARD_H, submitted ? 0x88181524 : (hov ? BG_CARD_HOV : BG_CARD));
             drawBorder(g, cx, cardY, CARD_W, CARD_H, hov ? BORDER_GOLD : BORDER_MAIN);
 
-            g.drawCenteredString(font, Component.translatable(b.titleKey), cx + CARD_W / 2, cardY + 12, TEXT_GOLD);
+            g.drawCenteredString(font, Component.translatable(b.titleKey), cx + CARD_W / 2, cardY + 12,
+                    submitted ? TEXT_MUTED : TEXT_GOLD);
             List<FormattedCharSequence> lines = font.split(Component.translatable(b.descKey), CARD_W - 14);
             int ty = cardY + 32;
             for (int li = 0; li < Math.min(4, lines.size()); li++) {
-                g.drawCenteredString(font, lines.get(li), cx + CARD_W / 2, ty, TEXT_MAIN);
+                g.drawCenteredString(font, lines.get(li), cx + CARD_W / 2, ty, submitted ? TEXT_MUTED : TEXT_MAIN);
                 ty += 11;
             }
-            g.drawCenteredString(font, Component.translatable("gui.simcreative.domain.blessing_pick_hint"),
-                    cx + CARD_W / 2, cardY + CARD_H - 14, hov ? 0xFF7BFF9A : TEXT_MUTED);
+            Component hint = submitted
+                    ? Component.literal("确认中...")
+                    : Component.translatable("gui.simcreative.domain.blessing_pick_hint");
+            g.drawCenteredString(font, hint, cx + CARD_W / 2, cardY + CARD_H - 14, hov ? 0xFF7BFF9A : TEXT_MUTED);
         }
 
-        // Bottom cash-out button so players can stop and claim Lootr rewards scaled by cleared floors
+        // Bottom cash-out button (enabled ONLY for the current acting leader synced by server)
         int btnW = 148;
         int btnH = 20;
         int btnX = left + (PANEL_W - btnW) / 2;
         int btnY = top + PANEL_H - 28;
-        boolean hovCash = inRect(mouseX, mouseY, btnX, btnY, btnW, btnH);
-        g.fill(btnX, btnY, btnX + btnW, btnY + btnH, hovCash ? 0xEE4A3878 : 0xDD2B2145);
-        drawBorder(g, btnX, btnY, btnW, btnH, BORDER_GOLD);
-        g.drawCenteredString(font, Component.translatable("gui.simcreative.domain.btn_cashout"),
-                btnX + btnW / 2, btnY + 6, TEXT_GOLD);
+        boolean canCash = offer.canCashOut() && !submitted;
+        boolean hovCash = canCash && inRect(mouseX, mouseY, btnX, btnY, btnW, btnH);
+        int bgCash = !canCash ? 0x881A1824 : (hovCash ? 0xEE4A3878 : 0xDD2B2145);
+        int borderCash = !canCash ? 0xFF423B54 : BORDER_GOLD;
+        int txtCash = !canCash ? TEXT_MUTED : TEXT_GOLD;
+        g.fill(btnX, btnY, btnX + btnW, btnY + btnH, bgCash);
+        drawBorder(g, btnX, btnY, btnW, btnH, borderCash);
+        Component cashLabel = submitted
+                ? Component.literal("正在等待服务端确认...")
+                : (canCash
+                        ? Component.translatable("gui.simcreative.domain.btn_cashout")
+                        : Component.literal("仅当前队长可结算撤离"));
+        g.drawCenteredString(font, cashLabel, btnX + btnW / 2, btnY + 6, txtCash);
     }
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+        if (button != 0 || submitted) return super.mouseClicked(mouseX, mouseY, button);
         int mx = (int) mouseX;
         int my = (int) mouseY;
 
@@ -103,8 +115,9 @@ public final class DomainBlessingScreen extends Screen {
         for (int i = 0; i < count; i++) {
             int cx = startX + i * (CARD_W + 10);
             if (inRect(mx, my, cx, cardY, CARD_W, CARD_H)) {
-                PacketDistributor.sendToServer(new DomainBlessingPayload.Pick(offer.blessingIds().get(i), false));
-                onClose();
+                // Enter waiting state instead of closing blindly; server confirms closure via empty Offer
+                submitted = true;
+                PacketDistributor.sendToServer(new DomainBlessingPayload.Pick(offer.clearedFloor(), offer.blessingIds().get(i), false));
                 return true;
             }
         }
@@ -113,9 +126,9 @@ public final class DomainBlessingScreen extends Screen {
         int btnH = 20;
         int btnX = left + (PANEL_W - btnW) / 2;
         int btnY = top + PANEL_H - 28;
-        if (inRect(mx, my, btnX, btnY, btnW, btnH)) {
-            PacketDistributor.sendToServer(new DomainBlessingPayload.Pick("", true));
-            onClose();
+        if (offer.canCashOut() && inRect(mx, my, btnX, btnY, btnW, btnH)) {
+            submitted = true;
+            PacketDistributor.sendToServer(new DomainBlessingPayload.Pick(offer.clearedFloor(), "", true));
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);

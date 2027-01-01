@@ -1,0 +1,16 @@
+name = "Ender IO"
+filename = "enderio-8.2.15-beta.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "75ef1bdc2a3af70adb616839dc7c2377e198ba0fef85f0f08d9181ccb5db7e96fa32fd77d726e79773e9e9cf099e56fe13f3b4f654d7d8b44275dd2d6d42b5ac"
+url = "https://cdn.modrinth.com/data/49ZofO4f/versions/Lh2nXYYM/enderio-8.2.15-beta.jar"
+
+[update]
+[update.curseforge]
+file-id = 10311053
+project-id = 64578
+[update.modrinth]
+mod-id = "49ZofO4f"
+version = "Lh2nXYYM"

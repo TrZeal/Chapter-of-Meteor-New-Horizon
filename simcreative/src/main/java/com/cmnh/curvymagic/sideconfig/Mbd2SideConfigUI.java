@@ -62,8 +62,24 @@ public final class Mbd2SideConfigUI {
     public static final String ID_GH_EJECT_BTN = "cmnh_gh_eject_btn";
     public static final String ID_GH_EJECT_LBL = "cmnh_gh_eject_lbl";
 
-    private static final int PANEL_WIDTH = 78;
+    public static final String ID_PLANTING_ROOT = "planting_hatch_ui";
+    public static final String ID_PLANTING_RIGHT_COL = "planting_right_col";
+
+    public static final int PANEL_WIDTH = 78;
+    public static final int PANEL_HEIGHT = 106;
     private static final int PANEL_INNER_WIDTH = 68;
+
+    public static final int DEFAULT_TAB_LEFT = -21;
+    public static final int DEFAULT_TAB_TOP = 8;
+    public static final int DEFAULT_PANEL_LEFT = -(PANEL_WIDTH + 2);
+    public static final int DEFAULT_PANEL_TOP = 0;
+
+    // In-bounds right-column coordinates strictly for planting_hatch_ui (366x184 body, <=198 total height):
+    // tabBtn sits at top-right [338..360] x [6..28], drawer centers in right column [233..311] x [36..142].
+    public static final int PLANTING_TAB_LEFT = 338;
+    public static final int PLANTING_TAB_TOP = 6;
+    public static final int PLANTING_PANEL_LEFT = 233;
+    public static final int PLANTING_PANEL_TOP = 36;
 
     private static final IGuiTexture TEX_GTL_CHASSIS = SpriteTexture.of("ldlib2:textures/gui/background.png").setBorder(4);
     private static final IGuiTexture TEX_GTL_BEZEL = SpriteTexture.of("ldlib2:textures/gui/background_inverse.png").setBorder(4);
@@ -137,15 +153,67 @@ public final class Mbd2SideConfigUI {
         return lbl;
     }
 
+    private static void setSubtreeActive(UIElement node, boolean active) {
+        if (node == null) return;
+        node.setActive(active);
+        for (UIElement child : node.getChildren()) {
+            setSubtreeActive(child, active);
+        }
+    }
+
+    private static UIElement findById(UIElement node, String id) {
+        if (node == null || id == null) return null;
+        if (id.equals(node.getId())) return node;
+        for (UIElement child : node.getChildren()) {
+            UIElement hit = findById(child, id);
+            if (hit != null) return hit;
+        }
+        return null;
+    }
+
+    public static boolean isPlantingHatchRoot(UIElement root) {
+        return root != null && ID_PLANTING_ROOT.equals(root.getId());
+    }
+
+    /**
+     * Toggles drawer visibility and active state. For {@code planting_hatch_ui} ONLY, hides and
+     * disables the occluded right-column container ({@code planting_right_col}, including status
+     * card and player inventory slots) while the drawer is open, and restores it cleanly on close.
+     */
+    public static void applyPlantingDrawerVisibility(
+        UIElement root,
+        UIElement panel,
+        UIElement tabBtn,
+        boolean open
+    ) {
+        if (panel != null) {
+            setVisible(panel, open);
+            setSubtreeActive(panel, open);
+        }
+        if (tabBtn != null) {
+            setVisible(tabBtn, !open);
+            setSubtreeActive(tabBtn, !open);
+        }
+        if (isPlantingHatchRoot(root)) {
+            UIElement rightCol = findById(root, ID_PLANTING_RIGHT_COL);
+            if (rightCol != null) {
+                setVisible(rightCol, !open);
+                setSubtreeActive(rightCol, !open);
+            }
+        }
+    }
+
     // ── 1. Startup UITemplate DOM Installers (identical tree on client & server) ──
 
     public static void installHatchSideTab(UIElement root) {
-        // GTL-style left protruding machine tab (22x22, seamlessly attached to left chassis edge)
+        boolean planting = isPlantingHatchRoot(root);
+
+        // GTL-style machine tab (for planting_hatch_ui, placed in-bounds at top-right; all other hatches keep left -21)
         UIElement tabBtn = new UIElement();
         tabBtn.setId(ID_TAB_BTN);
         lss(tabBtn, "position", "absolute");
-        lss(tabBtn, "left", "-21");
-        lss(tabBtn, "top", "8");
+        lss(tabBtn, "left", String.valueOf(planting ? PLANTING_TAB_LEFT : DEFAULT_TAB_LEFT));
+        lss(tabBtn, "top", String.valueOf(planting ? PLANTING_TAB_TOP : DEFAULT_TAB_TOP));
         lss(tabBtn, "width", "22");
         lss(tabBtn, "height", "22");
         lss(tabBtn, "align-items", "center");
@@ -154,18 +222,20 @@ public final class Mbd2SideConfigUI {
         tabBtn.addChild(makeCenteredLabel(null, "§6⚙", 22, 22));
         root.addChild(tabBtn);
 
-        // Compact GTL metallic foldable Side Configuration drawer (78px wide, 2px left of hatch root)
+        // Compact GTL metallic foldable Side Configuration drawer (78x106).
+        // For planting_hatch_ui, anchored strictly inside right column [233..311] x [36..142] so narrow screens never clip.
         UIElement panel = new UIElement();
         panel.setId(ID_PANEL);
         lss(panel, "position", "absolute");
-        lss(panel, "left", String.valueOf(-(PANEL_WIDTH + 2)));
-        lss(panel, "top", "0");
+        lss(panel, "left", String.valueOf(planting ? PLANTING_PANEL_LEFT : DEFAULT_PANEL_LEFT));
+        lss(panel, "top", String.valueOf(planting ? PLANTING_PANEL_TOP : DEFAULT_PANEL_TOP));
         lss(panel, "width", String.valueOf(PANEL_WIDTH));
         lss(panel, "padding", "5");
         lss(panel, "gap", "3");
         lss(panel, "flex-direction", "column");
         panel.getStyle().backgroundTexture(TEX_GTL_CHASSIS);
         setVisible(panel, false);
+        panel.setActive(false);
 
         // Header row: dark charcoal industrial title + 12x12 beveled close button (68x12)
         UIElement header = new UIElement();
@@ -562,13 +632,15 @@ public final class Mbd2SideConfigUI {
         };
 
         // Local toggle: open/close foldable panel with instant visual refresh
+        UIElement plantingRoot = ui.selectId(ID_PLANTING_ROOT).findFirst().orElse(null);
+        applyPlantingDrawerVisibility(plantingRoot, panel, tabBtn, false);
+
         tabBtn.addEventListener(UIEvents.MOUSE_DOWN, e -> {
             if (e.button == 0) {
                 boolean next = !panelOpen.get();
                 panelOpen.set(next);
                 if (next) refreshVisuals.run();
-                setVisible(panel, next);
-                setVisible(tabBtn, !next);
+                applyPlantingDrawerVisibility(plantingRoot, panel, tabBtn, next);
             }
         });
         tabBtn.addEventListener(UIEvents.HOVER_TOOLTIPS, e -> {
@@ -582,8 +654,7 @@ public final class Mbd2SideConfigUI {
             closeBtn.addEventListener(UIEvents.MOUSE_DOWN, e -> {
                 if (e.button == 0) {
                     panelOpen.set(false);
-                    setVisible(panel, false);
-                    setVisible(tabBtn, true);
+                    applyPlantingDrawerVisibility(plantingRoot, panel, tabBtn, false);
                 }
             });
             closeBtn.addEventListener(UIEvents.HOVER_TOOLTIPS, e -> {

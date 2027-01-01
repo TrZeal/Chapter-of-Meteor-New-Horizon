@@ -1,6 +1,6 @@
 name = "better_modlist"
 filename = "better_modlist-21.1.5.jar"
-side = "both"
+side = "client"
 
 [download]
 hash-format = "sha512"

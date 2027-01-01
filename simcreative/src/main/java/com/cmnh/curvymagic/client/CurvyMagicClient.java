@@ -4,6 +4,7 @@ import com.cmnh.curvymagic.CurvyMagicMod;
 import com.cmnh.curvymagic.MagicPipeConfig;
 import com.cmnh.curvymagic.bridge.ArtifactInlayHelper;
 import com.cmnh.curvymagic.bridge.BackpackPlusHelper;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.datafixers.util.Either;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -21,6 +23,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
@@ -41,20 +44,46 @@ public final class CurvyMagicClient {
     public static void init(IEventBus modBus) {
         modBus.addListener(CurvyMagicClient::onRegisterClientExtensions);
         modBus.addListener(CurvyMagicClient::onRegisterRenderers);
+        modBus.addListener(CurvyMagicClient::onRegisterRenderBuffers);
         modBus.addListener(CurvyMagicClient::onRegisterTooltipComponents);
         NeoForge.EVENT_BUS.addListener(CurvyMagicClient::onItemTooltip);
         NeoForge.EVENT_BUS.addListener(CurvyMagicClient::onGatherTooltipComponents);
         WanjiPortalRenderer.init();
         AstralRiftPortalRenderer.init();
+        DimensionalRiftRenderer.init(modBus);
+        RocketShieldRenderer.init(modBus);
         if (ModList.get().isLoaded("mbd2")) {
             CmnhModernUITheme.init();
             NailongBellyBeamRenderer.init();
             GreenhouseCropRenderer.init();
+            MultiblockEffectsRenderer.init();
         }
     }
 
     private static void onRegisterTooltipComponents(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(ArtifactSocketTooltipComponent.class, ClientArtifactSocketTooltipComponent::new);
+    }
+
+    /**
+     * Registers dedicated fixed buffers for RenderTypes used by CMNH world renderers
+     * (including locked {@link GreenhouseCropRenderer} and {@link MultiblockEffectsRenderer})
+     * so concurrent/interleaved {@code getBuffer(...)} calls never flush a shared BufferBuilder.
+     */
+    public static void onRegisterRenderBuffers(RegisterRenderBuffersEvent event) {
+        registerFixedBufferSafely(event, RenderType.debugQuads());
+        registerFixedBufferSafely(event, RenderType.lightning());
+        registerFixedBufferSafely(event, MultiblockEffectsRenderer.VOXEL_CUBE_RENDER_TYPE);
+        registerFixedBufferSafely(event, MultiblockEffectsRenderer.BLOCK_PART_RENDER_TYPE);
+        DimensionalRiftRenderer.onRegisterRenderBuffers(event);
+        RocketShieldRenderer.onRegisterRenderBuffers(event);
+    }
+
+    private static void registerFixedBufferSafely(RegisterRenderBuffersEvent event, RenderType renderType) {
+        try {
+            event.registerRenderBuffer(renderType);
+        } catch (IllegalStateException | IllegalArgumentException ignored) {
+            // Already registered by vanilla RenderBuffers or another mod
+        }
     }
 
     private static void onGatherTooltipComponents(RenderTooltipEvent.GatherComponents event) {

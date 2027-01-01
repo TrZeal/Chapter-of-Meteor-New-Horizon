@@ -211,6 +211,23 @@ ServerEvents.generateData('last', event => {
                         cooldown: 40
                     }
                 }
+            },
+            {
+                type: 'apotheosis:attribute',
+                attribute: 'goety:spell_potency',
+                gem_class: {
+                    key: 'dark_wand',
+                    types: ['goety_apotheosis:dark_wand']
+                },
+                operation: 'add_value',
+                values: {
+                    cracked: 0.25,
+                    chipped: 1,
+                    flawed: 2,
+                    normal: 3,
+                    flawless: 4,
+                    perfect: 5
+                }
             }
         ]
     });
@@ -271,6 +288,23 @@ ServerEvents.generateData('last', event => {
                     normal: 0.25,
                     flawless: 0.3,
                     perfect: 0.45
+                }
+            },
+            {
+                type: 'apotheosis:attribute',
+                attribute: 'goety:spell_duration',
+                gem_class: {
+                    key: 'dark_wand',
+                    types: ['goety_apotheosis:dark_wand']
+                },
+                operation: 'add_value',
+                values: {
+                    cracked: 1,
+                    chipped: 2,
+                    flawed: 3,
+                    normal: 4,
+                    flawless: 5,
+                    perfect: 6
                 }
             }
         ]
@@ -337,6 +371,23 @@ ServerEvents.generateData('last', event => {
                     normal: 0.625,
                     flawless: 0.75,
                     perfect: 0.9
+                }
+            },
+            {
+                type: 'apotheosis:attribute',
+                attribute: 'goety:nether_potency',
+                gem_class: {
+                    key: 'dark_wand',
+                    types: ['goety_apotheosis:dark_wand']
+                },
+                operation: 'add_value',
+                values: {
+                    cracked: 0.25,
+                    chipped: 1,
+                    flawed: 2,
+                    normal: 3,
+                    flawless: 4,
+                    perfect: 5
                 }
             }
         ]

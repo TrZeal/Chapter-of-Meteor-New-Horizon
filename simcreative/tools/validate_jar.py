@@ -1,4 +1,4 @@
-"""Static integrity checks for the standalone CMNHcore 0.11.2 jar (pure Python, zero external deps)."""
+"""Static integrity checks for the standalone CMNHcore 0.19.10 jar (pure Python, zero external deps)."""
 import hashlib
 import io
 import json
@@ -285,7 +285,20 @@ def main():
                          "assets/simcreative/textures/block/auto_domain_gate_front.png",
                          "assets/simcreative/textures/block/auto_domain_gate_front_active.png"):
             check(tex_path in names, f"missing domain texture {tex_path}")
-        print("astral domains: multi-block 3D gates, Floating Sword, Domain Bot, Simulator, Intel Modal, Jade plugin, and 41 domain classes verified")
+        for model_id in ("domain_key_1", "domain_key_2", "domain_key_3",
+                         "domain_key_4", "domain_key_5", "domain_memory_chip"):
+            m3d = parsed[f"assets/simcreative/models/item/{model_id}.json"]
+            check(isinstance(m3d.get("elements"), list) and len(m3d["elements"]) > 0,
+                  f"{model_id}.json must be a 3D model with non-empty elements")
+            check(isinstance(m3d.get("display"), dict) and isinstance(m3d["display"].get("gui"), dict),
+                  f"{model_id}.json must define display.gui")
+            check(m3d.get("gui_light") == "side",
+                  f"{model_id}.json must set gui_light == 'side', got {m3d.get('gui_light')!r}")
+            mw, mh, _ = read_png_rgba(archive.read(f"assets/simcreative/textures/item/{model_id}.png"))
+            check((mw, mh) == (16, 16), f"{model_id}.png must be 16x16, got {mw}x{mh}")
+        bc_w, bc_h, _ = read_png_rgba(archive.read("assets/simcreative/textures/item/binding_card.png"))
+        check((bc_w, bc_h) == (16, 16), f"binding_card.png must be 16x16, got {bc_w}x{bc_h}")
+        print("astral domains: multi-block 3D gates, Floating Sword, Domain Bot, Simulator, Intel Modal, Jade plugin, 6 3D item models, and 41 domain classes verified")
 
         # AuthorityService & AuthorityPortEngine external multiblock bridge checks
         service_src = (JAVA / "dev" / "simcreative" / "AuthorityService.java").read_text(encoding="utf-8")
@@ -304,7 +317,7 @@ def main():
         engine_src = (JAVA / "dev" / "simcreative" / "AuthorityPortEngine.java").read_text(encoding="utf-8")
         for snippet in (
             "public record PortSummary(",
-            "public static int serverTick(",
+            "public static TickResult serverTick(",
             "public static void sendLearningSummary(",
             "public static PortSummary summarizeUnits(",
             "PityData.get(sl)",
@@ -353,10 +366,14 @@ def main():
         check(len(tier_v_adv["criteria"]) == 5 and len(tier_v_adv.get("requirements", [])) == 5,
               "resource_tier_v must require all 5 Creative Resource Units")
 
+        w4_adv = parsed.get(advancement_dir + "quest/w4_team_production.json")
+        check(isinstance(w4_adv, dict) and w4_adv.get("criteria", {}).get("witness", {}).get("trigger") == "minecraft:impossible",
+              "quest/w4_team_production.json missing or malformed")
+
         # TOML metadata
         toml = archive.read("META-INF/neoforge.mods.toml").decode("utf-8")
         check('modId="simcreative"' in toml, "modId missing in TOML")
-        check('version="0.12.3"' in toml, "TOML version must be 0.12.3")
+        check('version="0.19.10"' in toml, "TOML version must be 0.19.10")
         check('config="simcreative.mixins.json"' in toml, "simcreative.mixins.json missing from TOML")
         check('config="curvy_magic.mixins.json"' in toml, "curvy_magic.mixins.json missing from TOML")
         check('modId="ae2"' not in toml, "ae2 dependency must be removed from TOML")
@@ -388,6 +405,8 @@ def main():
             "com/cmnh/curvymagic/client/ClientArtifactSocketTooltipComponent.class",
             "com/cmnh/curvymagic/bridge/AlchemicalSourcelinkHelper.class",
             "com/cmnh/curvymagic/bridge/GreenhousePlantingManager.class",
+            "com/cmnh/curvymagic/client/MultiblockEffectsSpec.class",
+            "com/cmnh/curvymagic/client/MultiblockEffectsRenderer.class",
             "com/cmnh/curvymagic/sideconfig/HatchSideConfigManager.class",
             "com/cmnh/curvymagic/nailong/NailongControllerManager.class",
             "com/cmnh/curvymagic/jei/PortalTransformJeiPlugin.class",
@@ -453,22 +472,37 @@ def main():
             "dev/simcreative/mixin/LivingEntityDamageStackMixin.class",
         ):
             check(spoof_cls in names, f"missing mixin/spoof class {spoof_cls}")
+        # Source static contract checks (presence only; runtime behavior requires live client/server test)
         evt_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainEventHandler.java").read_text(encoding="utf-8")
         check("LivingDropsEvent.class" in evt_src and "PLAYER_DROP_TAG" in evt_src,
-              "DomainEventHandler must suppress mob drops inside domains while preserving player drops")
+              "DomainEventHandler static contract missing LivingDropsEvent / PLAYER_DROP_TAG")
         arena_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainArenaBuilder.java").read_text(encoding="utf-8")
         check('"lofty_chest"' in arena_src and "isForbiddenDomainDropBlock" in arena_src,
-              "DomainArenaBuilder must block Goety lofty_chest and unauthorized loot chests inside domains")
+              "DomainArenaBuilder static contract missing lofty_chest / isForbiddenDomainDropBlock")
         inst_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainInstance.java").read_text(encoding="utf-8")
         check("lootContainer.setLootTable(REWARD_LOOT_TABLE" in inst_src and "grantDirectClearRewards" not in inst_src,
-              "DomainInstance must always deliver clear loot via central Lootr chest")
+              "DomainInstance static contract missing Lootr chest table assignment")
+        check('getMethod("getInfoUUID").invoke(be)' in inst_src and "returned invalid getInfoUUID()" in inst_src,
+              "DomainInstance P2-C static contract missing actual getInfoUUID() reflection call & invalid-UUID error log")
+        mgr_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainManager.java").read_text(encoding="utf-8")
+        for lootr_stmt in (
+            'invokeNoArg(info, "getInfoPos")',
+            'invokeNoArg(info, "getInfoDimension")',
+            'invokeNoArg(info, "getInfoUUID")',
+            'invokeNoArg(be, "getInfoUUID")',
+            "resolveExpectedRewardChestUuid(",
+            "if (expectedUuid == null) {\n                return false;",
+            "if (expectedUuid == null) {\n            return false;",
+            "Missing/unresolvable Lootr getInfoUUID()",
+        ):
+            check(lootr_stmt in mgr_src, f"DomainManager P2-C static contract missing code branch: {lootr_stmt!r}")
         spoof_src = (JAVA / "dev" / "simcreative" / "client" / "DisplaySpoofHelper.java").read_text(encoding="utf-8")
         check('"Forbric"' in spoof_src and '"Classic"' in spoof_src and '"fabric"' in spoof_src and '"modern"' in spoof_src,
-              "DisplaySpoofHelper must map neoforge/fabric->forbric and modern->classic")
+              "DisplaySpoofHelper static contract missing display spoof tokens")
         blessing_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainBlessing.java").read_text(encoding="utf-8")
         check("clearDomainEffects" in blessing_src and "PERSISTENT_EFFECTS_TAG" in blessing_src,
-              "DomainBlessing must track and clear domain buffs on exit/relogin")
-        print("mixins & domain Lootr enforcement: PlayerDropMixin, LivingDropsEvent suppression, Lootr-only clear verified")
+              "DomainBlessing static contract missing clearDomainEffects / PERSISTENT_EFFECTS_TAG")
+        print("static source contract (mixins & domain hooks): OK [runtime behavior requires live client/server test]")
 
         # Boss Domains III-V support & 7 newly added Goety/GoetyHostility/Iron's Spells Boss Domains check
         domain_cfg_src = (JAVA / "dev" / "simcreative" / "domain" / "DomainConfig.java").read_text(encoding="utf-8")
@@ -521,6 +555,626 @@ def main():
         # No stale observatory entries
         check(not any("observatory" in n.lower() for n in names), "stale observatory entry found in jar")
         print("TOML and observatory cleanliness: OK")
+
+        # v0.2.0 Phase 1 static source & jar contract checks (NOT runtime proof — requires live client/server test)
+        domain_java_files = list((JAVA / "dev" / "simcreative" / "domain").rglob("*.java"))
+        check(len(domain_java_files) > 0, "dev/simcreative/domain/** sources missing")
+        for df in domain_java_files:
+            check("modern_industrialization" not in df.read_text(encoding="utf-8"),
+                  f"retired modern_industrialization reference in domain source {df}")
+        for java_file in JAVA.rglob("*.java"):
+            jtxt = java_file.read_text(encoding="utf-8")
+            check("modern_industrialization" not in jtxt, f"retired modern_industrialization reference in {java_file}")
+        check("dev/simcreative/domain/DomainReturnData.class" in names, "DomainReturnData.class missing from jar")
+        net_src = (JAVA / "dev" / "simcreative" / "ModNetwork.java").read_text(encoding="utf-8")
+        check('event.registrar("4")' in net_src, 'ModNetwork must bump payload protocol registrar to "4"')
+        for net_marker in (
+            "LOCK_NEEDS_ACTIVATION",
+            "LOCK_BANNED",
+            "LOCK_TIER_TOO_LOW",
+            "LOCK_POLICY_UNAVAILABLE",
+            "LockedEntry",
+            "TierPolicyPayload",
+        ):
+            check(net_marker in net_src, f"ModNetwork P2-1/P2-2 static contract missing: {net_marker}")
+        branding_src = (JAVA / "dev" / "simcreative" / "mixin" / "BrandingControlMixin.java").read_text(encoding="utf-8")
+        check("isTitleScreenActive()" in branding_src, "BrandingControlMixin static contract missing isTitleScreenActive()")
+        nailong_src = (JAVA / "com" / "cmnh" / "curvymagic" / "nailong" / "NailongControllerManager.java").read_text(encoding="utf-8")
+        for marker in (
+            "CHUBBY_ENERGY_CAPACITY = 1_600_000_000L",
+            "MUSCULAR_ENERGY_CAPACITY = 360_000_000L",
+            "CREATIVE_UNIT_FE_PER_TICK = 40_000_000L",
+            "STARTUP_BUFFER_TICKS = 20L",
+            "LOW_POWER_WARN_TICKS = 10L",
+            "computeDemandFePerTick",
+            "paidUnits",
+            "simulateExtractEnergy",
+            "drainEnergyActual",
+        ):
+            check(marker in nailong_src, f"NailongControllerManager static contract missing: {marker}")
+        ability_src = (JAVA / "dev" / "simcreative" / "AbilityEngine.java").read_text(encoding="utf-8")
+        for marker in (
+            "MobEffects.SLOW_FALLING",
+            "public static void resync(ServerPlayer",
+            "public static void resyncFlight(ServerPlayer",
+            "NBT_FLIGHT_OWNED",
+            "readOwnedFlightBaseline",
+        ):
+            check(marker in ability_src, f"AbilityEngine static contract missing: {marker}")
+        space_src = (JAVA / "com" / "cmnh" / "curvymagic" / "space" / "SpaceMultiblockEngine.java").read_text(encoding="utf-8")
+        for marker in (
+            "ID_RELIC_APPRAISAL",
+            "ID_PEACH_PREFAB",
+            "ID_HEAVY_OIL_PRESS",
+            "ID_BOOKWYRM_PRINT",
+            "ID_SPIRIT_CASTING",
+            "ID_MAGNETIC_WORKS",
+            "STATUS_LOCK_BROKEN",
+            "STATUS_KEEP_RETURN_BLOCKED",
+            "NBT_BATCH_ID",
+            "NBT_ESCROWED_KEEP",
+            "NBT_STAGING",
+            "NBT_UNVERIFIED",
+            "NBT_UNVERIFIED_FLUIDS",
+            "NBT_UNVERIFIED_SOURCE",
+            "NBT_UNVERIFIED_MANA",
+            "NBT_UNVERIFIED_ENERGY",
+            "registerFactoryRecipe(",
+            "simulateExtractableEnergy",
+            "drainEnergySafe(",
+            "consumeInputsTransactional",
+            "writeStartStagingWal(",
+            "commitStartedJob(",
+            "persistJobFaultLock(",
+            "safeFillFluidSinglePort(",
+            "safeReceiveSourceSinglePort(",
+            "MachineKey",
+            "OwnerKey",
+            "NBT_INSTANCE_ID",
+            "NBT_STAGED_INPUTS",
+            "NBT_STAGED_KEEP",
+            "NBT_STAGED_FLUIDS",
+            "SpaceRemovalReceiptData",
+            "RemovalAuditRecord",
+            "SCOPED_SETTLED_REMOVAL_KEYS",
+            "PENDING_FAILED_REMOVALS",
+            "PendingFailedKey",
+            "trackingId",
+            "computeLegacyPayloadSha256(",
+            "ID_ASTRAL_MANA_TOWER",
+            "STATUS_AWAITING_AUTH",
+            "NBT_W4_AUTH",
+            "NBT_PENDING_LEDGER",
+            "PendingLedgerCompletion",
+            "PENDING_FAILED_LEDGER_COMPLETIONS",
+            "putPendingLedgerCompletion(",
+            "flushPersistedPendingLedgerCompletions(",
+            "displayProgressPercent()",
+            "displayProgressRatio()",
+            "authorizeW4Initiator(",
+            "registerAuthorizedFactoryRecipe(",
+            "W4ProductionLedger.recordCompletedBatchStrict(",
+            "CurvyMagicMod.manaStack(",
+            "retryPendingFailedRemovals(",
+            "retryPendingFailedRemovalsForServer(",
+            "retryAndEvictPendingFailedRemovalsForDimension(",
+            "retryAndEvictPendingFailedRemovalsForServer(",
+            "settleNonCancelableRemoval(",
+            "getComponentsPatch().isEmpty()",
+            "computeStatus(",
+            "collectPlannedStartSnapshot(",
+            "findMatchingOwnerKey(",
+            "MultiblockPartSource",
+            "PartIdentitySnapshot",
+            "PartCapabilityBundle",
+            "NBT_PENDING_FE_TICK",
+            "NBT_APPLIED_TX_IDS",
+            "PENDING_FAULT_JOURNALS",
+            "shouldBlockCancelableBreak(",
+            "writePendingFeTickWal(",
+            "commitFeTickJob(",
+            "flushPendingFaultsForChunk(",
+            "recordRollbackFaultJournal(",
+            "tryFlushFaultJournal(",
+            "liveMachineAtBe == partIdentity",
+            "PART_CACHE",
+            "LAST_IDLE_DIAG",
+            "hasAllItemsAndKeep(",
+            "isComponentsPatchEmpty()",
+            "PendingInputRefundItems",
+            "PendingInputRefundFluids",
+            "PendingInputRefundSource",
+            "repayPendingRefunds(",
+            "MachineRemovedEvent",
+            "settleRemoval(",
+            "WAL persist failed before",
+            "stopping cross-slot retry fail-closed",
+            "Refusing to auto-drop unverified audit-hold refund",
+            "Map<GlobalPos, Integer>",
+            "isValidRegisteredItem",
+        ):
+            check(marker in space_src, f"SpaceMultiblockEngine static contract missing: {marker}")
+        check("System.identityHashCode" not in space_src,
+              "SpaceMultiblockEngine P1 (0.15.6) must never use System.identityHashCode")
+        check("private static final Set<String> SETTLED_REMOVAL_KEYS" not in space_src,
+              "SpaceMultiblockEngine P1-1 (0.15.7) must not use process-global SETTLED_REMOVAL_KEYS")
+        w4_ledger_src = (JAVA / "com" / "cmnh" / "curvymagic" / "space" / "W4ProductionLedger.java").read_text(encoding="utf-8")
+        for marker in ("W4ProductionLedgerData", "QUEST_ID_05_20", "TASK_ID_05_20", "DEFERRED_TEAM_SYNC_QUEUE", "drainDeferredTeamSyncForServer(", "recordCompletedBatchStrict(", "syncPlayerTeamQuest(", "resolveLiveOwnerStrict(", "resolveOwnerWithGuard(", "registerTeamChangeListener("):
+            check(marker in w4_ledger_src, f"W4ProductionLedger M2.4 static contract missing: {marker}")
+        w4_bridge_src = (JAVA / "com" / "cmnh" / "curvymagic" / "space" / "W4FtbBridge.java").read_text(encoding="utf-8")
+        for marker in (
+            "FTBTeamsAPI",
+            "TeamEvent.PLAYER_CHANGED",
+            "ServerQuestFile.INSTANCE",
+            "reconcileTeamData(",
+            "setFtbQuestsW4TaskCompleted(",
+            "resolveLiveFtbTeamStrict(",
+            "collectDownstreamQuestsTopo(",
+            "invalidateBrokenDownstreamParents(",
+            "recoverEligibleDownstreamQuests(",
+            "areDependenciesComplete(quest)",
+        ):
+            check(marker in w4_bridge_src, f"W4FtbBridge M2.4 P0 static contract missing: {marker}")
+        hatch_ren_src = (JAVA / "com" / "cmnh" / "curvymagic" / "client" / "AdaptiveHatchRenderer.java").read_text(encoding="utf-8")
+        for ctrl_const in (
+            "CTRL_RELIC_APPRAISAL",
+            "CTRL_PEACH_PREFAB",
+            "CTRL_HEAVY_OIL_PRESS",
+            "CTRL_BOOKWYRM_PRINT",
+            "CTRL_SPIRIT_CASTING",
+            "CTRL_MAGNETIC_WORKS",
+            "CTRL_ASTRAL_MANA_TOWER",
+        ):
+            check(ctrl_const in hatch_ren_src, f"AdaptiveHatchRenderer M2.3 static contract missing: {ctrl_const}")
+        check("writeJobNoMarkDirty" not in space_src, "SpaceMultiblockEngine must markDirty() on every FE/progress change")
+        check("com/cmnh/curvymagic/space/SpaceMultiblockEngine.class" in names, "SpaceMultiblockEngine.class missing from jar")
+
+        # v0.2.0 M2.1 static source & config contract checks (NOT runtime proof — requires live QA verification)
+        tier_src = (JAVA / "dev" / "simcreative" / "UnitTierConfig.java").read_text(encoding="utf-8")
+        for marker in (
+            "HARDCODED_BANNED_ITEMS",
+            '"avaritia:infinity_catalyst"',
+            '"banned_items"',
+            '"banned_tags"',
+            '"banned_namespaces"',
+            "Required config file is missing",
+            "Missing required top-level JSON array 'rules'",
+            "Missing required top-level JSON array 'banned_items'",
+            "'rules' array cannot be empty",
+            "'banned_items' array cannot be empty",
+            "tier < MIN_TIER || tier > MAX_TIER",
+            "hasForeignData(",
+            "checkOrdinarySample(",
+            "checkOrdinaryEntry(",
+            "isAllowedOnGeneralDisk(",
+            "retaining previous valid ordinary-disk policy",
+            "validateJsonStrict(",
+            "reloadFromPath(",
+            "clearServerSnapshot(",
+            "toClientPayload(",
+            "applyClientSnapshot(",
+            "clearClientSnapshot(",
+            "checkForClientTooltip(",
+        ):
+            check(marker in tier_src, f"UnitTierConfig M2.1 static contract missing: {marker}")
+        mod_events_src = (JAVA / "dev" / "simcreative" / "ModEvents.java").read_text(encoding="utf-8")
+        check("ServerStoppedEvent.class" in mod_events_src and "UnitTierConfig.clearServerSnapshot()" in mod_events_src,
+              "ModEvents P2-A static contract missing ServerStoppedEvent clearServerSnapshot()")
+        check("Files.writeString(file, DEFAULT_JSON" not in tier_src,
+              "UnitTierConfig P1-1 must NOT auto-generate an empty/weak default config when missing")
+        for marker in (
+            "CatalystSlotState",
+            "CONFIRMED_EMPTY",
+            "VALID_CATALYST",
+            "ABNORMAL",
+            "UNAVAILABLE_HANDLER",
+            "ACTIVE_TICKS",
+            "FAIL_CLOSED_PAUSE_SIG",
+            "NBT_REFUND_UNVERIFIED",
+            "RefundEntry",
+            "ofUnverified(",
+            "isUnverified(",
+            "encodeRefundEntry(",
+            "decodeRefundEntry(",
+            "isValidV1Signature(",
+            "isBrokenPauseLock(",
+            "readPersistedPauseSig(",
+            "shouldStayPaused(",
+            "executeCatalystCommit(",
+            "repayPendingRefunds(",
+            "Write-Ahead persist failed before refund repayment",
+            "safeExtractOne(",
+            "safeInsertBack(",
+            "stopping cross-slot retry fail-closed",
+            "refusing multi-item refund and halting fail-closed",
+            "processCatalystDirect(",
+            "inspectCatalystSlot(",
+            "UnitTierConfig.checkOrdinarySample(",
+            "UnitTierConfig.isDedicatedNonSample(",
+            "computeDeterministicSignature(",
+            "saveOptional(",
+            "appendCanonicalTag(",
+            '"SHA-256"',
+            "rollbackPair(",
+            "liveUnitBeforeWrite",
+            "liveUnitAfterWrite",
+            "persistState(",
+            "Post-commit catalyst feedback failed",
+            "message.simcreative.catalyst_activate_success",
+            "message.simcreative.catalyst_exhausted_paused",
+            "message.simcreative.catalyst_slot_abnormal",
+        ):
+            check(marker in engine_src, f"AuthorityPortEngine M2.1 static contract missing: {marker}")
+        check("Object::toString" not in engine_src, "AuthorityPortEngine P1-4 must not use Object::toString in pause signatures")
+        for marker in (
+            "UnitTierConfig.checkOrdinaryEntry(",
+            "allowedViaCreativeUnit",
+            "LOCK_BANNED",
+            "LOCK_TIER_TOO_LOW",
+            "LOCK_POLICY_UNAVAILABLE",
+            "LockedEntry(",
+        ):
+            check(marker in service_src, f"AuthorityService M2.1 static contract missing: {marker}")
+        screen_src = (JAVA / "dev" / "simcreative" / "SimCreativeScreen.java").read_text(encoding="utf-8")
+        for marker in (
+            "lockedEntries()",
+            "lockReasonComponent(",
+            "tooltip.simcreative.locked_banned",
+            "tooltip.simcreative.locked_tier_too_low",
+            "tooltip.simcreative.locked_policy_unavailable",
+        ):
+            check(marker in screen_src, f"SimCreativeScreen P2-1 static contract missing: {marker}")
+        for marker in (
+            '"port_catalyst"',
+            "NBT_NAIDOU_CATALYST_PAUSE_SIG",
+            "NBT_NAIDOU_PENDING_REFUNDS",
+            "UNAVAILABLE_HANDLER",
+            "MachineRemovedEvent",
+            "onMachineRemoved",
+            "readNaidouPendingRefunds(",
+            "decodeRefundEntry(",
+            "encodeRefundEntry(",
+            "Refusing to auto-drop unverified audit-hold refund entry",
+            "readPersistedPauseSig(",
+            "hasPendingRefunds",
+            "catalystLockBroken",
+            "gui.simcreative.naidou.catalyst_slot",
+            "UnitTierConfig.isAllowedOnGeneralDisk(",
+        ):
+            check(marker in nailong_src, f"NailongControllerManager M2.1 static contract missing: {marker}")
+        check("catTrait != null ? catTrait.storage : null" not in nailong_src,
+              "NailongControllerManager P1-2 must never pass null for catalyst handler")
+        quest_src = (JAVA / "dev" / "simcreative" / "QuestProgress.java").read_text(encoding="utf-8")
+        for marker in ("FakePlayer", "isSpectator()", "GENERAL_CREATIVE_CRAFTED"):
+            check(marker in quest_src, f"QuestProgress M2.1 static contract missing: {marker}")
+
+        # Strict config schema & negative-case validation mirroring UnitTierConfig.parseStrict
+        def validate_unit_tiers_obj(obj):
+            if not isinstance(obj, dict):
+                raise ValueError("root must be object")
+            if not isinstance(obj.get("rules"), list) or len(obj["rules"]) == 0:
+                raise ValueError("rules must be non-empty list")
+            if not isinstance(obj.get("banned_items"), list) or len(obj["banned_items"]) == 0:
+                raise ValueError("banned_items must be non-empty list")
+            if "avaritia:infinity_catalyst" not in obj["banned_items"]:
+                raise ValueError("banned_items must include avaritia:infinity_catalyst")
+            for r in obj["rules"]:
+                if not isinstance(r, dict) or not isinstance(r.get("match"), str) or not r["match"].strip():
+                    raise ValueError(f"invalid match in {r}")
+                mt = r.get("minTier")
+                if not isinstance(mt, int) or isinstance(mt, bool) or not (1 <= mt <= 5):
+                    raise ValueError(f"invalid minTier (must be 1..5, never 6) in {r}")
+
+        for neg_label, neg_obj in (
+            ("empty object {}", {}),
+            ("legacy empty rules", {"rules": []}),
+            ("missing banned_items", {"rules": [{"match": "ae2:fluix_crystal", "minTier": 2}]}),
+            ("empty banned_items", {"banned_items": [], "rules": [{"match": "ae2:fluix_crystal", "minTier": 2}]}),
+            ("minTier=6 abuse", {"banned_items": ["avaritia:infinity_catalyst"], "rules": [{"match": "minecraft:bedrock", "minTier": 6}]}),
+        ):
+            rejected = False
+            try:
+                validate_unit_tiers_obj(neg_obj)
+            except ValueError:
+                rejected = True
+            check(rejected, f"unit_tiers validator failed to reject negative case: {neg_label}")
+
+        unit_tiers_cfg = ROOT.parent / "config" / "simulated_creative" / "unit_tiers.json"
+        check(unit_tiers_cfg.is_file(), f"missing {unit_tiers_cfg}")
+        tier_json = json.loads(unit_tiers_cfg.read_text(encoding="utf-8"))
+        validate_unit_tiers_obj(tier_json)
+        rule_lookup = {r["match"]: r["minTier"] for r in tier_json["rules"]}
+        for p23_id, p23_tier in (
+            ("neovitae:raw_demonite", 5),
+            ("neovitae:raw_demonite_block", 5),
+            ("mysticalagriculture:fluix_essence", 2),
+            ("mysticalagriculture:compressed_iron_essence", 2),
+            ("mysticalagriculture:vibrant_alloy_essence", 3),
+            ("mysticalagriculture:crystal_matrix_essence", 5),
+        ):
+            check(rule_lookup.get(p23_id) == p23_tier,
+                  f"unit_tiers.json P2-3 expected {p23_id} at tier {p23_tier}, got {rule_lookup.get(p23_id)}")
+        print(
+            "v0.2.0 Phase 1 + M2.1 static contract checks: OK "
+            "[static source/config/jar check only; live tests still required for Naidou catalyst 3-state/rollback/"
+            "NBT pause latch across restart, protocol v3 locked-reason tooltips, strict config rejection on bad reload, "
+            "ordinary-disk tier/ban/Creative Unit exemption, P2-C Lootr UUID verification, and 06.12 crafting]"
+        )
+
+        # 10.4 Multiblock Aesthetics, Effects & Square Full-Farmland Greenhouse static contracts
+        fx_res_path = "assets/cmnh/multiblock_effects.json"
+        check(fx_res_path in names, f"missing embedded frozen FX spec {fx_res_path}")
+        fx_sha = hashlib.sha256(archive.read(fx_res_path)).hexdigest()
+        expected_fx_sha = "bf2f3e2cd797877c30d66f2b11f7a1769a87b7d034b57ed63a82dfdeb03675be"
+        check(fx_sha == expected_fx_sha,
+              f"embedded {fx_res_path} SHA-256 mismatch: {fx_sha} != {expected_fx_sha}")
+
+        voxel_tex_path = "assets/cmnh/textures/misc/voxel_grid_8x8.png"
+        check(voxel_tex_path in names, f"missing embedded rotating cube texture {voxel_tex_path}")
+        vg_w, vg_h, _ = read_png_rgba(archive.read(voxel_tex_path))
+        check((vg_w, vg_h) == (16, 16), f"voxel_grid_8x8.png must be 16x16, got {vg_w}x{vg_h}")
+
+        crop_renderer_file = JAVA / "com" / "cmnh" / "curvymagic" / "client" / "GreenhouseCropRenderer.java"
+        crop_sha = hashlib.sha256(crop_renderer_file.read_bytes()).hexdigest()
+        expected_crop_sha = "a07035605b8e73344b214af2b9705ab3333e0da735b83c2b81562a412754c14b"
+        check(crop_sha == expected_crop_sha,
+              f"GreenhouseCropRenderer.java MUST remain byte-identical! got {crop_sha} != {expected_crop_sha}")
+
+        client_src = (JAVA / "com" / "cmnh" / "curvymagic" / "client" / "CurvyMagicClient.java").read_text(encoding="utf-8")
+        check("RegisterRenderBuffersEvent" in client_src and "onRegisterRenderBuffers" in client_src,
+              "CurvyMagicClient P0-1 missing RegisterRenderBuffersEvent hook")
+
+        gh_mgr_src = (JAVA / "com" / "cmnh" / "curvymagic" / "bridge" / "GreenhousePlantingManager.java").read_text(encoding="utf-8")
+        for gh_marker in (
+            "SMALL_SLOT_COUNT = 25",
+            "MEDIUM_SLOT_COUNT = 49",
+            "LARGE_SLOT_COUNT = 81",
+            "LAYOUT_VERSION_SQUARE = 2",
+            "KEY_MIGRATION_WAL",
+            "KEY_MIGRATION_LOCKED",
+            "LEGACY_TO_SQUARE",
+            "migrateHatchInventoryIfNeeded(",
+            "migrateControllerRunsIfNeeded(",
+            "wrapExternalPlantingHandler(",
+            "createGuardedPlantingSlot(",
+            "isHatchMigrationLocked(",
+            "MachineOnLoadEvent",
+            "onMachineLoad(",
+            "ensureHatchReadyForMutation(",
+            "RUNTIME_HATCH_FAILED_LOCKS",
+            "RUNTIME_CTRL_FAILED_LOCKS",
+            "handlePlantingHatchAutoIO(",
+            "executePlantingAutoIO(",
+            "validateAndTrackControllerMigration(",
+            "formatPlantingBanner(",
+            "isWrappedPlantingHandler(",
+            "Map<GlobalPos, Set<String>> LAST_LOGGED_FAILURE_REASON",
+            "logMigrationFailureOnce(",
+            "fallbackDropper",
+        ):
+            check(gh_marker in gh_mgr_src, f"GreenhousePlantingManager 10.4 contract missing: {gh_marker}")
+        check(gh_mgr_src.count("public static void executePlantingAutoIO(") == 1,
+              "GreenhousePlantingManager must expose only the single 8-parameter conserving executePlantingAutoIO")
+
+        mixin_cfg = json.loads((ROOT / "src" / "main" / "resources" / "curvy_magic.mixins.json").read_text(encoding="utf-8"))
+        check("ItemSlotCapabilityTraitMixin" in mixin_cfg.get("mixins", []),
+              "curvy_magic.mixins.json missing ItemSlotCapabilityTraitMixin")
+        check("com/cmnh/curvymagic/mixin/ItemSlotCapabilityTraitMixin.class" in names,
+              "jar missing ItemSlotCapabilityTraitMixin.class")
+        trait_type_mixin = (JAVA / "com" / "cmnh" / "curvymagic" / "mixin" / "SimpleCapabilityTraitTypeMixin.java").read_text(encoding="utf-8")
+        check("isWrappedPlantingHandler(" in trait_type_mixin and "!(context instanceof Direction) && !isPlantingHatch" in trait_type_mixin,
+              "SimpleCapabilityTraitTypeMixin missing null-side planting hatch wrap")
+
+        mbd2_startup_js = (ROOT.parent / "kubejs" / "startup_scripts" / "mbd2_machines.js").read_text(encoding="utf-8")
+        check("plantingTrait.setSlotLimit(1)" in mbd2_startup_js and "plantingTrait.setAllowSameItems(false)" in mbd2_startup_js,
+              "mbd2_machines.js plantingTrait must keep slotLimit=1 and setAllowSameItems(false) per MBD2 21.1.3 ItemHandlerWrapper semantics")
+        check("unformedLbl.setId('planting_unformed_lbl')" in mbd2_startup_js
+              and "bodyRow.setId('planting_body_row')" in mbd2_startup_js
+              and "rightCol.setId('planting_right_col')" in mbd2_startup_js,
+              "mbd2_machines.js missing two-column planting_hatch_ui layout or planting_unformed_lbl id")
+
+        bridge_src = (JAVA / "com" / "cmnh" / "curvymagic" / "bridge" / "Mbd2ShapeInfoBridge.java").read_text(encoding="utf-8")
+        for b_marker in ("requireBlock(", "strictBlock(", "matchWithDisplay(", "padPredicate("):
+            check(b_marker in bridge_src, f"Mbd2ShapeInfoBridge 10.4 contract missing: {b_marker}")
+
+        side_ui_src = (JAVA / "com" / "cmnh" / "curvymagic" / "sideconfig" / "Mbd2SideConfigUI.java").read_text(encoding="utf-8")
+        for s_marker in ("PLANTING_PANEL_LEFT", "PLANTING_TAB_LEFT", "applyPlantingDrawerVisibility(", "ID_PLANTING_RIGHT_COL"):
+            check(s_marker in side_ui_src, f"Mbd2SideConfigUI 0.17.7 contract missing: {s_marker}")
+        theme_src = (JAVA / "com" / "cmnh" / "curvymagic" / "client" / "CmnhModernUITheme.java").read_text(encoding="utf-8")
+        check("ID_PLANTING_HINT" in theme_src and "normalizeHatchHintLabels(" in theme_src,
+              "CmnhModernUITheme 0.17.7 contract missing planting_hatch_ui_hint exclusion")
+
+        hatch_src = (JAVA / "com" / "cmnh" / "curvymagic" / "client" / "AdaptiveHatchRenderer.java").read_text(encoding="utf-8")
+        check("resolveShellBlockIdForController(" in hatch_src and "CTRL_PRIMITIVE_KILN" in hatch_src and "CTRL_GLIMMER_NURSERY" in hatch_src,
+              "AdaptiveHatchRenderer 10.4 contract missing 16-controller shell mapping")
+
+        # P2-1 check: 16 controller active models have 5-pixel 5/15 emissive overlay & W2 activeLight == 12
+        m23_js = (ROOT.parent / "kubejs" / "startup_scripts" / "m23_factory_multiblocks.js").read_text(encoding="utf-8")
+        check('"title": "万魂熔铸祭坛",\n        "catalystLabel": "§5样锭",\n        "activeLight": 12,' in m23_js,
+              "W2 activeLight must remain 12")
+        models_dir = ROOT.parent / "kubejs" / "assets" / "cmnh" / "models" / "block"
+        tex_dir = ROOT.parent / "kubejs" / "assets" / "cmnh" / "textures" / "block"
+        for ctrl_name in (
+            "deep_space_listening_station", "moon_rabbit_pounding_table", "solar_sail_weaving_mill",
+            "starfire_stellar_furnace", "relic_appraisal_table", "peach_prefab_workshop",
+            "heavy_oil_press", "bookwyrm_print_house", "spirit_casting_altar",
+            "magnetic_precision_works", "astral_mana_tower", "starfire_primitive_kiln",
+            "glimmer_nursery", "starlight_greenhouse", "medium_starlight_greenhouse",
+            "large_starlight_greenhouse",
+        ):
+            am = json.loads((models_dir / f"{ctrl_name}_active.json").read_text(encoding="utf-8"))
+            check(am.get("render_type") == "minecraft:cutout", f"{ctrl_name}_active missing cutout render_type")
+            elems = am.get("elements", [])
+            check(len(elems) == 2 and elems[1].get("light_emission") == 5,
+                  f"{ctrl_name}_active missing 5/15 emissive overlay element")
+            nf = elems[1].get("neoforge_data", {})
+            check(nf.get("block_light") == 5 and nf.get("ambient_occlusion") is False,
+                  f"{ctrl_name}_active missing neoforge_data block_light=5")
+            em_rel = am["textures"]["emissive"].split(":", 1)[1].split("/", 1)[1]
+            ew, eh, epx = read_png_rgba((tex_dir / f"{em_rel}.png").read_bytes())
+            check((ew, eh) == (16, 16), f"{em_rel}.png must be 16x16")
+            opaque_pixels = sum(1 for row in epx for p in row if p[3] > 0)
+            check(opaque_pixels == 5, f"{em_rel}.png must have exact 5 emissive pixels, got {opaque_pixels}")
+        print("10.4 multiblock aesthetics, FX spec SHA-256, 5px emissive models, square greenhouse & CropRenderer lock: OK")
+
+        # 0.18.0 (11.2 / ABBA) Dimensional Ascension Station static contracts, assets & mixins
+        m11_mixins = (
+            "AdAstraRocketMixin",
+            "AdAstraModUtilsMixin",
+            "AdAstraPacketsMixin",
+            "AdAstraNasaWorkbenchMixin",
+            "VanillaPortalGuardMixin",
+            "OrbitBelowWorldMixin",
+        )
+        cm_mixins_list = mixin_cfg.get("mixins", [])
+        for mx in m11_mixins:
+            check(mx in cm_mixins_list, f"curvy_magic.mixins.json missing 0.18.0 mixin {mx}")
+            check(f"com/cmnh/curvymagic/mixin/{mx}.class" in names, f"jar missing 0.18.0 mixin class {mx}")
+        plugin_src = (JAVA / "com" / "cmnh" / "curvymagic" / "mixin" / "CurvyMagicMixinPlugin.java").read_text(encoding="utf-8")
+        for guarded_mx in ("AdAstraRocketMixin", "AdAstraModUtilsMixin", "AdAstraPacketsMixin", "AdAstraNasaWorkbenchMixin"):
+            check(guarded_mx in plugin_src, f"CurvyMagicMixinPlugin missing ad_astra guard for {guarded_mx}")
+
+        for asc_cls in (
+            "com/cmnh/curvymagic/ascension/AscensionConstants.class",
+            "com/cmnh/curvymagic/ascension/AscensionGeometry.class",
+            "com/cmnh/curvymagic/ascension/AscensionLedgerData.class",
+            "com/cmnh/curvymagic/ascension/AscensionItems.class",
+            "com/cmnh/curvymagic/ascension/AscensionNetwork.class",
+            "com/cmnh/curvymagic/ascension/AscensionStationService.class",
+            "com/cmnh/curvymagic/ascension/AscensionFlightService.class",
+            "com/cmnh/curvymagic/ascension/DimensionGateGuard.class",
+            "com/cmnh/curvymagic/ascension/AscensionCommand.class",
+            "com/cmnh/curvymagic/client/DimensionalRiftSpec.class",
+            "com/cmnh/curvymagic/client/DimensionalRiftRenderer.class",
+        ):
+            check(asc_cls in names, f"missing 0.18.0 ascension class {asc_cls}")
+
+        eye_names = (
+            "eye_the_nether",
+            "eye_the_end",
+            "eye_moon",
+            "eye_mars",
+            "eye_venus",
+            "eye_mercury",
+            "eye_glacio",
+        )
+        for eye in eye_names:
+            eye_png = f"assets/cmnh/textures/item/{eye}.png"
+            check(eye_png in names, f"missing 0.18.1 eye texture {eye_png}")
+            ew, eh, _ = read_png_rgba(archive.read(eye_png))
+            check((ew, eh) == (16, 256), f"{eye_png} must be 16x256 animated strip, got {ew}x{eh}")
+            eye_mcmeta_path = f"{eye_png}.mcmeta"
+            check(eye_mcmeta_path in parsed, f"missing 0.18.1 eye mcmeta {eye_mcmeta_path}")
+            eye_anim = parsed[eye_mcmeta_path].get("animation", {})
+            check(
+                eye_anim.get("frametime") == 3 and eye_anim.get("interpolate") is True,
+                f"{eye_mcmeta_path} must set frametime==3 and interpolate==True, got {parsed[eye_mcmeta_path]}",
+            )
+            eye_model_path = f"assets/cmnh/models/item/{eye}.json"
+            check(eye_model_path in parsed, f"missing 0.18.1 eye model {eye_model_path}")
+            eye_model = parsed[eye_model_path]
+            check(
+                eye_model.get("parent") == "minecraft:item/generated"
+                and eye_model.get("textures", {}).get("layer0") == f"cmnh:item/{eye}",
+                f"{eye_model_path} malformed: {eye_model}",
+            )
+
+        cmnh_lang_en = parsed.get("assets/cmnh/lang/en_us.json")
+        cmnh_lang_zh = parsed.get("assets/cmnh/lang/zh_cn.json")
+        check(isinstance(cmnh_lang_en, dict) and isinstance(cmnh_lang_zh, dict),
+              "assets/cmnh/lang/{en_us,zh_cn}.json missing from jar")
+        check(cmnh_lang_en.keys() == cmnh_lang_zh.keys(),
+              "assets/cmnh/lang en_us and zh_cn keys differ")
+        for req_cmnh_key in (
+            "block.cmnh.dimensional_ascension_station",
+            "cmnh.dimensional_ascension_station",
+            "death.attack.cmnh.dimensional_rift",
+            "death.attack.cmnh.dimensional_rift_breach",
+            *(f"item.cmnh.{e}" for e in eye_names),
+        ):
+            check(cmnh_lang_en.get(req_cmnh_key) and cmnh_lang_zh.get(req_cmnh_key),
+                  f"assets/cmnh/lang missing non-empty key {req_cmnh_key}")
+
+        # 0.19.0 (11.3 R7) Damage types, tags & RocketShieldRenderer verification
+        for dt_path in (
+            "data/cmnh/damage_type/dimensional_rift.json",
+            "data/cmnh/damage_type/dimensional_rift_breach.json",
+        ):
+            check(dt_path in parsed, f"missing 0.19.0 damage type {dt_path}")
+        for tag_path in (
+            "data/minecraft/tags/damage_type/bypasses_armor.json",
+            "data/minecraft/tags/damage_type/bypasses_enchantments.json",
+            "data/minecraft/tags/damage_type/bypasses_effects.json",
+            "data/minecraft/tags/damage_type/bypasses_resistance.json",
+        ):
+            tag_obj = parsed.get(tag_path)
+            check(isinstance(tag_obj, dict)
+                  and "cmnh:dimensional_rift" in tag_obj.get("values", [])
+                  and "cmnh:dimensional_rift_breach" in tag_obj.get("values", []),
+                  f"0.19.0 damage type tag {tag_path} missing required values")
+        invul_tag = parsed.get("data/minecraft/tags/damage_type/bypasses_invulnerability.json")
+        check(isinstance(invul_tag, dict)
+              and invul_tag.get("values") == ["cmnh:dimensional_rift_breach"]
+              and "cmnh:dimensional_rift" not in invul_tag.get("values", []),
+              f"bypasses_invulnerability.json must contain ONLY cmnh:dimensional_rift_breach, got {invul_tag}")
+        check("com/cmnh/curvymagic/client/RocketShieldRenderer.class" in names,
+              "missing com/cmnh/curvymagic/client/RocketShieldRenderer.class in jar")
+
+        # 0.19.5 Rift void space overlays (7 x 16x16 crisp RGBA) & 3D block planet nets (5 x 64x48 RGBA)
+        for void_key in ("nether", "end", "moon", "mars", "venus", "mercury", "glacio"):
+            void_png = f"assets/cmnh/textures/effect/rift_void_{void_key}.png"
+            check(void_png in names, f"missing 0.19.5 space overlay texture {void_png}")
+            vw, vh, _ = read_png_rgba(archive.read(void_png))
+            check((vw, vh) == (16, 16), f"{void_png} must be 16x16 RGBA PNG, got {vw}x{vh}")
+        for planet_key in ("moon", "mars", "venus", "mercury", "glacio"):
+            planet_png = f"assets/cmnh/textures/effect/rift_planet_{planet_key}.png"
+            check(planet_png in names, f"missing 0.19.5 planet texture {planet_png}")
+            pw, ph, _ = read_png_rgba(archive.read(planet_png))
+            check((pw, ph) == (64, 48), f"{planet_png} must be 64x48 RGBA PNG, got {pw}x{ph}")
+
+        rift_fx_path = "assets/cmnh/dimensional_rift_effects.json"
+        check(rift_fx_path in names, f"missing embedded {rift_fx_path}")
+        rift_fx_sha = hashlib.sha256(archive.read(rift_fx_path)).hexdigest()
+        expected_rift_fx_sha = "4f4fa68eca4c15fc87bcfe12b1b55cc285581ceb0f06a4d9bbf4c7a79322bfcc"
+        check(rift_fx_sha == expected_rift_fx_sha,
+              f"embedded {rift_fx_path} SHA-256 mismatch: {rift_fx_sha} != {expected_rift_fx_sha}")
+
+        bp_path = "assets/cmnh/dimensional_ascension_blueprint.json"
+        check(bp_path in names, f"missing embedded {bp_path}")
+        bp_sha = hashlib.sha256(archive.read(bp_path)).hexdigest()
+        expected_bp_sha = "8ae04bf6727b061487b05bb345d0821498490e40327a8b801602a0c3d5837f03"
+        check(bp_sha == expected_bp_sha,
+              f"embedded {bp_path} SHA-256 mismatch: {bp_sha} != {expected_bp_sha}")
+
+        check("CTRL_DIMENSIONAL_ASCENSION" in hatch_src
+              and '"dimensional_ascension_station"' in hatch_src
+              and "BLK_POLISHED_DEEPSLATE" in hatch_src,
+              "AdaptiveHatchRenderer 0.18.0 contract missing cmnh:dimensional_ascension_station mapping")
+
+        das_ctrl = "dimensional_ascension_station"
+        for face_suffix in ("front", "front_active", "back", "side", "top", "bottom"):
+            das_tex = tex_dir / f"{das_ctrl}_{face_suffix}.png"
+            check(das_tex.is_file(), f"missing controller texture {das_tex}")
+            dw, dh, _ = read_png_rgba(das_tex.read_bytes())
+            check((dw, dh) == (16, 16), f"{das_tex.name} must be 16x16, got {dw}x{dh}")
+        das_em_tex = tex_dir / f"{das_ctrl}_front_emissive.png"
+        check(das_em_tex.is_file(), f"missing controller emissive texture {das_em_tex}")
+        dew, deh, depx = read_png_rgba(das_em_tex.read_bytes())
+        check((dew, deh) == (16, 16), f"{das_em_tex.name} must be 16x16, got {dew}x{deh}")
+        das_opaque = sum(1 for row in depx for p in row if p[3] > 0)
+        check(das_opaque == 5, f"{das_em_tex.name} must have exact 5 emissive pixels, got {das_opaque}")
+
+        das_idle = json.loads((models_dir / f"{das_ctrl}.json").read_text(encoding="utf-8"))
+        check(das_idle.get("parent") == "minecraft:block/cube", f"{das_ctrl}.json must use minecraft:block/cube")
+        das_active = json.loads((models_dir / f"{das_ctrl}_active.json").read_text(encoding="utf-8"))
+        check(das_active.get("render_type") == "minecraft:cutout", f"{das_ctrl}_active missing cutout render_type")
+        das_elems = das_active.get("elements", [])
+        check(len(das_elems) == 2 and das_elems[1].get("light_emission") == 5,
+              f"{das_ctrl}_active missing 5/15 emissive overlay element")
+        das_nf = das_elems[1].get("neoforge_data", {})
+        check(das_nf.get("block_light") == 5 and das_nf.get("ambient_occlusion") is False,
+              f"{das_ctrl}_active missing neoforge_data block_light=5")
+        print("0.19.10 (11.3 R7+ & Plan A Multi-Dim L2 / W4 Diag Priority) Ascension mixins, 7 animated 16x256 eyes + mcmeta, 12 crisp rift void(16x16)/planet(64x48) textures, cmnh lang + death msgs, 11.3 damage types/tags, RocketShieldRenderer, blueprint/rift SHA-256, hatch map & station textures: OK")
 
     print("PASS: jar contents are structurally consistent")
 

@@ -110,10 +110,6 @@
     "block_properties": false,
     "mod_name": true
   },
-  "modern_industrialization": {
-    "overclock": true,
-    "pipe": true
-  },
   "occultism": {
     "foliot": true,
     "sacrificial": true

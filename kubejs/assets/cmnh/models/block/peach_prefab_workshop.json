@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/peach_prefab_workshop_side",
+    "north": "cmnh:block/peach_prefab_workshop_front",
+    "south": "cmnh:block/peach_prefab_workshop_back",
+    "east": "cmnh:block/peach_prefab_workshop_side",
+    "west": "cmnh:block/peach_prefab_workshop_side",
+    "up": "cmnh:block/peach_prefab_workshop_top",
+    "down": "cmnh:block/peach_prefab_workshop_bottom"
+  }
+}

@@ -1,0 +1,594 @@
+{
+  id: "7231000000000001",
+  filename: "31_space_and_dyson",
+  title: "星际航行与戴森立方",
+  icon: {
+    id: "ad_astra:tier_1_rocket"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 31,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7231000000000010",
+      title: "深空监听站与月球坐标",
+      description: [
+        "航天远征的唯一必经起点：搭建 15×12×15 多方块&b深空监听站&r（可查 JEI 3D 预览或用多方块建造工具搭出），接通至少 &e4,096 FE/t&r 电力。",
+        "",
+        "·&b信号解码&r：将任意 AE2 压印模板放进物品输入仓作为不消耗模板，投入 4 张纸与 4 根铜线，10 秒后即可解码出&b月球坐标&r。"
+      ],
+      icon: {
+        id: "cmnh:deep_space_listening_station"
+      },
+      tasks: [
+        {
+          id: "7231000000000011",
+          type: "item",
+          item: "cmnh:deep_space_listening_station",
+          title: "深空监听站"
+        },
+        {
+          id: "7231000000000012",
+          type: "item",
+          item: "kubejs:lunar_coordinates",
+          title: "月球坐标"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000013",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -10.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 400,
+      dependencies: ["0609556B61E3291B"]
+    },
+    {
+      id: "7231000000000020",
+      title: "航电组件与 NASA 工作台",
+      description: [
+        "把解码出的&b月球坐标&r、奥瑞五阶核心、气动印刷电路板、末影双层电容与工程处理器拼装成&6航电组件&r，再以此构筑&eNASA 工作台&r。",
+        "",
+        "同时用沉浸工程金属冲压机压制&7带筋蒙皮&r，在 NASA 工作台总装各阶火箭时，一至四阶分别装配&7钢&r、&6戴斯&r、&5紫金&r、&c耐热&r发动机与对应阶位的&d魔法力场护盾&r：一阶&b星纱魔法力场护盾 I&r由工作台合成，二至四阶护盾&b月织 II&r / &6赤曜 III&r / &3霜冕 IV&r在&d新生魔艺附魔装置&r中融合植物魔法、神秘学、血魂苏生与灵灾材料炼成。"
+      ],
+      icon: {
+        id: "ad_astra:nasa_workbench"
+      },
+      tasks: [
+        {
+          id: "7231000000000021",
+          type: "item",
+          item: "kubejs:avionics_module",
+          title: "航电组件"
+        },
+        {
+          id: "7231000000000022",
+          type: "item",
+          item: "ad_astra:nasa_workbench",
+          title: "NASA 工作台"
+        },
+        {
+          id: "7231000000000023",
+          type: "item",
+          item: "ad_astra:steel_engine",
+          title: "钢发动机"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000024",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7231000000000010", "7103000000000070"]
+    },
+    {
+      id: "7231000000000030",
+      title: "一阶火箭与登月整备",
+      description: [
+        "踏入行星航线前，先将&d维度飞升基站&r原地扩建为 45×18×48 &b完整体&r（底环支持三类独立输入仓或任意阶位&a星穹输入总成&r供能），在 NASA 工作台亲手完成一次一阶火箭定型总装，并在前坛炼出&b银弦之眼&r。起飞前用&b燃油精炼厂&r备齐火箭燃料，用&b氧气装载机&r给&f宇航服&r充满氧气，放眼后裂隙经 15 秒展开并常开维持（每 60 秒消耗 1 次单程航费）。",
+        "",
+        "点火需满足完整 20 秒维持缓冲、当次单程航费及按火箭阶位收取的护盾激活魔源（I 阶 100 / II 阶 1,800 / III 阶 4,800 / IV 阶 16,000 Source）；靠近活跃裂隙 6 格内会收到警告，未乘足阶带护盾火箭裸触裂隙黑面会受到致命伤害，若火箭阶位低于航线要求，5 秒内松开再按跳跃键强闯将导致穿面时火箭爆毁与乘员阵亡。乘坐&e一阶火箭&r点火升空，抵达低重力的&7月球&r表面，采掘&6戴斯矿&r与月岩样本（探索结束可回到回收舱旁返航带回火箭与舱货，野外可用 /cmnh return 紧急回城；轨道空间站需要戴斯建造，请先登月取矿后再建站）。"
+      ],
+      icon: {
+        id: "ad_astra:tier_1_rocket"
+      },
+      tasks: [
+        {
+          id: "7231000000000031",
+          type: "item",
+          item: "ad_astra:tier_1_rocket",
+          title: "一阶火箭"
+        },
+        {
+          id: "7231000000000032",
+          type: "item",
+          item: "ad_astra:oxygen_loader",
+          title: "氧气装载机"
+        },
+        {
+          id: "7231000000000035",
+          type: "dimension",
+          dimension: "ad_astra:moon",
+          title: "抵达月球"
+        },
+        {
+          id: "7231000000000036",
+          type: "item",
+          item: "ad_astra:moon_cobblestone",
+          title: "月球圆石"
+        },
+        {
+          id: "7231000000000033",
+          type: "item",
+          item: "ad_astra:desh_ingot",
+          title: "戴斯锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000034",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: -5.00,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 400,
+      dependencies: ["7231000000000020"]
+    },
+    {
+      id: "7231000000000040",
+      title: "月兔捣矿台",
+      description: [
+        "按&e各星球维度&r运转的 7×10×7 多方块选矿机，月球、火星、金星、水星与霜原星各有对应捣洗配方：",
+        "",
+        "·以月球线为例，投入 64 块月球圆石、8 块月球沙与 1,000 mB 水，以 &e16,384 FE/t&r 运行 200 刻可稳定捣洗出 &e2 枚粗戴斯&r与 8 块粘土球；其余星球可直接在 JEI 中查看对应维度与配方。"
+      ],
+      icon: {
+        id: "cmnh:moon_rabbit_pounding_table"
+      },
+      tasks: [
+        {
+          id: "7231000000000041",
+          type: "item",
+          item: "cmnh:moon_rabbit_pounding_table",
+          title: "月兔捣矿台"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000042",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -5.00,
+      y: -2.50,
+      min_width: 390,
+      dependencies: ["7231000000000030"],
+      optional: true
+    },
+    {
+      id: "7231000000000050",
+      title: "二阶火箭、火星紫金与月火星图",
+      description: [
+        "在&d新生魔艺附魔装置&r炼成&b月织魔法力场护盾 II&r，并用月球戴斯造出&6戴斯发动机&r，在 NASA 工作台装入&e二阶火箭&r（点火护盾魔源 1,800 Source）飞往&c火星&r，采集&5紫金锭&r与火星圆石；随后汇集戴斯锭、月球圆石、紫金锭、火星圆石、月球坐标、末影水晶与指南针，绘成可复用的&e月火星图&r。"
+      ],
+      icon: {
+        id: "kubejs:lunar_martian_star_chart"
+      },
+      tasks: [
+        {
+          id: "7231000000000051",
+          type: "item",
+          item: "ad_astra:tier_2_rocket",
+          title: "二阶火箭"
+        },
+        {
+          id: "7231000000000055",
+          type: "dimension",
+          dimension: "ad_astra:mars",
+          title: "抵达火星"
+        },
+        {
+          id: "7231000000000056",
+          type: "item",
+          item: "ad_astra:mars_cobblestone",
+          title: "火星圆石"
+        },
+        {
+          id: "7231000000000052",
+          type: "item",
+          item: "ad_astra:ostrum_ingot",
+          title: "紫金锭"
+        },
+        {
+          id: "7231000000000053",
+          type: "item",
+          item: "kubejs:lunar_martian_star_chart",
+          title: "月火星图"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000054",
+          type: "xp",
+          xp: 35
+        }
+      ],
+      x: -2.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7231000000000030"]
+    },
+    {
+      id: "7231000000000060",
+      title: "星际导航片与七阶汇流",
+      description: [
+        "把&e月火星图&r放入&b深空监听站&r作为不消耗母版，投入 4 张铜板与 4 份红石，每批直接刻制 &e16 枚星际导航片&r。",
+        "",
+        "·&d第一次汇流&r：星际导航片与石脑油、高级机器框架、八倍电容在化学溶解室汇流铸出&d奥瑞七阶机器核心&r，同时解锁三阶紫金火箭发动机！"
+      ],
+      icon: {
+        id: "kubejs:stellar_navigation_wafer"
+      },
+      tasks: [
+        {
+          id: "7231000000000061",
+          type: "item",
+          item: "kubejs:stellar_navigation_wafer",
+          title: "星际导航片"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000062",
+          type: "xp",
+          xp: 35
+        }
+      ],
+      x: 0.00,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 390,
+      dependencies: ["7231000000000050"]
+    },
+    {
+      id: "7231000000000070",
+      title: "三阶火箭与金星耐热金属",
+      description: [
+        "在&d新生魔艺附魔装置&r炼成&6赤曜魔法力场护盾 III&r，用火星紫金板配&d奥瑞七阶核心&r锻出&5紫金发动机&r并在 NASA 工作台装入&e三阶火箭&r（点火护盾魔源 4,800 Source），穿戴&8下界合金宇航服&r抵御高温酸雨，登陆&6金星&r采掘&c耐热金属锭&r（也可顺道前往水星采掘水星岩样）。"
+      ],
+      icon: {
+        id: "ad_astra:tier_3_rocket"
+      },
+      tasks: [
+        {
+          id: "7231000000000071",
+          type: "item",
+          item: "ad_astra:tier_3_rocket",
+          title: "三阶火箭"
+        },
+        {
+          id: "7231000000000072",
+          type: "item",
+          item: "ad_astra:netherite_space_suit",
+          title: "下界合金宇航服"
+        },
+        {
+          id: "7231000000000075",
+          type: "dimension",
+          dimension: "ad_astra:venus",
+          title: "抵达金星"
+        },
+        {
+          id: "7231000000000076",
+          type: "item",
+          item: "ad_astra:venus_cobblestone",
+          title: "金星圆石"
+        },
+        {
+          id: "7231000000000073",
+          type: "item",
+          item: "ad_astra:calorite_ingot",
+          title: "耐热金属锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000074",
+          type: "xp",
+          xp: 40
+        }
+      ],
+      x: 2.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7231000000000060", "7103000000000100"]
+    },
+    {
+      id: "7231000000000080",
+      title: "水星集光镜",
+      description: [
+        "前往高温严酷的&e水星&r采回水星圆石，搭配石英玻璃、末影透镜与金星耐热金属锭磨制成&e水星集光镜&r。",
+        "",
+        "·&a增产提速&r：将其置入&b星帆织造厂&r物品输入仓（不消耗），可将每批太阳帆与结构梁加工工时由 100 刻直接缩短至 &e80 刻&r。"
+      ],
+      icon: {
+        id: "kubejs:mercury_focusing_lens"
+      },
+      tasks: [
+        {
+          id: "7231000000000085",
+          type: "dimension",
+          dimension: "ad_astra:mercury",
+          title: "抵达水星"
+        },
+        {
+          id: "7231000000000081",
+          type: "item",
+          item: "kubejs:mercury_focusing_lens",
+          title: "水星集光镜"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000082",
+          type: "xp",
+          xp: 35
+        }
+      ],
+      x: 2.50,
+      y: -2.50,
+      min_width: 380,
+      dependencies: ["7231000000000060", "7103000000000100"],
+      optional: true
+    },
+    {
+      id: "7231000000000090",
+      title: "四阶火箭、霜原星与比邻星图",
+      description: [
+        "在&d新生魔艺附魔装置&r炼成&3霜冕魔法力场护盾 IV&r，在沉浸工程电弧炉中熔铸&6耐热发动机衬板&r并在 NASA 工作台升级&d四阶火箭&r（点火护盾魔源 16,000 Source），飞往冰封的&b霜原星&r带回霜原圆石与冰晶碎片，搭配耐热金属、量子电路与月火星图绘制&d比邻星图&r（合成后返还月火星图）。",
+        "",
+        "完成本节点交验后即可开启下方&b比邻星图补领&r；将比邻星图带回深空监听站即可于博士章校准两枚永恒无尽控制电路。"
+      ],
+      icon: {
+        id: "kubejs:proxima_star_chart"
+      },
+      tasks: [
+        {
+          id: "7231000000000091",
+          type: "item",
+          item: "ad_astra:tier_4_rocket",
+          title: "四阶火箭"
+        },
+        {
+          id: "7231000000000096",
+          type: "dimension",
+          dimension: "ad_astra:glacio",
+          title: "抵达霜原星"
+        },
+        {
+          id: "7231000000000097",
+          type: "item",
+          item: "ad_astra:glacio_cobblestone",
+          title: "霜原圆石"
+        },
+        {
+          id: "7231000000000092",
+          type: "item",
+          item: "ad_astra:ice_shard",
+          title: "冰晶碎片"
+        },
+        {
+          id: "7231000000000093",
+          type: "item",
+          item: "kubejs:proxima_star_chart",
+          title: "比邻星图"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000095",
+          type: "xp",
+          xp: 50
+        }
+      ],
+      x: 5.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 410,
+      dependencies: ["7231000000000070"]
+    },
+    {
+      id: "7231000000000100",
+      title: "星帆织造厂与戴森球工程",
+      description: [
+        "1、&e星帆织造厂&r：13×7×9 多方块（&e1,000,000 FE/t&r，每批 100 刻；放入水星集光镜提速至 80 刻），投入铜板 ×64、玻璃 ×64、青金石 ×32、塑料 ×64、航天光伏电池 ×16、重型钢板 ×16、紫金板 ×8、量子电路 ×2 与 2,000 mB 液态沥青，单批产出 &e16 枚太阳帆包 + 4 枚结构梁包&r（含镜共 9 种固体，建议优先配 27 格物品仓缓冲）；",
+        "2、&6戴森球网络&r：在露天高处搭建&b电磁轨道弹射器&r发射太阳帆与结构梁，配合&d射线接收器&r（单座最高输出 &e2,500 万 FE/t&r）为双奶龙与巨构源源不断供能；戴森球进度达到 &e5%&r 即可点亮研究生章节工程考核。"
+      ],
+      icon: {
+        id: "cmnh:solar_sail_weaving_mill"
+      },
+      tasks: [
+        {
+          id: "7231000000000101",
+          type: "item",
+          item: "cmnh:solar_sail_weaving_mill",
+          title: "星帆织造厂"
+        },
+        {
+          id: "7231000000000102",
+          type: "item",
+          item: "dysoncubeproject:em_railejector_controller",
+          title: "电磁轨道弹射器"
+        },
+        {
+          id: "7231000000000103",
+          type: "item",
+          item: "dysoncubeproject:ray_receiver_controller",
+          title: "射线接收器"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000104",
+          type: "xp",
+          xp: 45
+        }
+      ],
+      x: 5.50,
+      y: -3.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 410,
+      dependencies: ["7103000000000100"],
+      optional: true
+    },
+    {
+      id: "7231000000000110",
+      title: "星火恒星炉",
+      description: [
+        "终局高功率多方块巨构——25×21×25 &d星火恒星炉&r，需并联多座巨型能量输入仓，最高功率 &e20,000,000 FE/t&r，断电时自动保留当前进度，各配方均需投入 1 份成品作为不消耗点火样本：",
+        "",
+        "·&d无尽催化剂增产&r：先在 9×9 终焉工作台锻出首批无尽催化剂，将 1 枚留作点火样本，投入 1 份完整原配料、2 枚金星耐热金属锭与 1,000 mB 低温燃料，以 &e16,000,000 FE/t&r 运行 1,200 刻可稳产 &e4 枚无尽催化剂&r；另支持晶体矩阵锭、中子锭、无尽锭、永恒奇点与反物质球的恒星批量加工，具体耗能与工时见 JEI。"
+      ],
+      icon: {
+        id: "cmnh:starfire_stellar_furnace"
+      },
+      tasks: [
+        {
+          id: "7231000000000111",
+          type: "item",
+          item: "cmnh:starfire_stellar_furnace",
+          title: "星火恒星炉"
+        },
+        {
+          id: "7231000000000112",
+          type: "item",
+          item: "ad_astra:cryo_fuel_bucket",
+          title: "低温燃料桶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000113",
+          type: "xp",
+          xp: 60
+        }
+      ],
+      x: 8.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 410,
+      dependencies: ["7231000000000090"],
+      optional: true
+    },
+    {
+      id: "7231000000000120",
+      title: "月火星图补领",
+      description: [
+        "已完成月球与火星远征并绘出过月火星图的队伍，若星图不慎遗失，可随时提交 1 枚指南针与 1 张纸在此重复补领一份月火星图。"
+      ],
+      icon: {
+        id: "kubejs:lunar_martian_star_chart"
+      },
+      can_repeat: true,
+      tasks: [
+        {
+          id: "7231000000000121",
+          type: "item",
+          item: "minecraft:compass",
+          consume_items: true,
+          title: "指南针"
+        },
+        {
+          id: "7231000000000122",
+          type: "item",
+          item: "minecraft:paper",
+          consume_items: true,
+          title: "纸"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000123",
+          type: "item",
+          item: "kubejs:lunar_martian_star_chart",
+          count: 1
+        }
+      ],
+      x: -2.50,
+      y: 2.50,
+      shape: "circle",
+      min_width: 360,
+      dependencies: ["7231000000000050"],
+      optional: true
+    },
+    {
+      id: "7231000000000130",
+      title: "比邻星图补领",
+      description: [
+        "已完成金星与霜原星远征并绘出过比邻星图的队伍，若星图不慎遗失，可随时提交 1 枚指南针与 1 张纸在此重复补领一份比邻星图。"
+      ],
+      icon: {
+        id: "kubejs:proxima_star_chart"
+      },
+      can_repeat: true,
+      tasks: [
+        {
+          id: "7231000000000131",
+          type: "item",
+          item: "minecraft:compass",
+          consume_items: true,
+          title: "指南针"
+        },
+        {
+          id: "7231000000000132",
+          type: "item",
+          item: "minecraft:paper",
+          consume_items: true,
+          title: "纸"
+        }
+      ],
+      rewards: [
+        {
+          id: "7231000000000133",
+          type: "item",
+          item: "kubejs:proxima_star_chart",
+          count: 1
+        }
+      ],
+      x: 5.50,
+      y: 2.50,
+      shape: "circle",
+      min_width: 360,
+      dependencies: ["7231000000000090"],
+      optional: true
+    }
+  ]
+}

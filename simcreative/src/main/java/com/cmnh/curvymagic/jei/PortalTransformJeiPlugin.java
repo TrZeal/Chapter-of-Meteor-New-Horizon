@@ -1,9 +1,13 @@
 package com.cmnh.curvymagic.jei;
 
 import com.cmnh.curvymagic.CurvyMagicMod;
+import com.cmnh.curvymagic.bridge.Mbd2ShapeInfoBridge;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.lowdragmc.mbd2.api.recipe.MBDRecipe;
+import com.lowdragmc.mbd2.api.recipe.MBDRecipeType;
+import com.lowdragmc.mbd2.api.registry.MBDRegistries;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import java.util.ArrayList;
@@ -72,6 +76,11 @@ public final class PortalTransformJeiPlugin implements IModPlugin {
         ResourceLocation.fromNamespaceAndPath("cmnh", "astral_frame");
     private static final ResourceLocation ASTRAL_IGNITER_ITEM_ID =
         ResourceLocation.fromNamespaceAndPath("kubejs", "astral_igniter");
+    private static final ResourceLocation ASCENSION_STATION_ITEM_ID =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "dimensional_ascension_station");
+    private static final ResourceLocation ASCENSION_EYE_RECIPE_TYPE_ID =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "dimensional_ascension_eye");
+    private static final String ASCENSION_EYE_ICON_ITEM_ID = "cmnh:eye_the_nether";
 
     public static final RecipeType<PortalTransformDisplay> ASTRAL_TYPE =
         RecipeType.create(CurvyMagicMod.MODID, "astral_rift_transform", PortalTransformDisplay.class);
@@ -129,6 +138,36 @@ public final class PortalTransformJeiPlugin implements IModPlugin {
             registration.addRecipeCatalyst(new ItemStack(astralIgniter), ASTRAL_TYPE);
         }
         registration.addRecipeCatalyst(new ItemStack(CurvyMagicMod.WANJI_PORTAL_ANCHOR_ITEM.get()), WANJI_TYPE);
+        registerAscensionEyeCatalystIfNeeded(registration);
+    }
+
+    /**
+     * P1-2: Guarantees {@code cmnh:dimensional_ascension_station} is registered as a JEI catalyst
+     * for {@code cmnh:dimensional_ascension_eye} without duplicating if MBD2's native
+     * {@code MBDRecipeTypeCategory.registerCatalysts} already matched {@code runsRecipeType}.
+     */
+    private static void registerAscensionEyeCatalystIfNeeded(IRecipeCatalystRegistration registration) {
+        try {
+            Item stationItem = BuiltInRegistries.ITEM.get(ASCENSION_STATION_ITEM_ID);
+            if (stationItem == Items.AIR) {
+                return;
+            }
+            MBDRecipeType eyeRt = MBDRegistries.RECIPE_TYPES.get(ASCENSION_EYE_RECIPE_TYPE_ID);
+            if (eyeRt == null) {
+                return;
+            }
+            Mbd2ShapeInfoBridge.configureRecipeTypeIcon(eyeRt, ASCENSION_EYE_ICON_ITEM_ID);
+            if (!Mbd2ShapeInfoBridge.isMachineRunningRecipeType(ASCENSION_STATION_ITEM_ID, ASCENSION_EYE_RECIPE_TYPE_ID, eyeRt)) {
+                RecipeType<MBDRecipe> eyeJeiType = RecipeType.create(
+                    ASCENSION_EYE_RECIPE_TYPE_ID.getNamespace(),
+                    ASCENSION_EYE_RECIPE_TYPE_ID.getPath(),
+                    MBDRecipe.class
+                );
+                registration.addRecipeCatalyst(new ItemStack(stationItem), eyeJeiType);
+            }
+        } catch (Throwable t) {
+            CurvyMagicMod.LOGGER.warn("Failed to register Ascension Eye JEI catalyst: {}", t.toString());
+        }
     }
 
     @Override

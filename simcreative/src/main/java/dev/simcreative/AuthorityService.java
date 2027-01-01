@@ -17,7 +17,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -56,8 +58,10 @@ public final class AuthorityService {
     /** Last catalog permission set sent to each online player, so polling only sends changes. */
     private static final Map<UUID, String> LAST_CATALOG = new ConcurrentHashMap<>();
 
-    public record Permissions(Set<String> items, Set<String> lockedItems, Set<String> abilities, boolean allItems) {
-        public static final Permissions EMPTY = new Permissions(Set.of(), Set.of(), Set.of(), false);
+    public record LockInfo(int reason, int requiredTier) { }
+
+    public record Permissions(Set<String> items, Map<String, LockInfo> lockedItems, Set<String> abilities, boolean allItems) {
+        public static final Permissions EMPTY = new Permissions(Set.of(), Map.of(), Set.of(), false);
     }
 
     public static void registerExternalSource(ExternalAuthoritySource source) {
@@ -94,7 +98,7 @@ public final class AuthorityService {
     public static Permissions computePermissions(ServerPlayer player) {
         if (player == null || player.getServer() == null) return Permissions.EMPTY;
         Set<String> items = new LinkedHashSet<>();
-        Set<String> lockedItems = new LinkedHashSet<>();
+        Map<String, LockInfo> lockedItems = new LinkedHashMap<>();
         Set<String> abilities = new LinkedHashSet<>();
         boolean allItems = false;
         UUID uuid = player.getUUID();
@@ -105,16 +109,32 @@ public final class AuthorityService {
                 for (ItemStack unit : snap.units()) {
                     if (unit == null || unit.isEmpty()) continue;
                     if (unit.getItem() instanceof ModItems.CreativeUnitItem) {
+                        // General Creative Unit is completely exempt from ordinary-disk tier & ban rules
                         allItems = true;
                     } else if (unit.getItem() instanceof ModItems.GeneralDiskItem type) {
                         int capacity = type.capacity();
                         int processed = 0;
                         for (String sample : DiskData.entries(unit)) {
                             if (processed++ >= capacity) break;
-                            if (!stackForId(sample).isEmpty()) items.add(sample);
+                            ItemStack bare = stackForId(sample);
+                            if (bare.isEmpty()) continue;
+                            // Reuse unified ordinary-disk eligibility; keep legacy entries read-only without deleting NBT
+                            UnitTierConfig.Eligibility elig = UnitTierConfig.checkOrdinaryEntry(bare, type.tier());
+                            if (elig == UnitTierConfig.Eligibility.ALLOWED) {
+                                items.add(sample);
+                            } else {
+                                mergeLockInfo(lockedItems, sample, toLockInfo(elig, bare));
+                            }
                         }
                         for (String learned : DiskData.learned(unit)) {
-                            if (!stackForId(learned).isEmpty()) lockedItems.add(learned);
+                            ItemStack bare = stackForId(learned);
+                            if (bare.isEmpty()) continue;
+                            UnitTierConfig.Eligibility elig = UnitTierConfig.checkOrdinaryEntry(bare, type.tier());
+                            if (elig == UnitTierConfig.Eligibility.ALLOWED) {
+                                mergeLockInfo(lockedItems, learned, new LockInfo(ModNetwork.CatalogPayload.LOCK_NEEDS_ACTIVATION, 0));
+                            } else {
+                                mergeLockInfo(lockedItems, learned, toLockInfo(elig, bare));
+                            }
                         }
                     }
                 }
@@ -133,9 +153,34 @@ public final class AuthorityService {
             }
         }
 
-        if (allItems) return new Permissions(Set.of(), Set.of(), Set.copyOf(abilities), true);
-        lockedItems.removeAll(items);
-        return new Permissions(Set.copyOf(items), Set.copyOf(lockedItems), Set.copyOf(abilities), false);
+        if (allItems) return new Permissions(Set.of(), Map.of(), Set.copyOf(abilities), true);
+        for (String unlocked : items) lockedItems.remove(unlocked);
+        return new Permissions(Set.copyOf(items), Collections.unmodifiableMap(lockedItems), Set.copyOf(abilities), false);
+    }
+
+    private static LockInfo toLockInfo(UnitTierConfig.Eligibility elig, ItemStack bare) {
+        return switch (elig) {
+            case CONFIG_INVALID -> new LockInfo(ModNetwork.CatalogPayload.LOCK_POLICY_UNAVAILABLE, 0);
+            case BANNED -> new LockInfo(ModNetwork.CatalogPayload.LOCK_BANNED, 0);
+            case TIER_TOO_LOW -> new LockInfo(ModNetwork.CatalogPayload.LOCK_TIER_TOO_LOW, UnitTierConfig.minTier(bare));
+            default -> new LockInfo(ModNetwork.CatalogPayload.LOCK_NEEDS_ACTIVATION, 0);
+        };
+    }
+
+    private static void mergeLockInfo(Map<String, LockInfo> map, String itemId, LockInfo incoming) {
+        LockInfo existing = map.get(itemId);
+        if (existing == null || lockPriority(incoming.reason()) < lockPriority(existing.reason())) {
+            map.put(itemId, incoming);
+        }
+    }
+
+    private static int lockPriority(int reason) {
+        return switch (reason) {
+            case ModNetwork.CatalogPayload.LOCK_NEEDS_ACTIVATION -> 0;
+            case ModNetwork.CatalogPayload.LOCK_TIER_TOO_LOW -> 1;
+            case ModNetwork.CatalogPayload.LOCK_BANNED -> 2;
+            default -> 3;
+        };
     }
 
     public static Permissions permissions(ServerPlayer player) {
@@ -172,7 +217,7 @@ public final class AuthorityService {
         List<String> categories = new ArrayList<>();
 
         Set<String> ownedItems = permissions.items();
-        Set<String> lockedItems = permissions.lockedItems();
+        Map<String, LockInfo> lockedItems = permissions.lockedItems();
         boolean allItems = permissions.allItems();
         for (CreativeModeTab tab : CreativeModeTabRegistry.getSortedCreativeModeTabs()) {
             if (tab.getType() != CreativeModeTab.Type.CATEGORY || !tab.shouldDisplay()) continue;
@@ -185,7 +230,7 @@ public final class AuthorityService {
                 if (shown.isEmpty()) continue;
                 ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(shown.getItem());
                 String itemId = itemKey.toString();
-                if (!allItems && !ownedItems.contains(itemId) && !lockedItems.contains(itemId)) continue;
+                if (!allItems && !ownedItems.contains(itemId) && !lockedItems.containsKey(itemId)) continue;
                 if (!seenItems.add(itemId)) continue;
                 tabItems.add(itemId);
             }
@@ -214,8 +259,11 @@ public final class AuthorityService {
 
         List<String> abilities = new ArrayList<>();
         for (String ability : DiskData.ABILITY_IDS) if (permissions.abilities().contains(ability)) abilities.add(ability);
-        List<String> locked = new ArrayList<>(lockedItems);
-        Collections.sort(locked);
+        List<ModNetwork.CatalogPayload.LockedEntry> locked = new ArrayList<>(lockedItems.size());
+        for (Map.Entry<String, LockInfo> e : lockedItems.entrySet()) {
+            locked.add(new ModNetwork.CatalogPayload.LockedEntry(e.getKey(), e.getValue().reason(), e.getValue().requiredTier()));
+        }
+        locked.sort(Comparator.comparing(ModNetwork.CatalogPayload.LockedEntry::itemId));
         LAST_CATALOG.put(player.getUUID(), fingerprint);
         PacketDistributor.sendToPlayer(player, new ModNetwork.CatalogPayload(
                 List.copyOf(views), List.copyOf(unlocked), List.copyOf(indices),
@@ -251,10 +299,15 @@ public final class AuthorityService {
         if (permissions.allItems()) {
             out.append("|ALL;");
         } else {
-            List<String> locked = new ArrayList<>(permissions.lockedItems());
-            Collections.sort(locked);
+            List<String> lockedKeys = new ArrayList<>(permissions.lockedItems().keySet());
+            Collections.sort(lockedKeys);
             out.append("|LOCKED;");
-            for (String id : locked) out.append(id.length()).append(':').append(id).append(';');
+            for (String id : lockedKeys) {
+                LockInfo info = permissions.lockedItems().get(id);
+                out.append(id.length()).append(':').append(id)
+                        .append('#').append(info.reason())
+                        .append(':').append(info.requiredTier()).append(';');
+            }
         }
         return out.toString();
     }
@@ -270,14 +323,38 @@ public final class AuthorityService {
     /** Server-side validation for every creative-tab take. */
     public static void takeCreativeItem(ServerPlayer player, String itemId, int mode, boolean shift) {
         if (!(player.containerMenu instanceof SimCreativeMenu menu)) return;
+        if (!hasOnlineBoundResourceNode(player)) {
+            sendCatalog(player);
+            player.displayClientMessage(Component.translatable("message.simcreative.terminal_offline"), true);
+            return;
+        }
         Permissions permissions = computePermissions(player);
-        if (itemId == null || (!permissions.items().contains(itemId)
-                && !(permissions.allItems() && isCreativeCatalogItem(itemId)))) {
+        if (itemId == null) {
             message(player, "message.simcreative.not_unlocked");
             return;
         }
         ItemStack sample = stackForId(itemId);
         if (sample.isEmpty()) return;
+        boolean allowedViaCreativeUnit = permissions.allItems() && isCreativeCatalogItem(itemId);
+        boolean allowedViaOrdinaryDisk = permissions.items().contains(itemId);
+        if (!allowedViaCreativeUnit && !allowedViaOrdinaryDisk) {
+            LockInfo lockInfo = permissions.lockedItems().get(itemId);
+            if (lockInfo != null) {
+                switch (lockInfo.reason()) {
+                    case ModNetwork.CatalogPayload.LOCK_POLICY_UNAVAILABLE ->
+                            message(player, "message.simcreative.policy_invalid");
+                    case ModNetwork.CatalogPayload.LOCK_BANNED ->
+                            message(player, "message.simcreative.item_banned", sample.getHoverName());
+                    case ModNetwork.CatalogPayload.LOCK_TIER_TOO_LOW ->
+                            message(player, "message.simcreative.tier_too_low",
+                                    sample.getHoverName(), UnitTierConfig.tierRoman(Math.max(1, lockInfo.requiredTier())));
+                    default -> message(player, "message.simcreative.not_unlocked");
+                }
+            } else {
+                message(player, "message.simcreative.not_unlocked");
+            }
+            return;
+        }
         int amount = (shift || mode != 1) ? sample.getMaxStackSize() : 1;
         if (!chargeWithdrawal(player, amount)) return;
         ItemStack give = sample.copyWithCount(amount);

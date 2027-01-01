@@ -115,6 +115,7 @@
 
     function fmtNum(n) {
         var v = Math.max(0, Math.floor(Number(n) || 0))
+        if (v >= 1000000000) return (v / 1000000000).toFixed(2) + 'G'
         if (v >= 1000000) return (v / 1000000).toFixed(2) + 'M'
         if (v >= 10000) return (v / 1000).toFixed(1) + 'K'
         return String(v)
@@ -178,15 +179,15 @@
         'mysticalagradditions:insanium_farmland':        { tier: 6 }
     }
 
-    // 基于 60s (1200t) 基准周期的 0~6 级阶差效率表（耕地阶位 - 种子阶位 + 1；单次配方严格只出 1 个精华）
+    // 基于 30s (600t) 基准周期的 0~6 级阶差效率表（耕地阶位 - 种子阶位 + 1；基础产出翻倍）
     var EFFICIENCY_LEVELS = [
-        { level: 0, speed: 1.0, dur: 1.0,       out: 1.0, fe: 1.00 }, // 60.0s (1200t)
-        { level: 1, speed: 1.2, dur: 5.0 / 6.0, out: 1.0, fe: 1.25 }, // 50.0s (1000t)
-        { level: 2, speed: 1.5, dur: 2.0 / 3.0, out: 1.0, fe: 1.50 }, // 40.0s (800t)
-        { level: 3, speed: 2.0, dur: 0.5,       out: 1.0, fe: 2.00 }, // 30.0s (600t)
-        { level: 4, speed: 3.0, dur: 1.0 / 3.0, out: 1.0, fe: 3.00 }, // 20.0s (400t)
-        { level: 5, speed: 4.0, dur: 0.25,      out: 1.0, fe: 4.00 }, // 15.0s (300t)
-        { level: 6, speed: 6.0, dur: 1.0 / 6.0, out: 1.0, fe: 6.00 }  // 10.0s (200t)
+        { level: 0, speed: 1.0, dur: 1.0,       out: 1.0, fe: 1.00 }, // 30.0s (600t)
+        { level: 1, speed: 1.2, dur: 5.0 / 6.0, out: 1.0, fe: 1.25 }, // 25.0s (500t)
+        { level: 2, speed: 1.5, dur: 2.0 / 3.0, out: 1.0, fe: 1.50 }, // 20.0s (400t)
+        { level: 3, speed: 2.0, dur: 0.5,       out: 1.0, fe: 2.00 }, // 15.0s (300t)
+        { level: 4, speed: 3.0, dur: 1.0 / 3.0, out: 1.0, fe: 3.00 }, // 10.0s (200t)
+        { level: 5, speed: 4.0, dur: 0.25,      out: 1.0, fe: 4.00 }, // 7.5s (150t)
+        { level: 6, speed: 6.0, dur: 1.0 / 6.0, out: 1.0, fe: 6.00 }  // 5.0s (100t)
     ]
 
     var SOIL_LABELS = [
@@ -201,22 +202,11 @@
 
     var GREENHOUSE_RECIPE_SEED_TIER = {}
 
-    function buildFullInteriorSoilOffsets(radius, threshold) {
-        function inside(dx, y, dz) {
-            return y >= 0 && (dx * dx + y * y + dz * dz <= threshold)
-        }
-        function isShell(dx, y, dz) {
-            if (!inside(dx, y, dz)) return false
-            return !inside(dx + 1, y, dz)
-                || !inside(dx - 1, y, dz)
-                || !inside(dx, y + 1, dz)
-                || !inside(dx, y, dz + 1)
-                || !inside(dx, y, dz - 1)
-        }
+    function buildFullInteriorSoilOffsets(radius) {
+        var half = radius - 1
         var list = []
-        for (var dz = -radius; dz <= radius; dz++) {
-            for (var dx = -radius; dx <= radius; dx++) {
-                if (!inside(dx, 0, dz) || isShell(dx, 0, dz)) continue
+        for (var dz = -half; dz <= half; dz++) {
+            for (var dx = -half; dx <= half; dx++) {
                 list.push([dx, dz])
             }
         }
@@ -233,17 +223,17 @@
         'cmnh:starlight_greenhouse': {
             ghTier: 1,
             radius: 3,
-            soilOffsets: buildFullInteriorSoilOffsets(3, 11)
+            soilOffsets: buildFullInteriorSoilOffsets(3)
         },
         'cmnh:medium_starlight_greenhouse': {
             ghTier: 2,
             radius: 4,
-            soilOffsets: buildFullInteriorSoilOffsets(4, 19)
+            soilOffsets: buildFullInteriorSoilOffsets(4)
         },
         'cmnh:large_starlight_greenhouse': {
             ghTier: 3,
             radius: 5,
-            soilOffsets: buildFullInteriorSoilOffsets(5, 27)
+            soilOffsets: buildFullInteriorSoilOffsets(5)
         }
     }
 
@@ -896,8 +886,9 @@
                     var strSync = $DataBindingBuilder.stringS2C(function () {
                         var st = readNailongStatus(machine)
                         if (!st || !st.formed()) return '§c● 奶龙结构未成型'
-                        if (st.online()) return '§a● 核心已激活'
-                        return '§e● 结构已成型 · 等待奥术条件'
+                        if (st.online()) return st.lowPower() ? '§e● 核心已激活 · 低电量预警' : '§a● 核心已激活'
+                        if (st.powerCharging()) return '§e● 供电缓冲中 · 需满 20 刻电量'
+                        return '§e● 结构已成型 · 等待运行条件'
                     }).remoteSetter(function (val) {
                         if (val !== null && val !== undefined) refs.text = String(val)
                     }).build()
@@ -936,6 +927,35 @@
                         var p = st ? Math.max(0.0, Number(st.pressure())) : 0.0
                         var pColor = p > 4.5 ? '§f' : '§c'
                         return '§a气压 ' + pColor + p.toFixed(2) + ' §7/ >4.50 bar'
+                    }).remoteSetter(function (val) {
+                        if (val !== null && val !== undefined) refs.text = String(val)
+                    }).build()
+                    lbl.addSyncValue(strSync.getSyncValue())
+                    bindLabelText(lbl, function () {
+                        return $Component.literal(refs.text)
+                    })
+                })
+
+                ui.selectId('bar_nailong_energy', $ProgressBar).forEach(function (bar) {
+                    bar.bind($DataBindingBuilder.floatValS2C(function () {
+                        var st = readNailongStatus(machine)
+                        if (!st) return $Float.valueOf(0.0)
+                        var cur = Math.max(0, Number(st.energy()))
+                        var max = Math.max(1, Number(st.maxEnergy()))
+                        return $Float.valueOf(Math.min(1.0, cur / max))
+                    }).build())
+                })
+
+                ui.selectId('lbl_nailong_energy', $Label).forEach(function (lbl) {
+                    var refs = { text: '§e电力 §f0 §7/ 0 FE' }
+                    var strSync = $DataBindingBuilder.stringS2C(function () {
+                        var st = readNailongStatus(machine)
+                        var cur = st ? Math.max(0, Number(st.energy())) : 0
+                        var max = st ? Math.max(1, Number(st.maxEnergy())) : 1
+                        var dem = st ? Math.max(0, Number(st.demandFePerTick())) : 0
+                        var valColor = (st && (st.lowPower() || st.powerCharging())) ? '§c' : '§f'
+                        var suffix = dem > 0 ? (' §7· §e-' + fmtNum(dem) + '/t') : ' §7· 空载'
+                        return '§e电力 ' + valColor + fmtNum(cur) + ' §7/ ' + fmtNum(max) + ' FE' + suffix
                     }).remoteSetter(function (val) {
                         if (val !== null && val !== undefined) refs.text = String(val)
                     }).build()
@@ -988,6 +1008,7 @@
 
     function readNaidouArrowRatio(machine, st) {
         if (!st || !st.formed()) return 0.0
+        if (st.catalystLockBroken() || st.hasPendingRefunds() || st.catalystPaused() || st.catalystAbnormal()) return 0.0
         if (st.paused()) return 1.0
         try {
             var inT = machine.getTraitByName('port_inputs')
@@ -1042,6 +1063,11 @@
                 var strSync = $DataBindingBuilder.stringS2C(function () {
                     var st = readNaidouStatus(machine)
                     if (!st || !st.formed()) return '§c● 奶豆结构未成型'
+                    if (st.catalystLockBroken() && st.hasPendingRefunds()) return '§c● 退料待核 · 请联系管理员'
+                    if (st.catalystLockBroken()) return '§c● 暂停异常 · 请联系管理员'
+                    if (st.hasPendingRefunds()) return '§c● 存在待退回物品 · 已暂停'
+                    if (st.catalystAbnormal()) return '§c● 催化剂槽异常 · 已暂停'
+                    if (st.catalystPaused()) return '§e● 催化剂已耗尽 · 待补料或编辑'
                     if (st.paused()) return '§e● 学习完成 · 即将判定激活'
                     return '§a● 已激活 §8| §7单元 §b' + Number(st.unitCount()) + '/1 §8| §7权能 §d' + Number(st.writtenAbilities())
                 }).remoteSetter(function (val) {
@@ -1386,7 +1412,13 @@
                     builder.text('§7结构：§c未成型')
                     return
                 }
-                builder.text(st.online() ? '§7结构：§a已激活' : '§7结构：§e已成型 · 等待条件')
+                if (st.online()) {
+                    builder.text(st.lowPower() ? '§7结构：§e已激活 · 低电量' : '§7结构：§a已激活')
+                } else if (st.powerCharging()) {
+                    builder.text('§7结构：§e已成型 · 供电缓冲中')
+                } else {
+                    builder.text('§7结构：§e已成型 · 等待条件')
+                }
 
                 var src = Number(st.source())
                 var maxSrc = Math.max(1, Number(st.maxSource()))
@@ -1400,6 +1432,14 @@
                 var mp = Math.max(4.5, Number(st.maxPressure()))
                 var pColor = p > 4.5 ? '' : '§c'
                 builder.bar(Math.min(1.0, p / mp), JADE_COLOR_ENERGY, pColor + '气压 ' + p.toFixed(2) + ' / >4.50 bar')
+
+                var feCur = Math.max(0, Number(st.energy()))
+                var feMax = Math.max(1, Number(st.maxEnergy()))
+                var feDem = Math.max(0, Number(st.demandFePerTick()))
+                var fePrefix = (st.lowPower() || st.powerCharging()) ? '§c' : ''
+                var feText = fePrefix + '电力 ' + fmtNum(feCur) + ' / ' + fmtNum(feMax) + ' FE'
+                if (feDem > 0) feText += ' · -' + fmtNum(feDem) + '/t'
+                builder.bar(Math.min(1.0, feCur / feMax), JADE_COLOR_ENERGY, feText)
 
                 var bw = Number(st.bookwyrms())
                 var bwColor = bw >= 2 ? '§a' : '§c'
@@ -1421,6 +1461,16 @@
             builder.text('§7单元：§b' + Number(st.unitCount()) + ' / 1 §8｜ §7学习中：§e' + Number(st.learningItems()) + ' §8｜ §7待激活：§6' + Number(st.readyItems()))
             builder.text('§7已激活物品：§a' + Number(st.activeItems()) + ' §8｜ §7已写权能：§d' + Number(st.writtenAbilities()))
         })
+
+        var spaceJadeHook = (global.CMNH_SPACE_HOOKS && global.CMNH_SPACE_HOOKS.get('registerJade')) || null
+        if (typeof spaceJadeHook === 'function') {
+            spaceJadeHook()
+        }
+
+        var m23JadeHook = (global.CMNH_M23_HOOKS && global.CMNH_M23_HOOKS.get('registerJade')) || null
+        if (typeof m23JadeHook === 'function') {
+            m23JadeHook()
+        }
     }
 
     registerCmnhJadeProviders()
@@ -1940,6 +1990,15 @@
                     if (outPreview && !outPreview.isEmpty()) {
                         var outSeedId = String($BuiltInRegistries.ITEM.getKey(outPreview.getItem()))
                         var seedTier = SEED_TIER_BY_ITEM[outSeedId]
+                        if (seedTier && seedTier >= 3) {
+                            state.progress = 0
+                            pushAltarJade(level, ctrlPos, isAwakening, true, ports, totalReqSource, totalReqMana, 0, duration, 2)
+                            if (manualTriggered && nowTick - state.lastNotifyTick >= 30) {
+                                state.lastNotifyTick = nowTick
+                                notifyNearby(level, centerPedPos, '§c三阶及以上种子必须在星穹注魔祭坛以 1+16 双环仪式合成。', true)
+                            }
+                            return
+                        }
                         if (seedTier && SEED_TIER_CONFIG[seedTier]) {
                             duration = SEED_TIER_CONFIG[seedTier].duration
                             totalReqSource = SEED_TIER_CONFIG[seedTier].source
@@ -2250,7 +2309,7 @@
             ' R '
         ], {
             H: 'minecraft:hopper',
-            C: 'modern_industrialization:steel_machine_casing',
+            C: 'tfmg:steel_casing',
             R: 'minecraft:redstone'
         }).id('cmnh:item_input_hatch')
 
@@ -2261,7 +2320,7 @@
         ], {
             S: 'mysticalagriculture:prosperity_seed_base',
             E: 'mysticalagriculture:inferium_essence',
-            C: 'modern_industrialization:steel_machine_casing',
+            C: 'tfmg:steel_casing',
             H: 'minecraft:hopper'
         }).id('cmnh:planting_hatch')
 
@@ -2271,7 +2330,7 @@
             ' H '
         ], {
             H: 'minecraft:hopper',
-            C: 'modern_industrialization:steel_machine_casing',
+            C: 'tfmg:steel_casing',
             R: 'minecraft:redstone'
         }).id('cmnh:item_output_hatch')
 
@@ -2282,7 +2341,7 @@
         ], {
             G: '#c:glass_blocks',
             B: 'minecraft:bucket',
-            C: 'modern_industrialization:steel_machine_casing'
+            C: 'tfmg:steel_casing'
         }).id('cmnh:fluid_input_hatch')
 
         event.shaped('cmnh:energy_input_hatch', [
@@ -2292,7 +2351,7 @@
         ], {
             R: 'minecraft:redstone_block',
             G: '#c:ingots/gold',
-            C: 'modern_industrialization:steel_machine_casing'
+            C: 'tfmg:steel_casing'
         }).id('cmnh:energy_input_hatch')
 
         event.shaped('cmnh:source_input_hatch', [
@@ -2303,7 +2362,7 @@
             S: 'ars_nouveau:sourcestone',
             G: 'ars_nouveau:source_gem',
             J: 'ars_nouveau:source_jar',
-            M: 'modern_industrialization:steel_machine_casing'
+            M: 'tfmg:steel_casing'
         }).id('cmnh:source_input_hatch')
 
         event.shaped('cmnh:mana_input_hatch', [
@@ -2314,37 +2373,37 @@
             L: 'botania:livingrock',
             D: 'botania:mana_diamond',
             M: 'botania:manasteel_ingot',
-            C: 'modern_industrialization:steel_machine_casing'
+            C: 'tfmg:steel_casing'
         }).id('cmnh:mana_input_hatch')
 
-        // 2a-2. MV / HV / EV 三阶高容量 GTL 仓口升阶合成链
+        // 2a-2. MV / HV / EV 三阶高容量仓口升阶合成链
         var TIER_UPGRADE_SPECS = [
             {
                 fromPre: '', toPre: 'mv_',
-                casing: 'modern_industrialization:clean_stainless_steel_machine_casing',
-                circuit: 'modern_industrialization:electronic_circuit',
+                casing: 'tfmg:heavy_machinery_casing',
+                circuit: 'pneumaticcraft:printed_circuit_board',
                 essence: 'mysticalagriculture:tertium_essence',
-                tank: 'modern_industrialization:stainless_steel_tank',
+                tank: 'mekanism:basic_fluid_tank',
                 power: 'minecraft:gold_block',
                 sourceCore: 'ars_nouveau:source_gem_block',
                 manaCore: 'botania:manasteel_block'
             },
             {
                 fromPre: 'mv_', toPre: 'hv_',
-                casing: 'modern_industrialization:solid_titanium_machine_casing',
-                circuit: 'modern_industrialization:digital_circuit',
+                casing: 'mekanism:steel_casing',
+                circuit: 'oritech:processing_unit',
                 essence: 'mysticalagriculture:imperium_essence',
-                tank: 'modern_industrialization:titanium_tank',
+                tank: 'mekanism:advanced_fluid_tank',
                 power: 'mekanism:energy_tablet',
                 sourceCore: 'ars_nouveau:source_jar',
                 manaCore: 'botania:terrasteel_ingot'
             },
             {
                 fromPre: 'hv_', toPre: 'ev_',
-                casing: 'modern_industrialization:plasma_handling_iridium_machine_casing',
-                circuit: 'modern_industrialization:processing_unit',
+                casing: 'mekanism:induction_casing',
+                circuit: 'oritech:advanced_computing_engine',
                 essence: 'mysticalagriculture:supremium_essence',
-                tank: 'modern_industrialization:titanium_tank',
+                tank: 'mekanism:elite_fluid_tank',
                 power: 'mekanism:energy_tablet',
                 sourceCore: 'ars_nouveau:source_gem_block',
                 manaCore: 'botania:dragonstone'
@@ -2438,33 +2497,33 @@
             J: Platform.isLoaded('neovitae') ? 'neovitae:tabula_rasa' : 'ars_nouveau:source_gem_block',
             M: 'cmnh:mana_input_hatch',
             F: 'cmnh:fluid_input_hatch',
-            C: 'modern_industrialization:basic_machine_hull',
+            C: 'tfmg:steel_casing',
             E: 'cmnh:energy_input_hatch',
-            A: 'modern_industrialization:analog_circuit',
+            A: 'create:precision_mechanism',
             I: 'cmnh:item_input_hatch'
         }).id('cmnh:input_assembly_from_hatches')
 
         var ASSEMBLY_UPGRADE_SPECS = [
             {
                 fromPre: '', toPre: 'mv_',
-                hull: 'modern_industrialization:advanced_machine_hull',
-                circuit: 'modern_industrialization:electronic_circuit',
+                hull: 'tfmg:heavy_machinery_casing',
+                circuit: 'pneumaticcraft:printed_circuit_board',
                 cable: Platform.isLoaded('arcanegrid') ? 'arcanegrid:arcane_smart_cable' : 'ae2:fluix_smart_cable',
                 slate: Platform.isLoaded('neovitae') ? 'neovitae:tabula_robur' : 'ars_nouveau:source_gem_block',
                 magic: 'botania:manasteel_block'
             },
             {
                 fromPre: 'mv_', toPre: 'hv_',
-                hull: 'modern_industrialization:turbo_machine_hull',
-                circuit: 'modern_industrialization:digital_circuit',
+                hull: 'mekanism:steel_casing',
+                circuit: 'oritech:processing_unit',
                 cable: Platform.isLoaded('arcanegrid') ? 'arcanegrid:arcane_dense_smart_cable' : 'ae2:fluix_smart_cable',
                 slate: Platform.isLoaded('neovitae') ? 'neovitae:tabula_spiritus' : 'botania:terrasteel_ingot',
                 magic: 'mekanism:alloy_reinforced'
             },
             {
                 fromPre: 'hv_', toPre: 'ev_',
-                hull: 'modern_industrialization:highly_advanced_machine_hull',
-                circuit: 'modern_industrialization:processing_unit',
+                hull: 'mekanism:induction_casing',
+                circuit: 'oritech:advanced_computing_engine',
                 cable: Platform.isLoaded('arcanegrid') ? 'arcanegrid:arcane_dense_smart_cable' : 'ae2:fluix_smart_cable',
                 slate: Platform.isLoaded('neovitae') ? 'neovitae:ingot_hellforged' : 'botania:gaia_ingot',
                 magic: Platform.isLoaded('occultism') ? 'occultism:iesnium_ingot' : 'mekanism:alloy_atomic'
@@ -2512,7 +2571,7 @@
                 ' R '
             ], {
                 A: 'minecraft:amethyst_shard',
-                S: 'modern_industrialization:steel_ingot',
+                S: '#c:ingots/steel',
                 R: 'minecraft:redstone'
             }).id('cmnh:mbd_gadgets')
         }
@@ -2527,8 +2586,8 @@
             L: 'minecraft:copper_bulb',
             E: 'mysticalagriculture:prudentium_essence',
             S: 'mysticalagriculture:prosperity_seed_base',
-            C: 'modern_industrialization:steel_machine_casing',
-            A: 'modern_industrialization:analog_circuit'
+            C: 'tfmg:steel_casing',
+            A: 'create:precision_mechanism'
         }).id('cmnh:starlight_greenhouse')
 
         event.shaped('cmnh:medium_starlight_greenhouse', [
@@ -2536,12 +2595,12 @@
             'MGM',
             'AUA'
         ], {
-            C: 'modern_industrialization:clean_stainless_steel_machine_casing',
+            C: 'tfmg:heavy_machinery_casing',
             E: 'mysticalagriculture:tertium_essence',
             M: 'mekanism:alloy_infused',
             G: 'cmnh:starlight_greenhouse',
             A: 'ars_nouveau:source_gem_block',
-            U: 'modern_industrialization:electronic_circuit'
+            U: 'pneumaticcraft:printed_circuit_board'
         }).id('cmnh:medium_starlight_greenhouse')
 
         event.shaped('cmnh:large_starlight_greenhouse', [
@@ -2549,13 +2608,13 @@
             'TGD',
             'AUA'
         ], {
-            C: 'modern_industrialization:solid_titanium_machine_casing',
+            C: 'mekanism:steel_casing',
             E: 'mysticalagriculture:supremium_essence',
             T: 'botania:terrasteel_ingot',
             G: 'cmnh:medium_starlight_greenhouse',
             D: 'mekanism:alloy_reinforced',
             A: 'ars_nouveau:source_gem_block',
-            U: 'modern_industrialization:digital_circuit'
+            U: 'oritech:processing_unit'
         }).id('cmnh:large_starlight_greenhouse')
 
         // 4. 炼狱工作台（5×5，tier 2）：锻造星穹祭坛半成品
@@ -2575,7 +2634,7 @@
                 N: { item: 'minecraft:nether_star' },
                 T: { item: 'botania:terrasteel_ingot' },
                 P: { item: 'mysticalagriculture:prosperity_block' },
-                C: { item: 'modern_industrialization:steel_machine_casing' }
+                C: { item: 'tfmg:steel_casing' }
             },
             result: {
                 id: 'kubejs:starlight_altar_core',
@@ -2714,9 +2773,9 @@
                 BASE_GH_MANA * tierCostMult,
                 BASE_GH_SOURCE * tierCostMult,
                 BASE_GH_FE_PER_TICK * tierCostMult,
-                1200,
+                600,
                 essenceId,
-                1,
+                2,
                 10,
                 tierVal
             )
@@ -2724,49 +2783,49 @@
         })
 
         var vanillaCrops = [
-            ['wheat', 'minecraft:wheat_seeds', 'minecraft:wheat', 4],
-            ['carrot', 'minecraft:carrot', 'minecraft:carrot', 4],
-            ['potato', 'minecraft:potato', 'minecraft:potato', 4],
-            ['beetroot', 'minecraft:beetroot_seeds', 'minecraft:beetroot', 4],
-            ['melon', 'minecraft:melon_seeds', 'minecraft:melon_slice', 6],
-            ['pumpkin', 'minecraft:pumpkin_seeds', 'minecraft:pumpkin', 2],
-            ['sugar_cane', 'minecraft:sugar_cane', 'minecraft:sugar_cane', 6],
-            ['bamboo', 'minecraft:bamboo', 'minecraft:bamboo', 8],
-            ['cactus', 'minecraft:cactus', 'minecraft:cactus', 4],
-            ['sweet_berries', 'minecraft:sweet_berries', 'minecraft:sweet_berries', 6],
-            ['glow_berries', 'minecraft:glow_berries', 'minecraft:glow_berries', 4],
-            ['nether_wart', 'minecraft:nether_wart', 'minecraft:nether_wart', 4],
-            ['cocoa', 'minecraft:cocoa_beans', 'minecraft:cocoa_beans', 4],
-            ['kelp', 'minecraft:kelp', 'minecraft:kelp', 8],
-            ['oak_sapling', 'minecraft:oak_sapling', 'minecraft:oak_log', 6],
-            ['spruce_sapling', 'minecraft:spruce_sapling', 'minecraft:spruce_log', 6],
-            ['birch_sapling', 'minecraft:birch_sapling', 'minecraft:birch_log', 6],
-            ['jungle_sapling', 'minecraft:jungle_sapling', 'minecraft:jungle_log', 6],
-            ['acacia_sapling', 'minecraft:acacia_sapling', 'minecraft:acacia_log', 6],
-            ['dark_oak_sapling', 'minecraft:dark_oak_sapling', 'minecraft:dark_oak_log', 6],
-            ['cherry_sapling', 'minecraft:cherry_sapling', 'minecraft:cherry_log', 6],
-            ['sourceberry', 'ars_nouveau:sourceberry_bush', 'ars_nouveau:sourceberry_bush', 4],
-            ['blue_archwood', 'ars_nouveau:blue_archwood_sapling', 'ars_nouveau:blue_archwood_log', 6],
-            ['red_archwood', 'ars_nouveau:red_archwood_sapling', 'ars_nouveau:red_archwood_log', 6],
-            ['green_archwood', 'ars_nouveau:green_archwood_sapling', 'ars_nouveau:green_archwood_log', 6],
-            ['purple_archwood', 'ars_nouveau:purple_archwood_sapling', 'ars_nouveau:purple_archwood_log', 6],
-            ['datura', 'occultism:datura_seeds', 'occultism:datura', 4],
-            ['blood_sapling', 'animusnv:blood_sapling', 'animusnv:blood_wood', 6]
+            ['wheat', 'minecraft:wheat_seeds', 'minecraft:wheat', 8],
+            ['carrot', 'minecraft:carrot', 'minecraft:carrot', 8],
+            ['potato', 'minecraft:potato', 'minecraft:potato', 8],
+            ['beetroot', 'minecraft:beetroot_seeds', 'minecraft:beetroot', 8],
+            ['melon', 'minecraft:melon_seeds', 'minecraft:melon_slice', 12],
+            ['pumpkin', 'minecraft:pumpkin_seeds', 'minecraft:pumpkin', 4],
+            ['sugar_cane', 'minecraft:sugar_cane', 'minecraft:sugar_cane', 12],
+            ['bamboo', 'minecraft:bamboo', 'minecraft:bamboo', 16],
+            ['cactus', 'minecraft:cactus', 'minecraft:cactus', 8],
+            ['sweet_berries', 'minecraft:sweet_berries', 'minecraft:sweet_berries', 12],
+            ['glow_berries', 'minecraft:glow_berries', 'minecraft:glow_berries', 8],
+            ['nether_wart', 'minecraft:nether_wart', 'minecraft:nether_wart', 8],
+            ['cocoa', 'minecraft:cocoa_beans', 'minecraft:cocoa_beans', 8],
+            ['kelp', 'minecraft:kelp', 'minecraft:kelp', 16],
+            ['oak_sapling', 'minecraft:oak_sapling', 'minecraft:oak_log', 12],
+            ['spruce_sapling', 'minecraft:spruce_sapling', 'minecraft:spruce_log', 12],
+            ['birch_sapling', 'minecraft:birch_sapling', 'minecraft:birch_log', 12],
+            ['jungle_sapling', 'minecraft:jungle_sapling', 'minecraft:jungle_log', 12],
+            ['acacia_sapling', 'minecraft:acacia_sapling', 'minecraft:acacia_log', 12],
+            ['dark_oak_sapling', 'minecraft:dark_oak_sapling', 'minecraft:dark_oak_log', 12],
+            ['cherry_sapling', 'minecraft:cherry_sapling', 'minecraft:cherry_log', 12],
+            ['sourceberry', 'ars_nouveau:sourceberry_bush', 'ars_nouveau:sourceberry_bush', 8],
+            ['blue_archwood', 'ars_nouveau:blue_archwood_sapling', 'ars_nouveau:blue_archwood_log', 12],
+            ['red_archwood', 'ars_nouveau:red_archwood_sapling', 'ars_nouveau:red_archwood_log', 12],
+            ['green_archwood', 'ars_nouveau:green_archwood_sapling', 'ars_nouveau:green_archwood_log', 12],
+            ['purple_archwood', 'ars_nouveau:purple_archwood_sapling', 'ars_nouveau:purple_archwood_log', 12],
+            ['datura', 'occultism:datura_seeds', 'occultism:datura', 8],
+            ['blood_sapling', 'animusnv:blood_sapling', 'animusnv:blood_wood', 12]
         ]
         for (var vc = 0; vc < vanillaCrops.length; vc++) {
             var entry = vanillaCrops[vc]
             if (!Item.exists(entry[1]) || !Item.exists(entry[2])) continue
             addGreenhouseRecipe(
                 'cmnh:greenhouse/crop_' + entry[0],
-                entry[1], BASE_GH_WATER, BASE_GH_MANA, BASE_GH_SOURCE, BASE_GH_FE_PER_TICK, 1200, entry[2], entry[3], 0, 0
+                entry[1], BASE_GH_WATER, BASE_GH_MANA, BASE_GH_SOURCE, BASE_GH_FE_PER_TICK, 600, entry[2], entry[3], 0, 0
             )
         }
 
         // 血魔法 × 血魂苏生灵植进阶温室培育（T2 初级耕地：虚弱血命果 & 气血树苗产气血核心；T3 中级耕地：饱满血命果）
         var bloodMagicCrops = [
-            ['weak_tau', 'neovitae:weak_tau', 'neovitae:weak_tau', 3, 2],
-            ['bloodwood_core', 'animusnv:blood_sapling', 'animusnv:blood_core', 1, 2],
-            ['strong_tau', 'neovitae:strong_tau', 'neovitae:strong_tau', 2, 3]
+            ['weak_tau', 'neovitae:weak_tau', 'neovitae:weak_tau', 6, 2],
+            ['bloodwood_core', 'animusnv:blood_sapling', 'animusnv:blood_core', 2, 2],
+            ['strong_tau', 'neovitae:strong_tau', 'neovitae:strong_tau', 4, 3]
         ]
         for (var bmc = 0; bmc < bloodMagicCrops.length; bmc++) {
             var bEntry = bloodMagicCrops[bmc]
@@ -2780,7 +2839,7 @@
                 BASE_GH_MANA * bMult,
                 BASE_GH_SOURCE * bMult,
                 BASE_GH_FE_PER_TICK * bMult,
-                1200,
+                600,
                 bEntry[2],
                 bEntry[3],
                 5,
@@ -2846,7 +2905,7 @@
                 quads = [
                     'botania:gaia_ingot',
                     'mekanism:alloy_atomic',
-                    pickExistingItem('neovitae:ingot_hellforged', 'modern_industrialization:digital_circuit'),
+                    pickExistingItem('neovitae:ingot_hellforged', 'oritech:processing_unit'),
                     'mysticalagriculture:awakened_supremium_essence'
                 ]
             }
@@ -3080,6 +3139,111 @@
             }
         })
 
+        // 仅从 $CropRegistry 补录 13 个 mysticalcustomization:* 新增矿物资源作物，防止误收 MA 原生条件跳过作物
+        var CUSTOM_MINERAL_INFUSION_CROPS = {
+            'mysticalcustomization:black_quartz': true,
+            'mysticalcustomization:cast_iron': true,
+            'mysticalcustomization:coal_coke': true,
+            'mysticalcustomization:lithium': true,
+            'mysticalcustomization:plastic': true,
+            'mysticalcustomization:dawnstone': true,
+            'mysticalcustomization:ember_shard': true,
+            'mysticalcustomization:ice_shard': true,
+            'mysticalcustomization:desh': true,
+            'mysticalcustomization:pink_slime': true,
+            'mysticalcustomization:ostrum': true,
+            'mysticalcustomization:calorite': true,
+            'mysticalcustomization:etrium': true
+        }
+        var coveredSeedIds = {}
+        for (var csi = 0; csi < infusionSnapshots.length; csi++) {
+            if (infusionSnapshots[csi] && infusionSnapshots[csi].outId) {
+                coveredSeedIds[infusionSnapshots[csi].outId] = true
+            }
+        }
+        var cropRegistryAdded = 0
+        $CropRegistry.getInstance().getCrops().forEach(function (crop) {
+            try {
+                if (!crop || !crop.isEnabled()) return
+                var cropIdObj = crop.getId()
+                if (!cropIdObj) return
+                var fullCropId = String(cropIdObj)
+                if (!CUSTOM_MINERAL_INFUSION_CROPS[fullCropId]) return
+                var cropPath = String(cropIdObj.getPath())
+                if (!cropPath) return
+
+                var cropType = crop.getType()
+                if (!cropType) return
+                var cropTypeId = (typeof cropType.getId === 'function')
+                    ? String(cropType.getId())
+                    : ((typeof cropType.getName === 'function') ? String(cropType.getName()) : '')
+                if (cropTypeId !== 'mysticalagriculture:resource' && cropTypeId !== 'resource') return
+
+                var seedItem = crop.getSeedsItem()
+                if (!seedItem) return
+                var seedId = String($BuiltInRegistries.ITEM.getKey(seedItem))
+                if (!seedId || seedId === 'minecraft:air' || coveredSeedIds[seedId]) return
+
+                var tierObj = crop.getTier()
+                if (!tierObj) return
+                var tierVal = Number(tierObj.getValue())
+                if (tierVal < 1 || tierVal > 6) return
+
+                var tierEssence = (typeof tierObj.getEssence === 'function')
+                    ? tierObj.getEssence()
+                    : ((typeof tierObj.getEssenceItem === 'function') ? tierObj.getEssenceItem() : null)
+                if (!tierEssence) return
+                var tierEssenceId = String($BuiltInRegistries.ITEM.getKey(tierEssence))
+                if (!tierEssenceId || tierEssenceId === 'minecraft:air') return
+
+                var craftingSeed = cropType.getCraftingSeed()
+                if (!craftingSeed) return
+                var craftingSeedId = String($BuiltInRegistries.ITEM.getKey(craftingSeed))
+                if (!craftingSeedId || craftingSeedId === 'minecraft:air') return
+
+                var craftMat = crop.getCraftingMaterial()
+                if (!craftMat || craftMat.isEmpty()) return
+
+                var centerIng = toVanillaIngredient(craftingSeedId)
+                if (!centerIng || centerIng.isEmpty()) return
+                var tierEssIng = toVanillaIngredient(tierEssenceId)
+                if (!tierEssIng || tierEssIng.isEmpty()) return
+
+                var outerIngs = [
+                    craftMat, craftMat, craftMat, craftMat,
+                    tierEssenceId, tierEssenceId, tierEssenceId, tierEssenceId
+                ]
+                var outerEntries = [
+                    { ing: craftMat, key: 'crop_mat:' + cropPath },
+                    { ing: craftMat, key: 'crop_mat:' + cropPath },
+                    { ing: craftMat, key: 'crop_mat:' + cropPath },
+                    { ing: craftMat, key: 'crop_mat:' + cropPath },
+                    { ing: tierEssIng, key: 'item:' + tierEssenceId },
+                    { ing: tierEssIng, key: 'item:' + tierEssenceId },
+                    { ing: tierEssIng, key: 'item:' + tierEssenceId },
+                    { ing: tierEssIng, key: 'item:' + tierEssenceId }
+                ]
+                infusionSnapshots.push({
+                    id: 'cmnh:crop_registry_infusion/' + cropPath,
+                    customSafeId: 'ma_' + cropPath,
+                    fromCropRegistry: true,
+                    outId: seedId,
+                    outCount: 1,
+                    centerIng: centerIng,
+                    centerKey: 'item:' + craftingSeedId,
+                    outerIngs: outerIngs,
+                    outerEntries: outerEntries
+                })
+                coveredSeedIds[seedId] = true
+                cropRegistryAdded++
+            } catch (crErr) {
+                console.warn('[CMNH MBD2] Failed to build crop registry infusion recipe: ' + crErr)
+            }
+        })
+        if (cropRegistryAdded > 0) {
+            console.info('[CMNH MBD2] Synthesized ' + cropRegistryAdded + ' custom resource crop infusion snapshots from CropRegistry.')
+        }
+
         var infMirrored = 0
         var infMirrorErrors = 0
         var bootstrapAwakenedMirrored = false
@@ -3094,11 +3258,13 @@
             try {
                 var tier = SEED_TIER_BY_ITEM[snap.outId] || 0
                 tierStats[tier] = (tierStats[tier] || 0) + 1
-                var safeId = snap.id.replace(/[^a-z0-9_]/g, '_')
+                var safeId = snap.customSafeId ? snap.customSafeId : snap.id.replace(/[^a-z0-9_]/g, '_')
 
                 if (tier >= 3 && tier <= 6) {
                     // 移除旧 1+8 原版注魔配方，防止玩家只摆内圈 8 料绕过双环 1+16 进阶体系
-                    event.remove({ id: snap.id })
+                    if (!snap.fromCropRegistry) {
+                        event.remove({ id: snap.id })
+                    }
                     var cfg = SEED_TIER_CONFIG[tier]
                     var extraIds = buildOuterTierExtras(tier)
                     var fullInputs = snap.outerIngs.concat(extraIds)
@@ -3142,6 +3308,18 @@
                 } else {
                     // T1~T2 种子与非种子注魔配方保留原版 1+8，按阶位填准确魔源/魔力
                     var lowCfg = (tier === 2) ? SEED_TIER_CONFIG[2] : SEED_TIER_CONFIG[1]
+                    if (snap.fromCropRegistry) {
+                        GRAND_INFUSION_RECIPES.push({
+                            id: 'cmnh:grand_infusion/' + safeId,
+                            center: snap.centerIng,
+                            inputs: snap.outerIngs,
+                            output: snap.outId,
+                            count: snap.outCount,
+                            source: lowCfg.source,
+                            mana: lowCfg.mana,
+                            duration: lowCfg.duration
+                        })
+                    }
                     var centerSizedLow = new $SizedIngredient(toVanillaIngredient(snap.centerIng), 1)
                     var groupedOuterLow = groupIngredients(snap.outerEntries)
                     var bl = event.recipes.cmnh.starlight_infusion_altar()

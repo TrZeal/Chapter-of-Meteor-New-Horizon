@@ -71,6 +71,7 @@ public final class DomainPartyHelper {
 
         // 1. Online FTB teammates first (even if further away from the gate)
         for (UUID memberId : ftbMembers) {
+            if (map.size() >= DomainLobbyPayload.MAX_CANDIDATES) break;
             if (memberId.equals(leader.getUUID())) continue;
             ServerPlayer sp = server.getPlayerList().getPlayer(memberId);
             if (sp == null || !sp.isAlive() || DomainManager.isInDomain(sp)) continue;
@@ -82,6 +83,7 @@ public final class DomainPartyHelper {
 
         // 2. Nearby players standing within gate_invite_radius of the Domain Gate
         for (ServerPlayer sp : leader.serverLevel().players()) {
+            if (map.size() >= DomainLobbyPayload.MAX_CANDIDATES) break;
             UUID id = sp.getUUID();
             if (id.equals(leader.getUUID()) || map.containsKey(id)) continue;
             if (!sp.isAlive() || DomainManager.isInDomain(sp)) continue;
@@ -106,6 +108,14 @@ public final class DomainPartyHelper {
         if (!DomainConfig.isTierAllowed(def, tier)) {
             leader.displayClientMessage(
                     Component.translatable("message.simcreative.domain.boss_tier_v_only").withStyle(ChatFormatting.RED),
+                    true);
+            return;
+        }
+        if (gatePos == null || !leader.serverLevel().isLoaded(gatePos)
+                || !(leader.serverLevel().getBlockEntity(gatePos) instanceof DomainGateBlockEntity gateBe)
+                || !gateBe.canAcceptLaunch()) {
+            leader.displayClientMessage(
+                    Component.literal("秘境之门未加载、已失效或正在开启中，无法发起秘境挑战。").withStyle(ChatFormatting.RED),
                     true);
             return;
         }
@@ -257,12 +267,17 @@ public final class DomainPartyHelper {
 
     private static void activateGateOrStart(MinecraftServer server, ServerLevel gateLevel, BlockPos gatePos,
                                             ServerPlayer leader, List<ServerPlayer> party, String domainId, int tier) {
-        if (gateLevel != null && gatePos != null
-                && gateLevel.getBlockEntity(gatePos) instanceof DomainGateBlockEntity gateBe) {
-            gateBe.armOrActivate(leader, party, domainId, tier);
+        if (gateLevel == null || gatePos == null || !gateLevel.isLoaded(gatePos)
+                || !(gateLevel.getBlockEntity(gatePos) instanceof DomainGateBlockEntity gateBe)
+                || !gateBe.canAcceptLaunch()) {
+            if (leader != null) {
+                leader.displayClientMessage(
+                        Component.literal("目标秘境之门未加载、已拆除或正在运行，已取消开启。").withStyle(ChatFormatting.RED),
+                        true);
+            }
             return;
         }
-        DomainManager.startDomain(server, leader, party, domainId, tier);
+        gateBe.armOrActivate(leader, party, domainId, tier);
     }
 
     private static void cancelLeaderInvite(UUID leaderId) {

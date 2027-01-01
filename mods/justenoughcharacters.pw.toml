@@ -1,6 +1,6 @@
 name = "JustEnoughCharacters"
 filename = "jecharacters-1.21.1-neoforge-5.0.1.jar"
-side = "both"
+side = "client"
 
 [download]
 hash-format = "sha512"

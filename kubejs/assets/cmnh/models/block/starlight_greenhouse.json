@@ -1,9 +1,12 @@
 {
-  "parent": "minecraft:block/orientable",
+  "parent": "minecraft:block/cube",
   "textures": {
-    "top": "cmnh:block/steel_casing",
-    "front": "cmnh:block/greenhouse_front",
-    "side": "cmnh:block/steel_casing",
-    "bottom": "cmnh:block/steel_casing"
+    "particle": "cmnh:block/starlight_greenhouse_side",
+    "north": "cmnh:block/starlight_greenhouse_front",
+    "south": "cmnh:block/starlight_greenhouse_back",
+    "east": "cmnh:block/starlight_greenhouse_side",
+    "west": "cmnh:block/starlight_greenhouse_side",
+    "up": "cmnh:block/starlight_greenhouse_top",
+    "down": "cmnh:block/starlight_greenhouse_bottom"
   }
 }

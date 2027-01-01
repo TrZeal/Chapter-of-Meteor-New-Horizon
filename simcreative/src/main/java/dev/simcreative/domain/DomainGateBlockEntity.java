@@ -87,6 +87,11 @@ public final class DomainGateBlockEntity extends BlockEntity {
     public int expectedCount() { return syncedExpectedCount; }
     public boolean isOpen() { return gateState == STATE_OPEN; }
 
+    public boolean canAcceptLaunch() {
+        return !isRemoved() && level != null && level.isLoaded(worldPosition)
+                && (gateState == STATE_IDLE || gateState == STATE_ARMED);
+    }
+
     /**
      * Arms or immediately activates this gate for the selected domain, tier, and confirmed party.
      * If the leader carries the required tier key, starts the door-collapse animation immediately;
@@ -95,6 +100,12 @@ public final class DomainGateBlockEntity extends BlockEntity {
     public void armOrActivate(ServerPlayer leader, List<ServerPlayer> party, String domainId, int tier) {
         DomainConfig.DomainDefinition def = DomainConfig.getDomain(domainId);
         if (def == null || leader == null) return;
+        if (!canAcceptLaunch()) {
+            leader.displayClientMessage(
+                    Component.literal("秘境之门当前不可启动，请等待光幕关闭或潜行右键重置。").withStyle(ChatFormatting.RED),
+                    true);
+            return;
+        }
 
         if (!DomainConfig.isTierAllowed(def, tier)) {
             leader.displayClientMessage(
@@ -122,6 +133,14 @@ public final class DomainGateBlockEntity extends BlockEntity {
         this.syncedExpectedCount = this.expectedParty.size();
 
         Item keyItem = requiredTicketItem(def, this.tier);
+        if (keyItem == Items.AIR) {
+            dev.simcreative.SimCreativeMod.LOGGER.error("[DomainGate] Invalid ticket item configured for domain {} tier {}", def.id, this.tier);
+            leader.displayClientMessage(
+                    Component.literal("该秘境配置的秘钥物品无效，已拒绝开启，请检查服务端配置。").withStyle(ChatFormatting.RED),
+                    true);
+            resetToIdle();
+            return;
+        }
         if (leader.isCreative() || hasTicket(leader, keyItem)) {
             startCollapseAnimation(leader);
         } else {
@@ -419,7 +438,7 @@ public final class DomainGateBlockEntity extends BlockEntity {
     }
 
     private static boolean hasTicket(ServerPlayer player, Item item) {
-        if (item == Items.AIR) return true;
+        if (item == Items.AIR) return false;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack s = player.getInventory().getItem(i);
             if (!s.isEmpty() && s.is(item)) return true;

@@ -1,0 +1,293 @@
+{
+  id: "7229000000000001",
+  filename: "29_industrial_foregoing",
+  title: "乳胶与框架",
+  icon: {
+    id: "industrialforegoing:machine_frame_advanced"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 29,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7229000000000010",
+      title: "怜悯框架与流体提取器",
+      description: [
+        "工业先锋（Industrial Foregoing）以乳胶塑胶、粉红史莱姆生物化工与化学溶解室为核心，是五阶生物独立路线与七阶核心汇流的主场。",
+        "",
+        "1、&a流体提取器&r：紧贴原木摆放即可自动吸出液态乳胶（金合欢原木产率最高，无需供电，通电后提速）；",
+        "2、&6怜悯机器框架&r：用原木、铁锭与红石块合成的一阶工业先锋基础外壳。"
+      ],
+      icon: {
+        id: "industrialforegoing:fluid_extractor"
+      },
+      tasks: [
+        {
+          id: "7229000000000011",
+          type: "item",
+          item: "industrialforegoing:machine_frame_pity",
+          title: "怜悯机器框架"
+        },
+        {
+          id: "7229000000000012",
+          type: "item",
+          item: "industrialforegoing:fluid_extractor",
+          title: "流体提取器"
+        }
+      ],
+      rewards: [
+        {
+          id: "7229000000000013",
+          type: "item",
+          item: "minecraft:acacia_log",
+          count: 16
+        },
+        {
+          id: "7229000000000014",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 390,
+      dependencies: ["37F310E12E0CA383"],
+      optional: true
+    },
+    {
+      id: "7229000000000020",
+      title: "乳胶加工与塑料量产",
+      description: [
+        "将流体提取器抽出的乳胶与清水送入&b乳胶加工单元&r凝结为&7干橡胶&r（9 个合 1 块干橡胶），再放进熔炉烧炼即得&f塑料&r。",
+        "",
+        "塑料贯穿工业先锋全线机器，同时也用于&b星帆织造厂&r批量压制太阳帆包。"
+      ],
+      icon: {
+        id: "industrialforegoing:plastic"
+      },
+      tasks: [
+        {
+          id: "7229000000000021",
+          type: "item",
+          item: "industrialforegoing:latex_processing_unit",
+          title: "乳胶加工单元"
+        },
+        {
+          id: "7229000000000022",
+          type: "item",
+          item: "industrialforegoing:plastic",
+          title: "塑料"
+        }
+      ],
+      rewards: [
+        {
+          id: "7229000000000023",
+          type: "item",
+          item: "industrialforegoing:plastic",
+          count: 16
+        },
+        {
+          id: "7229000000000024",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -4.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7229000000000010"],
+      optional: true
+    },
+    {
+      id: "7229000000000030",
+      title: "化学溶解室",
+      description: [
+        "工业先锋的核心合成中枢：可同时吞入最多 8 份物品与 1 种工业流体进行催化溶解合成。",
+        "",
+        "·&d主线与秘术双核心&r：除升级简单/高级/终极机器框架与激光透镜外，高中终点的&b奥瑞七阶机器核心大汇流&r正是在化学溶解室内以石脑油催化完成；同时支持以液态精华高产提纯铁魔法稀有/史诗墨水与 6× 灰烬源质。"
+      ],
+      icon: {
+        id: "industrialforegoing:dissolution_chamber"
+      },
+      tasks: [
+        {
+          id: "7229000000000031",
+          type: "item",
+          item: "industrialforegoing:dissolution_chamber",
+          title: "化学溶解室"
+        }
+      ],
+      rewards: [
+        {
+          id: "7229000000000032",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -1.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7229000000000020"],
+      optional: true
+    },
+    {
+      id: "7229000000000040",
+      title: "生物屠宰场与粉红史莱姆",
+      description: [
+        "搭建&c生物屠宰场&r并通电清理面前范围内的生物，即可同时产出液态肉与珍贵的&d液态粉红史莱姆&r。",
+        "",
+        "将粉红史莱姆倒在地面静候片刻会刷出粉红史莱姆怪，击杀获得&d粉红史莱姆球&r；也可直接用流体管把液态粉红史莱姆引入化学溶解室合成高级框架与粉红史莱姆锭。"
+      ],
+      icon: {
+        id: "industrialforegoing:pink_slime_bucket"
+      },
+      tasks: [
+        {
+          id: "7229000000000041",
+          type: "item",
+          item: "industrialforegoing:mob_slaughter_factory",
+          title: "生物屠宰场"
+        },
+        {
+          id: "7229000000000042",
+          type: "item",
+          item: "industrialforegoing:pink_slime_bucket",
+          title: "粉红史莱姆桶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7229000000000043",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 1.50,
+      y: -1.50,
+      min_width: 390,
+      dependencies: ["7229000000000030"],
+      optional: true
+    },
+    {
+      id: "7229000000000050",
+      title: "简单与高级机器框架",
+      description: [
+        "在化学溶解室中逐阶升级机器框架：先以乳胶升至&e简单机器框架&r，再通入粉红史莱姆升至&d高级机器框架&r。",
+        "",
+        "·&a双阶段核心&r：高级机器框架既是五阶生物独立路线直造&b五阶机器核心&r的关键材料，也是七阶核心大汇流的必交结构件。"
+      ],
+      icon: {
+        id: "industrialforegoing:machine_frame_advanced"
+      },
+      tasks: [
+        {
+          id: "7229000000000051",
+          type: "item",
+          item: "industrialforegoing:machine_frame_simple",
+          title: "简单机器框架"
+        },
+        {
+          id: "7229000000000052",
+          type: "item",
+          item: "industrialforegoing:machine_frame_advanced",
+          title: "高级机器框架"
+        }
+      ],
+      rewards: [
+        {
+          id: "7229000000000053",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 4.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 390,
+      dependencies: ["7229000000000030", "7229000000000040"],
+      optional: true
+    },
+    {
+      id: "7229000000000060",
+      title: "虚空激光采矿与流体钻取",
+      description: [
+        "踏入五阶核心后，可用五阶核心、双层电容与高级机器框架建造&b矿物激光底座&r与&e流体激光底座&r，四周架设以高级机器框架与奥瑞处理单元打造的通电&6激光钻&r，按 JEI 装入对应颜色激光透镜与高度设定，即可全自动隔空采掘深层矿石或抽取凋灵以太气体。"
+      ],
+      icon: {
+        id: "industrialforegoing:ore_laser_base"
+      },
+      tasks: [
+        {
+          id: "7229000000000061",
+          type: "item",
+          item: "industrialforegoing:ore_laser_base",
+          title: "矿物激光底座"
+        },
+        {
+          id: "7229000000000062",
+          type: "item",
+          item: "industrialforegoing:laser_drill",
+          title: "激光钻"
+        }
+      ],
+      rewards: [
+        {
+          id: "7229000000000063",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 7.50,
+      y: -1.50,
+      min_width: 390,
+      dependencies: ["7229000000000050"],
+      optional: true
+    },
+    {
+      id: "7229000000000070",
+      title: "生物复制机与终极框架",
+      description: [
+        "以高级机器框架与奥瑞 6 阶核心制造&d生物复制机&r，接入液态精华与装有生物的禁锢工具即可按需复制常规生物；抽取凋灵以太气体后可合成&d终极机器框架&r，后续在溶解室搭配量子电路、超导体、下界合金锭与 1,000 mB 以太气还可合成菌丝反应堆（需与全套菌丝发电机联机运行）。"
+      ],
+      icon: {
+        id: "industrialforegoing:machine_frame_supreme"
+      },
+      tasks: [
+        {
+          id: "7229000000000071",
+          type: "item",
+          item: "industrialforegoing:mob_duplicator",
+          title: "生物复制机"
+        },
+        {
+          id: "7229000000000072",
+          type: "item",
+          item: "industrialforegoing:machine_frame_supreme",
+          title: "终极机器框架"
+        }
+      ],
+      rewards: [
+        {
+          id: "7229000000000073",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 7.50,
+      y: 1.50,
+      min_width: 390,
+      dependencies: ["7229000000000050"],
+      optional: true
+    }
+  ]
+}

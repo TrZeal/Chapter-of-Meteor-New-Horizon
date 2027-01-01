@@ -1,0 +1,322 @@
+{
+  id: "7227000000000001",
+  filename: "27_enderio_conduits",
+  title: "导管与灵魂",
+  icon: {
+    id: "enderio:octadic_capacitor"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 27,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7227000000000010",
+      title: "无尽之粒与合金炉",
+      description: [
+        "末影接口（Ender IO）以单格多合一导管、三阶电容与灵魂工艺著称，是初中至高中核心电子与物流骨架之一。",
+        "",
+        "1、&8无尽之粒&r：用打火石点燃深层基岩等待火焰自然熄灭，即可收获基础催化剂&e无尽之粒&r；",
+        "2、&6合金炉&r：兼顾三槽合金熔炼与常规熔炉模式，可烧炼充能合金、振金合金、脉冲合金与暗钢等全系末影合金。"
+      ],
+      icon: {
+        id: "enderio:alloy_smelter"
+      },
+      tasks: [
+        {
+          id: "7227000000000011",
+          type: "item",
+          item: "enderio:grains_of_infinity",
+          title: "无尽之粒"
+        },
+        {
+          id: "7227000000000012",
+          type: "item",
+          item: "enderio:alloy_smelter",
+          title: "合金炉"
+        }
+      ],
+      rewards: [
+        {
+          id: "7227000000000013",
+          type: "item",
+          item: "enderio:grains_of_infinity",
+          count: 8
+        },
+        {
+          id: "7227000000000014",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 390,
+      dependencies: ["7C0560CE04C7CCBF"],
+      optional: true
+    },
+    {
+      id: "7227000000000020",
+      title: "粉碎机与核心合金",
+      description: [
+        "建造&bSAG 磨粉机&r并将金锭、红石与萤石合炼为&6充能合金锭&r，再配末影珍珠合炼&a振金合金锭&r；向磨粉机放入研磨球可显著提升主副产物产出并降低能耗。",
+        "",
+        "·&e主线锚点&r：充能合金直接用于建造&b奥瑞原子锻炉&r，振金合金则用于双层/八倍电容与魔导高产计算引擎。"
+      ],
+      icon: {
+        id: "enderio:sag_mill"
+      },
+      tasks: [
+        {
+          id: "7227000000000021",
+          type: "item",
+          item: "enderio:sag_mill",
+          title: "SAG 磨粉机"
+        },
+        {
+          id: "7227000000000022",
+          type: "item",
+          item: "enderio:energetic_alloy_ingot",
+          title: "充能合金锭"
+        },
+        {
+          id: "7227000000000023",
+          type: "item",
+          item: "enderio:vibrant_alloy_ingot",
+          title: "振金合金锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7227000000000024",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -4.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7227000000000010"],
+      optional: true
+    },
+    {
+      id: "7227000000000030",
+      title: "导管粘合剂与同格多导管",
+      description: [
+        "把沙子、沙砾与粘土混合烧成&7导管粘合剂&r，即可成批制作物品、流体、能量与红石导管：",
+        "",
+        "·&a单格集成&r：多种不同类型导管可塞进同一个方块空隙内互不干扰，手持&b以太扳手&r按潜行滚轮可按类型隐藏遮罩，右键接口逐面调配输入输出与 16 色频道；",
+        "·&dME 线缆分工&r：基地的 AE2 频道干线统一由&d奥术智能线缆&r与&d奥术致密智能线缆&r负责，末影接口聚焦常规物品、流体、能量与红石调度。"
+      ],
+      icon: {
+        id: "enderio:conduit"
+      },
+      tasks: [
+        {
+          id: "7227000000000031",
+          type: "item",
+          item: "enderio:conduit_binder",
+          title: "导管粘合剂"
+        },
+        {
+          id: "7227000000000032",
+          type: "item",
+          item: "enderio:conduit",
+          title: "末影导管"
+        },
+        {
+          id: "7227000000000033",
+          type: "item",
+          item: "enderio:yeta_wrench",
+          title: "以太扳手"
+        }
+      ],
+      rewards: [
+        {
+          id: "7227000000000034",
+          type: "item",
+          item: "enderio:conduit_binder",
+          count: 16
+        },
+        {
+          id: "7227000000000035",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -4.50,
+      y: -2.50,
+      min_width: 390,
+      dependencies: ["7227000000000010"],
+      optional: true
+    },
+    {
+      id: "7227000000000040",
+      title: "三阶电容升级",
+      description: [
+        "所有末影接口机器都必须插入电容才能通电运转，电容品阶直接决定机器储能与加工速度：",
+        "",
+        "·&7基础电容&r → &e双层电容&r（衔接圆墩墩奶龙核心、航电组件与工业先锋激光底座） → &6八倍电容&r（衔接奥瑞七阶核心汇流与量子电路核心骨架）。"
+      ],
+      icon: {
+        id: "enderio:octadic_capacitor"
+      },
+      tasks: [
+        {
+          id: "7227000000000041",
+          type: "item",
+          item: "enderio:basic_capacitor",
+          title: "基础电容"
+        },
+        {
+          id: "7227000000000042",
+          type: "item",
+          item: "enderio:double_layer_capacitor",
+          title: "双层电容"
+        },
+        {
+          id: "7227000000000043",
+          type: "item",
+          item: "enderio:octadic_capacitor",
+          title: "八倍电容"
+        }
+      ],
+      rewards: [
+        {
+          id: "7227000000000044",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -1.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7227000000000020"],
+      optional: true
+    },
+    {
+      id: "7227000000000050",
+      title: "灵魂瓶与灵魂绑定器",
+      description: [
+        "手持空&5灵魂瓶&r右键常见生物即可将其灵魂收容带回，配合经验值在&d灵魂绑定器&r中即可把生物灵魂注入水晶与刷怪笼核心。",
+        "",
+        "·&b常见灵魂目标&r：末影人灵魂用于铸造末影水晶，僵尸与女巫灵魂用于高阶刷怪与逻辑模块。"
+      ],
+      icon: {
+        id: "enderio:soul_binder"
+      },
+      tasks: [
+        {
+          id: "7227000000000051",
+          type: "item",
+          item: "enderio:soul_vial",
+          title: "灵魂瓶"
+        },
+        {
+          id: "7227000000000052",
+          type: "item",
+          item: "enderio:soul_binder",
+          title: "灵魂绑定器"
+        }
+      ],
+      rewards: [
+        {
+          id: "7227000000000053",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 1.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7227000000000040"],
+      optional: true
+    },
+    {
+      id: "7227000000000060",
+      title: "末影水晶与逻辑控制器",
+      description: [
+        "在灵魂绑定器中将末影人灵魂注入振金水晶即可制成&a末影水晶&r；在切片机中则可拼装&b僵尸逻辑控制器&r。",
+        "",
+        "·&e主线锚点&r：末影水晶用于构筑&6奥瑞核反应堆控制器&r与航天&e月火星图&r，是高中中后段的重要交叉节点。"
+      ],
+      icon: {
+        id: "enderio:ender_crystal"
+      },
+      tasks: [
+        {
+          id: "7227000000000061",
+          type: "item",
+          item: "enderio:ender_crystal",
+          title: "末影水晶"
+        },
+        {
+          id: "7227000000000062",
+          type: "item",
+          item: "enderio:z_logic_controller",
+          title: "僵尸逻辑控制器"
+        }
+      ],
+      rewards: [
+        {
+          id: "7227000000000063",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 4.50,
+      y: -1.50,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7227000000000050"],
+      optional: true
+    },
+    {
+      id: "7227000000000070",
+      title: "电动刷怪笼与振金电容库",
+      description: [
+        "制作&c电动刷怪笼&r需投入损坏刷怪笼、充灵机壳、僵尸逻辑控制器与奥瑞 6 阶核心，并结合绑魂流程与通电运行按需生成指定生物（具体合成与绑魂方式见 JEI）；多块&a振金电容库&r拼成多方块阵列则可充当基地高吞吐储能缓冲墙。"
+      ],
+      icon: {
+        id: "enderio:vibrant_capacitor_bank"
+      },
+      tasks: [
+        {
+          id: "7227000000000071",
+          type: "item",
+          item: "enderio:powered_spawner",
+          title: "电动刷怪笼"
+        },
+        {
+          id: "7227000000000072",
+          type: "item",
+          item: "enderio:vibrant_capacitor_bank",
+          title: "振金电容库"
+        }
+      ],
+      rewards: [
+        {
+          id: "7227000000000073",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 4.50,
+      y: 1.50,
+      min_width: 380,
+      dependencies: ["7227000000000050"],
+      optional: true
+    }
+  ]
+}

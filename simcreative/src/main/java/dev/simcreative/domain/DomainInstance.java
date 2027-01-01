@@ -1,5 +1,7 @@
 package dev.simcreative.domain;
 
+import dev.simcreative.AbilityEngine;
+import dev.simcreative.AuthorityService;
 import dev.simcreative.ModRegistry;
 import dev.simcreative.SimCreativeMod;
 import net.minecraft.ChatFormatting;
@@ -60,7 +62,17 @@ public final class DomainInstance {
             ResourceKey<Level> dimension,
             double x, double y, double z,
             float yaw, float pitch,
-            GameType previousGameType
+            GameType previousGameType,
+            boolean prevMayFly,
+            boolean prevFlying,
+            boolean prevInvulnerable
+    ) { }
+
+    public record PendingChestOpen(
+            BlockPos chestPos,
+            ResourceKey<Level> dimensionKey,
+            long createdTick,
+            boolean firstOpenAuthorized
     ) { }
 
     private final String instanceId;
@@ -73,6 +85,7 @@ public final class DomainInstance {
     private final Map<UUID, ReturnPoint> returnPoints = new HashMap<>();
     private final Set<UUID> quasiSpectators = new HashSet<>();
     private final Set<UUID> paidTickets = new HashSet<>();
+    private final Map<UUID, PendingChestOpen> pendingChestOpens = new HashMap<>();
     private final ServerBossEvent bossBar;
 
     private State state = State.WAITING;
@@ -81,6 +94,7 @@ public final class DomainInstance {
     private int combatRemainingTicks = 0;
     private int lastCombatSecond = -1;
     private boolean timedOut = false;
+    private boolean spawnFailed = false;
     private int achievedStars = 3;
     private java.util.List<DomainConfig.WaveDef> waves = java.util.List.of();
     private int currentWaveIndex = -1;
@@ -88,10 +102,14 @@ public final class DomainInstance {
     private int endlessFloor = 0;
     private int endlessFloorsCleared = 0;
     private int blessingRemainingTicks = 0;
+    private int blessingOfferFloor = -1;
+    private final Set<String> currentBlessingCandidates = new LinkedHashSet<>();
     private final Set<UUID> blessingPicked = new HashSet<>();
     private final Set<UUID> activeWaveMobs = new HashSet<>();
-    private final Set<BlockPos> bossTrackedPositions = new LinkedHashSet<>();
+    /** Deduplicated boss death/spawn positions mapped to remaining low-frequency follow-up sweeps (capped at 8). */
+    private final Map<BlockPos, Integer> bossTrackedPositions = new java.util.LinkedHashMap<>();
     private int lootRemainingTicks = 0;
+    private UUID rewardChestUuid = null;
     private int emptyTicks = 0;
     private int lastAnnouncedSecond = -1;
 
@@ -122,6 +140,7 @@ public final class DomainInstance {
     public UUID leaderId() { return leaderId; }
     public State state() { return state; }
     public boolean isTimedOut() { return timedOut; }
+    public boolean isSpawnFailed() { return spawnFailed; }
     public int achievedStars() { return achievedStars; }
     public boolean isEndless() { return definition.category == DomainConfig.DomainCategory.ENDLESS; }
     public int endlessFloor() { return endlessFloor; }
@@ -129,32 +148,65 @@ public final class DomainInstance {
     public int combatRemainingSeconds() { return Math.max(0, (combatRemainingTicks + 19) / 20); }
     public BlockPos pylonPos() { return layout.pylonPos(); }
     public BlockPos rewardChestPos() { return layout.rewardChestPos(); }
+    public UUID rewardChestUuid() { return rewardChestUuid; }
+    public void setRewardChestUuid(UUID uuid) { this.rewardChestUuid = uuid; }
     public Set<UUID> participants() { return Collections.unmodifiableSet(participants); }
     public Set<UUID> quasiSpectators() { return Collections.unmodifiableSet(quasiSpectators); }
     public boolean isParticipant(UUID id) { return participants.contains(id); }
     public boolean isQuasiSpectator(UUID id) { return quasiSpectators.contains(id); }
     public boolean hasPaidTicket(UUID id) { return paidTickets.contains(id); }
+    public boolean hasAnyPaidTicket() { return !paidTickets.isEmpty(); }
     public void markPaidTicket(UUID id) { paidTickets.add(id); }
+    public void armPendingChestOpen(UUID id, BlockPos chestPos, ResourceKey<Level> dim, long gameTime, boolean firstOpenAuthorized) {
+        pendingChestOpens.put(id, new PendingChestOpen(chestPos.immutable(), dim, gameTime, firstOpenAuthorized));
+    }
+    public void clearPendingChestOpen(UUID id) { pendingChestOpens.remove(id); }
+    public boolean hasFreshPendingChestOpen(UUID id, BlockPos chestPos, ResourceKey<Level> dim, long gameTime) {
+        PendingChestOpen pending = pendingChestOpens.get(id);
+        if (pending == null) return false;
+        if (!pending.chestPos().equals(chestPos) || !pending.dimensionKey().equals(dim)) return false;
+        return gameTime == pending.createdTick();
+    }
+    public PendingChestOpen consumePendingChestOpen(UUID id, BlockPos chestPos, ResourceKey<Level> dim, long gameTime) {
+        PendingChestOpen pending = pendingChestOpens.remove(id);
+        if (pending == null) return null;
+        if (!pending.chestPos().equals(chestPos) || !pending.dimensionKey().equals(dim)) return null;
+        return gameTime == pending.createdTick() ? pending : null;
+    }
     public ReturnPoint returnPoint(UUID id) { return returnPoints.get(id); }
     public void recordBossPos(BlockPos pos) {
         if (pos == null) return;
         BlockPos imm = pos.immutable();
-        bossTrackedPositions.remove(imm);
-        if (bossTrackedPositions.size() >= 48) {
-            var it = bossTrackedPositions.iterator();
+        // Spatial deduplication within 6 blocks so boss multi-tick movements do not pile up redundant scans
+        for (Map.Entry<BlockPos, Integer> entry : bossTrackedPositions.entrySet()) {
+            if (entry.getKey().distSqr(imm) <= 36.0) {
+                entry.setValue(2);
+                return;
+            }
+        }
+        if (bossTrackedPositions.size() >= 8) {
+            var it = bossTrackedPositions.entrySet().iterator();
             if (it.hasNext()) {
                 it.next();
                 it.remove();
             }
         }
-        bossTrackedPositions.add(imm);
+        bossTrackedPositions.put(imm, 2);
     }
 
     public void purgeBossRespawners(ServerLevel level) {
+        if (bossTrackedPositions.isEmpty()) return;
         boolean underwater = layout.type() == DomainConfig.ArenaType.VAST_OCEAN;
-        DomainArenaBuilder.purgeBossRespawnersNear(level, layout.pylonPos(), 8, 5, underwater);
-        for (BlockPos pos : bossTrackedPositions) {
-            DomainArenaBuilder.purgeBossRespawnersNear(level, pos, 8, 6, underwater);
+        var it = bossTrackedPositions.entrySet().iterator();
+        while (it.hasNext()) {
+            Map.Entry<BlockPos, Integer> entry = it.next();
+            DomainArenaBuilder.purgeBossRespawnersNear(level, entry.getKey(), 6, 4, underwater);
+            int remaining = entry.getValue() - 1;
+            if (remaining <= 0) {
+                it.remove();
+            } else {
+                entry.setValue(remaining);
+            }
         }
     }
 
@@ -165,11 +217,20 @@ public final class DomainInstance {
     public void addParticipant(ServerPlayer player, ServerLevel targetLevel) {
         UUID id = player.getUUID();
         participants.add(id);
-        returnPoints.put(id, new ReturnPoint(
+        // Record true external flight baseline (excluding AbilityEngine flight & spectator temporary flight)
+        boolean[] extFlight = AbilityEngine.getExternalFlightBaseline(player);
+        boolean extMayFly = extFlight != null && extFlight.length >= 1 && extFlight[0];
+        boolean extFlying = extMayFly && extFlight.length >= 2 && extFlight[1];
+        ReturnPoint rp = new ReturnPoint(
                 player.serverLevel().dimension(),
                 player.getX(), player.getY(), player.getZ(),
                 player.getYRot(), player.getXRot(),
-                player.gameMode.getGameModeForPlayer()));
+                player.gameMode.getGameModeForPlayer(),
+                extMayFly,
+                extFlying,
+                player.getAbilities().invulnerable);
+        returnPoints.put(id, rp);
+        DomainReturnData.get(targetLevel.getServer()).put(id, rp);
 
         Vec3 spawn = layout.playerSpawn();
         // Slight radial spread for multiplayer parties so players don't stack on top of each other
@@ -223,7 +284,15 @@ public final class DomainInstance {
         if (isEndless()) {
             startNextEndlessFloor(level);
         } else {
+            if (waves == null || waves.isEmpty()) {
+                abortDueToSpawnFailure(level, new DomainWaveEngine.WaveSpawnResult(
+                        java.util.List.of(), false, true, 0, java.util.List.of("<empty_waves>")));
+                return false;
+            }
             spawnNextWave(level);
+        }
+        if (spawnFailed) {
+            return false;
         }
 
         bossBar.setColor(BossEvent.BossBarColor.BLUE);
@@ -239,6 +308,10 @@ public final class DomainInstance {
 
     private void startNextEndlessFloor(ServerLevel level) {
         state = State.FIGHTING;
+        blessingOfferFloor = -1;
+        currentBlessingCandidates.clear();
+        blessingPicked.clear();
+        closeAllBlessingScreens(level.getServer());
         endlessFloor++;
         DomainConfig.DifficultyDef diff = difficulty();
         int limitSec = (diff != null && diff.time_limit_seconds > 0) ? diff.time_limit_seconds : 180;
@@ -248,11 +321,57 @@ public final class DomainInstance {
 
         DomainConfig.WaveDef wave = DomainWaveEngine.buildEndlessWave(endlessFloor, level.getRandom());
         activeWaveMobs.clear();
-        activeWaveMobs.addAll(DomainWaveEngine.spawnWave(level, this, wave));
+        DomainWaveEngine.WaveSpawnResult res = DomainWaveEngine.spawnWave(level, this, wave, endlessFloor % 5 == 0);
+        if (res.waveInvalid() || res.bossFailed() || res.isEmpty()) {
+            abortDueToSpawnFailure(level, res);
+            return;
+        }
+        activeWaveMobs.addAll(res.spawnedIds());
         level.playSound(null, layout.pylonPos(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 0.75F, 1.05F);
         broadcast(level.getServer(), Component.translatable("message.simcreative.domain.endless_floor_start",
                         endlessFloor, activeWaveMobs.size())
                 .withStyle(ChatFormatting.GOLD));
+    }
+
+    /**
+     * Resolves the current effective leader allowed to trigger Endless cash-out:
+     * MUST be online, alive (not quasi-spectator), in this dimension, AND not yet in blessingPicked.
+     */
+    public UUID resolveEffectiveCashOutLeader(MinecraftServer server) {
+        if (server == null) return null;
+        if (leaderId != null && participants.contains(leaderId)
+                && !quasiSpectators.contains(leaderId) && !blessingPicked.contains(leaderId)) {
+            ServerPlayer orig = server.getPlayerList().getPlayer(leaderId);
+            if (orig != null && orig.isAlive() && orig.serverLevel().dimension().equals(dimensionKey)) {
+                return leaderId;
+            }
+        }
+        for (UUID id : participants) {
+            if (quasiSpectators.contains(id) || blessingPicked.contains(id)) continue;
+            ServerPlayer sp = server.getPlayerList().getPlayer(id);
+            if (sp != null && sp.isAlive() && sp.serverLevel().dimension().equals(dimensionKey)) {
+                return id;
+            }
+        }
+        return null;
+    }
+
+    private void closeAllBlessingScreens(MinecraftServer server) {
+        if (server == null) return;
+        DomainBlessingPayload.Offer closeSignal = new DomainBlessingPayload.Offer(0, java.util.List.of(), false);
+        for (UUID id : participants) {
+            ServerPlayer sp = server.getPlayerList().getPlayer(id);
+            if (sp != null) {
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, closeSignal);
+            }
+        }
+    }
+
+    private void sendCloseBlessingScreen(ServerPlayer player) {
+        if (player != null) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                    new DomainBlessingPayload.Offer(0, java.util.List.of(), false));
+        }
     }
 
     private void enterEndlessBlessingPhase(MinecraftServer server, ServerLevel level) {
@@ -267,10 +386,13 @@ public final class DomainInstance {
 
         state = State.BLESSING_PICK;
         blessingRemainingTicks = 15 * 20;
+        blessingOfferFloor = endlessFloorsCleared;
         blessingPicked.clear();
+        currentBlessingCandidates.clear();
         java.util.Random rng = new java.util.Random(level.getRandom().nextLong());
         java.util.List<String> three = DomainBlessing.rollThreeIds(rng);
-        DomainBlessingPayload.Offer offer = new DomainBlessingPayload.Offer(endlessFloorsCleared, three);
+        currentBlessingCandidates.addAll(three);
+        UUID actingLeader = resolveEffectiveCashOutLeader(server);
 
         bossBar.setColor(BossEvent.BossBarColor.PURPLE);
         bossBar.setName(Component.translatable("bossbar.simcreative.domain.blessing", endlessFloorsCleared, 15));
@@ -280,49 +402,131 @@ public final class DomainInstance {
             if (quasiSpectators.contains(id)) continue;
             ServerPlayer sp = server.getPlayerList().getPlayer(id);
             if (sp != null && sp.serverLevel().dimension().equals(dimensionKey)) {
+                DomainBlessingPayload.Offer offer = new DomainBlessingPayload.Offer(
+                        endlessFloorsCleared, three, id.equals(actingLeader));
                 net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, offer);
             }
         }
     }
 
-    public void handleBlessingPick(MinecraftServer server, ServerLevel level, ServerPlayer player, String blessingId, boolean cashOut) {
-        if (state != State.BLESSING_PICK || !isParticipant(player.getUUID()) || isQuasiSpectator(player.getUUID())) return;
+    public void handleBlessingPick(MinecraftServer server, ServerLevel level, ServerPlayer player,
+                                   int clearedFloor, String blessingId, boolean cashOut) {
+        if (state != State.BLESSING_PICK || !isParticipant(player.getUUID()) || isQuasiSpectator(player.getUUID())
+                || !player.serverLevel().dimension().equals(dimensionKey)
+                || clearedFloor != blessingOfferFloor || blessingOfferFloor <= 0
+                || blessingPicked.contains(player.getUUID())) {
+            // Round ended or player already picked/ineligible: confirm close so client never hangs in waiting state
+            sendCloseBlessingScreen(player);
+            return;
+        }
+
         if (cashOut) {
+            UUID actingLeader = resolveEffectiveCashOutLeader(server);
+            if (actingLeader == null || !player.getUUID().equals(actingLeader)) {
+                player.displayClientMessage(Component.literal("仅当前未选卡的存活队长可提前结算撤离。").withStyle(ChatFormatting.YELLOW), true);
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                        new DomainBlessingPayload.Offer(blessingOfferFloor, java.util.List.copyOf(currentBlessingCandidates), false));
+                return;
+            }
+            blessingOfferFloor = -1;
+            currentBlessingCandidates.clear();
+            blessingPicked.clear();
+            closeAllBlessingScreens(server);
             achievedStars = 3;
             beginLooting(server, level);
             return;
         }
-        if (blessingPicked.add(player.getUUID())) {
-            DomainBlessing blessing = DomainBlessing.byId(blessingId);
-            if (blessing != null) {
-                blessing.apply(player);
+
+        if (blessingId == null || !currentBlessingCandidates.contains(blessingId)) {
+            // Invalid candidate: re-sync current valid offer so client unfreezes cleanly
+            UUID actingLeader = resolveEffectiveCashOutLeader(server);
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                    new DomainBlessingPayload.Offer(blessingOfferFloor, java.util.List.copyOf(currentBlessingCandidates),
+                            player.getUUID().equals(actingLeader)));
+            return;
+        }
+        if (!blessingPicked.add(player.getUUID())) {
+            sendCloseBlessingScreen(player);
+            return;
+        }
+
+        DomainBlessing blessing = DomainBlessing.byId(blessingId);
+        if (blessing != null) {
+            blessing.apply(player);
+        }
+        // Server confirms pick accepted -> close this player's screen cleanly
+        sendCloseBlessingScreen(player);
+
+        if (!advanceBlessingPhaseIfReady(server, level)) {
+            // If the previous acting leader just picked a blessing, promote the next unpicked teammate cleanly
+            syncActingCashOutLeader(server);
+        }
+    }
+
+    /** Re-evaluates acting cash-out leader and round completion whenever a participant dies, leaves, or disconnects. */
+    private void recheckBlessingPhaseAfterMemberChange(MinecraftServer server, ServerLevel level) {
+        if (state != State.BLESSING_PICK || server == null || level == null) return;
+        if (advanceBlessingPhaseIfReady(server, level)) return;
+        syncActingCashOutLeader(server);
+    }
+
+    private void syncActingCashOutLeader(MinecraftServer server) {
+        if (state != State.BLESSING_PICK || server == null || currentBlessingCandidates.isEmpty()) return;
+        UUID actingLeader = resolveEffectiveCashOutLeader(server);
+        if (actingLeader != null && !blessingPicked.contains(actingLeader)) {
+            ServerPlayer leaderPlayer = server.getPlayerList().getPlayer(actingLeader);
+            if (leaderPlayer != null && leaderPlayer.serverLevel().dimension().equals(dimensionKey)) {
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(leaderPlayer,
+                        new DomainBlessingPayload.Offer(blessingOfferFloor, java.util.List.copyOf(currentBlessingCandidates), true));
             }
         }
-        // Start next floor immediately once every alive online participant has picked
-        boolean allPicked = true;
+    }
+
+    private boolean advanceBlessingPhaseIfReady(MinecraftServer server, ServerLevel level) {
+        int alivePresent = 0;
         for (UUID id : participants) {
             if (quasiSpectators.contains(id)) continue;
             ServerPlayer sp = server.getPlayerList().getPlayer(id);
-            if (sp != null && sp.serverLevel().dimension().equals(dimensionKey) && !blessingPicked.contains(id)) {
-                allPicked = false;
-                break;
+            if (sp != null && sp.serverLevel().dimension().equals(dimensionKey)) {
+                alivePresent++;
+                if (!blessingPicked.contains(id)) {
+                    return false;
+                }
             }
         }
-        if (allPicked) {
+        if (alivePresent > 0) {
             startNextEndlessFloor(level);
+            return true;
         }
+        return false;
     }
 
     private void spawnNextWave(ServerLevel level) {
         currentWaveIndex++;
-        if (currentWaveIndex >= waves.size()) return;
+        if (waves == null || currentWaveIndex >= waves.size()) return;
         DomainConfig.WaveDef wave = waves.get(currentWaveIndex);
+        boolean requireBoss = (definition.category == DomainConfig.DomainCategory.BOSS)
+                && (currentWaveIndex == waves.size() - 1);
         activeWaveMobs.clear();
-        activeWaveMobs.addAll(DomainWaveEngine.spawnWave(level, this, wave));
+        DomainWaveEngine.WaveSpawnResult res = DomainWaveEngine.spawnWave(level, this, wave, requireBoss);
+        if (res.waveInvalid() || res.bossFailed() || res.isEmpty()) {
+            abortDueToSpawnFailure(level, res);
+            return;
+        }
+        activeWaveMobs.addAll(res.spawnedIds());
         level.playSound(null, layout.pylonPos(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 0.7F, 1.1F);
         broadcast(level.getServer(), Component.translatable("message.simcreative.domain.wave_start",
                         currentWaveIndex + 1, waves.size(), activeWaveMobs.size())
                 .withStyle(ChatFormatting.GOLD));
+    }
+
+    private void abortDueToSpawnFailure(ServerLevel level, DomainWaveEngine.WaveSpawnResult res) {
+        SimCreativeMod.LOGGER.error("[Domain] Aborting instance {} (domain={}, tier={}) due to spawn failure: {}",
+                instanceId, definition.id, tier, res.failedEntities());
+        spawnFailed = true;
+        state = State.CLOSING;
+        broadcast(level.getServer(), Component.literal("秘境首领或波次实体生成异常，已中止挑战并重置副本。")
+                .withStyle(ChatFormatting.RED));
     }
 
     /** Admin helper to override the remaining combat timer (e.g. for testing timeout). */
@@ -344,14 +548,24 @@ public final class DomainInstance {
         quasiSpectators.add(id);
 
         player.setHealth(player.getMaxHealth());
-        player.removeAllEffects();
+        // Only strip domain-granted effects and harmful debuffs; preserve external buffs/potions/curios
+        DomainBlessing.clearDomainEffects(player);
+        for (MobEffectInstance inst : new java.util.ArrayList<>(player.getActiveEffects())) {
+            if (!inst.getEffect().value().isBeneficial()) {
+                player.removeEffect(inst.getEffect());
+            }
+        }
         player.clearFire();
         player.setGameMode(GameType.ADVENTURE);
+        player.getPersistentData().putBoolean(DomainBlessing.SPEC_ABILITIES_TAG, true);
         player.getAbilities().mayfly = true;
         player.getAbilities().flying = true;
         player.getAbilities().invulnerable = true;
         player.onUpdateAbilities();
-        player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, Integer.MAX_VALUE, 0, true, false, false));
+        if (!player.hasEffect(MobEffects.INVISIBILITY)) {
+            player.getPersistentData().putBoolean(DomainBlessing.SPEC_INVIS_TAG, true);
+            player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, Integer.MAX_VALUE, 0, true, false, false));
+        }
 
         // Lift slightly above the death spot inside arena bounds so they immediately see the battlefield
         Vec3 clamped = layout.clampInside(player.position().add(0.0, 2.0, 0.0));
@@ -369,24 +583,83 @@ public final class DomainInstance {
         player.displayClientMessage(
                 Component.translatable("message.simcreative.domain.spectating").withStyle(ChatFormatting.GRAY),
                 true);
+        recheckBlessingPhaseAfterMemberChange(level.getServer(), level);
     }
 
-    /** Restores normal player capabilities when exiting quasi-spectator mode or leaving the domain. */
+    /** Restores exact pre-domain player capabilities without re-granting revoked AuthorityEngine flight. */
     public void exitQuasiSpectator(ServerPlayer player) {
         UUID id = player.getUUID();
         boolean wasSpec = quasiSpectators.remove(id);
-        ReturnPoint rp = returnPoints.get(id);
-        GameType targetMode = (rp != null && rp.previousGameType() != null) ? rp.previousGameType() : GameType.SURVIVAL;
+        restorePlayerDomainState(player, returnPoints.get(id), wasSpec);
+    }
 
-        player.removeEffect(MobEffects.INVISIBILITY);
-        if (wasSpec || player.gameMode.getGameModeForPlayer() == GameType.ADVENTURE) {
+    /**
+     * Shared safe state restoration for domain exit, quasi-spectator exit, and post-restart relogin:
+     * - Strips only domain-owned invisibility (tracked persistently in SPEC_INVIS_TAG).
+     * - Restores original GameType.
+     * - Modifies flight/invulnerability ONLY if quasi-spectator mutated them, honoring live AuthorityService
+     *   permissions and immediately invoking AbilityEngine.tick(player) so revoked Nailong flight is never restored.
+     */
+    public static void restorePlayerDomainState(ServerPlayer player, ReturnPoint rp, boolean wasSpectator) {
+        if (player == null) return;
+        var pdata = player.getPersistentData();
+        if (pdata.getBoolean(DomainBlessing.SPEC_INVIS_TAG)) {
+            player.removeEffect(MobEffects.INVISIBILITY);
+            pdata.remove(DomainBlessing.SPEC_INVIS_TAG);
+        }
+
+        boolean touchedAbilities = wasSpectator || pdata.getBoolean(DomainBlessing.SPEC_ABILITIES_TAG);
+        pdata.remove(DomainBlessing.SPEC_ABILITIES_TAG);
+
+        GameType targetMode = (rp != null && rp.previousGameType() != null) ? rp.previousGameType() : GameType.SURVIVAL;
+        if (touchedAbilities || (rp != null && player.gameMode.getGameModeForPlayer() != targetMode)) {
             player.setGameMode(targetMode);
         }
-        if (targetMode != GameType.CREATIVE && targetMode != GameType.SPECTATOR) {
-            player.getAbilities().flying = false;
-            player.getAbilities().mayfly = false;
-            player.getAbilities().invulnerable = false;
+
+        if (touchedAbilities && targetMode != GameType.CREATIVE && targetMode != GameType.SPECTATOR) {
+            boolean allowFlight = rp != null && rp.prevMayFly();
+            player.getAbilities().mayfly = allowFlight;
+            player.getAbilities().flying = allowFlight && rp.prevFlying();
+            player.getAbilities().invulnerable = rp != null && rp.prevInvulnerable();
             player.onUpdateAbilities();
+        }
+        // Re-sync live AbilityEngine permissions (flight/insight/directory) by source
+        AbilityEngine.resync(player);
+    }
+
+    /** Removes a player voluntarily leaving the domain so later instance destruction cannot touch future runs. */
+    public void removeParticipantOnLeave(MinecraftServer server, ServerPlayer player) {
+        if (player == null) return;
+        UUID id = player.getUUID();
+        evacuatePlayer(server, player);
+        participants.remove(id);
+        quasiSpectators.remove(id);
+        blessingPicked.remove(id);
+        paidTickets.remove(id);
+        pendingChestOpens.remove(id);
+        returnPoints.remove(id);
+        if (server != null) {
+            recheckBlessingPhaseAfterMemberChange(server, server.getLevel(dimensionKey));
+        }
+    }
+
+    /** Removes a disconnecting player from active participation while persisting their safe return point. */
+    public void removeDisconnectedParticipant(MinecraftServer server, ServerPlayer player) {
+        if (player == null) return;
+        UUID id = player.getUUID();
+        ReturnPoint rp = returnPoints.get(id);
+        if (rp != null && server != null) {
+            DomainReturnData.get(server).put(id, rp);
+        }
+        bossBar.removePlayer(player);
+        exitQuasiSpectator(player);
+        DomainBlessing.clearDomainEffects(player);
+        participants.remove(id);
+        blessingPicked.remove(id);
+        paidTickets.remove(id);
+        pendingChestOpens.remove(id);
+        if (server != null) {
+            recheckBlessingPhaseAfterMemberChange(server, server.getLevel(dimensionKey));
         }
     }
 
@@ -414,6 +687,9 @@ public final class DomainInstance {
     public void beginLooting(MinecraftServer server, ServerLevel level) {
         if (state == State.LOOTING || state == State.CLOSING) return;
         state = State.LOOTING;
+        blessingOfferFloor = -1;
+        currentBlessingCandidates.clear();
+        blessingPicked.clear();
         int countdownSec = DomainConfig.settings().loot_countdown_seconds;
 
         // Release any dead/spectating teammates onto the arena floor so they can claim Lootr rewards cleanly
@@ -442,16 +718,56 @@ public final class DomainInstance {
         // Purge any Cataclysm Boss Respawner cages placed under Boss feet upon death
         purgeBossRespawners(level);
 
-        // Always spawn the central Lootr reward chest where all domain rewards are claimed per player
+        // Spawn the central reward chest: when Lootr is loaded, place lootr:lootr_chest directly so it is a
+        // ready per-player Lootr chest from tick 0 (eliminating any unconverted vanilla-chest race window).
         BlockPos chestPos = layout.rewardChestPos();
         lootRemainingTicks = countdownSec * 20;
         lastAnnouncedSecond = countdownSec + 1;
 
-        level.setBlock(chestPos, Blocks.CHEST.defaultBlockState(), Block.UPDATE_ALL);
+        boolean lootrLoaded = net.neoforged.fml.ModList.get().isLoaded("lootr");
+        Block chestBlock = Blocks.CHEST;
+        if (lootrLoaded) {
+            ResourceLocation lootrChestId = ResourceLocation.fromNamespaceAndPath("lootr", "lootr_chest");
+            Block candidate = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(lootrChestId);
+            if (candidate != Blocks.AIR) {
+                chestBlock = candidate;
+            } else {
+                SimCreativeMod.LOGGER.error("[Domain] Lootr is loaded but block '{}' was not found in registry", lootrChestId);
+            }
+        }
+        BlockState chestState = chestBlock.defaultBlockState();
+        level.setBlock(chestPos, chestState, Block.UPDATE_ALL);
         BlockEntity be = level.getBlockEntity(chestPos);
+        long lootSeed = level.getRandom().nextLong();
         if (be instanceof RandomizableContainerBlockEntity lootContainer) {
-            lootContainer.setLootTable(REWARD_LOOT_TABLE, level.getRandom().nextLong());
+            lootContainer.setLootTable(REWARD_LOOT_TABLE, lootSeed);
             be.setChanged();
+        } else if (be instanceof net.minecraft.world.RandomizableContainer rc) {
+            rc.setLootTable(REWARD_LOOT_TABLE, lootSeed);
+            be.setChanged();
+        }
+        this.rewardChestUuid = null;
+        if (lootrLoaded) {
+            if (be == null) {
+                SimCreativeMod.LOGGER.error("[Domain] Lootr reward chest at {} in {} has null BlockEntity",
+                        chestPos, dimensionKey.location());
+            } else {
+                // Eagerly initialize & record Lootr's per-chest info UUID so open validation verifies pos + dim + uuid
+                try {
+                    Object uid = be.getClass().getMethod("getInfoUUID").invoke(be);
+                    if (uid instanceof UUID u) {
+                        this.rewardChestUuid = u;
+                    } else {
+                        SimCreativeMod.LOGGER.error("[Domain] Lootr reward chest {} at {} in {} returned invalid getInfoUUID(): {}",
+                                be.getClass().getName(), chestPos, dimensionKey.location(), uid);
+                    }
+                } catch (Throwable ex) {
+                    SimCreativeMod.LOGGER.error("[Domain] Failed to read getInfoUUID() on Lootr reward chest {} at {} in {}",
+                            be.getClass().getName(), chestPos, dimensionKey.location(), ex);
+                }
+                be.setChanged();
+                level.sendBlockUpdated(chestPos, chestState, chestState, Block.UPDATE_ALL);
+            }
         }
 
         double cx = chestPos.getX() + 0.5;
@@ -516,9 +832,9 @@ public final class DomainInstance {
             DomainWaveEngine.tickLeylineDisorder(server, this, elapsedTicks);
             if (elapsedTicks % 10 == 0) {
                 DomainWaveEngine.enforceArenaAggro(level, this);
-                if (!bossTrackedPositions.isEmpty()) {
-                    purgeBossRespawners(level);
-                }
+            }
+            if (elapsedTicks % 40 == 0 && !bossTrackedPositions.isEmpty()) {
+                purgeBossRespawners(level);
             }
 
             // Track wave progress and handle inter-wave transition, Endless floor clear, or final victory
@@ -588,7 +904,7 @@ public final class DomainInstance {
                 startNextEndlessFloor(level);
             }
         } else if (state == State.LOOTING) {
-            if (lootRemainingTicks % 5 == 0) {
+            if (lootRemainingTicks % 40 == 0 && !bossTrackedPositions.isEmpty()) {
                 purgeBossRespawners(level);
             }
             if (lootRemainingTicks % 10 == 0) {
@@ -647,6 +963,8 @@ public final class DomainInstance {
             BlockPos spawn = ow.getSharedSpawnPos();
             player.teleportTo(ow, spawn.getX() + 0.5, spawn.getY() + 1.0, spawn.getZ() + 0.5, 0.0F, 0.0F);
         }
+        DomainReturnData.get(server).remove(player.getUUID());
+        EndlessRecordData.get(server).deliverPendingRewards(player);
     }
 
     /** Evacuates all online participants and clears the boss bar before dimension destruction. */

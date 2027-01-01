@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/magnetic_precision_works_side",
+    "north": "cmnh:block/magnetic_precision_works_front",
+    "south": "cmnh:block/magnetic_precision_works_back",
+    "east": "cmnh:block/magnetic_precision_works_side",
+    "west": "cmnh:block/magnetic_precision_works_side",
+    "up": "cmnh:block/magnetic_precision_works_top",
+    "down": "cmnh:block/magnetic_precision_works_bottom"
+  }
+}

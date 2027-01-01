@@ -1,1 +1,71 @@
-{}
+{
+  "mysticalagriculture:aluminum": {
+    "enabled": true
+  },
+  "mysticalagriculture:lead": {
+    "enabled": true
+  },
+  "mysticalagriculture:nickel": {
+    "enabled": true
+  },
+  "mysticalagriculture:silver": {
+    "enabled": true
+  },
+  "mysticalagriculture:sulfur": {
+    "enabled": true
+  },
+  "mysticalagriculture:saltpeter": {
+    "enabled": true
+  },
+  "mysticalagriculture:silicon": {
+    "enabled": true
+  },
+  "mysticalagriculture:steel": {
+    "enabled": true
+  },
+  "mysticalagriculture:electrum": {
+    "enabled": true
+  },
+  "mysticalagriculture:constantan": {
+    "enabled": true
+  },
+  "mysticalagriculture:uranium": {
+    "enabled": true
+  },
+  "mysticalagriculture:hop_graphite": {
+    "enabled": true
+  },
+  "mysticalagriculture:rubber": {
+    "enabled": true
+  },
+  "mysticalagriculture:conductive_alloy": {
+    "enabled": true
+  },
+  "mysticalagriculture:dark_steel": {
+    "enabled": true
+  },
+  "mysticalagriculture:end_steel": {
+    "enabled": true
+  },
+  "mysticalagriculture:energetic_alloy": {
+    "enabled": true
+  },
+  "mysticalagriculture:pulsating_alloy": {
+    "enabled": true
+  },
+  "mysticalagriculture:redstone_alloy": {
+    "enabled": true
+  },
+  "mysticalagriculture:soularium": {
+    "enabled": true
+  },
+  "mysticalagriculture:vibrant_alloy": {
+    "enabled": true
+  },
+  "mysticalagriculture:grains_of_infinity": {
+    "enabled": true
+  },
+  "mysticalagriculture:copper_alloy": {
+    "enabled": false
+  }
+}

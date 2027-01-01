@@ -1,0 +1,477 @@
+{
+ "schema": "cmnh.tear/11.3-R7",
+ "status": "design-approved",
+ "blueprintSHA256": "8ae04bf6727b061487b05bb345d0821498490e40327a8b801602a0c3d5837f03",
+ "routes": [
+  {
+   "dimension": "minecraft:the_nether",
+   "name": "下界",
+   "eye": "cmnh:eye_the_nether",
+   "label": "熔心之眼",
+   "color": "#ff7337",
+   "edge": "#ffd68e",
+   "tier": 1,
+   "stage": "inner",
+   "FE": 40000,
+   "Mana": 12000,
+   "Source": 1000,
+   "amplitude": 1.0,
+   "pupil": "竖瞳",
+   "center": "minecraft:obsidian",
+   "keepCenter": false,
+   "ring": [
+    "minecraft:coal_block",
+    "minecraft:redstone_block",
+    "create:copper_sheet",
+    "botania:manasteel_ingot",
+    "ars_nouveau:source_gem",
+    "botania:manasteel_ingot",
+    "create:copper_sheet",
+    "minecraft:redstone_block"
+   ],
+   "requires": []
+  },
+  {
+   "dimension": "minecraft:the_end",
+   "name": "末地",
+   "eye": "cmnh:eye_the_end",
+   "label": "寂星之眼",
+   "color": "#c079ff",
+   "edge": "#fff3b0",
+   "tier": 1,
+   "stage": "inner",
+   "FE": 240000,
+   "Mana": 50000,
+   "Source": 4000,
+   "amplitude": 1.13,
+   "pupil": "菱瞳",
+   "center": "minecraft:ender_eye",
+   "keepCenter": false,
+   "ring": [
+    "minecraft:blaze_rod",
+    "minecraft:obsidian",
+    "minecraft:ender_pearl",
+    "minecraft:glowstone",
+    "minecraft:diamond",
+    "minecraft:glowstone",
+    "minecraft:ender_pearl",
+    "minecraft:obsidian"
+   ],
+   "requires": [
+    0
+   ]
+  },
+  {
+   "dimension": "ad_astra:moon",
+   "name": "月球",
+   "eye": "cmnh:eye_moon",
+   "label": "银弦之眼",
+   "color": "#75c7ff",
+   "edge": "#e5faff",
+   "tier": 1,
+   "stage": "outer",
+   "FE": 819200,
+   "Mana": 80000,
+   "Source": 8000,
+   "amplitude": 0.66,
+   "pupil": "缺月",
+   "center": "ad_astra:nasa_workbench",
+   "keepCenter": true,
+   "ring": [
+    "kubejs:lunar_coordinates",
+    "create:copper_sheet",
+    "kubejs:ribbed_aluminum_skin",
+    "minecraft:amethyst_shard",
+    "ad_astra:steel_engine",
+    "minecraft:amethyst_shard",
+    "kubejs:ribbed_aluminum_skin",
+    "create:copper_sheet"
+   ],
+   "requires": [
+    0
+   ]
+  },
+  {
+   "dimension": "ad_astra:mars",
+   "name": "火星",
+   "eye": "cmnh:eye_mars",
+   "label": "赤砂之眼",
+   "color": "#ff4764",
+   "edge": "#ffbd83",
+   "tier": 2,
+   "stage": "outer",
+   "FE": 3276800,
+   "Mana": 240000,
+   "Source": 18000,
+   "amplitude": 1.12,
+   "pupil": "双横",
+   "center": "ad_astra:desh_ingot",
+   "keepCenter": false,
+   "ring": [
+    "ad_astra:moon_cobblestone",
+    "ad_astra:desh_plate",
+    "minecraft:redstone_block",
+    "minecraft:gold_ingot",
+    "minecraft:compass",
+    "minecraft:gold_ingot",
+    "minecraft:redstone_block",
+    "ad_astra:desh_plate"
+   ],
+   "requires": [
+    2
+   ]
+  },
+  {
+   "dimension": "ad_astra:venus",
+   "name": "金星",
+   "eye": "cmnh:eye_venus",
+   "label": "灼冠之眼",
+   "color": "#ffa824",
+   "edge": "#fffbc2",
+   "tier": 3,
+   "stage": "outer",
+   "FE": 12800000,
+   "Mana": 600000,
+   "Source": 48000,
+   "amplitude": 1.37,
+   "pupil": "日冕",
+   "center": "ad_astra:ostrum_ingot",
+   "keepCenter": false,
+   "ring": [
+    "kubejs:stellar_navigation_wafer",
+    "ad_astra:ostrum_plate",
+    "ad_astra:mars_cobblestone",
+    "minecraft:gold_ingot",
+    "minecraft:blaze_rod",
+    "minecraft:gold_ingot",
+    "ad_astra:mars_cobblestone",
+    "ad_astra:ostrum_plate"
+   ],
+   "requires": [
+    3
+   ]
+  },
+  {
+   "dimension": "ad_astra:mercury",
+   "name": "水星",
+   "eye": "cmnh:eye_mercury",
+   "label": "曙镜之眼",
+   "color": "#57f5cd",
+   "edge": "#ceffed",
+   "tier": 3,
+   "stage": "outer",
+   "FE": 12800000,
+   "Mana": 600000,
+   "Source": 48000,
+   "amplitude": 0.84,
+   "pupil": "六芒",
+   "center": "ad_astra:ostrum_ingot",
+   "keepCenter": false,
+   "ring": [
+    "kubejs:stellar_navigation_wafer",
+    "ad_astra:ostrum_plate",
+    "ad_astra:moon_cobblestone",
+    "minecraft:amethyst_shard",
+    "minecraft:spyglass",
+    "minecraft:amethyst_shard",
+    "ad_astra:moon_cobblestone",
+    "ad_astra:ostrum_plate"
+   ],
+   "requires": [
+    3
+   ]
+  },
+  {
+   "dimension": "ad_astra:glacio",
+   "name": "霜原星",
+   "eye": "cmnh:eye_glacio",
+   "label": "霜冕之眼",
+   "color": "#7391ff",
+   "edge": "#69ffef",
+   "tier": 4,
+   "stage": "outer",
+   "FE": 51200000,
+   "Mana": 1800000,
+   "Source": 160000,
+   "amplitude": 1.25,
+   "pupil": "雪晶",
+   "center": "ad_astra:calorite_ingot",
+   "keepCenter": false,
+   "ring": [
+    "kubejs:thermal_engine_liner",
+    "ad_astra:calorite_plate",
+    "minecraft:blue_ice",
+    "ad_astra:ostrum_ingot",
+    "kubejs:stellar_navigation_wafer",
+    "ad_astra:ostrum_ingot",
+    "minecraft:blue_ice",
+    "ad_astra:calorite_plate"
+   ],
+   "requires": [
+    4
+   ]
+  }
+ ],
+ "center": [
+  0,
+  23,
+  0
+ ],
+ "halfAxes": [
+  18,
+  6
+ ],
+ "plane": "y=23+0.10*x-0.19*z",
+ "throatRadius": 1.5,
+ "flightY": 23,
+ "segments": [
+  96,
+  48,
+  24
+ ],
+ "lod": [
+  48,
+  96,
+  160
+ ],
+ "dust": [
+  96,
+  32,
+  0
+ ],
+ "fragments": [
+  16,
+  8,
+  0
+ ],
+ "bounds": [
+  [
+   -30,
+   -1,
+   -26
+  ],
+  [
+   30,
+   34,
+   28
+  ]
+ ],
+ "ticks": {
+  "open": 300,
+  "window": 0,
+  "close": 100,
+  "collapse": 20,
+  "maintenancePeriod": 1200,
+  "maintenanceBufferSeconds": 20,
+  "ignitionTimeout": 400,
+  "pulsePeriod": 24,
+  "pulseOffset": [
+   0,
+   6,
+   12,
+   18
+  ]
+ },
+ "openTicks": 300,
+ "closeTicks": 100,
+ "collapseTicks": 20,
+ "windowTicks": 0,
+ "maintenancePeriodTicks": 1200,
+ "maintenanceBufferSeconds": 20,
+ "ignitionTimeoutTicks": 400,
+ "pulsePeriodTicks": 24,
+ "pulseOffsetTicks": [
+  0,
+  6,
+  12,
+  18
+ ],
+ "activationSourceByTier": [
+  100,
+  1800,
+  4800,
+  16000
+ ],
+ "instability": {
+  "warningSeconds": 10,
+  "criticalSeconds": 5,
+  "collapseTicks": 20
+ },
+ "hazard": {
+  "plane": "y=23+0.10*x-0.19*z",
+  "halfThickness": 0.18,
+  "warningDistance": 6.0,
+  "dangerFromTick": 271,
+  "canIgniteFromTick": 300
+ },
+ "tethers": {
+  "wingTips": [
+   [
+    -17,
+    10,
+    0
+   ],
+   [
+    17,
+    10,
+    0
+   ]
+  ],
+  "outerU": [
+   -0.64,
+   -0.48,
+   0.64,
+   0.48,
+   -1.0,
+   1.0
+  ],
+  "innerU": [
+   -0.72,
+   -0.36,
+   0.72,
+   0.36
+  ],
+  "wingOffsetTicks": 3
+ },
+ "growth": {
+  "startTick": 40,
+  "endTick": 230,
+  "seedFraction": 0.025,
+  "curve": "smoothstep"
+ },
+ "eyeOpen": {
+  "quarterSteps": [
+   1, 3, 3, 5, 7, 6, 6, 10, 9, 10,
+   10, 13, 12, 16, 18, 17, 15, 12, 9, 18,
+   16, 15, 16, 20, 20, 19, 19, 23, 24, 24,
+   22, 21, 21, 22, 24, 24, 24, 23, 23, 18,
+   12, 16, 18, 19, 20, 19, 21, 22, 22, 23,
+   16, 14, 14, 17, 17, 16, 14, 11, 10, 9,
+   10, 7, 8, 13, 9, 7, 6, 4, 4, 5, 2, 1
+  ],
+  "columnWidth": 0.5,
+  "snapStartTick": 270,
+  "snapTicks": 4,
+  "cornerDelayTicks": 1,
+  "heightKeys": [
+   [270, 0],
+   [271, 0.43],
+   [272, 0.82],
+   [273, 1.02],
+   [274, 1.08],
+   [278, 0.965],
+   [283, 1.012],
+   [290, 1]
+  ]
+ },
+ "outerTips": [
+  [
+   -9,
+   17,
+   -12
+  ],
+  [
+   -11,
+   13,
+   12
+  ],
+  [
+   9,
+   17,
+   -12
+  ],
+  [
+   11,
+   13,
+   12
+  ]
+ ],
+ "innerTips": [
+  [
+   -4,
+   5,
+   14
+  ],
+  [
+   -4,
+   5,
+   22
+  ],
+  [
+   4,
+   5,
+   14
+  ],
+  [
+   4,
+   5,
+   22
+  ]
+ ],
+ "uniforms": [
+  "route",
+  "stage",
+  "phase",
+  "serverStartTick",
+  "seed",
+  "chargeRatio"
+ ],
+ "shading": "two-sided depth test, no depth write, dark core then additive torn edges and inward filaments",
+ "procedural": {
+  "time": "(gameTime + partialTick - serverStartTick) / 20",
+  "k": "amplitude * (.034 sin(9a+1.3t) + .054 sin(21a-t) + .037 cos(37a+.6t) + .17 (noise(seed,round(96a/tau)%96)-.5))",
+  "xyz": [
+   "18 cos(a) f (1+.6k)",
+   "23+.10x-.19z+.31 amplitude f cos(13a+t)+offset",
+   "6 sin(a) f (1+1.5k)"
+  ],
+  "rims": [
+   1,
+   1.04,
+   1.08,
+   1.12
+  ],
+  "filaments": [
+   25,
+   10,
+   0
+  ],
+  "colors": "sRGB #RRGGBB",
+  "spinRadPerSec": 0.07,
+  "eye": [
+   0,
+   5.2,
+   18
+  ],
+  "eyeBob": 0.16,
+  "ambientDebris": 8,
+  "windowUnit": "server ticks after opening, frozen at ignition, max 400 more ticks"
+ },
+ "flight": {
+  "geometry": "server upward swept foot, local O block center",
+  "padFootY": 2.625,
+  "nonStationAbsoluteY": 500,
+  "forbidMenu": true,
+  "radius": 1.5,
+  "maxTier": 4,
+  "countdown": 200,
+  "expiryAfterIgnition": 400,
+  "safetyMarginY": 31,
+  "visualBlastPower": 4,
+  "breakBlocks": false,
+  "damageEntities": false,
+  "consumeEye": true,
+  "eyesPerDeparture": 1,
+  "eyesPerReturn": 0,
+  "commitOn": [
+   "transfer_committed",
+   "confirmed_under_tier_burst"
+  ],
+  "refundOnAbort": true,
+  "normalReturn": "player_inventory_and_unclaimed_rocket_cargo",
+  "emergencyReturn": "player_inventory_only",
+  "unclaimedOnEmergency": "original_landing_site",
+  "domainLobby": "controlled_instance"
+ },
+ "decision": "ABBA"
+}

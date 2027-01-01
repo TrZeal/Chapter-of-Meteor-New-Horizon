@@ -41,6 +41,17 @@
     "cmnh:ev_input_assembly",
     "cmnh:starfire_primitive_kiln",
     "cmnh:glimmer_nursery",
+    "cmnh:deep_space_listening_station",
+    "cmnh:moon_rabbit_pounding_table",
+    "cmnh:solar_sail_weaving_mill",
+    "cmnh:starfire_stellar_furnace",
+    "cmnh:relic_appraisal_table",
+    "cmnh:peach_prefab_workshop",
+    "cmnh:heavy_oil_press",
+    "cmnh:bookwyrm_print_house",
+    "cmnh:spirit_casting_altar",
+    "cmnh:magnetic_precision_works",
+    "cmnh:astral_mana_tower",
     "cmnh:astral_frame",
     "curvy_magic:wanji_portal_anchor"
   ]

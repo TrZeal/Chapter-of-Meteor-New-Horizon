@@ -63,19 +63,76 @@ public final class AdaptiveHatchRenderer implements IRenderer {
         ResourceLocation.fromNamespaceAndPath("cmnh", "medium_starlight_greenhouse");
     private static final ResourceLocation CTRL_LARGE_GREENHOUSE =
         ResourceLocation.fromNamespaceAndPath("cmnh", "large_starlight_greenhouse");
+    private static final ResourceLocation CTRL_PRIMITIVE_KILN =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "starfire_primitive_kiln");
+    private static final ResourceLocation CTRL_GLIMMER_NURSERY =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "glimmer_nursery");
     private static final ResourceLocation CTRL_INFUSION =
         ResourceLocation.fromNamespaceAndPath("cmnh", "starlight_infusion_altar");
     private static final ResourceLocation CTRL_AWAKENING =
         ResourceLocation.fromNamespaceAndPath("cmnh", "starlight_awakening_altar");
+    private static final ResourceLocation CTRL_DEEP_SPACE =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "deep_space_listening_station");
+    private static final ResourceLocation CTRL_MOON_RABBIT =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "moon_rabbit_pounding_table");
+    private static final ResourceLocation CTRL_SAIL_MILL =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "solar_sail_weaving_mill");
+    private static final ResourceLocation CTRL_STELLAR_FURNACE =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "starfire_stellar_furnace");
+    private static final ResourceLocation CTRL_RELIC_APPRAISAL =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "relic_appraisal_table");
+    private static final ResourceLocation CTRL_PEACH_PREFAB =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "peach_prefab_workshop");
+    private static final ResourceLocation CTRL_HEAVY_OIL_PRESS =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "heavy_oil_press");
+    private static final ResourceLocation CTRL_BOOKWYRM_PRINT =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "bookwyrm_print_house");
+    private static final ResourceLocation CTRL_SPIRIT_CASTING =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "spirit_casting_altar");
+    private static final ResourceLocation CTRL_MAGNETIC_WORKS =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "magnetic_precision_works");
+    private static final ResourceLocation CTRL_ASTRAL_MANA_TOWER =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "astral_mana_tower");
+    private static final ResourceLocation CTRL_DIMENSIONAL_ASCENSION =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "dimensional_ascension_station");
 
-    private static final ResourceLocation BLK_STEEL_CASING =
-        ResourceLocation.fromNamespaceAndPath("modern_industrialization", "steel_machine_casing");
-    private static final ResourceLocation BLK_STAINLESS_CASING =
-        ResourceLocation.fromNamespaceAndPath("modern_industrialization", "clean_stainless_steel_machine_casing");
-    private static final ResourceLocation BLK_TITANIUM_CASING =
-        ResourceLocation.fromNamespaceAndPath("modern_industrialization", "solid_titanium_machine_casing");
-    private static final ResourceLocation BLK_IRIDIUM_CASING =
-        ResourceLocation.fromNamespaceAndPath("modern_industrialization", "plasma_handling_iridium_machine_casing");
+    private static final ResourceLocation BLK_CREATE_INDUSTRIAL_IRON =
+        ResourceLocation.fromNamespaceAndPath("create", "industrial_iron_block");
+    private static final ResourceLocation BLK_CREATE_POLISHED_ANDESITE =
+        ResourceLocation.fromNamespaceAndPath("create", "polished_cut_andesite");
+    private static final ResourceLocation BLK_CREATE_POLISHED_CALCITE =
+        ResourceLocation.fromNamespaceAndPath("create", "polished_cut_calcite");
+    private static final ResourceLocation BLK_CREATE_CUT_GRANITE_BRICKS =
+        ResourceLocation.fromNamespaceAndPath("create", "cut_granite_bricks");
+    private static final ResourceLocation BLK_OAK_PLANKS =
+        ResourceLocation.withDefaultNamespace("oak_planks");
+    private static final ResourceLocation BLK_BOTANIA_POLISHED_LIVINGROCK =
+        ResourceLocation.fromNamespaceAndPath("botania", "polished_livingrock");
+    private static final ResourceLocation BLK_BOTANIA_LIVINGROCK_BRICKS =
+        ResourceLocation.fromNamespaceAndPath("botania", "livingrock_bricks");
+    private static final ResourceLocation BLK_MALUM_RUNEWOOD_BOARDS =
+        ResourceLocation.fromNamespaceAndPath("malum", "runewood_boards");
+    private static final ResourceLocation BLK_MALUM_TWISTED_ROCK_TILES =
+        ResourceLocation.fromNamespaceAndPath("malum", "twisted_rock_tiles");
+    private static final ResourceLocation BLK_SMOOTH_QUARTZ =
+        ResourceLocation.withDefaultNamespace("smooth_quartz");
+
+    private static final ResourceLocation BLK_TFMG_STEEL_CASING =
+        ResourceLocation.fromNamespaceAndPath("tfmg", "steel_casing");
+    private static final ResourceLocation BLK_TFMG_HEAVY_CASING =
+        ResourceLocation.fromNamespaceAndPath("tfmg", "heavy_machinery_casing");
+    private static final ResourceLocation BLK_MEK_STEEL_CASING =
+        ResourceLocation.fromNamespaceAndPath("mekanism", "steel_casing");
+    private static final ResourceLocation BLK_MEK_INDUCTION_CASING =
+        ResourceLocation.fromNamespaceAndPath("mekanism", "induction_casing");
+    private static final ResourceLocation BLK_IE_STEEL_SHEETMETAL =
+        ResourceLocation.fromNamespaceAndPath("immersiveengineering", "sheetmetal_steel");
+    private static final ResourceLocation BLK_IE_STEEL_SCAFFOLDING =
+        ResourceLocation.fromNamespaceAndPath("immersiveengineering", "steel_scaffolding_standard");
+    private static final ResourceLocation BLK_AD_ASTRA_MOON_BRICKS =
+        ResourceLocation.fromNamespaceAndPath("ad_astra", "moon_stone_bricks");
+    private static final ResourceLocation BLK_POLISHED_DEEPSLATE =
+        ResourceLocation.withDefaultNamespace("polished_deepslate");
     private static final ResourceLocation BLK_SOURCESTONE =
         ResourceLocation.fromNamespaceAndPath("ars_nouveau", "sourcestone");
     private static final ResourceLocation BLK_SOURCESTONE_MOSAIC =
@@ -336,15 +393,54 @@ public final class AdaptiveHatchRenderer implements IRenderer {
     }
 
     @Nullable
-    private static BlockState resolveForController(ResourceLocation ctrlId, BlockPos ctrlPos, BlockPos hatchPos) {
-        if (CTRL_GREENHOUSE.equals(ctrlId)) {
-            return lookupBlockState(BLK_STEEL_CASING);
+    public static ResourceLocation resolveShellBlockIdForController(@Nullable ResourceLocation ctrlId) {
+        if (ctrlId == null) return null;
+        if (CTRL_DEEP_SPACE.equals(ctrlId)
+            || CTRL_SAIL_MILL.equals(ctrlId)
+            || CTRL_STELLAR_FURNACE.equals(ctrlId)
+            || CTRL_HEAVY_OIL_PRESS.equals(ctrlId)
+            || CTRL_MAGNETIC_WORKS.equals(ctrlId)
+            || CTRL_MEDIUM_GREENHOUSE.equals(ctrlId)) {
+            return BLK_CREATE_INDUSTRIAL_IRON;
         }
-        if (CTRL_MEDIUM_GREENHOUSE.equals(ctrlId)) {
-            return lookupBlockState(BLK_STAINLESS_CASING);
+        if (CTRL_MOON_RABBIT.equals(ctrlId)) {
+            return BLK_AD_ASTRA_MOON_BRICKS;
+        }
+        if (CTRL_RELIC_APPRAISAL.equals(ctrlId)) {
+            return BLK_BOTANIA_POLISHED_LIVINGROCK;
+        }
+        if (CTRL_PEACH_PREFAB.equals(ctrlId) || CTRL_GREENHOUSE.equals(ctrlId)) {
+            return BLK_CREATE_POLISHED_ANDESITE;
+        }
+        if (CTRL_BOOKWYRM_PRINT.equals(ctrlId)) {
+            return BLK_MALUM_RUNEWOOD_BOARDS;
+        }
+        if (CTRL_SPIRIT_CASTING.equals(ctrlId)) {
+            return BLK_MALUM_TWISTED_ROCK_TILES;
+        }
+        if (CTRL_ASTRAL_MANA_TOWER.equals(ctrlId)) {
+            return BLK_BOTANIA_LIVINGROCK_BRICKS;
+        }
+        if (CTRL_PRIMITIVE_KILN.equals(ctrlId)) {
+            return BLK_CREATE_CUT_GRANITE_BRICKS;
+        }
+        if (CTRL_GLIMMER_NURSERY.equals(ctrlId)) {
+            return BLK_OAK_PLANKS;
         }
         if (CTRL_LARGE_GREENHOUSE.equals(ctrlId)) {
-            return lookupBlockState(BLK_TITANIUM_CASING);
+            return BLK_CREATE_POLISHED_CALCITE;
+        }
+        if (CTRL_DIMENSIONAL_ASCENSION.equals(ctrlId)) {
+            return BLK_POLISHED_DEEPSLATE;
+        }
+        return null;
+    }
+
+    @Nullable
+    private static BlockState resolveForController(ResourceLocation ctrlId, BlockPos ctrlPos, BlockPos hatchPos) {
+        ResourceLocation shellId = resolveShellBlockIdForController(ctrlId);
+        if (shellId != null) {
+            return lookupBlockState(shellId);
         }
         if (CTRL_INFUSION.equals(ctrlId)) {
             int dx = hatchPos.getX() - ctrlPos.getX();
@@ -357,6 +453,15 @@ public final class AdaptiveHatchRenderer implements IRenderer {
             int dz = hatchPos.getZ() - ctrlPos.getZ();
             boolean mosaic = (dx == 0 || dz == 0 || Math.abs(dx) == Math.abs(dz));
             return lookupBlockState(mosaic ? BLK_GILDED_MOSAIC : BLK_GILDED_BRICKS);
+        }
+        return null;
+    }
+
+    @Nullable
+    private static BlockState lookupFirstBlockState(ResourceLocation... ids) {
+        for (ResourceLocation id : ids) {
+            BlockState st = lookupBlockState(id);
+            if (st != null) return st;
         }
         return null;
     }
@@ -389,15 +494,29 @@ public final class AdaptiveHatchRenderer implements IRenderer {
     private static int casingTiePriority(@Nullable BlockState state) {
         if (state == null || state.isAir()) return 0;
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        if (BLK_STEEL_CASING.equals(id)
-            || BLK_STAINLESS_CASING.equals(id)
-            || BLK_TITANIUM_CASING.equals(id)
-            || BLK_IRIDIUM_CASING.equals(id)
+        if (BLK_CREATE_INDUSTRIAL_IRON.equals(id)
+            || BLK_CREATE_POLISHED_ANDESITE.equals(id)
+            || BLK_CREATE_POLISHED_CALCITE.equals(id)
+            || BLK_CREATE_CUT_GRANITE_BRICKS.equals(id)
+            || BLK_BOTANIA_POLISHED_LIVINGROCK.equals(id)
+            || BLK_BOTANIA_LIVINGROCK_BRICKS.equals(id)
+            || BLK_MALUM_RUNEWOOD_BOARDS.equals(id)
+            || BLK_MALUM_TWISTED_ROCK_TILES.equals(id)
+            || BLK_AD_ASTRA_MOON_BRICKS.equals(id)
+            || BLK_OAK_PLANKS.equals(id)
+            || BLK_TFMG_STEEL_CASING.equals(id)
+            || BLK_TFMG_HEAVY_CASING.equals(id)
+            || BLK_MEK_STEEL_CASING.equals(id)
+            || BLK_MEK_INDUCTION_CASING.equals(id)
+            || BLK_IE_STEEL_SHEETMETAL.equals(id)
             || BLK_SOURCESTONE.equals(id)
             || BLK_GILDED_BRICKS.equals(id)) {
             return 2;
         }
-        if (BLK_SOURCESTONE_MOSAIC.equals(id) || BLK_GILDED_MOSAIC.equals(id)) {
+        if (BLK_SOURCESTONE_MOSAIC.equals(id)
+            || BLK_GILDED_MOSAIC.equals(id)
+            || BLK_IE_STEEL_SCAFFOLDING.equals(id)
+            || BLK_POLISHED_DEEPSLATE.equals(id)) {
             return 1;
         }
         return 0;
@@ -406,10 +525,23 @@ public final class AdaptiveHatchRenderer implements IRenderer {
     private static boolean isRecognizedCasing(@Nullable BlockState state) {
         if (state == null || state.isAir()) return false;
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
-        return BLK_STEEL_CASING.equals(id)
-            || BLK_STAINLESS_CASING.equals(id)
-            || BLK_TITANIUM_CASING.equals(id)
-            || BLK_IRIDIUM_CASING.equals(id)
+        return BLK_CREATE_INDUSTRIAL_IRON.equals(id)
+            || BLK_CREATE_POLISHED_ANDESITE.equals(id)
+            || BLK_CREATE_POLISHED_CALCITE.equals(id)
+            || BLK_CREATE_CUT_GRANITE_BRICKS.equals(id)
+            || BLK_BOTANIA_POLISHED_LIVINGROCK.equals(id)
+            || BLK_BOTANIA_LIVINGROCK_BRICKS.equals(id)
+            || BLK_MALUM_RUNEWOOD_BOARDS.equals(id)
+            || BLK_MALUM_TWISTED_ROCK_TILES.equals(id)
+            || BLK_OAK_PLANKS.equals(id)
+            || BLK_TFMG_STEEL_CASING.equals(id)
+            || BLK_TFMG_HEAVY_CASING.equals(id)
+            || BLK_MEK_STEEL_CASING.equals(id)
+            || BLK_MEK_INDUCTION_CASING.equals(id)
+            || BLK_IE_STEEL_SHEETMETAL.equals(id)
+            || BLK_IE_STEEL_SCAFFOLDING.equals(id)
+            || BLK_AD_ASTRA_MOON_BRICKS.equals(id)
+            || BLK_POLISHED_DEEPSLATE.equals(id)
             || BLK_SOURCESTONE.equals(id)
             || BLK_SOURCESTONE_MOSAIC.equals(id)
             || BLK_GILDED_BRICKS.equals(id)

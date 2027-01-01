@@ -4,15 +4,19 @@ import com.cmnh.curvymagic.CurvyMagicMod;
 import com.cmnh.curvymagic.bridge.JarredMobEvents;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
+import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
+import com.lowdragmc.lowdraglib2.gui.ui.event.HoverTooltips;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
 import com.lowdragmc.mbd2.api.machine.IMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnLoadEvent;
+import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineRemovedEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineUIEvent;
 import com.lowdragmc.mbd2.common.trait.ITrait;
 import com.lowdragmc.mbd2.common.trait.fluid.FluidTankCapabilityTrait;
+import com.lowdragmc.mbd2.common.trait.forgeenergy.ForgeEnergyCapabilityTrait;
 import com.lowdragmc.mbd2.common.trait.item.ItemSlotCapabilityTrait;
 import com.lowdragmc.mbd2.integration.arsnouveau.trait.SourceStorageCapabilityTrait;
 import com.lowdragmc.mbd2.integration.pneumaticcraft.trait.pressure.PNCPressureAirHandlerTrait;
@@ -20,6 +24,7 @@ import dev.simcreative.AuthorityPortEngine;
 import dev.simcreative.AuthorityService;
 import dev.simcreative.DiskData;
 import dev.simcreative.ModItems;
+import dev.simcreative.UnitTierConfig;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -38,6 +43,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -54,6 +62,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
@@ -62,6 +71,7 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 
 /**
  * Runtime manager for the dual 1:1 voxel Nailong multiblock cores:
@@ -85,9 +95,23 @@ public final class NailongControllerManager {
     public static final String ID_OPEN_CATALOG_BTN = "cmnh_nailong_open_catalog";
     public static final String ID_NAIDOU_SUMMARY_BTN = "cmnh_naidou_summary_btn";
     private static final String NBT_NAIDOU_PAUSE_TICKS = "NaidouActivationPauseTicks";
+    private static final String NBT_NAIDOU_CATALYST_PAUSE_SIG = "NaidouCatalystPauseSig";
+    private static final String NBT_NAIDOU_PENDING_REFUNDS = "NaidouPendingRefunds";
+    private static final String NBT_POWER_LATCHED = "NailongPowerActive";
 
     public static final float REQUIRED_PRESSURE = 4.5f;
     public static final int REQUIRED_BOOKWYRMS = 2;
+
+    /** Dynamic FE demand constants (2222 Section 05). */
+    public static final long[] RESOURCE_DISK_FE_PER_TICK = {
+        250_000L, 500_000L, 1_000_000L, 2_000_000L, 4_000_000L
+    };
+    public static final long CREATIVE_UNIT_FE_PER_TICK = 40_000_000L;
+    public static final long ABILITY_FE_PER_TICK = 1_000_000L;
+    public static final long CHUBBY_ENERGY_CAPACITY = 1_600_000_000L;
+    public static final long MUSCULAR_ENERGY_CAPACITY = 360_000_000L;
+    public static final long STARTUP_BUFFER_TICKS = 20L;
+    public static final long LOW_POWER_WARN_TICKS = 10L;
 
     /** Exact 16 belly interior wall anchor offsets [dx(LEFT), dy(UP), dz(FRONT)] for Chubby Nailong (32x42x29). */
     public static final int[][] CHUBBY_TETHERS = {
@@ -124,15 +148,24 @@ public final class NailongControllerManager {
         float maxPressure,
         int bookwyrms,
         int unitCount,
-        int boundCount
+        int boundCount,
+        long energy,
+        long maxEnergy,
+        long demandFePerTick,
+        boolean lowPower,
+        boolean powerCharging
     ) {
         public static final NailongStatus EMPTY =
-            new NailongStatus(false, false, 0, 20000, 0, 200000, 0.0f, 7.0f, 0, 0, 0);
+            new NailongStatus(false, false, 0, 20000, 0, 200000, 0.0f, 7.0f, 0, 0, 0, 0L, 1L, 0L, false, false);
     }
 
     public record NaidouStatus(
         boolean formed,
         boolean paused,
+        boolean catalystPaused,
+        boolean catalystLockBroken,
+        boolean catalystAbnormal,
+        boolean hasPendingRefunds,
         int unitCount,
         int learningItems,
         int readyItems,
@@ -140,7 +173,7 @@ public final class NailongControllerManager {
         int writtenAbilities
     ) {
         public static final NaidouStatus EMPTY =
-            new NaidouStatus(false, false, 0, 0, 0, 0, 0);
+            new NaidouStatus(false, false, false, false, false, false, 0, 0, 0, 0, 0);
     }
 
     private static final class TrackedEntry {
@@ -149,7 +182,18 @@ public final class NailongControllerManager {
         volatile int bookwyrms = 0;
         volatile long lastBookwyrmScan = Long.MIN_VALUE;
         volatile boolean online = false;
+        volatile boolean powerLatched = false;
+        volatile boolean powerStateLoaded = false;
+        volatile boolean lowPower = false;
+        volatile boolean powerCharging = false;
+        volatile long demandFePerTick = 0L;
+        /** Immutable deep-copied snapshot of units & bindings actually paid for on the latest tick. */
+        volatile List<ItemStack> paidUnits = List.of();
+        volatile Set<UUID> paidBoundPlayers = Set.of();
         volatile int naidouPauseTicks = -1;
+        volatile String naidouCatalystPauseSig = null;
+        volatile boolean naidouCatalystAbnormal = false;
+        volatile List<AuthorityPortEngine.RefundEntry> naidouPendingRefunds = null;
         boolean lightsActive = false;
         boolean didStartupCleanup = false;
         long lastLightRefresh = Long.MIN_VALUE;
@@ -208,11 +252,12 @@ public final class NailongControllerManager {
         eventsRegistered = true;
 
         NeoForge.EVENT_BUS.addListener(NailongControllerManager::onMachineLoad);
+        NeoForge.EVENT_BUS.addListener(NailongControllerManager::onMachineRemoved);
         NeoForge.EVENT_BUS.addListener(NailongControllerManager::onMachineTick);
         NeoForge.EVENT_BUS.addListener(NailongControllerManager::onMachineUI);
         NeoForge.EVENT_BUS.addListener(NailongControllerManager::onMobSpawnPlacementCheck);
         NeoForge.EVENT_BUS.addListener(NailongControllerManager::onMobSpawnPositionCheck);
-        NeoForge.EVENT_BUS.addListener(NailongControllerManager::onBlockBreak);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, BlockEvent.BreakEvent.class, NailongControllerManager::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(NailongControllerManager::onServerTickPost);
         NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, e -> {
             SERVER_TRACKED.clear();
@@ -271,6 +316,18 @@ public final class NailongControllerManager {
                 btn.addServerEventListener(UIEvents.MOUSE_DOWN, e -> {
                     if (e.button == 0 && event.player instanceof ServerPlayer sp) {
                         sendNaidouLearningSummary(machine, sp);
+                    }
+                })
+            );
+            ItemSlotCapabilityTrait catTrait = getItemTrait(machine, "port_catalyst");
+            String catPfx = catTrait != null ? catTrait.getDefinition().uiId() : "port_catalyst";
+            ui.selectId(catPfx + "_0", ItemSlot.class).findFirst().ifPresent(catSlot ->
+                catSlot.addEventListener(UIEvents.HOVER_TOOLTIPS, e -> {
+                    if (e.hoverTooltips == null && catSlot.getValue().isEmpty()) {
+                        e.hoverTooltips = new HoverTooltips(
+                            List.of(Component.translatable("gui.simcreative.naidou.catalyst_slot")),
+                            null, null, null
+                        );
                     }
                 })
             );
@@ -365,6 +422,7 @@ public final class NailongControllerManager {
         long now = sl.getGameTime();
         boolean formed = mb.isFormed();
         boolean active;
+        boolean snapshotChanged = false;
 
         if (ID_NAIDOU.equals(kindId)) {
             active = formed;
@@ -375,21 +433,54 @@ public final class NailongControllerManager {
                         custom.getInt(NBT_NAIDOU_PAUSE_TICKS)))
                     : 0;
             }
+            if (entry.naidouCatalystPauseSig == null) {
+                entry.naidouCatalystPauseSig = AuthorityPortEngine.readPersistedPauseSig(
+                    mb.getCustomData(), NBT_NAIDOU_CATALYST_PAUSE_SIG
+                );
+            }
+            if (entry.naidouPendingRefunds == null) {
+                entry.naidouPendingRefunds = readNaidouPendingRefunds(sl, mb.getCustomData());
+            }
             if (active && ModList.get().isLoaded("simcreative")) {
                 ItemSlotCapabilityTrait inTrait = getItemTrait(mb, "port_inputs");
+                ItemSlotCapabilityTrait catTrait = getItemTrait(mb, "port_catalyst");
                 ItemSlotCapabilityTrait unitTrait = getItemTrait(mb, "port_units");
                 if (inTrait != null && inTrait.storage != null && unitTrait != null && unitTrait.storage != null) {
-                    int prevPause = entry.naidouPauseTicks;
-                    int nextPause = AuthorityPortEngine.serverTick(
-                        sl, mb.getPos(), inTrait.storage, unitTrait.storage, prevPause, mb::markDirty
+                    IItemHandlerModifiable catHandler = (catTrait != null && catTrait.storage != null)
+                        ? catTrait.storage
+                        : AuthorityPortEngine.UNAVAILABLE_HANDLER;
+                    AuthorityPortEngine.TickResult res = AuthorityPortEngine.serverTick(
+                        sl,
+                        mb.getPos(),
+                        inTrait.storage,
+                        catHandler,
+                        unitTrait.storage,
+                        entry.naidouPauseTicks,
+                        entry.naidouCatalystPauseSig,
+                        entry.naidouPendingRefunds,
+                        (nextPause, nextSig, nextRefunds) -> {
+                            entry.naidouPauseTicks = nextPause;
+                            entry.naidouCatalystPauseSig = nextSig;
+                            entry.naidouPendingRefunds = nextRefunds;
+                            writeNaidouState(sl, mb, nextPause, nextSig, nextRefunds);
+                        },
+                        mb::markDirty
                     );
-                    if (nextPause != prevPause) {
-                        entry.naidouPauseTicks = nextPause;
-                        writeNaidouPauseTicks(mb, nextPause);
-                    }
+                    entry.naidouPauseTicks = res.activationPauseTicks();
+                    entry.naidouCatalystPauseSig = res.catalystPauseSig();
+                    entry.naidouCatalystAbnormal = res.catalystAbnormal();
+                    entry.naidouPendingRefunds = res.pendingRefunds();
                 }
+            } else {
+                entry.naidouCatalystAbnormal = false;
             }
         } else {
+            if (!entry.powerStateLoaded) {
+                CompoundTag custom = mb.getCustomData();
+                entry.powerLatched = custom != null && custom.getBoolean(NBT_POWER_LATCHED);
+                entry.powerStateLoaded = true;
+            }
+
             if (entry.lastBookwyrmScan == Long.MIN_VALUE || now - entry.lastBookwyrmScan >= 10L) {
                 entry.bookwyrms = countNearbyBookwyrms(sl, mb.getPos());
                 entry.lastBookwyrmScan = now;
@@ -398,25 +489,90 @@ public final class NailongControllerManager {
             SourceStorageCapabilityTrait srcTrait = getSourceTrait(mb);
             FluidTankCapabilityTrait manaTrait = getManaTrait(mb);
             PNCPressureAirHandlerTrait airTrait = getAirTrait(mb);
+            ForgeEnergyCapabilityTrait energyTrait = getEnergyTrait(mb);
 
             int src = srcTrait != null ? srcTrait.storage.getSource() : 0;
             int mana = readManaAmount(manaTrait);
             float pressure = airTrait != null && airTrait.getHandler() != null ? airTrait.getHandler().getPressure() : 0.0f;
+            long storedFe = readEnergyStored(energyTrait);
+            List<ItemStack> currentUnits = copyItemStacks(readUnitStacks(mb));
+            Set<UUID> currentBound = Set.copyOf(readBoundPlayers(mb));
+            long demand = computeDemandFePerTick(mb, currentUnits);
+            entry.demandFePerTick = demand;
 
-            active = formed
+            boolean arcaneReady = formed
                 && src >= 1
                 && mana >= 1
                 && pressure > REQUIRED_PRESSURE
                 && entry.bookwyrms >= REQUIRED_BOOKWYRMS;
 
-            if (active) {
+            boolean prevLatched = entry.powerLatched;
+            boolean nextLatched = prevLatched;
+            boolean lowPower = false;
+            boolean powerCharging = false;
+
+            if (!arcaneReady) {
+                active = false;
+                nextLatched = false;
+            } else if (demand <= 0L) {
+                active = true;
+                nextLatched = false;
                 srcTrait.storage.extractSource(1, false);
                 drainMana(manaTrait, 1);
                 airTrait.getHandler().addAir(-1);
+            } else {
+                long startupNeed = demand * STARTUP_BUFFER_TICKS;
+                long lowWarnNeed = demand * LOW_POWER_WARN_TICKS;
+                long extractableFe = simulateExtractEnergy(energyTrait, demand);
+                boolean bufferReady = prevLatched
+                    ? (storedFe >= demand && extractableFe >= demand)
+                    : (storedFe >= startupNeed && extractableFe >= demand);
+
+                if (bufferReady) {
+                    long actuallyDrained = drainEnergyActual(energyTrait, demand);
+                    if (actuallyDrained >= demand) {
+                        nextLatched = true;
+                        active = true;
+                        srcTrait.storage.extractSource(1, false);
+                        drainMana(manaTrait, 1);
+                        airTrait.getHandler().addAir(-1);
+                        long remainingAfter = Math.max(0L, storedFe - actuallyDrained);
+                        lowPower = remainingAfter < lowWarnNeed;
+                    } else {
+                        active = false;
+                        nextLatched = false;
+                        powerCharging = true;
+                    }
+                } else {
+                    active = false;
+                    nextLatched = false;
+                    powerCharging = true;
+                }
             }
+
+            List<ItemStack> prevPaidUnits = entry.paidUnits;
+            Set<UUID> prevPaidBound = entry.paidBoundPlayers;
+            List<ItemStack> nextPaidUnits = active ? currentUnits : List.of();
+            Set<UUID> nextPaidBound = active ? currentBound : Set.of();
+
+            entry.paidUnits = nextPaidUnits;
+            entry.paidBoundPlayers = nextPaidBound;
+            entry.powerLatched = nextLatched;
+            entry.lowPower = lowPower;
+            entry.powerCharging = powerCharging;
+            if (nextLatched != prevLatched) {
+                writePowerLatched(mb, nextLatched);
+            }
+
+            snapshotChanged = !sameUnitSnapshots(prevPaidUnits, nextPaidUnits)
+                || !prevPaidBound.equals(nextPaidBound);
         }
 
+        boolean prevOnline = entry.online;
         entry.online = active;
+        if ((prevOnline != active || snapshotChanged) && !ID_NAIDOU.equals(kindId) && ModList.get().isLoaded("simcreative")) {
+            AuthorityService.refreshOnline(sl.getServer());
+        }
         String targetState = active ? "working" : (formed ? "formed" : "base");
         String currentState = mb.getMachineState() != null ? mb.getMachineState().name() : "";
         if (!targetState.equals(currentState)) {
@@ -443,7 +599,51 @@ public final class NailongControllerManager {
         }
     }
 
-    private static void writeNaidouPauseTicks(MBDMultiblockMachine mb, int pauseTicks) {
+    private static List<AuthorityPortEngine.RefundEntry> readNaidouPendingRefunds(ServerLevel sl, @Nullable CompoundTag custom) {
+        List<AuthorityPortEngine.RefundEntry> out = new ArrayList<>();
+        if (custom == null || !custom.contains(NBT_NAIDOU_PENDING_REFUNDS)) return out;
+        if (!custom.contains(NBT_NAIDOU_PENDING_REFUNDS, Tag.TAG_LIST)) {
+            CurvyMagicMod.LOGGER.error(
+                "[Naidou] Persisted {} has invalid NBT type {}; preserving fail-closed blocker entry",
+                NBT_NAIDOU_PENDING_REFUNDS, custom.getTagType(NBT_NAIDOU_PENDING_REFUNDS)
+            );
+            CompoundTag rawWrap = new CompoundTag();
+            rawWrap.putString("cmnh_corrupt_reason", "non_list_root");
+            Tag raw = custom.get(NBT_NAIDOU_PENDING_REFUNDS);
+            if (raw != null) rawWrap.put("raw", raw.copy());
+            out.add(AuthorityPortEngine.RefundEntry.ofCorrupted(rawWrap));
+            return out;
+        }
+        ListTag list = custom.getList(NBT_NAIDOU_PENDING_REFUNDS, Tag.TAG_COMPOUND);
+        if (list.isEmpty()) {
+            // Check whether raw list actually held non-compound elements
+            Tag rawList = custom.get(NBT_NAIDOU_PENDING_REFUNDS);
+            if (rawList instanceof ListTag anyList && !anyList.isEmpty()) {
+                CurvyMagicMod.LOGGER.error(
+                    "[Naidou] Persisted {} list has {} non-compound entries; preserving fail-closed blocker",
+                    NBT_NAIDOU_PENDING_REFUNDS, anyList.size()
+                );
+                CompoundTag rawWrap = new CompoundTag();
+                rawWrap.putString("cmnh_corrupt_reason", "non_compound_elements");
+                rawWrap.put("raw", anyList.copy());
+                out.add(AuthorityPortEngine.RefundEntry.ofCorrupted(rawWrap));
+            }
+            return out;
+        }
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag ct = list.getCompound(i);
+            out.add(AuthorityPortEngine.decodeRefundEntry(sl.registryAccess(), ct));
+        }
+        return out;
+    }
+
+    private static void writeNaidouState(
+        ServerLevel sl,
+        MBDMultiblockMachine mb,
+        int pauseTicks,
+        String catalystPauseSig,
+        List<AuthorityPortEngine.RefundEntry> pendingRefunds
+    ) {
         CompoundTag custom = mb.getCustomData();
         CompoundTag copy = custom != null ? custom.copy() : new CompoundTag();
         if (pauseTicks <= 0) {
@@ -451,11 +651,160 @@ public final class NailongControllerManager {
         } else {
             copy.putInt(NBT_NAIDOU_PAUSE_TICKS, pauseTicks);
         }
+        if (catalystPauseSig == null || catalystPauseSig.isEmpty()) {
+            copy.remove(NBT_NAIDOU_CATALYST_PAUSE_SIG);
+        } else {
+            copy.putString(NBT_NAIDOU_CATALYST_PAUSE_SIG, catalystPauseSig);
+        }
+        if (pendingRefunds == null || pendingRefunds.isEmpty()) {
+            copy.remove(NBT_NAIDOU_PENDING_REFUNDS);
+        } else {
+            ListTag list = new ListTag();
+            for (AuthorityPortEngine.RefundEntry entry : pendingRefunds) {
+                CompoundTag encoded = AuthorityPortEngine.encodeRefundEntry(sl.registryAccess(), entry);
+                if (encoded != null) {
+                    list.add(encoded);
+                }
+            }
+            if (list.isEmpty()) {
+                copy.remove(NBT_NAIDOU_PENDING_REFUNDS);
+            } else {
+                copy.put(NBT_NAIDOU_PENDING_REFUNDS, list);
+            }
+        }
         mb.setCustomData(copy);
         mb.markDirty();
     }
 
+    private static void writePowerLatched(MBDMultiblockMachine mb, boolean latched) {
+        CompoundTag custom = mb.getCustomData();
+        CompoundTag copy = custom != null ? custom.copy() : new CompoundTag();
+        if (latched) {
+            copy.putBoolean(NBT_POWER_LATCHED, true);
+        } else {
+            copy.remove(NBT_POWER_LATCHED);
+        }
+        mb.setCustomData(copy);
+        mb.markDirty();
+    }
+
+    /**
+     * Computes live FE/t demand for a Nailong controller per 2222 Section 05:
+     * <ul>
+     *   <li>Chubby: Creative Unit overrides whole controller at 40M FE/t; otherwise sum of active
+     *       Resource Units I-V (250k/500k/1M/2M/4M FE/t each) that hold at least 1 valid activated item.</li>
+     *   <li>Muscular: 1M FE/t per distinct valid written ability across its 9 slots (max 9M FE/t).</li>
+     *   <li>Naidou: always 0 FE/t.</li>
+     * </ul>
+     */
+    public static long computeDemandFePerTick(@Nullable MBDMachine machine) {
+        if (machine == null || isNaidou(machine) || !ModList.get().isLoaded("simcreative")) {
+            return 0L;
+        }
+        return computeDemandFePerTick(machine, readUnitStacks(machine));
+    }
+
+    private static long computeDemandFePerTick(@Nullable MBDMachine machine, List<ItemStack> units) {
+        if (machine == null || isNaidou(machine) || units.isEmpty() || !ModList.get().isLoaded("simcreative")) {
+            return 0L;
+        }
+
+        if (isChubby(machine)) {
+            long total = 0L;
+            for (ItemStack unit : units) {
+                if (unit == null || unit.isEmpty()) continue;
+                if (unit.getItem() instanceof ModItems.CreativeUnitItem) {
+                    return CREATIVE_UNIT_FE_PER_TICK;
+                }
+                if (unit.getItem() instanceof ModItems.GeneralDiskItem disk) {
+                    if (hasAtLeastOneActivatedItem(unit, disk.tier(), disk.capacity())) {
+                        int idx = Math.max(0, Math.min(RESOURCE_DISK_FE_PER_TICK.length - 1, disk.tier() - 1));
+                        total += RESOURCE_DISK_FE_PER_TICK[idx];
+                    }
+                }
+            }
+            return total;
+        }
+
+        if (isMuscular(machine)) {
+            Set<String> activeAbilities = new HashSet<>();
+            for (ItemStack unit : units) {
+                if (unit == null || unit.isEmpty()) continue;
+                if (unit.getItem() instanceof ModItems.AbilityUnitItem) {
+                    for (String ability : DiskData.entries(unit)) {
+                        if (DiskData.ABILITY_IDS.contains(ability)) {
+                            activeAbilities.add(ability);
+                            break;
+                        }
+                    }
+                }
+            }
+            return activeAbilities.size() * ABILITY_FE_PER_TICK;
+        }
+
+        return 0L;
+    }
+
+    private static boolean hasAtLeastOneActivatedItem(ItemStack unit, int tier, int capacity) {
+        int processed = 0;
+        for (String sample : DiskData.entries(unit)) {
+            if (processed++ >= capacity) break;
+            ItemStack bare = AuthorityService.stackForId(sample);
+            if (!bare.isEmpty() && UnitTierConfig.isAllowedOnGeneralDisk(bare, tier)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Non-cancelable MBD2 machine removal hook: atomically settles persisted Naidou pending refunds
+     * exactly once by clearing NBT + memory + markDirty BEFORE popping valid items into the world.
+     */
+    private static void onMachineRemoved(MachineRemovedEvent event) {
+        if (!(event.machine instanceof MBDMultiblockMachine mb) || !isNaidou(mb)) return;
+        if (!(mb.getLevel() instanceof ServerLevel sl)) return;
+        BlockPos pos = mb.getPos().immutable();
+        GlobalPos key = GlobalPos.of(sl.dimension(), pos);
+        TrackedEntry tracked = SERVER_TRACKED.get(key);
+
+        List<AuthorityPortEngine.RefundEntry> toSettle = readNaidouPendingRefunds(sl, mb.getCustomData());
+        if (toSettle.isEmpty() && tracked != null && tracked.machine == mb
+                && tracked.naidouPendingRefunds != null && !tracked.naidouPendingRefunds.isEmpty()) {
+            toSettle = new ArrayList<>(tracked.naidouPendingRefunds);
+        }
+        if (toSettle.isEmpty()) return;
+
+        // Clear persisted NBT and in-memory queue FIRST so refunds can NEVER be settled twice
+        CompoundTag custom = mb.getCustomData();
+        CompoundTag copy = custom != null ? custom.copy() : new CompoundTag();
+        copy.remove(NBT_NAIDOU_PENDING_REFUNDS);
+        mb.setCustomData(copy);
+        mb.markDirty();
+        if (tracked != null && tracked.machine == mb) {
+            tracked.naidouPendingRefunds = List.of();
+        }
+
+        for (AuthorityPortEngine.RefundEntry entry : toSettle) {
+            if (entry == null) continue;
+            if (entry.isCorrupted()) {
+                CurvyMagicMod.LOGGER.error(
+                    "[Naidou] Dropping unrecoverable corrupted refund placeholder on confirmed removal at {}: {}",
+                    pos, entry.rawCorruptTag()
+                );
+            } else if (entry.isUnverified()) {
+                CurvyMagicMod.LOGGER.warn(
+                    "[Naidou] Refusing to auto-drop unverified audit-hold refund entry on confirmed removal at {} (manual admin review required to prevent duplication): {}",
+                    pos, entry.stack()
+                );
+            } else if (entry.stack() != null && !entry.stack().isEmpty()) {
+                Block.popResource(sl, pos, entry.stack().copy());
+            }
+        }
+    }
+
     private static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (event.isCanceled()) return;
         if (!(event.getLevel() instanceof ServerLevel sl)) return;
         BlockState state = event.getState();
         ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
@@ -837,13 +1186,24 @@ public final class NailongControllerManager {
             if (isNaidou(mb)) {
                 continue;
             }
-            Set<UUID> bound = readBoundPlayers(mb);
-            List<ItemStack> units = readUnitStacks(mb);
+            if (!entry.online) {
+                out.add(new AuthorityService.ExternalNodeSnapshot(false, isChubby(mb), Set.of(), List.of()));
+                continue;
+            }
+            // Strictly authorize ONLY units & bindings paid for on the latest tick AND still physically present
+            // (prevents mid-tick free-ride swaps into higher-tier disks while still revoking removed cards immediately)
+            Set<UUID> liveBound = readBoundPlayers(mb);
+            Set<UUID> paidBound = entry.paidBoundPlayers;
+            Set<UUID> authorizedBound = new HashSet<>();
+            for (UUID u : paidBound) {
+                if (liveBound.contains(u)) authorizedBound.add(u);
+            }
+            List<ItemStack> authorizedUnits = intersectUnits(entry.paidUnits, readUnitStacks(mb));
             out.add(new AuthorityService.ExternalNodeSnapshot(
-                entry.online,
+                true,
                 isChubby(mb),
-                bound,
-                units
+                authorizedBound,
+                authorizedUnits
             ));
         }
         return out;
@@ -856,16 +1216,40 @@ public final class NailongControllerManager {
         }
         boolean formed = mb.isFormed();
         boolean paused = false;
+        boolean catalystPaused = false;
+        boolean catalystLockBroken = false;
+        boolean catalystAbnormal = false;
+        boolean hasPendingRefunds = false;
         Level level = mb.getLevel();
         if (level != null && !level.isClientSide()) {
             GlobalPos key = GlobalPos.of(level.dimension(), mb.getPos().immutable());
             TrackedEntry entry = SERVER_TRACKED.get(key);
             if (entry != null && entry.machine == mb) {
                 paused = entry.naidouPauseTicks > 0;
+                String sig = entry.naidouCatalystPauseSig;
+                catalystPaused = AuthorityPortEngine.isValidV1Signature(sig);
+                catalystLockBroken = AuthorityPortEngine.isBrokenPauseLock(sig);
+                catalystAbnormal = entry.naidouCatalystAbnormal;
+                hasPendingRefunds = entry.naidouPendingRefunds != null && !entry.naidouPendingRefunds.isEmpty();
+            } else {
+                CompoundTag custom = mb.getCustomData();
+                if (custom != null) {
+                    paused = custom.getInt(NBT_NAIDOU_PAUSE_TICKS) > 0;
+                    String sig = AuthorityPortEngine.readPersistedPauseSig(custom, NBT_NAIDOU_CATALYST_PAUSE_SIG);
+                    catalystPaused = AuthorityPortEngine.isValidV1Signature(sig);
+                    catalystLockBroken = AuthorityPortEngine.isBrokenPauseLock(sig);
+                    hasPendingRefunds = custom.contains(NBT_NAIDOU_PENDING_REFUNDS);
+                }
+                ItemSlotCapabilityTrait catTrait = getItemTrait(mb, "port_catalyst");
+                IItemHandlerModifiable catHandler = (catTrait != null && catTrait.storage != null)
+                    ? catTrait.storage
+                    : AuthorityPortEngine.UNAVAILABLE_HANDLER;
+                catalystAbnormal = AuthorityPortEngine.inspectCatalystState(catHandler)
+                    == AuthorityPortEngine.CatalystSlotState.ABNORMAL;
             }
         }
         if (!ModList.get().isLoaded("simcreative")) {
-            return new NaidouStatus(formed, paused, 0, 0, 0, 0, 0);
+            return new NaidouStatus(formed, paused, catalystPaused, catalystLockBroken, catalystAbnormal, hasPendingRefunds, 0, 0, 0, 0, 0);
         }
         ItemSlotCapabilityTrait unitTrait = getItemTrait(mb, "port_units");
         AuthorityPortEngine.PortSummary sum = AuthorityPortEngine.summarizeUnits(
@@ -874,6 +1258,10 @@ public final class NailongControllerManager {
         return new NaidouStatus(
             formed,
             paused,
+            catalystPaused,
+            catalystLockBroken,
+            catalystAbnormal,
+            hasPendingRefunds,
             sum.unitCount(),
             sum.learningItems(),
             sum.readyItems(),
@@ -898,6 +1286,7 @@ public final class NailongControllerManager {
         SourceStorageCapabilityTrait srcTrait = getSourceTrait(mb);
         FluidTankCapabilityTrait manaTrait = getManaTrait(mb);
         PNCPressureAirHandlerTrait airTrait = getAirTrait(mb);
+        ForgeEnergyCapabilityTrait energyTrait = getEnergyTrait(mb);
 
         int src = srcTrait != null ? srcTrait.storage.getSource() : 0;
         int maxSrc = srcTrait != null ? Math.max(1, srcTrait.storage.getSourceCapacity()) : 20000;
@@ -907,18 +1296,40 @@ public final class NailongControllerManager {
         float maxPressure = airTrait != null && airTrait.getHandler() != null
             ? Math.max(REQUIRED_PRESSURE, airTrait.getHandler().maxPressure())
             : 7.0f;
+        long energy = readEnergyStored(energyTrait);
+        long defaultMaxEnergy = isChubby(mb) ? CHUBBY_ENERGY_CAPACITY : MUSCULAR_ENERGY_CAPACITY;
+        long maxEnergy = readEnergyCapacity(energyTrait, defaultMaxEnergy);
+        long demand = computeDemandFePerTick(mb);
 
         int bookwyrms = 0;
         boolean online = false;
+        boolean lowPower = false;
+        boolean powerCharging = false;
         if (level != null && !level.isClientSide()) {
             GlobalPos key = GlobalPos.of(level.dimension(), mb.getPos().immutable());
             TrackedEntry entry = SERVER_TRACKED.get(key);
             if (entry != null && entry.machine == mb) {
                 bookwyrms = entry.bookwyrms;
                 online = entry.online;
+                demand = entry.demandFePerTick;
+                lowPower = entry.lowPower;
+                powerCharging = entry.powerCharging;
             } else if (level instanceof ServerLevel sl) {
                 bookwyrms = countNearbyBookwyrms(sl, mb.getPos());
-                online = formed && src >= 1 && mana >= 1 && pressure > REQUIRED_PRESSURE && bookwyrms >= REQUIRED_BOOKWYRMS;
+                boolean arcaneReady = formed && src >= 1 && mana >= 1 && pressure > REQUIRED_PRESSURE && bookwyrms >= REQUIRED_BOOKWYRMS;
+                boolean latched = mb.getCustomData() != null && mb.getCustomData().getBoolean(NBT_POWER_LATCHED);
+                if (arcaneReady) {
+                    if (demand <= 0L) {
+                        online = true;
+                    } else if (latched) {
+                        online = energy >= demand;
+                        lowPower = online && (energy - demand) < (demand * LOW_POWER_WARN_TICKS);
+                        powerCharging = !online;
+                    } else {
+                        online = energy >= (demand * STARTUP_BUFFER_TICKS);
+                        powerCharging = !online;
+                    }
+                }
             }
         } else {
             online = formed && mb.getMachineState() != null && "working".equals(mb.getMachineState().name());
@@ -927,7 +1338,8 @@ public final class NailongControllerManager {
         int unitCount = readUnitStacks(mb).size();
         int boundCount = readBoundPlayers(mb).size();
         return new NailongStatus(
-            formed, online, src, maxSrc, mana, maxMana, pressure, maxPressure, bookwyrms, unitCount, boundCount
+            formed, online, src, maxSrc, mana, maxMana, pressure, maxPressure,
+            bookwyrms, unitCount, boundCount, energy, maxEnergy, demand, lowPower, powerCharging
         );
     }
 
@@ -1008,6 +1420,76 @@ public final class NailongControllerManager {
     private static PNCPressureAirHandlerTrait getAirTrait(MBDMachine machine) {
         ITrait t = machine.getTraitByName("air_in");
         return t instanceof PNCPressureAirHandlerTrait at ? at : null;
+    }
+
+    @Nullable
+    private static ForgeEnergyCapabilityTrait getEnergyTrait(MBDMachine machine) {
+        ITrait t = machine.getTraitByName("energy_in");
+        return t instanceof ForgeEnergyCapabilityTrait et ? et : null;
+    }
+
+    private static long readEnergyStored(@Nullable ForgeEnergyCapabilityTrait trait) {
+        if (trait == null || trait.storage == null) return 0L;
+        return Math.max(0L, trait.storage.getEnergyStored());
+    }
+
+    private static long readEnergyCapacity(@Nullable ForgeEnergyCapabilityTrait trait, long fallback) {
+        if (trait == null || trait.storage == null) return Math.max(1L, fallback);
+        return Math.max(1L, trait.storage.getMaxEnergyStored());
+    }
+
+    private static long simulateExtractEnergy(@Nullable ForgeEnergyCapabilityTrait trait, long amount) {
+        if (trait == null || trait.storage == null || amount <= 0L) return 0L;
+        int step = (int) Math.min(Integer.MAX_VALUE, amount);
+        return Math.max(0L, trait.storage.extractEnergy(step, true));
+    }
+
+    private static long drainEnergyActual(@Nullable ForgeEnergyCapabilityTrait trait, long amount) {
+        if (trait == null || trait.storage == null || amount <= 0L) return 0L;
+        int step = (int) Math.min(Integer.MAX_VALUE, amount);
+        int extracted = Math.max(0, trait.storage.extractEnergy(step, false));
+        if (extracted > 0) {
+            trait.getMachine().markDirty();
+        }
+        return extracted;
+    }
+
+    private static List<ItemStack> copyItemStacks(List<ItemStack> stacks) {
+        if (stacks == null || stacks.isEmpty()) return List.of();
+        List<ItemStack> copy = new ArrayList<>(stacks.size());
+        for (ItemStack s : stacks) {
+            if (s != null && !s.isEmpty()) copy.add(s.copy());
+        }
+        return List.copyOf(copy);
+    }
+
+    private static List<ItemStack> intersectUnits(List<ItemStack> paidUnits, List<ItemStack> liveUnits) {
+        if (paidUnits == null || paidUnits.isEmpty() || liveUnits == null || liveUnits.isEmpty()) {
+            return List.of();
+        }
+        List<ItemStack> remainingLive = new ArrayList<>(liveUnits.size());
+        for (ItemStack s : liveUnits) {
+            if (s != null && !s.isEmpty()) remainingLive.add(s);
+        }
+        List<ItemStack> authorized = new ArrayList<>(paidUnits.size());
+        for (ItemStack paid : paidUnits) {
+            for (int i = 0; i < remainingLive.size(); i++) {
+                if (ItemStack.isSameItemSameComponents(paid, remainingLive.get(i))) {
+                    authorized.add(paid);
+                    remainingLive.remove(i);
+                    break;
+                }
+            }
+        }
+        return authorized;
+    }
+
+    private static boolean sameUnitSnapshots(List<ItemStack> a, List<ItemStack> b) {
+        if (a.size() != b.size()) return false;
+        for (int i = 0; i < a.size(); i++) {
+            if (!ItemStack.isSameItemSameComponents(a.get(i), b.get(i))) return false;
+        }
+        return true;
     }
 
     private static int readManaAmount(@Nullable FluidTankCapabilityTrait trait) {

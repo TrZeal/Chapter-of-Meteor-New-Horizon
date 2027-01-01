@@ -8,5 +8,10 @@
   "item.kubejs.naiwa_worker_figurine": "Worker Naiwa Figurine",
   "item.kubejs.incomplete_analog_circuit": "Incomplete Analog Circuit",
   "item.kubejs.incomplete_botania_vial": "Incomplete Botania Brew Vial",
-  "item.kubejs.incomplete_botania_flask": "Incomplete Botania Brew Flask"
+  "item.kubejs.incomplete_botania_flask": "Incomplete Botania Brew Flask",
+  "item.kubejs.four_phase_stardust": "Four-Phase Stardust",
+  "item.kubejs.magic_field_shield_1": "Starweave Magic Field Shield I",
+  "item.kubejs.magic_field_shield_2": "Moonspun Magic Field Shield II",
+  "item.kubejs.magic_field_shield_3": "Cinnabar Magic Field Shield III",
+  "item.kubejs.magic_field_shield_4": "Frostcrown Magic Field Shield IV"
 }

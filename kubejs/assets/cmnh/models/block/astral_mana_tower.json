@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/astral_mana_tower_side",
+    "north": "cmnh:block/astral_mana_tower_front",
+    "south": "cmnh:block/astral_mana_tower_back",
+    "east": "cmnh:block/astral_mana_tower_side",
+    "west": "cmnh:block/astral_mana_tower_side",
+    "up": "cmnh:block/astral_mana_tower_top",
+    "down": "cmnh:block/astral_mana_tower_bottom"
+  }
+}

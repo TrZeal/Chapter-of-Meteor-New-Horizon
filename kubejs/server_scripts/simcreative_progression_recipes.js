@@ -24,10 +24,10 @@ ServerEvents.recipes(event => {
     })
 
     // ─────────────────────────────────────────────────────────────
-    // 开局顺序：现代化工业 Get Started → 气动工艺。
+    // 开局顺序：四路炼钢 → 通用钢机壳 → 气动工艺。
     // 压缩铁块仍可用气动工艺原版的 TNT 爆炸法先拿到；但压力管
     // （几乎所有气动设备、压力室、装配机的起点）需要钢机壳，
-    // 因此必须先在现代化工业里炼出钢并制作钢机壳，气动工艺才能展开。
+    // 因此必须先炼出钢并制作钢机壳，气动工艺才能展开。
     // ─────────────────────────────────────────────────────────────
     event.remove({ output: 'pneumaticcraft:pressure_tube' })
     event.shaped('8x pneumaticcraft:pressure_tube', [
@@ -36,7 +36,7 @@ ServerEvents.recipes(event => {
     ], {
         I: '#c:ingots/compressed_iron',
         G: '#c:glass_blocks',
-        M: 'modern_industrialization:steel_machine_casing'
+        M: 'tfmg:steel_casing'
     })
 
     // ─────────────────────────────────────────────────────────────
@@ -48,7 +48,7 @@ ServerEvents.recipes(event => {
     event.remove({ output: 'ae2:inscriber' })
     event.remove({ output: 'ae2:energy_acceptor' })
 
-    // 关闭应用气动、现代工业化与奥瑞科技的 AE2 越级捷径配方：
+    // 关闭应用气动与奥瑞科技的 AE2 越级捷径配方：
     // 1) 神秘方块只能由外星唱片右键无瑕母岩获得；
     // 2) 印刷电路与三大处理器必须经过真实压印模板与压印器；
     // 3) 充能赛特斯石英必须经过 AE2 充能器；
@@ -66,10 +66,6 @@ ServerEvents.recipes(event => {
         'appliedpneumatics:amadron/emerald_to_fluix_crystal',
         'appliedpneumatics:amadron/emerald_to_item_cell_housing',
         'appliedpneumatics:amadron/emerald_to_sky_stone_block',
-        'modern_industrialization:compat/ae2/calculation_processor',
-        'modern_industrialization:compat/ae2/engineering_processor',
-        'modern_industrialization:compat/ae2/logic_processor',
-        'modern_industrialization:compat/ae2/electrolyzer/ae2_certus_quartz_crystal_to_ae2_charged_certus_quartz_crystal',
         'oritech:laser/compat/ae2/chargedquartz'
     ].forEach(rid => event.remove({ id: rid }))
 
@@ -193,9 +189,9 @@ ServerEvents.recipes(event => {
     }
 
     // ─────────────────────────────────────────────────────────────
-    // 强化箱子 & 精妙背包 × 现代工业化联动：
-    // 1) 气动工艺强化箱子：压缩铁锭 → MI 铁板，石砖墙 → 黑曜石，黑曜石 → MI 钢锭，金粒 → 铁锭
-    // 2) 基础精妙背包：木箱 → 强化箱子，线 → MI 橡胶片（保留 basic_backpack 序列化器）
+    // 强化箱子 & 精妙背包工业联动：
+    // 1) 气动工艺强化箱子：铁板 + 铁锭 + 黑曜石 + 钢锭 + 木箱
+    // 2) 基础精妙背包：木箱 → 强化箱子，线 → 机械动力传动带（早期海带/原始窑/星隙裂口直出，不绕过工业先锋乳胶线）
     // 3) 下界合金背包：锻造台升级材料由下界合金锭改为下界合金块（保留升级序列化器，不丢失背包内容）
     // ─────────────────────────────────────────────────────────────
     if (Platform.isLoaded('pneumaticcraft')) {
@@ -205,11 +201,11 @@ ServerEvents.recipes(event => {
             'WCW',
             'IOI'
         ], {
-            I: 'modern_industrialization:iron_plate',
+            I: 'create:iron_sheet',
             G: '#c:ingots/iron',
             W: '#c:obsidians',
             C: '#c:chests/wooden',
-            O: 'modern_industrialization:steel_ingot'
+            O: '#c:ingots/steel'
         })
     }
 
@@ -224,7 +220,7 @@ ServerEvents.recipes(event => {
                 'LLL'
             ],
             key: {
-                S: { item: 'modern_industrialization:rubber_sheet' },
+                S: { item: 'create:belt_connector' },
                 L: { tag: 'c:leathers' },
                 C: { item: 'pneumaticcraft:reinforced_chest' }
             },
@@ -382,13 +378,13 @@ ServerEvents.recipes(event => {
         N: 'minecraft:nether_star'
     })
 
-    // 五种创造资源单元：在原有 AE2 存储组件与外壳材料之外，按现代工业化真实电路等级递增加入
-    // （I 模拟 LV / II 电子 MV / III 数字 HV / IV 量子 ×1 / V 量子 ×2）。
+    // 五种创造资源单元：在原有 AE2 存储组件与外壳材料之外，按 v0.2.0 五档核心电路等级递增加入
+    // （I 精密构件 / II 气动 PCB / III 奥瑞处理单元 / IV 量子电路 ×1 / V 量子电路 ×2）。
     // 它们各自独立合成，不做“前一级吃后一级”的升级链，方便按顺序收集。
-    const MI_ANALOG = 'modern_industrialization:analog_circuit'
-    const MI_ELECTRONIC = 'modern_industrialization:electronic_circuit'
-    const MI_DIGITAL = 'modern_industrialization:digital_circuit'
-    const MI_QUANTUM = 'modern_industrialization:quantum_circuit'
+    const TIER1_CIRCUIT = 'create:precision_mechanism'
+    const TIER2_CIRCUIT = 'pneumaticcraft:printed_circuit_board'
+    const TIER3_CIRCUIT = 'oritech:processing_unit'
+    const QUANTUM_CIRCUIT = 'kubejs:quantum_circuit'
 
     event.shaped('simcreative:general_disk_1', [
         'QAQ',
@@ -396,7 +392,7 @@ ServerEvents.recipes(event => {
         'QGQ'
     ], {
         Q: QUARTZ_GLASS,
-        A: MI_ANALOG,
+        A: TIER1_CIRCUIT,
         G: 'minecraft:gold_ingot',
         C: 'ae2:cell_component_1k'
     })
@@ -407,7 +403,7 @@ ServerEvents.recipes(event => {
         'QLQ'
     ], {
         Q: QUARTZ_GLASS,
-        E: MI_ELECTRONIC,
+        E: TIER2_CIRCUIT,
         L: 'ae2:logic_processor',
         C: 'ae2:cell_component_4k'
     })
@@ -418,7 +414,7 @@ ServerEvents.recipes(event => {
         'QTQ'
     ], {
         Q: QUARTZ_GLASS,
-        D: MI_DIGITAL,
+        D: TIER3_CIRCUIT,
         T: 'ae2:calculation_processor',
         C: 'ae2:cell_component_16k'
     })
@@ -429,7 +425,7 @@ ServerEvents.recipes(event => {
         'QEQ'
     ], {
         Q: QUARTZ_GLASS,
-        X: MI_QUANTUM,
+        X: QUANTUM_CIRCUIT,
         E: 'ae2:engineering_processor',
         C: 'ae2:cell_component_64k'
     })
@@ -440,7 +436,7 @@ ServerEvents.recipes(event => {
         'QXQ'
     ], {
         Q: QUARTZ_GLASS,
-        X: MI_QUANTUM,
+        X: QUANTUM_CIRCUIT,
         S: 'ae2:quantum_entangled_singularity',
         C: 'ae2:cell_component_256k'
     })
@@ -490,7 +486,7 @@ ServerEvents.recipes(event => {
                 W: EGG_WHITE,
                 P: PCB,
                 B: 'ars_nouveau:bookwyrm_charm',
-                D: MI_ELECTRONIC,
+                D: 'enderio:double_layer_capacitor',
                 N: 'minecraft:nether_star',
                 G: 'simcreative:general_disk_1',
                 C: NAILONG_CTRL_BASE,
@@ -515,7 +511,7 @@ ServerEvents.recipes(event => {
                 K: BROWN_COCONUT,
                 P: PCB,
                 B: 'ars_nouveau:bookwyrm_charm',
-                D: MI_DIGITAL,
+                D: TIER3_CIRCUIT,
                 N: 'minecraft:nether_star',
                 U: 'simcreative:ability_unit',
                 C: NAILONG_CTRL_BASE,
@@ -615,7 +611,7 @@ ServerEvents.recipes(event => {
         { item: 'avaritia:endest_pearl' },
         { item: 'avaritia:record_fragment' },
         { item: 'avaritia:eternal_singularity' },
-        { item: 'modern_industrialization:quantum_circuit' },
+        { item: 'kubejs:quantum_circuit' },
         { item: 'mekanism:pellet_antimatter' },
         { item: 'avaritia_integration:neutron_control_circuit' },
         { item: 'oritech:machine_core_7' },
@@ -718,7 +714,7 @@ ServerEvents.recipes(event => {
     tier3Card('simcreative:module_insight', 'ars_nouveau:source_gem', 'ars_nouveau:jar_of_light', 'pneumaticcraft:entity_tracker_upgrade')
     tier3Card('simcreative:module_satiety', 'create:blaze_cake', 'botania:alfglass_flask', 'botania:rune_of_gluttony')
 
-    // 第二梯队（终末工作台 7×7，tier 3）：水晶矩阵 + 钻石晶格 + MI 量子电路 + 主题核心
+    // 第二梯队（终末工作台 7×7，tier 3）：水晶矩阵 + 钻石晶格 + 量子电路 + 主题核心
     const tier2Pattern = [
         ' DCECD ',
         'DGTQTGD',
@@ -734,7 +730,7 @@ ServerEvents.recipes(event => {
         G: 'minecraft:netherite_ingot',
         M: 'minecraft:nether_star',
         X: 'ae2:engineering_processor',
-        Q: MI_QUANTUM,
+        Q: QUANTUM_CIRCUIT,
         T: theme,
         E: e,
         F: f,
@@ -751,7 +747,7 @@ ServerEvents.recipes(event => {
 
     tier2Card(
         'simcreative:module_instant_mine',
-        'modern_industrialization:titanium_plate',
+        'oritech:duratium_ingot',
         'oritech:portable_laser',
         'botania:terra_shatterer',
         'mekanism:atomic_disassembler'
@@ -781,7 +777,7 @@ ServerEvents.recipes(event => {
     const tier1Card = (result, theme, f, e) => shapedTableTier(4, result, tier1Pattern, {
         G: 'ae2:quartz_glass',
         O: 'minecraft:obsidian',
-        S: 'modern_industrialization:steel_plate',
+        S: 'immersiveengineering:plate_steel',
         P: 'ae2:engineering_processor',
         D: 'minecraft:diamond',
         X: 'avaritia:infinity_catalyst',
@@ -796,15 +792,16 @@ ServerEvents.recipes(event => {
 
     // 终局：在 Re-Avaritia 9×9 终焉工作台（tier 4）满格锻造「通用创造单元」。
     // 核心：全部 9 张权能卡 + 4 个创造资源单元 V + 2 个创造权能单元，
-    // 外加无尽锭 ×20、无尽催化剂 ×12、MI 量子电路 ×8、永恒无尽控制电路 ×2、水晶矩阵块 ×8、中子齿轮 ×8、
-    // 量子纠缠奇点 ×4、奥术 ME 控制器 ×2、量子机器外壳 ×2，共 81 格满格终焉合成。
+    // 外加无尽锭 ×20、无尽催化剂 ×12、量子电路 ×8、深空校准无尽电路 ×2（方案 B 第二次汇流，不卡戴森球）、
+    // 水晶矩阵块 ×8、中子齿轮 ×8、量子纠缠奇点 ×4、奥术 ME 控制器 ×2、量子机壳 ×2，共 81 格满格终焉合成。
     event.remove({ output: 'simcreative:creative_unit' })
     const FINALE_CTRL = Platform.isLoaded('arcanegrid')
         ? 'arcanegrid:controller'
-        : 'modern_industrialization:quantum_machine_casing'
-    const INFINITY_CIRCUIT = Item.exists('avaritia_integration:infinity_control_circuit')
-        ? 'avaritia_integration:infinity_control_circuit'
-        : MI_QUANTUM
+        : 'kubejs:quantum_casing'
+    if (!Item.exists('kubejs:calibrated_infinity_circuit')) {
+        throw new Error('[simcreative_progression_recipes] Missing required item: kubejs:calibrated_infinity_circuit')
+    }
+    const CALIBRATED_INFINITY_CIRCUIT = 'kubejs:calibrated_infinity_circuit'
     cardTable(
         'simcreative:creative_unit',
         [
@@ -834,10 +831,10 @@ ServerEvents.recipes(event => {
             X: 'avaritia:infinity_catalyst',
             C: 'avaritia:crystal_matrix',
             G: 'avaritia:neutron_gear',
-            Q: MI_QUANTUM,
-            Z: INFINITY_CIRCUIT,
+            Q: QUANTUM_CIRCUIT,
+            Z: CALIBRATED_INFINITY_CIRCUIT,
             K: FINALE_CTRL,
-            W: 'modern_industrialization:quantum_machine_casing',
+            W: 'kubejs:quantum_casing',
             E: 'ae2:quantum_entangled_singularity'
         }
     )

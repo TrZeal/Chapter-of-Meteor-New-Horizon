@@ -54,9 +54,11 @@ public final class AutoDomainPayload {
 
     private static void encodeOpen(FriendlyByteBuf b, OpenScreen p) {
         b.writeBlockPos(p.gatePos());
-        b.writeVarInt(p.domains().size());
-        for (DomainLobbyPayload.DomainView d : p.domains()) {
-            DomainLobbyPayload.writeDomainView(b, d);
+        List<DomainLobbyPayload.DomainView> domains = p.domains() == null ? List.of() : p.domains();
+        int dc = Math.min(DomainLobbyPayload.MAX_DOMAINS, domains.size());
+        b.writeVarInt(dc);
+        for (int i = 0; i < dc; i++) {
+            DomainLobbyPayload.writeDomainView(b, domains.get(i));
         }
         writeStr(b, p.selectedDomainId());
         b.writeVarInt(p.selectedTier());
@@ -71,7 +73,7 @@ public final class AutoDomainPayload {
 
     private static OpenScreen decodeOpen(FriendlyByteBuf b) {
         BlockPos gatePos = b.readBlockPos();
-        int dc = Math.min(128, Math.max(0, b.readVarInt()));
+        int dc = DomainLobbyPayload.readBoundedCount(b, DomainLobbyPayload.MAX_DOMAINS, "auto_domains");
         List<DomainLobbyPayload.DomainView> domains = new ArrayList<>(dc);
         for (int i = 0; i < dc; i++) {
             domains.add(DomainLobbyPayload.readDomainView(b));

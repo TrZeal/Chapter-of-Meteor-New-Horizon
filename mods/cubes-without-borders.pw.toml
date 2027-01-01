@@ -1,6 +1,6 @@
 name = "Cubes Without Borders"
 filename = "cwb-5.0.0+1.21.0.neoforge.jar"
-side = "both"
+side = "client"
 
 [download]
 hash-format = "sha512"

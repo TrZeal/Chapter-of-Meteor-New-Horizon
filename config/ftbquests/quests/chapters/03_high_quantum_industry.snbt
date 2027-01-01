@@ -1,9 +1,9 @@
 {
-  id: "55A18A040D42FDC5",
+  id: "1B3F9DC5A0420E1A",
   filename: "03_high_quantum_industry",
   title: "高中：电力与量子工业",
   icon: {
-    id: "modern_industrialization:quantum_circuit"
+    id: "kubejs:quantum_circuit"
   },
   group: "00D8BCA6BBC1F065",
   order_index: 2,
@@ -14,713 +14,1085 @@
   quests: [
     {
       id: "77DCC2DA529F2111",
-      title: "低压电力",
+      title: "三阶核心",
       description: [
-        "迈入高中阶段后，&b现代工业化（MI）&r与&6奥瑞科技（Oritech）&r正式进入六阶交替共生节奏：",
-        "",
-        "1、&e双线分工&r：MI 蒸汽涡轮三件套与奥瑞电炉/碎片锻造机不可用——&6发电与高阶合金交由奥瑞&r，&b精密零件加工与高温冶炼交由 MI&r；",
-        "2、&a起步链路&r：先用 MI 钢机壳、青铜齿轮与模拟电路造出奥瑞&e原始机器核心、磁力线圈、马达、基础发电机、铸造器与装配器&r，在奥瑞铸造器炼出&b坚金锭&r，即可合成 MI &7基础机器机壳&r；",
-        "3、&d直连供电&r：奥瑞基础发电机、生物发电机或蒸汽引擎接上电缆即可按 &e1 EU = 10 FE&r 直接为 MI 低压机器供电。"
+        "先用铸造器备齐坚金和琥珀金。两枚二阶核心、四枚坚金锭、两张印刷电路板和一枚精密构件可装出三阶核心。"
       ],
       icon: {
-        id: "modern_industrialization:electric_furnace"
+        id: "oritech:machine_core_3"
       },
       tasks: [
         {
-          id: "69990CB00C5F23CA",
+          id: "7103000000000011",
           type: "item",
-          item: "oritech:basic_generator_block",
-          title: "基础发电机"
+          item: "oritech:adamant_ingot",
+          title: "坚金锭"
         },
         {
-          id: "1C06D52AFF0A457D",
+          id: "7103000000000012",
           type: "item",
-          item: "modern_industrialization:electric_furnace",
-          title: "电炉"
+          item: "oritech:machine_core_3",
+          title: "三阶机器核心"
         }
       ],
       rewards: [
         {
+          id: "7103000000000013",
           type: "xp",
-          xp: 25,
-          id: "17ADD0AF27A581DA"
+          xp: 20
         }
       ],
-      x: -12.50,
+      x: -9.50,
       y: 0.00,
       shape: "hexagon",
       size: 2.0,
-      min_width: 390,
+      min_width: 380,
       dependencies: ["2D7F1A79F084BC7E", "7E0100000000000D"]
     },
     {
-      id: "0B8DD6C43FAC9EAD",
-      title: "LV 电动加工线",
+      id: "604CC6740A5711AE",
+      title: "重型机壳与中阶电路",
       description: [
-        "将蒸汽时代的研磨、压缩、线材轧机、切割与搅拌全面升级为电动单机，彻底摆脱蒸汽管道并接入奥术 ME 网络：",
+        "备齐&e重型机械机壳&r、气动&b印刷电路板&r与末影接口&6双层电容&r，即可全面解锁通用机械钢质机壳、高级控制电路、中型星穹温室与中型五合一输入总成。",
         "",
-        "·&b自动样板产线&r：在每台机器背面贴上 AE2 样板供应器，并用 MI 扳手调好自动输出面，把金属板、杆、环、线材、转子、螺栓与合金粉全部编成处理样板；",
-        "·&e连续加工加速&r：MI 机器持续运行同一配方会自动叠加效率倍率（越来越快），大宗基础零件（钢板、铜线、白铜线）建议专机专做并用抽屉/ME 接口缓冲。"
+        "·&b电容梯队&r：末影接口的基础、双层与八倍电容贯穿高中至终局的高功率设备与七阶汇流，建议早早接入自动合成。"
       ],
       icon: {
-        id: "modern_industrialization:electric_wiremill"
+        id: "tfmg:heavy_machinery_casing"
       },
       tasks: [
         {
-          id: "6A6E1CEE89339EBE",
+          id: "7103000000000021",
           type: "item",
-          item: "modern_industrialization:electric_macerator",
-          title: "电动研磨机"
+          item: "tfmg:heavy_machinery_casing",
+          title: "重型机械机壳"
         },
         {
-          id: "43D22BC371225DFB",
+          id: "7103000000000022",
           type: "item",
-          item: "modern_industrialization:electric_compressor",
-          title: "电动压缩机"
-        },
-        {
-          id: "7DDEE82679061797",
-          type: "item",
-          item: "modern_industrialization:electric_wiremill",
-          title: "电动线材轧机"
-        },
-        {
-          id: "33FC867CAD307239",
-          type: "item",
-          item: "modern_industrialization:electric_cutting_machine",
-          title: "电动切割机"
-        },
-        {
-          id: "0EB7743BD64DFD21",
-          type: "item",
-          item: "modern_industrialization:electric_mixer",
-          title: "电动搅拌机"
+          item: "enderio:double_layer_capacitor",
+          title: "双层电容"
         }
       ],
       rewards: [
         {
+          id: "7103000000000023",
           type: "xp",
-          xp: 10,
-          id: "71EB87698D2873DF"
+          xp: 25
         }
       ],
-      x: -10.00,
-      y: -2.00,
-      shape: "gear",
-      size: 1.5,
-      min_width: 370,
-      dependencies: ["77DCC2DA529F2111"]
-    },
-    {
-      id: "6258247EEF12708C",
-      title: "电动打包与拆包机",
-      description: [
-        "MI 后期不可或缺的两台结构整理机：",
-        "",
-        "·&e电动打包机&r：高效压合双层金属锭（制造双层板的前置）、金属块、压缩原料以及各类复合零件组；",
-        "·&b电动拆包机&r：将金属块、双层锭或包装组件自动拆回散料；与压缩抽屉配合使用时，可极大减少 AE2 样板数量。"
-      ],
-      icon: {
-        id: "modern_industrialization:electric_packer"
-      },
-      tasks: [
-        {
-          id: "5E51BC55C1ED9142",
-          type: "item",
-          item: "modern_industrialization:electric_packer",
-          title: "电动打包机"
-        },
-        {
-          id: "3B1F447169FE9137",
-          type: "item",
-          item: "modern_industrialization:electric_unpacker",
-          title: "电动拆包机"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "7DA27CAEAC70FDC8"
-        }
-      ],
-      x: -10.00,
-      y: 0.00,
-      min_width: 350,
-      dependencies: ["77DCC2DA529F2111"]
-    },
-    {
-      id: "7A10000000000001",
-      title: "电动装配机",
-      description: [
-        "本包高产工业与跨模组加速的第一核心机器（合成时需融入奥瑞装配器与奥瑞马达）：",
-        "",
-        "1、&b本包省料翻倍红利&r：在 MI 装配机内可省料自动压制各级电路板、机壳、马达与机械臂，更能将&e五阶星穹秘境秘钥产量翻倍至 4 枚&r、升阶古遗物经验，还能用 2 奥术锭 + 2 红石 + 1 奥术源质直出 &e4× 奥术齿轮&r；",
-        "2、&d跳产捷径&r：配合后续获得的奥术齿轮、原始精粹或古遗物经验，可在装配机内直接跳产 2× MV 电子电路、4× 涡轮超频升级与批量机械秘术符文。"
-      ],
-      icon: {
-        id: "modern_industrialization:assembler"
-      },
-      tasks: [
-        {
-          id: "7A10000000000102",
-          type: "item",
-          item: "modern_industrialization:assembler",
-          title: "装配机"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 15,
-          id: "7A10000000000103"
-        }
-      ],
-      x: -10.00,
-      y: 2.00,
+      x: -7.00,
+      y: -2.50,
       shape: "gear",
       size: 1.5,
       min_width: 380,
       dependencies: ["77DCC2DA529F2111"]
-    },
-    {
-      id: "035C08A0EA941146",
-      title: "电力高炉",
-      description: [
-        "贯穿整个高中时代的多方块高温电炉，需要按材质分段升级线圈与能源仓：",
-        "",
-        "1、&d本包跨脉冶金门槛&r：炉体合成需融合灵灾&b魂染钢锭&r、诡厄巫法&7诅咒金属锭&r、奥瑞 2 阶机器核心与 I 阶星穹秘境产出的&f古遗物经验-常见级&r（拿到首批精魂与灵质后可在奥瑞铸造炉翻倍量产魂染钢与诅咒金属）；",
-        "2、&e三阶段升温路线&r：LV 阶段装&e白铜线圈&r即可烧出首批&b铝锭&r与&7硅锭&r；中后期换装&6康铜线圈&r与 HV 能源仓解锁&b不锈钢与钛金属&r；终局换装更高阶线圈冶炼钨、铱等重金属。"
-      ],
-      icon: {
-        id: "modern_industrialization:electric_blast_furnace"
-      },
-      tasks: [
-        {
-          id: "6E9AA020158FF41C",
-          type: "item",
-          item: "modern_industrialization:electric_blast_furnace",
-          title: "电力高炉"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 20,
-          id: "5914898FEFBB6287"
-        }
-      ],
-      x: -7.50,
-      y: 0.00,
-      shape: "gear",
-      size: 1.5,
-      min_width: 390,
-      dependencies: ["0B8DD6C43FAC9EAD", "6258247EEF12708C", "7A10000000000001"]
-    },
-    {
-      id: "4780B95A89B19E48",
-      title: "电力高炉持续供电",
-      description: [
-        "&7电力高炉冶炼铝、硅、不锈钢与钛金属时持续耗电较高，运行中途一旦断电会导致当前配方进度持续倒退；建议在电高炉能源仓前串联奥瑞便携/大型能量存储做缓冲，必要时为同座电高炉安装 2 个能源仓并联供电。"
-      ],
-      icon: {
-        id: "ftbquests:book"
-      },
-      tasks: [
-        {
-          id: "5849BF1D0743BD0C",
-          type: "checkmark",
-          title: "明白"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 5,
-          id: "23BAF555AF01C6A5"
-        }
-      ],
-      x: -7.50,
-      y: -2.50,
-      shape: "circle",
-      min_width: 350,
-      dependencies: ["035C08A0EA941146"],
-      optional: true
-    },
-    {
-      id: "604CC6740A5711AE",
-      title: "MV 电子电路",
-      description: [
-        "第二代 MV 级核心电路板，也是同步解锁&b通用机械后期产线&r与&d大学圆墩墩奶龙核心&r的枢纽：",
-        "",
-        "1、&b常规共生路线&r：用 MI 电高炉炼出的铝板先造出奥瑞&e3 阶核心、离心机与激光臂&r，取得&b奥瑞处理单元与硅片&r后配二极管、晶体管与模拟电路封装；",
-        "2、&6机械秘术跳产捷径&r：若走铁魔法/灾变法术书路线，在 MI 装配机用 &e2× 奥术齿轮 + 电子电路板 + 奥瑞硅片&r可直接跳产 &e2× MV 电子电路&r，大幅减负；",
-        "3、&a同步解锁&r：做出铝板与 MV 电子电路后，通用机械的&7钢质机壳、高级控制电路与多倍矿产线&r随即全面开放。"
-      ],
-      icon: {
-        id: "modern_industrialization:electronic_circuit"
-      },
-      tasks: [
-        {
-          id: "26BA210E63E94180",
-          type: "item",
-          item: "modern_industrialization:electronic_circuit",
-          title: "电子电路"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 15,
-          id: "7C8388D70BD447C5"
-        }
-      ],
-      x: -5.00,
-      y: 0.00,
-      shape: "gear",
-      size: 1.5,
-      min_width: 390,
-      dependencies: ["035C08A0EA941146"]
-    },
-    {
-      id: "05A298890DACEAAC",
-      title: "中压电网",
-      description: [
-        "正式步入 MV 中压工业时代，工业与魔法多方块从此全面起飞：",
-        "",
-        "·&b共生合成&r：&b进阶机器外壳&r需融合奥瑞&d通量晶体&r与&e3 阶机器核心&r，以及 MI MV 电子电路与硅电池；",
-        "·&6动力升级&r：接入奥瑞&e燃料发电机&r（烧精炼厂柴油/涡轮燃料）或&b机械动力/通用机械乙烯燃气机&r输出澎湃 MV 电力；",
-        "·&a秘境与温室协同&r：此时已具备打造&6V 阶终焉秘钥&r（不锈钢+电子电路+工程处理器+下界合金锭）与升级&d星穹温室&r全套高产农场的工业基础。"
-      ],
-      icon: {
-        id: "modern_industrialization:advanced_machine_hull"
-      },
-      tasks: [
-        {
-          id: "25B33EADADA790D8",
-          type: "item",
-          item: "oritech:fuel_generator_block",
-          title: "燃料发电机"
-        },
-        {
-          id: "36537EBCB898715C",
-          type: "item",
-          item: "modern_industrialization:advanced_machine_hull",
-          title: "进阶机器外壳"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 30,
-          id: "1E71BEC7CF93D9AE"
-        }
-      ],
-      x: -2.50,
-      y: 0.00,
-      shape: "hexagon",
-      size: 1.75,
-      min_width: 390,
-      dependencies: ["604CC6740A5711AE"]
-    },
-    {
-      id: "229D9857E666EB54",
-      title: "电压等级隔离",
-      description: [
-        "&7现代工业化的 LV、MV、HV、EV 电缆与能源仓按电压等级严格隔离，不能直接混接；升压改造时请更换同级电缆或串联对应等级的变压器。若使用奥瑞能量线缆/超导体或通用机械通用线缆直接接入 MI 机器与多方块能源仓，同样需确保能源仓本身已升至配方所需电压。"
-      ],
-      icon: {
-        id: "ftbquests:book"
-      },
-      tasks: [
-        {
-          id: "0B8D864E495B5009",
-          type: "checkmark",
-          title: "明白"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 5,
-          id: "1D52F9D180B07D1B"
-        }
-      ],
-      x: -2.50,
-      y: -2.50,
-      shape: "circle",
-      min_width: 360,
-      dependencies: ["05A298890DACEAAC"],
-      optional: true
-    },
-    {
-      id: "70E3203E8F5383B5",
-      title: "蒸馏室与柴油发电",
-      description: [
-        "石化化工与大功率供电的基石：",
-        "",
-        "1、&6原油分馏&r：用石油钻机抽采地底原油（或接入奥瑞油井），经蒸馏室与多方块蒸馏塔裂解出轻油、重油、石脑油与硫酸副产物，逐步加氢精制成高热值&e柴油与强化柴油&r；",
-        "2、&b多线复用&r：石脑油裂解产出的乙烯与丙烯既是 MI 聚乙烯塑料基板的母料，也可为全基地提供稳定高功率柴油发电。"
-      ],
-      icon: {
-        id: "modern_industrialization:distillery"
-      },
-      tasks: [
-        {
-          id: "6B0AB6CB4CF584E0",
-          type: "item",
-          item: "modern_industrialization:distillery",
-          title: "蒸馏室"
-        },
-        {
-          id: "41A54492235DCDF2",
-          type: "item",
-          item: "modern_industrialization:diesel_bucket",
-          title: "柴油桶"
-        },
-        {
-          id: "3851C2ADDFB4C4EC",
-          type: "item",
-          item: "modern_industrialization:lv_diesel_generator",
-          title: "低压柴油发电机"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 15,
-          id: "5F2BB45E292C59C9"
-        }
-      ],
-      x: -2.50,
-      y: 2.50,
-      min_width: 370,
-      dependencies: ["05A298890DACEAAC"]
-    },
-    {
-      id: "19C6C9940CD6E2FC",
-      title: "化学反应釜与电解机",
-      description: [
-        "中压化工与本包跨脉魔导提纯的两大主力设备：",
-        "",
-        "1、&b工业核心化工&r：聚合聚乙烯塑料、调配硫酸与盐酸、合成四氯化钛等冶钛前体，以及批量电解铝土矿、水与盐水产出铝、氢、氧与氯；",
-        "2、&d本包秘术化工红利&r：在 MI 化学反应釜中，诡厄&7灵质&r配奥术源质可量产 &e2× 铁魔法稀有墨水&r，&5暗影精粹&r配奥术源质可量产 &e2× 史诗墨水&r；下界炽焰炼狱采集的&c冷却的岩浆块&r配灵质与烈焰粉可一次提纯出 &e4× 铁魔法灰烬源质&r！"
-      ],
-      icon: {
-        id: "modern_industrialization:chemical_reactor"
-      },
-      tasks: [
-        {
-          id: "4C0BE8B99F434AEF",
-          type: "item",
-          item: "modern_industrialization:chemical_reactor",
-          title: "化学反应釜"
-        },
-        {
-          id: "4CCBD3226708BF13",
-          type: "item",
-          item: "modern_industrialization:electrolyzer",
-          title: "电解机"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 15,
-          id: "26D6F65AC1965757"
-        }
-      ],
-      x: 0.00,
-      y: -1.50,
-      min_width: 390,
-      dependencies: ["70E3203E8F5383B5"]
     },
     {
       id: "6A4A1B2874A0F773",
-      title: "HV 数字电路",
+      title: "奥瑞处理单元",
       description: [
-        "依托聚乙烯塑料基板与精密逻辑门封装而成的第三代 HV 电路板，串联全包四条中后期关键产线：",
+        "在奥瑞装配器中用塑料片、碳纤维丝、琥珀金与气动印刷电路板组装的三档核心电子件——&b奥瑞处理单元&r。",
         "",
-        "·升级 MI 高压电网、解锁奥瑞&e5 阶机器核心&r与通用机械&b精英控制电路&r；",
-        "·铸造&6自动化秘境之门&r与&b秘境自动机器人&r（开启无人值守刷本产线）；",
-        "·锻造大学《权能纪元》的&c肌肉奶龙核心&r与&b创造资源单元 III&r。"
+        "它同时用于通用机械精英控制电路、大型星穹温室、大型输入总成、肌肉奶龙核心以及高阶计算引擎。"
       ],
       icon: {
-        id: "modern_industrialization:digital_circuit"
+        id: "oritech:processing_unit"
       },
       tasks: [
         {
-          id: "6598FCF58D45B93C",
+          id: "7103000000000031",
           type: "item",
-          item: "modern_industrialization:digital_circuit",
-          title: "数字电路"
+          item: "oritech:processing_unit",
+          title: "处理单元"
         }
       ],
       rewards: [
         {
-          type: "xp",
-          xp: 20,
-          id: "189D68968E2AB118"
-        }
-      ],
-      x: 0.00,
-      y: 1.50,
-      shape: "gear",
-      size: 1.5,
-      min_width: 380,
-      dependencies: ["70E3203E8F5383B5"]
-    },
-    {
-      id: "6162CAF329894856",
-      title: "高压电网",
-      description: [
-        "HV 高压工业与核电启航的里程碑：",
-        "",
-        "1、&b共生机壳&r：结合 MI 不锈钢、HV 数字电路与奥瑞&d坚钢锭&r、&b通量门&r铸造&6涡轮机器外壳&r（诡厄灾变「原始精粹」配钛板与数字电路更可在 MI 装配机直出 4× 涡轮超频升级）；",
-        "2、&6解锁奥瑞核电&r：以涡轮机器外壳为基底，融入 Alex 的洞穴&a毒化铀晶&r、诡厄&8黑暗金属锭&r与 III 阶&b古遗物经验&r即可造出奥瑞核反应堆控制器；",
-        "3、&e电高炉升压&r：为电力高炉换装康铜线圈与 HV 能源仓，立即开启钛金属冶炼！"
-      ],
-      icon: {
-        id: "modern_industrialization:turbo_machine_hull"
-      },
-      tasks: [
-        {
-          id: "1697B1EC0F18B4A8",
+          id: "7103000000000032",
           type: "item",
-          item: "oritech:flux_gate",
-          title: "通量门"
+          item: "minecraft:redstone",
+          count: 16
         },
         {
-          id: "08148A358024831B",
-          type: "item",
-          item: "modern_industrialization:turbo_machine_hull",
-          title: "涡轮机器外壳"
-        }
-      ],
-      rewards: [
-        {
+          id: "7103000000000033",
           type: "xp",
-          xp: 30,
-          id: "45A71ACAEC4A4A79"
+          xp: 25
         }
       ],
-      x: 2.50,
-      y: 0.00,
-      shape: "hexagon",
-      size: 1.75,
-      min_width: 390,
-      dependencies: ["19C6C9940CD6E2FC", "6A4A1B2874A0F773"]
+      x: -7.00,
+      y: 5.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["77DCC2DA529F2111"]
     },
     {
       id: "590B6887F719C98C",
-      title: "钛锭与钛板",
+      title: "原子锻炉",
       description: [
-        "经四氯化钛在化学反应釜还原成热钛锭、再经真空冷冻机冷却定型的轻质高强金属：",
-        "",
-        "·&b工业核心&r：制造 EV 超高压机壳、通用机械&e数字型采矿机&r以及&6自动化秘境之门 / 秘境自动机器人&r的骨干板材；",
-        "·&d多元来源&r：除 MI 采石场与化工还原外，神秘学四阶&d矿脉领主魔王&r维度矿井与&6星渊无尽首次突破第 5 层&r里程碑均可直接收获钛矿与钛锭。"
+        "把激光臂对准锻炉并供电，做出坚钢锭和首枚高级计算引擎。另备四阶核心，石化与生物两条线都要用。"
       ],
       icon: {
-        id: "modern_industrialization:titanium_ingot"
+        id: "oritech:duratium_ingot"
       },
       tasks: [
         {
-          id: "3894254F97C9CDF4",
+          id: "7103000000000041",
           type: "item",
-          item: "modern_industrialization:titanium_ingot",
-          title: "钛锭"
+          item: "oritech:atomic_forge_block",
+          title: "原子锻炉"
         },
         {
-          id: "6F01BF9111B4C98C",
+          id: "7103000000000042",
           type: "item",
-          item: "modern_industrialization:titanium_plate",
-          title: "钛板"
+          item: "oritech:duratium_ingot",
+          title: "坚钢锭"
+        },
+        {
+          id: "7103000000000043",
+          type: "item",
+          item: "oritech:advanced_computing_engine",
+          title: "高级计算引擎"
         }
       ],
       rewards: [
         {
+          id: "7103000000000044",
           type: "xp",
-          xp: 20,
-          id: "3CA6186681F7EFBE"
+          xp: 30
         }
       ],
-      x: 5.00,
+      x: -4.50,
       y: 0.00,
       shape: "gear",
       size: 1.5,
-      min_width: 380,
-      dependencies: ["6162CAF329894856"]
+      min_width: 390,
+      dependencies: ["604CC6740A5711AE", "6A4A1B2874A0F773"]
     },
     {
-      id: "7A10000000000010",
-      title: "超高压处理器与机壳",
+      id: "7103000000000050",
+      title: "五阶石化路线",
       description: [
-        "第四代 EV 超高压时代的核心组件：",
+        "五阶机器核心开放&6石化&r与&a生物&r两条独立路线，任选其一即可起步突破五阶，互不前置卡死：",
         "",
-        "·&d处理单元&r：将数字电路进一步集成封装，同时也是锻造奥瑞最高规格&e7 阶终极机器核心&r的必需零件；",
-        "·&b高度进阶机器外壳&r：需融入奥瑞&6充能合金锭&r与&b超导体&r，正式叩开内爆压缩、MI 核裂变反应堆与超高压工业之门。"
+        "·&6石化路线&r：搭建 TFMG 抽油机与精馏塔产出&e石脑油&r，先装满一桶石脑油交验，再倒回储罐；制造第一枚石化五阶核心在搅拌盆加热混合只需 &e50 mB&r 石脑油，七阶汇流再留 &e100 mB&r。"
       ],
       icon: {
-        id: "modern_industrialization:processing_unit"
+        id: "tfmg:naphtha_bucket"
       },
       tasks: [
         {
-          id: "7A10000000000104",
+          id: "7103000000000051",
           type: "item",
-          item: "modern_industrialization:processing_unit",
-          title: "处理单元"
+          item: "tfmg:steel_mechanism",
+          title: "钢铁构件"
         },
         {
-          id: "7A10000000000105",
+          id: "7103000000000052",
           type: "item",
-          item: "modern_industrialization:highly_advanced_machine_hull",
-          title: "高度进阶机器外壳"
+          item: "tfmg:naphtha_bucket",
+          title: "石脑油桶"
         }
       ],
       rewards: [
         {
+          id: "7103000000000053",
           type: "xp",
-          xp: 25,
-          id: "7A10000000000106"
+          xp: 25
         }
       ],
-      x: 7.50,
-      y: 0.00,
+      x: -0.50,
+      y: -3.00,
       shape: "gear",
-      size: 1.5,
       min_width: 380,
       dependencies: ["590B6887F719C98C"]
     },
     {
-      id: "06B98DFA62387667",
-      title: "内爆压缩机",
+      id: "7103000000000060",
+      title: "五阶生物路线",
       description: [
-        "消耗工业 TNT 在瞬时冲击波下压合超高密度金属的重型多方块：",
+        "偏好生物化工的玩家可选择工业先锋线直接跨入五阶，无需先铺石油精馏塔：",
         "",
-        "·用于将钨粉、铱粉与混合铱块瞬间烧结成型为&7钨锭、铱板与超密合金&r，是制造奥瑞 7 阶核心与 MI 量子机壳的必经门槛；",
-        "·工业 TNT 建议在化工线自动化量产（配甲苯与硝酸），并可用&6星渊无尽第 10/15 层首次突破奖励&r提前收获钨锭与铱锭减负。"
+        "·&a生物路线&r：通过流体提取器、乳胶加工单元、化学溶解室与生物屠宰场产出&d粉红史莱姆&r并升级出&e高级机器框架&r，在工作台配四阶核心、高级计算引擎、坚金锭与处理单元直接拼装&b五阶机器核心&r。"
       ],
       icon: {
-        id: "modern_industrialization:implosion_compressor"
+        id: "industrialforegoing:machine_frame_advanced"
       },
       tasks: [
         {
-          id: "5D075A9FE9DB648B",
+          id: "7103000000000061",
           type: "item",
-          item: "modern_industrialization:implosion_compressor",
-          title: "内爆压缩机"
+          item: "industrialforegoing:dissolution_chamber",
+          title: "化学溶解室"
+        },
+        {
+          id: "7103000000000062",
+          type: "item",
+          item: "industrialforegoing:machine_frame_advanced",
+          title: "高级机器框架"
         }
       ],
       rewards: [
         {
+          id: "7103000000000063",
           type: "xp",
-          xp: 20,
-          id: "74F6606C09F51BE2"
+          xp: 25
         }
       ],
-      x: 10.00,
-      y: -1.50,
-      min_width: 370,
-      dependencies: ["7A10000000000010"]
+      x: -0.50,
+      y: 3.00,
+      shape: "gear",
+      min_width: 380,
+      dependencies: ["590B6887F719C98C"]
     },
     {
-      id: "194A56B854F0A46E",
-      title: "核反应堆",
+      id: "7103000000000070",
+      title: "五阶分流",
       description: [
-        "MI 多方块核裂变反应堆，承担超高功率蒸汽发电与量子核素辐照双重使命：",
-        "",
-        "1、&e核素产线&r：通过铀燃料棒与中子吸收/慢化排布辐照制备&d钚与高阶核电池&r，是锻造量子机械框架的必经材料；",
-        "2、&a铀料捷径&r：Alex 的洞穴毒化洞穴（或星穹秘境 V 阶撼地斯拉征讨本）产出的&a毒化铀晶&r，可在 MI 机器直接转化为 &e4× 黄饼或 2× MI 铀燃料棒&r；放棒前务必先接足冷却流体与导热隔板。"
+        "石化和生物任选一条先做五阶。给航电和六阶各留一枚，另一条生产线要在七阶之前补齐。"
       ],
       icon: {
-        id: "modern_industrialization:nuclear_reactor"
+        id: "oritech:machine_core_5"
       },
       tasks: [
         {
-          id: "3E8864A4B70C183D",
+          id: "7103000000000071",
           type: "item",
-          item: "modern_industrialization:nuclear_reactor",
-          title: "核反应堆"
+          item: "oritech:machine_core_5",
+          title: "五阶机器核心"
         }
       ],
       rewards: [
         {
+          id: "7103000000000073",
           type: "xp",
-          xp: 25,
-          id: "79F38027C469C077"
+          xp: 30
         }
       ],
-      x: 10.00,
-      y: 1.50,
+      x: -0.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.5,
       min_width: 390,
-      dependencies: ["7A10000000000010"]
+      dependencies: ["7103000000000050", "7103000000000060"],
+      dependency_requirement: "one_completed"
     },
     {
-      id: "1A04A1E730250E49",
-      title: "量子机器外壳",
+      id: "7103000000000080",
+      title: "六阶核心",
       description: [
-        "融汇铱材、超导算力与全包多脉结晶铸就的工业之巅：",
+        "选用坚钢、魂染钢或异律石工艺将五阶核心升阶为&b六阶机器核心&r。",
         "",
-        "·&b量子机器外壳&r直接承载量子级设备，而将其进一步封装为&d量子机械框架（Quantum Machine Hull）&r时，需汇入奥瑞&e7 阶终极机器核心&r、原始洞穴&6地质碎片&r、铁魔法&b秘银锭&r、灵灾&5恶念白镴锭&r与 IV 阶&d古遗物经验-传奇级&r——标志全线科技与魔导正式跨入量子纪元。"
+        "地面升阶六阶与升空小队前往月球、火星采集星际导航片可以同时推进，在七阶核心汇流。"
       ],
       icon: {
-        id: "modern_industrialization:quantum_machine_casing"
+        id: "oritech:machine_core_6"
       },
       tasks: [
         {
-          id: "365F4FA3C232CCC0",
+          id: "7103000000000072",
           type: "item",
-          item: "modern_industrialization:quantum_machine_casing",
-          title: "量子机器外壳"
+          item: "oritech:machine_core_6",
+          title: "六阶机器核心"
         }
       ],
       rewards: [
         {
+          id: "7103000000000084",
           type: "xp",
-          xp: 30,
-          id: "26B25EB5156CB090"
+          xp: 35
         }
       ],
-      x: 12.50,
+      x: 1.50,
       y: 0.00,
       shape: "gear",
-      size: 1.75,
+      size: 1.5,
+      min_width: 400,
+      dependencies: ["7103000000000070"]
+    },
+    {
+      id: "7103000000000090",
+      title: "魔导印制件",
+      description: [
+        "融合实用拓展与机械动力附魔工业的魔导基板：用原子重构机与充能基座把钻石水晶升阶为&b强化钻石水晶&r，再于搅拌盆加热混合奥瑞处理单元、强化钻石水晶与 270 mB 液态经验，一次产出 4 份&d魔导印制件&r。",
+        "",
+        "·&a核心分工&r：魔导印制件专用于构筑&d量子机壳&r以及高级计算引擎的 2× 高产旁路，常规量产量子电路时不会逐批消耗。"
+      ],
+      icon: {
+        id: "kubejs:arcane_printed_matrix"
+      },
+      tasks: [
+        {
+          id: "7103000000000091",
+          type: "item",
+          item: "actuallyadditions:empowered_diamatine_crystal",
+          title: "强化钻石水晶"
+        },
+        {
+          id: "7103000000000092",
+          type: "item",
+          item: "kubejs:arcane_printed_matrix",
+          title: "魔导印制件"
+        }
+      ],
+      rewards: [
+        {
+          id: "7103000000000093",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 6.50,
+      y: 5.00,
+      shape: "gear",
+      size: 1.5,
       min_width: 390,
-      dependencies: ["06B98DFA62387667", "194A56B854F0A46E"]
+      dependencies: ["6A4A1B2874A0F773"]
+    },
+    {
+      id: "7103000000000100",
+      title: "七阶汇流",
+      description: [
+        "将六阶核心、普罗米修斯锭、超导体、八倍电容、高级框架和月火航线带回的导航片放入化学溶解室，注入 100 mB 石脑油。"
+      ],
+      icon: {
+        id: "oritech:machine_core_7"
+      },
+      tasks: [
+        {
+          id: "7103000000000101",
+          type: "item",
+          item: "enderio:octadic_capacitor",
+          title: "八倍电容"
+        },
+        {
+          id: "7103000000000102",
+          type: "item",
+          item: "oritech:machine_core_7",
+          title: "七阶机器核心"
+        }
+      ],
+      rewards: [
+        {
+          id: "7103000000000103",
+          type: "xp",
+          xp: 45
+        }
+      ],
+      x: 3.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 400,
+      dependencies: ["7103000000000050", "7103000000000060", "7103000000000080", "7231000000000060"]
     },
     {
       id: "2CDD5AB817032A34",
-      title: "量子电路",
+      title: "量子电路与量子机壳",
       description: [
-        "现代工业化的算力巅峰，也是串联大学、研究生与博士三大终局阶段的万能引擎：",
-        "",
-        "·&b解锁全线终局&r：同步解锁通用机械&d终极控制电路&r、星穹秘境后期&b星穹演武机&r、大学创造资源单元 IV–V、研究生&d无尽催化剂&r以及博士终极&d通用创造单元&r；",
-        "·&e量产建议&r：务必在 AE2 编齐从白铜/铝/硅/塑料/钛/铱到量子电路的整套处理样板，配合自动化秘境之门补足古遗物与首领材料即可一路畅通毕业。"
+        "七阶核心、八倍电容、超导体配两枚工程处理器，一次制得四枚量子电路。给机壳留两枚，再备七阶核心、感应外壳、魔导印制件、地质碎片、秘银锭、恶念白镴锭和四阶古遗物经验。"
       ],
       icon: {
-        id: "modern_industrialization:quantum_circuit"
+        id: "kubejs:quantum_circuit"
       },
       tasks: [
         {
-          id: "091C2DAF6965A9D4",
+          id: "7103000000000111",
           type: "item",
-          item: "modern_industrialization:quantum_circuit",
+          item: "kubejs:quantum_circuit",
           title: "量子电路"
+        },
+        {
+          id: "7103000000000112",
+          type: "item",
+          item: "kubejs:quantum_casing",
+          title: "量子机壳"
         }
       ],
       rewards: [
         {
+          id: "7103000000000113",
+          type: "item",
+          item: "minecraft:quartz",
+          count: 16
+        },
+        {
+          id: "7103000000000114",
           type: "xp",
-          xp: 40,
-          id: "60B2143655BAC779"
+          xp: 60
         }
       ],
-      x: 15.00,
+      x: 6.50,
       y: 0.00,
       shape: "hexagon",
       size: 2.0,
-      min_width: 390,
-      dependencies: ["1A04A1E730250E49"]
+      min_width: 410,
+      dependencies: ["7103000000000100", "7103000000000090"]
+    },
+    {
+      id: "7103000000000120",
+      title: "织造厂与恒星炉",
+      description: [
+        "星帆织造厂每批用两桶液态沥青和一组工业材料，在 100 万 FE/t 下织出十六帆包与四梁包。装水星集光镜，工时从一百刻缩到八十刻。星火恒星炉要先留一枚无尽催化剂作样本，首枚请用终焉工作台制作。"
+      ],
+      icon: {
+        id: "cmnh:starfire_stellar_furnace"
+      },
+      tasks: [
+        {
+          id: "7103000000000121",
+          type: "item",
+          item: "cmnh:solar_sail_weaving_mill",
+          title: "星帆织造厂"
+        },
+        {
+          id: "7103000000000122",
+          type: "item",
+          item: "cmnh:starfire_stellar_furnace",
+          title: "星火恒星炉"
+        }
+      ],
+      rewards: [
+        {
+          id: "7103000000000123",
+          type: "xp",
+          xp: 50
+        }
+      ],
+      x: 9.50,
+      y: 0.00,
+      shape: "circle",
+      min_width: 400,
+      dependencies: ["2CDD5AB817032A34"],
+      optional: true
+    },
+    {
+      id: "6909030000001300",
+      title: "第一组发电机",
+      description: [
+        "备两台马达、一只高炉、铜线、钢板和钢机壳。接上能量管，先给铸造器供电。"
+      ],
+      icon: {
+        id: "oritech:basic_generator_block"
+      },
+      tasks: [
+        {
+          id: "6909030000001301",
+          type: "item",
+          item: "oritech:basic_generator_block",
+          count: 1L,
+          consume_items: false,
+          title: "第一组发电机"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000001302",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -9.50,
+      y: -8.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["7E0100000000000D"],
+      optional: true
+    },
+    {
+      id: "6909030000001400",
+      title: "铸造器",
+      description: [
+        "用黄铜板、马达、钢板、钢机壳和炼药锅装好铸造器，备齐坚金和琥珀金。"
+      ],
+      icon: {
+        id: "oritech:foundry_block"
+      },
+      tasks: [
+        {
+          id: "6909030000001401",
+          type: "item",
+          item: "oritech:foundry_block",
+          count: 1L,
+          consume_items: false,
+          title: "铸造器"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000001402",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -7.50,
+      y: -8.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000001300"],
+      optional: true
+    },
+    {
+      id: "6909030000001500",
+      title: "二阶成对",
+      description: [
+        "一阶核心配琥珀金、坚金和精密构件升成二阶。一次备两枚，三阶核心上下各用一枚。"
+      ],
+      icon: {
+        id: "oritech:machine_core_2"
+      },
+      tasks: [
+        {
+          id: "6909030000001501",
+          type: "item",
+          item: "oritech:machine_core_2",
+          count: 2L,
+          consume_items: false,
+          title: "二阶成对"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000001502",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -5.50,
+      y: -8.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000001400"],
+      optional: true
+    },
+    {
+      id: "6909030000001600",
+      title: "装配器",
+      description: [
+        "用坚金、马达、精密构件、钢机壳、钢板和合成器组装。让印刷电路板单独进料。"
+      ],
+      icon: {
+        id: "oritech:assembler_block"
+      },
+      tasks: [
+        {
+          id: "6909030000001601",
+          type: "item",
+          item: "oritech:assembler_block",
+          count: 1L,
+          consume_items: false,
+          title: "装配器"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000001602",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -3.50,
+      y: -8.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000001500"],
+      optional: true
+    },
+    {
+      id: "6909030000001700",
+      title: "末影合金炉",
+      description: [
+        "准备基础电容，接入电源。先烧充能合金，分给电容和四阶核心。"
+      ],
+      icon: {
+        id: "enderio:alloy_smelter"
+      },
+      tasks: [
+        {
+          id: "6909030000001701",
+          type: "item",
+          item: "enderio:alloy_smelter",
+          count: 1L,
+          consume_items: false,
+          title: "末影合金炉"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000001702",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -7.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000001800"],
+      optional: true
+    },
+    {
+      id: "6909030000001800",
+      title: "基础电容",
+      description: [
+        "给合金炉准备一枚基础电容。多留几枚，后面还要装成双层电容。"
+      ],
+      icon: {
+        id: "enderio:basic_capacitor"
+      },
+      tasks: [
+        {
+          id: "6909030000001801",
+          type: "item",
+          item: "enderio:basic_capacitor",
+          count: 1L,
+          consume_items: false,
+          title: "基础电容"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000001802",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -9.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["7E0100000000000D"],
+      optional: true
+    },
+    {
+      id: "6909030000001900",
+      title: "充能合金",
+      description: [
+        "把金锭、红石和荧石粉送入合金炉。四阶核心两角各需一枚充能合金锭。"
+      ],
+      icon: {
+        id: "enderio:energetic_alloy_ingot"
+      },
+      tasks: [
+        {
+          id: "6909030000001901",
+          type: "item",
+          item: "enderio:energetic_alloy_ingot",
+          count: 1L,
+          consume_items: false,
+          title: "充能合金"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000001902",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -5.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000001700"],
+      optional: true
+    },
+    {
+      id: "6909030000002000",
+      title: "四阶核心",
+      description: [
+        "三阶核心接入奥术智能线缆，配上充能合金、印刷电路板、运算处理器和末影化合物。先用一枚走五阶，七阶前把另一条线的原料备齐。"
+      ],
+      icon: {
+        id: "oritech:machine_core_4"
+      },
+      tasks: [
+        {
+          id: "6909030000002001",
+          type: "item",
+          item: "oritech:machine_core_4",
+          count: 1L,
+          consume_items: false,
+          title: "四阶核心"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002002",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -3.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000001900"],
+      optional: true
+    },
+    {
+      id: "6909030000002100",
+      title: "钢铁精馏塔",
+      description: [
+        "用抽油机供给原油，为各馏分分开留罐。石脑油先装一桶交验，液态沥青留给织造厂。"
+      ],
+      icon: {
+        id: "tfmg:steel_distillation_controller"
+      },
+      tasks: [
+        {
+          id: "6909030000002101",
+          type: "item",
+          item: "tfmg:steel_distillation_controller",
+          count: 1L,
+          consume_items: false,
+          title: "钢铁精馏塔"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002102",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -1.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000002000"],
+      optional: true
+    },
+    {
+      id: "6909030000002200",
+      title: "重油压板车间",
+      description: [
+        "先做一块重板留样。每批送入八枚钢锭和 500 mB 重油，得到八块重板和两份沥青。"
+      ],
+      icon: {
+        id: "cmnh:heavy_oil_press"
+      },
+      tasks: [
+        {
+          id: "6909030000002201",
+          type: "item",
+          item: "cmnh:heavy_oil_press",
+          count: 1L,
+          consume_items: false,
+          title: "重油压板车间"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002202",
+          type: "xp",
+          xp: 10
+        }
+      ],
+      x: 0.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000002100"],
+      optional: true
+    },
+    {
+      id: "6909030000002300",
+      title: "磁轨精工坊",
+      description: [
+        "留一枚处理单元作样品，配红蓝磁锭、三级古遗物经验、印刷电路板和润滑油，一批取回十枚新件。"
+      ],
+      icon: {
+        id: "cmnh:magnetic_precision_works"
+      },
+      tasks: [
+        {
+          id: "6909030000002301",
+          type: "item",
+          item: "cmnh:magnetic_precision_works",
+          count: 1L,
+          consume_items: false,
+          title: "磁轨精工坊"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002302",
+          type: "xp",
+          xp: 10
+        }
+      ],
+      x: -7.00,
+      y: 7.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6A4A1B2874A0F773"],
+      optional: true
+    },
+    {
+      id: "6909030000002400",
+      title: "稳住激光束",
+      description: [
+        "给原子锻炉配激光臂，确保充能稳定。第一枚高级计算引擎留给升阶或扩产。"
+      ],
+      icon: {
+        id: "oritech:laser_arm_block"
+      },
+      tasks: [
+        {
+          id: "6909030000002401",
+          type: "item",
+          item: "oritech:laser_arm_block",
+          count: 1L,
+          consume_items: false,
+          title: "稳住激光束"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002402",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -4.50,
+      y: -2.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["604CC6740A5711AE"],
+      optional: true
+    },
+    {
+      id: "6909030000002500",
+      title: "粉红史莱姆",
+      description: [
+        "把屠宰场的两种流体分开储存。攒一桶粉红史莱姆，给下一批高级框架备料。"
+      ],
+      icon: {
+        id: "industrialforegoing:pink_slime_bucket"
+      },
+      tasks: [
+        {
+          id: "6909030000002501",
+          type: "item",
+          item: "industrialforegoing:pink_slime_bucket",
+          count: 1L,
+          consume_items: false,
+          title: "粉红史莱姆"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002502",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -2.50,
+      y: 2.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["590B6887F719C98C"],
+      optional: true
+    },
+    {
+      id: "6909030000002600",
+      title: "万魂熔铸祭坛",
+      description: [
+        "留一枚恶念白镴锭作样品。四份恶念铅、四枚魂染钢和两份奥术精魂，配 3,200 魔源可熔出十锭。"
+      ],
+      icon: {
+        id: "cmnh:spirit_casting_altar"
+      },
+      tasks: [
+        {
+          id: "6909030000002601",
+          type: "item",
+          item: "cmnh:spirit_casting_altar",
+          count: 1L,
+          consume_items: false,
+          title: "万魂熔铸祭坛"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002602",
+          type: "xp",
+          xp: 10
+        }
+      ],
+      x: -4.50,
+      y: 7.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6A4A1B2874A0F773"],
+      optional: true
+    },
+    {
+      id: "6909030000002700",
+      title: "书龙制版房",
+      description: [
+        "把一枚印制件留在仓内。两枚处理单元、两颗强化钻石水晶、540 mB 液态经验和 1,200 魔源，一批得十件。"
+      ],
+      icon: {
+        id: "cmnh:bookwyrm_print_house"
+      },
+      tasks: [
+        {
+          id: "6909030000002701",
+          type: "item",
+          item: "cmnh:bookwyrm_print_house",
+          count: 1L,
+          consume_items: false,
+          title: "书龙制版房"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002702",
+          type: "xp",
+          xp: 10
+        }
+      ],
+      x: 9.50,
+      y: 5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["7103000000000090"],
+      optional: true
+    },
+    {
+      id: "6909030000002800",
+      title: "月球坐标",
+      description: [
+        "往深空监听站放一张压印模板，再送入四张纸和四根铜线。模板可以取回，坐标留给航电组件。"
+      ],
+      icon: {
+        id: "kubejs:lunar_coordinates"
+      },
+      tasks: [
+        {
+          id: "6909030000002801",
+          type: "item",
+          item: "kubejs:lunar_coordinates",
+          count: 1L,
+          consume_items: false,
+          title: "月球坐标"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002802",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: 2.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["0609556B61E3291B"],
+      optional: true
+    },
+    {
+      id: "6909030000002900",
+      title: "航电组件",
+      description: [
+        "五阶核心居中，配月球坐标、两张印刷电路板、四枚双层电容和工程处理器。带上氧气，到星际航行章准备首飞。"
+      ],
+      icon: {
+        id: "kubejs:avionics_module"
+      },
+      tasks: [
+        {
+          id: "6909030000002901",
+          type: "item",
+          item: "kubejs:avionics_module",
+          count: 1L,
+          consume_items: false,
+          title: "航电组件"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000002902",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: 4.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000002800"],
+      optional: true
+    },
+    {
+      id: "6909030000003000",
+      title: "月兔捣矿台",
+      description: [
+        "在月球接入 16,384 FE/t。六十四块月球圆石和八块月球沙加一桶水，捣出两块粗戴斯和八团黏土。"
+      ],
+      icon: {
+        id: "cmnh:moon_rabbit_pounding_table"
+      },
+      tasks: [
+        {
+          id: "6909030000003001",
+          type: "item",
+          item: "cmnh:moon_rabbit_pounding_table",
+          count: 1L,
+          consume_items: false,
+          title: "月兔捣矿台"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000003002",
+          type: "xp",
+          xp: 7
+        }
+      ],
+      x: 4.50,
+      y: -8.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000002900", "7231000000000030"],
+      optional: true
+    },
+    {
+      id: "6909030000003100",
+      title: "刻制导航片",
+      description: [
+        "用月火星图作母版，送入四张铜板与四份红石，深空监听站一次刻出十六枚导航片。把星图留给比邻星图。"
+      ],
+      icon: {
+        id: "kubejs:stellar_navigation_wafer"
+      },
+      tasks: [
+        {
+          id: "6909030000003101",
+          type: "item",
+          item: "kubejs:stellar_navigation_wafer",
+          count: 1L,
+          consume_items: false,
+          title: "刻制导航片"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909030000003102",
+          type: "xp",
+          xp: 7
+        }
+      ],
+      x: 7.50,
+      y: -5.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909030000002900", "7231000000000050"],
+      optional: true
     }
   ]
 }

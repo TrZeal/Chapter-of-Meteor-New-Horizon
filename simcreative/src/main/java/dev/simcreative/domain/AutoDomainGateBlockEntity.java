@@ -88,6 +88,9 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
     private final List<BlockPos> cachedContainers = new ArrayList<>();
     private final List<BlockPos> cachedBotContainers = new ArrayList<>();
     private List<ItemStack> pendingOutputs = null;
+    private boolean pendingKeysPaid = false;
+    /** Separate persistent queue exclusively for rolled-back key refunds (never mixed with reward outputs). */
+    private List<ItemStack> pendingKeyRefunds = null;
 
     private final ItemStackHandler keyBuffer = new ItemStackHandler(1) {
         @Override
@@ -160,6 +163,35 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
     public IItemHandler automationItemHandler() { return automationItemHandler; }
     public IEnergyStorage energyStorage() { return energy; }
 
+    /** Drains already-paid pending outputs when the block is broken so paid rewards are never lost. */
+    public List<ItemStack> drainPaidPendingOutputs() {
+        if (!pendingKeysPaid || pendingOutputs == null || pendingOutputs.isEmpty()) {
+            return List.of();
+        }
+        List<ItemStack> copy = new ArrayList<>(pendingOutputs.size());
+        for (ItemStack st : pendingOutputs) {
+            if (st != null && !st.isEmpty()) copy.add(st.copy());
+        }
+        pendingOutputs = null;
+        pendingKeysPaid = false;
+        setChanged();
+        return copy;
+    }
+
+    /** Drains any unreturned key refunds when the block is broken so keys are never lost. */
+    public List<ItemStack> drainPendingKeyRefunds() {
+        if (pendingKeyRefunds == null || pendingKeyRefunds.isEmpty()) {
+            return List.of();
+        }
+        List<ItemStack> copy = new ArrayList<>(pendingKeyRefunds.size());
+        for (ItemStack st : pendingKeyRefunds) {
+            if (st != null && !st.isEmpty()) copy.add(st.copy());
+        }
+        pendingKeyRefunds = null;
+        setChanged();
+        return copy;
+    }
+
     public static int computeStarRating(int botCount) {
         return botCount >= 2 ? 3 : 2;
     }
@@ -228,7 +260,9 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
             this.enabled = false;
             this.status = STATUS_IDLE;
             this.progress = 0;
-            this.pendingOutputs = null;
+            if (!this.pendingKeysPaid) {
+                this.pendingOutputs = null;
+            }
             syncToClients(sl, false);
             return;
         }
@@ -244,7 +278,9 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
         this.previewItemId = resolvePreviewItemId(def, effectiveTier);
         if (changedTarget) {
             this.progress = 0;
-            this.pendingOutputs = null;
+            if (!this.pendingKeysPaid) {
+                this.pendingOutputs = null;
+            }
         }
         refreshNearbyScan(sl);
         if (!newEnabled) {
@@ -257,7 +293,7 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
                         true);
             }
         } else {
-            syncToClients(sl, syncedBots > 0 && syncedKeys > 0);
+            syncToClients(sl, syncedBots > 0 && syncedKeys >= resolveRequiredKeyCount());
             if (actor != null) {
                 actor.displayClientMessage(
                         Component.translatable("message.simcreative.auto_gate.configured",
@@ -303,6 +339,66 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
             scanCooldown--;
         }
 
+        // 0. Flush any pending key refunds FIRST, completely isolated from reward outputs / totalRuns / effects
+        if (pendingKeyRefunds != null && !pendingKeyRefunds.isEmpty()) {
+            List<ItemStack> remainingRefunds = new ArrayList<>();
+            boolean refundChanged = false;
+            for (ItemStack refund : pendingKeyRefunds) {
+                if (refund == null || refund.isEmpty()) {
+                    refundChanged = true;
+                    continue;
+                }
+                int before = refund.getCount();
+                ItemStack rem = keyBuffer.insertItem(0, refund.copy(), false);
+                for (BlockPos p : cachedContainers) {
+                    if (rem.isEmpty()) break;
+                    IItemHandler h = getContainerHandler(sl, p);
+                    if (h == null) continue;
+                    rem = ItemHandlerHelper.insertItemStacked(h, rem, false);
+                }
+                if (rem.getCount() != before) refundChanged = true;
+                if (!rem.isEmpty()) {
+                    remainingRefunds.add(rem);
+                }
+            }
+            if (remainingRefunds.isEmpty()) {
+                pendingKeyRefunds = null;
+                setChanged();
+                refreshNearbyScan(sl);
+            } else {
+                pendingKeyRefunds = remainingRefunds;
+                if (refundChanged) setChanged();
+                syncedOverdrive = false;
+                updateRuntimeState(sl, STATUS_OUTPUT_FULL, false);
+                return;
+            }
+        }
+
+        // Always flush already-paid pending outputs independently of current enabled/config state
+        if (pendingOutputs != null && pendingKeysPaid) {
+            if (canFitAcrossNearby(sl, cachedContainers, pendingOutputs)) {
+                List<ItemStack> leftover = insertAcrossNearby(sl, cachedContainers, pendingOutputs);
+                if (!leftover.isEmpty()) {
+                    pendingOutputs = leftover;
+                    setChanged();
+                    syncedOverdrive = false;
+                    updateRuntimeState(sl, STATUS_OUTPUT_FULL, false);
+                    return;
+                }
+                pendingOutputs = null;
+                pendingKeysPaid = false;
+                progress = 0;
+                totalRuns++;
+                refreshNearbyScan(sl);
+                onRunCompleteEffects(sl);
+                updateRuntimeState(sl, enabled ? STATUS_RUNNING : STATUS_IDLE, enabled);
+            } else {
+                syncedOverdrive = false;
+                updateRuntimeState(sl, STATUS_OUTPUT_FULL, false);
+            }
+            return;
+        }
+
         if (!enabled || domainId.isEmpty()) {
             syncedOverdrive = false;
             updateRuntimeState(sl, STATUS_IDLE, false);
@@ -314,7 +410,9 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
             enabled = false;
             syncedOverdrive = false;
             progress = 0;
-            pendingOutputs = null;
+            if (!pendingKeysPaid) {
+                pendingOutputs = null;
+            }
             updateRuntimeState(sl, STATUS_IDLE, false);
             return;
         }
@@ -326,18 +424,29 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
             return;
         }
 
-        // If waiting for nearby containers to have room for finished loot, try flushing cleanly
+        // If waiting for nearby containers to have room for unpaid rolled loot, try flushing cleanly
+        int requiredKeys = resolveRequiredKeyCount();
         if (pendingOutputs != null) {
             if (canFitAcrossNearby(sl, cachedContainers, pendingOutputs)) {
-                if (!consumeOneMatchingKey(sl)) {
+                if (!consumeRequiredKeys(sl, requiredKeys)) {
                     pendingOutputs = null;
+                    pendingKeysPaid = false;
                     progress = 0;
                     syncedOverdrive = false;
                     updateRuntimeState(sl, STATUS_NO_KEY, false);
                     return;
                 }
-                insertAcrossNearby(sl, cachedContainers, pendingOutputs);
+                pendingKeysPaid = true;
+                List<ItemStack> leftover = insertAcrossNearby(sl, cachedContainers, pendingOutputs);
+                if (!leftover.isEmpty()) {
+                    pendingOutputs = leftover;
+                    setChanged();
+                    syncedOverdrive = false;
+                    updateRuntimeState(sl, STATUS_OUTPUT_FULL, false);
+                    return;
+                }
                 pendingOutputs = null;
+                pendingKeysPaid = false;
                 progress = 0;
                 totalRuns++;
                 refreshNearbyScan(sl);
@@ -350,7 +459,7 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
             return;
         }
 
-        if (syncedKeys <= 0) {
+        if (resolveRequiredKeyItem() == Items.AIR || syncedKeys < requiredKeys) {
             if (progress > 0) {
                 progress = 0;
                 setChanged();
@@ -395,20 +504,30 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
                     def, effectiveTier, stars, 0, sl.getRandom());
             refreshNearbyScan(sl);
             if (canFitAcrossNearby(sl, cachedContainers, rolled)) {
-                if (consumeOneMatchingKey(sl)) {
-                    insertAcrossNearby(sl, cachedContainers, rolled);
-                    progress = 0;
-                    totalRuns++;
-                    refreshNearbyScan(sl);
-                    onRunCompleteEffects(sl);
-                    updateRuntimeState(sl, STATUS_RUNNING, true);
+                if (consumeRequiredKeys(sl, requiredKeys)) {
+                    List<ItemStack> leftover = insertAcrossNearby(sl, cachedContainers, rolled);
+                    if (!leftover.isEmpty()) {
+                        pendingOutputs = leftover;
+                        pendingKeysPaid = true;
+                        progress = MAX_PROGRESS;
+                        setChanged();
+                        updateRuntimeState(sl, STATUS_OUTPUT_FULL, false);
+                    } else {
+                        progress = 0;
+                        totalRuns++;
+                        refreshNearbyScan(sl);
+                        onRunCompleteEffects(sl);
+                        updateRuntimeState(sl, STATUS_RUNNING, true);
+                    }
                 } else {
                     progress = 0;
                     updateRuntimeState(sl, STATUS_NO_KEY, false);
                 }
             } else {
                 pendingOutputs = rolled;
+                pendingKeysPaid = false;
                 progress = MAX_PROGRESS;
+                setChanged();
                 updateRuntimeState(sl, STATUS_OUTPUT_FULL, false);
             }
         } else {
@@ -540,83 +659,181 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
         return sl.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
     }
 
-    private boolean consumeOneMatchingKey(ServerLevel sl) {
-        Item reqKey = resolveRequiredKeyItem();
-        if (reqKey == Items.AIR) return true;
+    private int resolveRequiredKeyCount() {
+        if (domainId.isEmpty()) return 1;
+        DomainConfig.DomainDefinition def = DomainConfig.getDomain(domainId);
+        if (def == null) return 1;
+        int effTier = DomainConfig.clampTier(def, tier);
+        DomainConfig.DifficultyDef diff = def.difficultyForTier(effTier);
+        return (diff != null && diff.ticket_count > 0) ? diff.ticket_count : 1;
+    }
 
-        // 1. Try internal key buffer first
+    private record ExtractedKey(IItemHandler handler, int slot, ItemStack stack) { }
+
+    /**
+     * Atomically verifies and consumes the full configured ticket_count across internal buffer and nearby containers.
+     * Tracks every extracted stack and immediately rolls back (refunds) if actual extraction falls short.
+     */
+    private boolean consumeRequiredKeys(ServerLevel sl, int requiredCount) {
+        int needed = Math.max(1, requiredCount);
+        Item reqKey = resolveRequiredKeyItem();
+        if (reqKey == Items.AIR) return false;
+
+        // Pass 1 (simulate): verify enough extractable keys exist before taking any
+        int available = 0;
         ItemStack buf = keyBuffer.getStackInSlot(0);
         if (!buf.isEmpty() && buf.is(reqKey)) {
-            ItemStack extracted = keyBuffer.extractItem(0, 1, false);
-            if (!extracted.isEmpty()) return true;
+            available += keyBuffer.extractItem(0, needed, true).getCount();
         }
-
-        // 2. Pull 1 key from nearby containers
         for (BlockPos p : cachedContainers) {
+            if (available >= needed) break;
             IItemHandler handler = getContainerHandler(sl, p);
             if (handler == null) continue;
             int slots = handler.getSlots();
-            for (int i = 0; i < slots; i++) {
+            for (int i = 0; i < slots && available < needed; i++) {
                 ItemStack s = handler.getStackInSlot(i);
                 if (!s.isEmpty() && s.is(reqKey)) {
-                    ItemStack extracted = handler.extractItem(i, 1, false);
+                    available += handler.extractItem(i, needed - available, true).getCount();
+                }
+            }
+        }
+        if (available < needed) return false;
+
+        // Pass 2 (real): extract exact needed count while recording every taken stack for rollback
+        int remaining = needed;
+        List<ExtractedKey> taken = new ArrayList<>();
+        buf = keyBuffer.getStackInSlot(0);
+        if (!buf.isEmpty() && buf.is(reqKey)) {
+            ItemStack extracted = keyBuffer.extractItem(0, remaining, false);
+            if (!extracted.isEmpty()) {
+                taken.add(new ExtractedKey(keyBuffer, 0, extracted.copy()));
+                remaining -= extracted.getCount();
+            }
+        }
+        for (BlockPos p : cachedContainers) {
+            if (remaining <= 0) break;
+            IItemHandler handler = getContainerHandler(sl, p);
+            if (handler == null) continue;
+            int slots = handler.getSlots();
+            for (int i = 0; i < slots && remaining > 0; i++) {
+                ItemStack s = handler.getStackInSlot(i);
+                if (!s.isEmpty() && s.is(reqKey)) {
+                    ItemStack extracted = handler.extractItem(i, remaining, false);
                     if (!extracted.isEmpty()) {
-                        return true;
+                        taken.add(new ExtractedKey(handler, i, extracted.copy()));
+                        remaining -= extracted.getCount();
                     }
                 }
             }
         }
+        if (remaining <= 0) {
+            return true;
+        }
+
+        // Rollback: actual extraction fell short; refund every extracted key back to its source container
+        List<ItemStack> unrefunded = new ArrayList<>();
+        for (ExtractedKey entry : taken) {
+            ItemStack rem = entry.handler().insertItem(entry.slot(), entry.stack().copy(), false);
+            if (!rem.isEmpty()) {
+                rem = ItemHandlerHelper.insertItemStacked(entry.handler(), rem, false);
+            }
+            if (!rem.isEmpty() && entry.handler() != keyBuffer) {
+                rem = keyBuffer.insertItem(0, rem, false);
+            }
+            if (!rem.isEmpty()) {
+                unrefunded.add(rem);
+            }
+        }
+        if (!unrefunded.isEmpty()) {
+            // Queue unrefunded keys ONLY in dedicated persistent pendingKeyRefunds (never mix with pendingOutputs)
+            if (pendingKeyRefunds == null) {
+                pendingKeyRefunds = new ArrayList<>(unrefunded);
+            } else {
+                pendingKeyRefunds.addAll(unrefunded);
+            }
+            setChanged();
+        }
         return false;
     }
 
-    /** Accurately simulates whether every drop stack fits across the nearby containers combined. */
+    /**
+     * Simulates insertion of all drop stacks using native IItemHandler.insertItem(..., true),
+     * respecting modded container filters, stack limits, and cumulative slot occupancy across the batch.
+     */
     private static boolean canFitAcrossNearby(ServerLevel sl, List<BlockPos> containers, List<ItemStack> drops) {
         if (drops == null || drops.isEmpty()) return true;
         if (containers.isEmpty()) return false;
 
-        List<ItemStack> virtualSlots = new ArrayList<>();
-        List<Integer> virtualLimits = new ArrayList<>();
+        List<IItemHandler> handlers = new ArrayList<>();
+        List<ItemStack[]> virtualAdded = new ArrayList<>();
         for (BlockPos p : containers) {
             IItemHandler h = getContainerHandler(sl, p);
-            if (h == null) continue;
-            int n = h.getSlots();
-            for (int i = 0; i < n; i++) {
-                virtualSlots.add(h.getStackInSlot(i).copy());
-                virtualLimits.add(h.getSlotLimit(i));
-            }
+            if (h == null || h.getSlots() <= 0) continue;
+            handlers.add(h);
+            ItemStack[] arr = new ItemStack[h.getSlots()];
+            java.util.Arrays.fill(arr, ItemStack.EMPTY);
+            virtualAdded.add(arr);
         }
-        if (virtualSlots.isEmpty()) return false;
+        if (handlers.isEmpty()) return false;
 
         for (ItemStack drop : drops) {
             if (drop == null || drop.isEmpty()) continue;
-            int remaining = drop.getCount();
-            int itemMax = Math.max(1, drop.getMaxStackSize());
-            // Pass 1: stack into existing matching stacks
-            for (int i = 0; i < virtualSlots.size() && remaining > 0; i++) {
-                ItemStack cur = virtualSlots.get(i);
-                int limit = Math.min(itemMax, Math.max(1, virtualLimits.get(i)));
-                if (!cur.isEmpty() && ItemStack.isSameItemSameComponents(cur, drop) && cur.getCount() < limit) {
-                    int add = Math.min(remaining, limit - cur.getCount());
-                    cur.grow(add);
-                    remaining -= add;
+            ItemStack rem = drop.copy();
+
+            // Pass 1: stack onto existing matching stacks (real or previously virtually added)
+            for (int hi = 0; hi < handlers.size() && !rem.isEmpty(); hi++) {
+                IItemHandler h = handlers.get(hi);
+                ItemStack[] added = virtualAdded.get(hi);
+                int slots = h.getSlots();
+                for (int slot = 0; slot < slots && !rem.isEmpty(); slot++) {
+                    ItemStack real = h.getStackInSlot(slot);
+                    ItemStack virt = added[slot];
+                    if (real.isEmpty() && virt.isEmpty()) continue;
+                    ItemStack ref = !virt.isEmpty() ? virt : real;
+                    if (!ItemStack.isSameItemSameComponents(ref, rem)) continue;
+                    rem = trySimulateIntoSlot(h, slot, added, rem);
                 }
             }
-            // Pass 2: occupy empty slots
-            for (int i = 0; i < virtualSlots.size() && remaining > 0; i++) {
-                if (virtualSlots.get(i).isEmpty()) {
-                    int limit = Math.min(itemMax, Math.max(1, virtualLimits.get(i)));
-                    int add = Math.min(remaining, limit);
-                    virtualSlots.set(i, drop.copyWithCount(add));
-                    remaining -= add;
+
+            // Pass 2: place into empty slots via real IItemHandler.insertItem(..., true)
+            for (int hi = 0; hi < handlers.size() && !rem.isEmpty(); hi++) {
+                IItemHandler h = handlers.get(hi);
+                ItemStack[] added = virtualAdded.get(hi);
+                int slots = h.getSlots();
+                for (int slot = 0; slot < slots && !rem.isEmpty(); slot++) {
+                    if (!h.getStackInSlot(slot).isEmpty() || !added[slot].isEmpty()) continue;
+                    rem = trySimulateIntoSlot(h, slot, added, rem);
                 }
             }
-            if (remaining > 0) return false;
+
+            if (!rem.isEmpty()) return false;
         }
         return true;
     }
 
-    private void insertAcrossNearby(ServerLevel sl, List<BlockPos> containers, List<ItemStack> drops) {
-        if (drops == null || drops.isEmpty()) return;
+    private static ItemStack trySimulateIntoSlot(IItemHandler h, int slot, ItemStack[] added, ItemStack rem) {
+        ItemStack virt = added[slot];
+        int alreadyAdded = virt.isEmpty() ? 0 : virt.getCount();
+        ItemStack totalProbe = rem.copyWithCount(alreadyAdded + rem.getCount());
+        ItemStack after = h.insertItem(slot, totalProbe, true);
+        int totalAccepted = totalProbe.getCount() - after.getCount();
+        int newlyAccepted = Math.max(0, totalAccepted - alreadyAdded);
+        if (newlyAccepted <= 0) return rem;
+
+        if (virt.isEmpty()) {
+            added[slot] = rem.copyWithCount(newlyAccepted);
+        } else {
+            virt.grow(newlyAccepted);
+        }
+        ItemStack leftover = rem.copy();
+        leftover.shrink(newlyAccepted);
+        return leftover;
+    }
+
+    /** Inserts rewards into nearby containers via native IItemHandler and returns any uninserted remainder (never drops). */
+    private List<ItemStack> insertAcrossNearby(ServerLevel sl, List<BlockPos> containers, List<ItemStack> drops) {
+        List<ItemStack> leftovers = new ArrayList<>();
+        if (drops == null || drops.isEmpty()) return leftovers;
         for (ItemStack drop : drops) {
             if (drop == null || drop.isEmpty()) continue;
             ItemStack rem = drop.copy();
@@ -626,12 +843,11 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
                 if (h == null) continue;
                 rem = ItemHandlerHelper.insertItemStacked(h, rem, false);
             }
-            // Safety fallback: never void any item if a modded container rejects a specific item type
             if (!rem.isEmpty()) {
-                Containers.dropItemStack(sl, worldPosition.getX() + 0.5, worldPosition.getY() + 1.0,
-                        worldPosition.getZ() + 0.5, rem);
+                leftovers.add(rem);
             }
         }
+        return leftovers;
     }
 
     private static String resolveBossEntityId(DomainConfig.DomainDefinition def, int tier) {
@@ -676,6 +892,29 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
         tag.putBoolean("syncedOverdrive", syncedOverdrive);
         tag.put("keyBuf", keyBuffer.serializeNBT(registries));
         tag.putInt("energy", energy.getEnergyStored());
+        tag.putBoolean("pendingKeysPaid", pendingKeysPaid);
+        if (pendingOutputs != null && !pendingOutputs.isEmpty()) {
+            net.minecraft.nbt.ListTag pendList = new net.minecraft.nbt.ListTag();
+            for (ItemStack st : pendingOutputs) {
+                if (st != null && !st.isEmpty()) {
+                    pendList.add(st.saveOptional(registries));
+                }
+            }
+            if (!pendList.isEmpty()) {
+                tag.put("pendingOutputs", pendList);
+            }
+        }
+        if (pendingKeyRefunds != null && !pendingKeyRefunds.isEmpty()) {
+            net.minecraft.nbt.ListTag refundList = new net.minecraft.nbt.ListTag();
+            for (ItemStack st : pendingKeyRefunds) {
+                if (st != null && !st.isEmpty()) {
+                    refundList.add(st.saveOptional(registries));
+                }
+            }
+            if (!refundList.isEmpty()) {
+                tag.put("pendingKeyRefunds", refundList);
+            }
+        }
     }
 
     @Override
@@ -696,7 +935,30 @@ public final class AutoDomainGateBlockEntity extends BlockEntity {
         syncedOverdrive = tag.getBoolean("syncedOverdrive");
         if (tag.contains("keyBuf")) keyBuffer.deserializeNBT(registries, tag.getCompound("keyBuf"));
         energy.setStored(tag.getInt("energy"));
-        pendingOutputs = null;
+        pendingKeysPaid = tag.getBoolean("pendingKeysPaid");
+        if (tag.contains("pendingOutputs", net.minecraft.nbt.Tag.TAG_LIST)) {
+            net.minecraft.nbt.ListTag pendList = tag.getList("pendingOutputs", net.minecraft.nbt.Tag.TAG_COMPOUND);
+            List<ItemStack> restored = new ArrayList<>();
+            for (int i = 0; i < pendList.size(); i++) {
+                ItemStack st = ItemStack.parseOptional(registries, pendList.getCompound(i));
+                if (!st.isEmpty()) restored.add(st);
+            }
+            pendingOutputs = restored.isEmpty() ? null : restored;
+        } else {
+            pendingOutputs = null;
+            pendingKeysPaid = false;
+        }
+        if (tag.contains("pendingKeyRefunds", net.minecraft.nbt.Tag.TAG_LIST)) {
+            net.minecraft.nbt.ListTag refundList = tag.getList("pendingKeyRefunds", net.minecraft.nbt.Tag.TAG_COMPOUND);
+            List<ItemStack> restored = new ArrayList<>();
+            for (int i = 0; i < refundList.size(); i++) {
+                ItemStack st = ItemStack.parseOptional(registries, refundList.getCompound(i));
+                if (!st.isEmpty()) restored.add(st);
+            }
+            pendingKeyRefunds = restored.isEmpty() ? null : restored;
+        } else {
+            pendingKeyRefunds = null;
+        }
     }
 
     @Override

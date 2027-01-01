@@ -59,7 +59,7 @@
   "dungeonconfig.screen.key.press": "请按下一个按键...",
   "dungeonconfig.screen.key.super": "Super",
   "dungeonconfig.screen.license": "许可证：%s",
-  "dungeonconfig.screen.list_title": "Dungeon Configs",
+  "dungeonconfig.screen.list_title": "地牢配置",
   "dungeonconfig.screen.mod_title": "%s 设置",
   "dungeonconfig.screen.mods": "模组",
   "dungeonconfig.screen.music.mute": "静音",
@@ -97,7 +97,7 @@
   "dungeonconfig.screen.value.off": "关",
   "dungeonconfig.screen.value.on": "开",
   "dungeonconfig.screen.version": "版本",
-  "key.categories.dungeonconfig": "Dungeon Config",
-  "key.category.dungeonconfig.dungeonconfig": "Dungeon Config",
-  "key.dungeonconfig.open": "打开 Dungeon Configs"
+  "key.categories.dungeonconfig": "地牢配置",
+  "key.category.dungeonconfig.dungeonconfig": "地牢配置",
+  "key.dungeonconfig.open": "打开地牢配置"
 }

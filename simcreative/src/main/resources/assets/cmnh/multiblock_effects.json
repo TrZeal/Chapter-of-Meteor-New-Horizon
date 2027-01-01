@@ -1,0 +1,2458 @@
+{
+  "curves": {
+    "time": "u = frac(localAnimationTicks / periodTicks + phase), idle uses zero pose. Accumulate angle increment/decrement per tick and interpolate; preview uses elapsed ticks.",
+    "harmonic": "s = (1-cos(2*pi*u))/2",
+    "press": "0..0.30 half cosine down, to .43 hold, to .93 half cosine return, then rest. extendToTop stretches the rod by -travelY*s, upper cap fixed.",
+    "spinZ": "angle = rotationPerCycleXYZ*u",
+    "arc": "s=u. 80 samples across x, y=(.39 sin(25q+.6t)+.16 sin(87q-.8t))*sin(pi*q), q in [0,1].",
+    "pulse": "s=u",
+    "coil": "ellipse rx=2.2 ry=1.31, brightness=.13+.85*cos(pi*u)^18",
+    "curtain": "harmonic, alpha=.16, working only",
+    "all": "center=start+travel*s, aabb=sweep. particle counts are caps. arc, pulse and coil hidden at idle."
+  },
+  "schema": "cmnh.fx/10.4",
+  "units": "blocks relative to controller centre. ticks at 20/s. XYZ Euler degrees, X then Y then Z, positive in right handed coordinates. Compare all offsets AFTER rotating local basis with facing.",
+  "states": {
+    "unformed": "off",
+    "formed": "idle",
+    "waiting": "idle",
+    "suspend": "idle",
+    "working": "working",
+    "unloaded": "off"
+  },
+  "lod": [
+    {
+      "until": 40,
+      "segments": 48,
+      "particles": 1
+    },
+    {
+      "until": 80,
+      "segments": 24,
+      "particles": 0.25
+    },
+    {
+      "until": 128,
+      "segments": 12,
+      "particles": 0
+    }
+  ],
+  "effects": {
+    "L1": {
+      "controller": "cmnh:deep_space_listening_station",
+      "driver": "MBD2.formed + working",
+      "style": "cube",
+      "offset": [
+        0,
+        7.82,
+        -7
+      ],
+      "colors": [
+        "#edffff",
+        "#72e5fa",
+        "#3986cc",
+        "#8dfff4"
+      ],
+      "rotatingCubes": [
+        {
+          "edge": 0.65,
+          "tiltXYZ": [
+            13,
+            25,
+            18
+          ],
+          "texture": "voxel-grid-8x8",
+          "kind": "solid",
+          "tint": "#72e5fa",
+          "lineWidth": 0.0292,
+          "idle": {
+            "degPerTickXYZ": [
+              0.0418,
+              0.361,
+              0.0247
+            ],
+            "alpha": 0.74
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.22,
+              1.9,
+              0.13
+            ],
+            "alpha": 1
+          }
+        },
+        {
+          "edge": 1.2,
+          "tiltXYZ": [
+            34,
+            14,
+            -21
+          ],
+          "texture": "edge-inset",
+          "kind": "glass",
+          "tint": "#3986cc",
+          "lineWidth": 0.0264,
+          "idle": {
+            "degPerTickXYZ": [
+              -0.0247,
+              -0.2223,
+              0.0323
+            ],
+            "alpha": 0.46
+          },
+          "working": {
+            "degPerTickXYZ": [
+              -0.13,
+              -1.17,
+              0.17
+            ],
+            "alpha": 0.92
+          }
+        },
+        {
+          "edge": 1.44,
+          "tiltXYZ": [
+            -14,
+            45,
+            7
+          ],
+          "texture": "edge-inset",
+          "kind": "outline",
+          "tint": "#8dfff4",
+          "lineWidth": 0.0317,
+          "idle": {
+            "degPerTickXYZ": [
+              0.01292,
+              0.1102,
+              -0.0095
+            ],
+            "alpha": 0.48
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.068,
+              0.58,
+              -0.05
+            ],
+            "alpha": 0.86
+          }
+        }
+      ],
+      "movingParts": [],
+      "rings": [
+        {
+          "radius": 1.52,
+          "tiltX": 12,
+          "tiltZ": 0,
+          "periodTicks": 160,
+          "width": 0.034
+        }
+      ],
+      "beams": [
+        {
+          "start": [
+            0,
+            4.57,
+            -7
+          ],
+          "end": [
+            0,
+            9.43,
+            -7
+          ],
+          "width": 0.044,
+          "colorIndex": 1
+        }
+      ],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 5
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -7.85,
+          -0.85,
+          -14.85
+        ],
+        [
+          7.85,
+          12.85,
+          0.85
+        ]
+      ],
+      "maxReach": 19,
+      "obstruction": "reserve air",
+      "radius": 0.9648,
+      "keepClearRadius": 1.576
+    },
+    "L2": {
+      "controller": "cmnh:moon_rabbit_pounding_table",
+      "driver": "MBD2.formed + working",
+      "style": "machine",
+      "offset": [
+        0,
+        2.2,
+        -1.55
+      ],
+      "colors": [
+        "#fff5d7",
+        "#ffe0a1",
+        "#dc9c4b",
+        "#8ae3ec"
+      ],
+      "rotatingCubes": [],
+      "movingParts": [
+        {
+          "name": "捣杵头",
+          "start": [
+            0,
+            2.84,
+            -1.56
+          ],
+          "size": [
+            0.89,
+            0.58,
+            0.98
+          ],
+          "travel": [
+            0,
+            -0.97,
+            0
+          ],
+          "periodTicks": 28,
+          "surface": "create:brass_block",
+          "curve": "press",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -0.468,
+              1.557,
+              -2.073
+            ],
+            [
+              0.468,
+              3.153,
+              -1.047
+            ]
+          ]
+        },
+        {
+          "name": "金杵柄",
+          "start": [
+            0,
+            3.88,
+            -1.56
+          ],
+          "size": [
+            0.36,
+            1.48,
+            0.36
+          ],
+          "travel": [
+            0,
+            -0.97,
+            0
+          ],
+          "periodTicks": 28,
+          "surface": "create:polished_cut_ochrum",
+          "curve": "press",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -0.203,
+              2.147,
+              -1.763
+            ],
+            [
+              0.203,
+              4.643,
+              -1.357
+            ]
+          ]
+        }
+      ],
+      "rings": [],
+      "beams": [],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 4
+      },
+      "particleType": "flour",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -3.85,
+          -0.85,
+          -6.85
+        ],
+        [
+          3.85,
+          10.85,
+          0.85
+        ]
+      ],
+      "maxReach": 14,
+      "obstruction": "reserve air",
+      "radius": 0,
+      "keepClearRadius": 0
+    },
+    "M3": {
+      "controller": "cmnh:solar_sail_weaving_mill",
+      "driver": "MBD2.formed + working",
+      "style": "machine",
+      "offset": [
+        0,
+        3,
+        -2.33
+      ],
+      "colors": [
+        "#edffff",
+        "#72e5fa",
+        "#3986cc",
+        "#8dfff4"
+      ],
+      "rotatingCubes": [],
+      "movingParts": [
+        {
+          "name": "织梭",
+          "start": [
+            -2.05,
+            3.12,
+            -2.4
+          ],
+          "size": [
+            0.84,
+            0.65,
+            0.71
+          ],
+          "travel": [
+            4.1,
+            0,
+            0
+          ],
+          "periodTicks": 46,
+          "surface": "create:brass_block",
+          "curve": "harmonic",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0.34,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.493,
+              2.772,
+              -2.778
+            ],
+            [
+              2.493,
+              3.468,
+              -2.022
+            ]
+          ]
+        },
+        {
+          "name": "卷轴-1",
+          "start": [
+            -3.94,
+            3.42,
+            -4
+          ],
+          "size": [
+            0.73,
+            0.73,
+            4.7
+          ],
+          "travel": [
+            0,
+            0,
+            0
+          ],
+          "periodTicks": 83,
+          "surface": "immersiveengineering:sheetmetal_copper",
+          "curve": "spinZ",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            -360
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -4.47919,
+              2.88081,
+              -6.373
+            ],
+            [
+              -3.40081,
+              3.95919,
+              -1.627
+            ]
+          ]
+        },
+        {
+          "name": "卷轴1",
+          "start": [
+            3.94,
+            3.42,
+            -4
+          ],
+          "size": [
+            0.73,
+            0.73,
+            4.7
+          ],
+          "travel": [
+            0,
+            0,
+            0
+          ],
+          "periodTicks": 83,
+          "surface": "immersiveengineering:sheetmetal_copper",
+          "curve": "spinZ",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            360
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              3.40081,
+              2.88081,
+              -6.373
+            ],
+            [
+              4.47919,
+              3.95919,
+              -1.627
+            ]
+          ]
+        }
+      ],
+      "rings": [],
+      "beams": [
+        {
+          "start": [
+            -2,
+            2.59,
+            -6.38
+          ],
+          "end": [
+            -2,
+            2.59,
+            -1.62
+          ],
+          "width": 0.026,
+          "colorIndex": 1
+        },
+        {
+          "start": [
+            -1,
+            2.59,
+            -6.38
+          ],
+          "end": [
+            -1,
+            2.59,
+            -1.62
+          ],
+          "width": 0.026,
+          "colorIndex": 1
+        },
+        {
+          "start": [
+            0,
+            2.59,
+            -6.38
+          ],
+          "end": [
+            0,
+            2.59,
+            -1.62
+          ],
+          "width": 0.026,
+          "colorIndex": 1
+        },
+        {
+          "start": [
+            1,
+            2.59,
+            -6.38
+          ],
+          "end": [
+            1,
+            2.59,
+            -1.62
+          ],
+          "width": 0.026,
+          "colorIndex": 1
+        },
+        {
+          "start": [
+            2,
+            2.59,
+            -6.38
+          ],
+          "end": [
+            2,
+            2.59,
+            -1.62
+          ],
+          "width": 0.026,
+          "colorIndex": 1
+        }
+      ],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 0
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -6.85,
+          -0.85,
+          -8.85
+        ],
+        [
+          6.85,
+          7.85,
+          0.85
+        ]
+      ],
+      "maxReach": 13,
+      "obstruction": "reserve air",
+      "radius": 0,
+      "keepClearRadius": 0
+    },
+    "G1": {
+      "controller": "cmnh:starfire_stellar_furnace",
+      "driver": "MBD2.formed + working",
+      "style": "cube",
+      "offset": [
+        0,
+        10,
+        -12
+      ],
+      "colors": [
+        "#fff6dd",
+        "#ffc574",
+        "#ff6427",
+        "#66f6ff"
+      ],
+      "rotatingCubes": [
+        {
+          "edge": 3.07,
+          "tiltXYZ": [
+            13,
+            25,
+            18
+          ],
+          "texture": "voxel-grid-8x8",
+          "kind": "solid",
+          "tint": "#ffc574",
+          "lineWidth": 0.1381,
+          "idle": {
+            "degPerTickXYZ": [
+              0.0418,
+              0.361,
+              0.0247
+            ],
+            "alpha": 0.74
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.22,
+              1.9,
+              0.13
+            ],
+            "alpha": 1
+          }
+        },
+        {
+          "edge": 4.68,
+          "tiltXYZ": [
+            34,
+            14,
+            -21
+          ],
+          "texture": "edge-inset",
+          "kind": "glass",
+          "tint": "#ff6427",
+          "lineWidth": 0.103,
+          "idle": {
+            "degPerTickXYZ": [
+              -0.0247,
+              -0.2223,
+              0.0323
+            ],
+            "alpha": 0.46
+          },
+          "working": {
+            "degPerTickXYZ": [
+              -0.13,
+              -1.17,
+              0.17
+            ],
+            "alpha": 0.92
+          }
+        },
+        {
+          "edge": 5.89,
+          "tiltXYZ": [
+            -14,
+            45,
+            7
+          ],
+          "texture": "edge-inset",
+          "kind": "outline",
+          "tint": "#66f6ff",
+          "lineWidth": 0.1296,
+          "idle": {
+            "degPerTickXYZ": [
+              0.01292,
+              0.1102,
+              -0.0095
+            ],
+            "alpha": 0.48
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.068,
+              0.58,
+              -0.05
+            ],
+            "alpha": 0.86
+          }
+        }
+      ],
+      "movingParts": [],
+      "rings": [
+        {
+          "radius": 5.24,
+          "tiltX": 13,
+          "tiltZ": 14,
+          "periodTicks": 240,
+          "width": 0.062
+        },
+        {
+          "radius": 5.65,
+          "tiltX": -21,
+          "tiltZ": 9,
+          "periodTicks": -330,
+          "width": 0.048
+        }
+      ],
+      "beams": [
+        {
+          "start": [
+            -5.39,
+            10,
+            -17.39
+          ],
+          "end": [
+            -1.1,
+            10,
+            -13.1
+          ],
+          "width": 0.063,
+          "colorIndex": 1
+        },
+        {
+          "start": [
+            -5.39,
+            10,
+            -6.61
+          ],
+          "end": [
+            -1.1,
+            10,
+            -10.9
+          ],
+          "width": 0.063,
+          "colorIndex": 1
+        },
+        {
+          "start": [
+            5.39,
+            10,
+            -17.39
+          ],
+          "end": [
+            1.1,
+            10,
+            -13.1
+          ],
+          "width": 0.063,
+          "colorIndex": 1
+        },
+        {
+          "start": [
+            5.39,
+            10,
+            -6.61
+          ],
+          "end": [
+            1.1,
+            10,
+            -10.9
+          ],
+          "width": 0.063,
+          "colorIndex": 1
+        }
+      ],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 21
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -12.85,
+          -0.85,
+          -24.85
+        ],
+        [
+          12.85,
+          21.85,
+          0.85
+        ]
+      ],
+      "maxReach": 32,
+      "obstruction": "reserve air",
+      "radius": 3.9463,
+      "keepClearRadius": 5.72
+    },
+    "D1": {
+      "controller": "cmnh:relic_appraisal_table",
+      "driver": "MBD2.formed + working",
+      "style": "cube",
+      "offset": [
+        0,
+        4.62,
+        -4
+      ],
+      "colors": [
+        "#fff3fc",
+        "#e3a4ff",
+        "#9842ff",
+        "#52fbe5"
+      ],
+      "rotatingCubes": [
+        {
+          "edge": 0.92,
+          "tiltXYZ": [
+            13,
+            25,
+            18
+          ],
+          "texture": "voxel-grid-8x8",
+          "kind": "solid",
+          "tint": "#e3a4ff",
+          "lineWidth": 0.0414,
+          "idle": {
+            "degPerTickXYZ": [
+              0.0418,
+              0.361,
+              0.0247
+            ],
+            "alpha": 0.74
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.22,
+              1.9,
+              0.13
+            ],
+            "alpha": 1
+          }
+        },
+        {
+          "edge": 1.48,
+          "tiltXYZ": [
+            34,
+            14,
+            -21
+          ],
+          "texture": "edge-inset",
+          "kind": "glass",
+          "tint": "#9842ff",
+          "lineWidth": 0.0326,
+          "idle": {
+            "degPerTickXYZ": [
+              -0.0247,
+              -0.2223,
+              0.0323
+            ],
+            "alpha": 0.46
+          },
+          "working": {
+            "degPerTickXYZ": [
+              -0.13,
+              -1.17,
+              0.17
+            ],
+            "alpha": 0.92
+          }
+        },
+        {
+          "edge": 1.95,
+          "tiltXYZ": [
+            -14,
+            45,
+            7
+          ],
+          "texture": "edge-inset",
+          "kind": "outline",
+          "tint": "#52fbe5",
+          "lineWidth": 0.0429,
+          "idle": {
+            "degPerTickXYZ": [
+              0.01292,
+              0.1102,
+              -0.0095
+            ],
+            "alpha": 0.48
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.068,
+              0.58,
+              -0.05
+            ],
+            "alpha": 0.86
+          }
+        }
+      ],
+      "movingParts": [],
+      "rings": [
+        {
+          "radius": 1.89,
+          "tiltX": 7,
+          "tiltZ": 0,
+          "periodTicks": 160,
+          "width": 0.033
+        }
+      ],
+      "beams": [
+        {
+          "start": [
+            0,
+            2.57,
+            -4
+          ],
+          "end": [
+            0,
+            4.62,
+            -4
+          ],
+          "width": 0.045,
+          "colorIndex": 3
+        }
+      ],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 6
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -5.85,
+          -0.85,
+          -8.85
+        ],
+        [
+          5.85,
+          10.85,
+          0.85
+        ]
+      ],
+      "maxReach": 15,
+      "obstruction": "reserve air",
+      "radius": 1.3065,
+      "keepClearRadius": 1.945
+    },
+    "L3": {
+      "controller": "cmnh:peach_prefab_workshop",
+      "driver": "MBD2.formed + working",
+      "style": "machine",
+      "offset": [
+        0,
+        2,
+        -3
+      ],
+      "colors": [
+        "#efefcd",
+        "#afffba",
+        "#48c0a8",
+        "#fff9c1"
+      ],
+      "rotatingCubes": [],
+      "movingParts": [
+        {
+          "name": "预制模",
+          "start": [
+            0,
+            3.58,
+            -3
+          ],
+          "size": [
+            2.78,
+            0.62,
+            2.42
+          ],
+          "travel": [
+            0,
+            -1.55,
+            0
+          ],
+          "periodTicks": 44,
+          "surface": "cmnh:egg_white",
+          "curve": "press",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -1.413,
+              1.697,
+              -4.233
+            ],
+            [
+              1.413,
+              3.913,
+              -1.767
+            ]
+          ]
+        },
+        {
+          "name": "上压梁",
+          "start": [
+            0,
+            4.14,
+            -3
+          ],
+          "size": [
+            1.64,
+            0.5,
+            1.4
+          ],
+          "travel": [
+            0,
+            -1.55,
+            0
+          ],
+          "periodTicks": 44,
+          "surface": "immersiveengineering:sheetmetal_copper",
+          "curve": "press",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -0.843,
+              2.317,
+              -3.723
+            ],
+            [
+              0.843,
+              4.413,
+              -2.277
+            ]
+          ]
+        },
+        {
+          "name": "输送标线0",
+          "start": [
+            -5.96,
+            1.62,
+            -2
+          ],
+          "size": [
+            0.72,
+            0.1,
+            0.39
+          ],
+          "travel": [
+            11.92,
+            0,
+            0
+          ],
+          "periodTicks": 84,
+          "surface": "#96ffbb",
+          "curve": "pulse",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0.0,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -6.343,
+              1.547,
+              -2.218
+            ],
+            [
+              6.343,
+              1.693,
+              -1.782
+            ]
+          ]
+        },
+        {
+          "name": "输送标线1",
+          "start": [
+            -5.96,
+            1.62,
+            -2
+          ],
+          "size": [
+            0.72,
+            0.1,
+            0.39
+          ],
+          "travel": [
+            11.92,
+            0,
+            0
+          ],
+          "periodTicks": 84,
+          "surface": "#96ffbb",
+          "curve": "pulse",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0.3333333333333333,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -6.343,
+              1.547,
+              -2.218
+            ],
+            [
+              6.343,
+              1.693,
+              -1.782
+            ]
+          ]
+        },
+        {
+          "name": "输送标线2",
+          "start": [
+            -5.96,
+            1.62,
+            -2
+          ],
+          "size": [
+            0.72,
+            0.1,
+            0.39
+          ],
+          "travel": [
+            11.92,
+            0,
+            0
+          ],
+          "periodTicks": 84,
+          "surface": "#96ffbb",
+          "curve": "pulse",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0.6666666666666666,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -6.343,
+              1.547,
+              -2.218
+            ],
+            [
+              6.343,
+              1.693,
+              -1.782
+            ]
+          ]
+        },
+        {
+          "name": "导柱",
+          "start": [
+            0,
+            4.415,
+            -3
+          ],
+          "size": [
+            0.68,
+            0.08999999999999986,
+            0.68
+          ],
+          "travel": [
+            0,
+            -1.55,
+            0
+          ],
+          "periodTicks": 44,
+          "surface": "immersiveengineering:sheetmetal_steel",
+          "curve": "press",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "extendToTop": true,
+          "sweep": [
+            [
+              -0.363,
+              2.797,
+              -3.363
+            ],
+            [
+              0.363,
+              4.483,
+              -2.637
+            ]
+          ]
+        }
+      ],
+      "rings": [],
+      "beams": [],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 0
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -6.85,
+          -0.85,
+          -6.85
+        ],
+        [
+          6.85,
+          8.85,
+          0.85
+        ]
+      ],
+      "maxReach": 12,
+      "obstruction": "reserve air",
+      "radius": 0,
+      "keepClearRadius": 0
+    },
+    "T1": {
+      "controller": "cmnh:heavy_oil_press",
+      "driver": "MBD2.formed + working",
+      "style": "machine",
+      "offset": [
+        -2,
+        1.84,
+        -2
+      ],
+      "colors": [
+        "#fff5d7",
+        "#ffe0a1",
+        "#dc9c4b",
+        "#8ae3ec"
+      ],
+      "rotatingCubes": [],
+      "movingParts": [
+        {
+          "name": "压板",
+          "start": [
+            -2,
+            2.84,
+            -2
+          ],
+          "size": [
+            0.88,
+            0.47,
+            2.55
+          ],
+          "travel": [
+            0,
+            -1.03,
+            0
+          ],
+          "periodTicks": 38,
+          "surface": "immersiveengineering:sheetmetal_steel",
+          "curve": "press",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.463,
+              1.552,
+              -3.298
+            ],
+            [
+              -1.537,
+              3.098,
+              -0.702
+            ]
+          ]
+        },
+        {
+          "name": "活塞",
+          "start": [
+            -2,
+            3.25,
+            -2
+          ],
+          "size": [
+            0.54,
+            0.33,
+            0.65
+          ],
+          "travel": [
+            0,
+            -1.03,
+            0
+          ],
+          "periodTicks": 38,
+          "surface": "immersiveengineering:sheetmetal_copper",
+          "curve": "press",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.293,
+              2.032,
+              -2.348
+            ],
+            [
+              -1.707,
+              3.438,
+              -1.652
+            ]
+          ]
+        },
+        {
+          "name": "冲压杆",
+          "start": [
+            -2,
+            3.415,
+            -2
+          ],
+          "size": [
+            0.34,
+            0.11000000000000032,
+            0.34
+          ],
+          "travel": [
+            0,
+            -1.03,
+            0
+          ],
+          "periodTicks": 38,
+          "surface": "oritech:iron_plating_block",
+          "curve": "press",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "extendToTop": true,
+          "sweep": [
+            [
+              -2.193,
+              2.307,
+              -2.193
+            ],
+            [
+              -1.807,
+              3.493,
+              -1.807
+            ]
+          ]
+        }
+      ],
+      "rings": [],
+      "beams": [],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 8
+      },
+      "particleType": "steam",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -4.85,
+          -0.85,
+          -8.85
+        ],
+        [
+          4.85,
+          9.85,
+          0.85
+        ]
+      ],
+      "maxReach": 14,
+      "obstruction": "reserve air",
+      "radius": 0,
+      "keepClearRadius": 0
+    },
+    "L5": {
+      "controller": "cmnh:bookwyrm_print_house",
+      "driver": "MBD2.formed + working",
+      "style": "machine",
+      "offset": [
+        0,
+        3.4,
+        -5
+      ],
+      "colors": [
+        "#ffffff",
+        "#60f5ff",
+        "#9874ff",
+        "#ffdb8e"
+      ],
+      "rotatingCubes": [],
+      "movingParts": [
+        {
+          "name": "刻印头",
+          "start": [
+            0,
+            4.79,
+            -6.54
+          ],
+          "size": [
+            2.86,
+            0.72,
+            0.78
+          ],
+          "travel": [
+            0,
+            0,
+            3.08
+          ],
+          "periodTicks": 86,
+          "surface": "ars_nouveau:smooth_gilded_sourcestone_mosaic",
+          "curve": "harmonic",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -1.453,
+              4.407,
+              -6.953
+            ],
+            [
+              1.453,
+              5.173,
+              -3.047
+            ]
+          ]
+        },
+        {
+          "name": "刻印灯",
+          "start": [
+            0,
+            4.31,
+            -6.54
+          ],
+          "size": [
+            2.5,
+            0.22,
+            0.58
+          ],
+          "travel": [
+            0,
+            0,
+            3.08
+          ],
+          "periodTicks": 86,
+          "surface": "#aef8fb",
+          "curve": "harmonic",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0.9,
+          "idle": 0,
+          "sweep": [
+            [
+              -1.273,
+              4.177,
+              -6.853
+            ],
+            [
+              1.273,
+              4.443,
+              -3.147
+            ]
+          ]
+        },
+        {
+          "name": "扫描光幕",
+          "start": [
+            0,
+            3.39,
+            -6.54
+          ],
+          "size": [
+            2.5,
+            1.54,
+            0.08
+          ],
+          "travel": [
+            0,
+            0,
+            3.08
+          ],
+          "periodTicks": 86,
+          "surface": "#81efff",
+          "curve": "curtain",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0.6,
+          "idle": 0,
+          "sweep": [
+            [
+              -1.273,
+              2.597,
+              -6.603
+            ],
+            [
+              1.273,
+              4.183,
+              -3.397
+            ]
+          ]
+        },
+        {
+          "name": "小车连接",
+          "start": [
+            0,
+            5.295,
+            -6.54
+          ],
+          "size": [
+            0.5,
+            0.33000000000000007,
+            0.5
+          ],
+          "travel": [
+            0,
+            0,
+            3.08
+          ],
+          "periodTicks": 86,
+          "surface": "malum:runewood_boards",
+          "curve": "harmonic",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0,
+          "emission": 0,
+          "idle": 0,
+          "sweep": [
+            [
+              -0.273,
+              5.107,
+              -6.813
+            ],
+            [
+              0.273,
+              5.483,
+              -3.187
+            ]
+          ]
+        }
+      ],
+      "rings": [],
+      "beams": [],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 5
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -6.85,
+          -0.85,
+          -10.85
+        ],
+        [
+          6.85,
+          11.85,
+          0.85
+        ]
+      ],
+      "maxReach": 18,
+      "obstruction": "reserve air",
+      "radius": 0,
+      "keepClearRadius": 0
+    },
+    "W2": {
+      "controller": "cmnh:spirit_casting_altar",
+      "driver": "MBD2.formed + working",
+      "style": "cube",
+      "offset": [
+        0,
+        11,
+        -11
+      ],
+      "colors": [
+        "#fff3fc",
+        "#e3a4ff",
+        "#9842ff",
+        "#52fbe5"
+      ],
+      "rotatingCubes": [
+        {
+          "edge": 2.78,
+          "tiltXYZ": [
+            13,
+            25,
+            18
+          ],
+          "texture": "voxel-grid-8x8",
+          "kind": "solid",
+          "tint": "#e3a4ff",
+          "lineWidth": 0.1251,
+          "idle": {
+            "degPerTickXYZ": [
+              0.0418,
+              0.361,
+              0.0247
+            ],
+            "alpha": 0.74
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.22,
+              1.9,
+              0.13
+            ],
+            "alpha": 1
+          }
+        },
+        {
+          "edge": 4.33,
+          "tiltXYZ": [
+            34,
+            14,
+            -21
+          ],
+          "texture": "edge-inset",
+          "kind": "glass",
+          "tint": "#9842ff",
+          "lineWidth": 0.0953,
+          "idle": {
+            "degPerTickXYZ": [
+              -0.0247,
+              -0.2223,
+              0.0323
+            ],
+            "alpha": 0.46
+          },
+          "working": {
+            "degPerTickXYZ": [
+              -0.13,
+              -1.17,
+              0.17
+            ],
+            "alpha": 0.92
+          }
+        },
+        {
+          "edge": 5.55,
+          "tiltXYZ": [
+            -14,
+            45,
+            7
+          ],
+          "texture": "edge-inset",
+          "kind": "outline",
+          "tint": "#52fbe5",
+          "lineWidth": 0.1221,
+          "idle": {
+            "degPerTickXYZ": [
+              0.01292,
+              0.1102,
+              -0.0095
+            ],
+            "alpha": 0.48
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.068,
+              0.58,
+              -0.05
+            ],
+            "alpha": 0.86
+          }
+        }
+      ],
+      "movingParts": [],
+      "rings": [
+        {
+          "radius": 4.71,
+          "tiltX": 17,
+          "tiltZ": 11,
+          "periodTicks": 194,
+          "width": 0.058
+        },
+        {
+          "radius": 4.86,
+          "tiltX": -18,
+          "tiltZ": 10,
+          "periodTicks": -256,
+          "width": 0.043
+        }
+      ],
+      "beams": [
+        {
+          "start": [
+            -5.36,
+            10.46,
+            -16.36
+          ],
+          "end": [
+            0,
+            11,
+            -11
+          ],
+          "width": 0.075,
+          "colorIndex": 3
+        },
+        {
+          "start": [
+            -5.36,
+            10.46,
+            -5.64
+          ],
+          "end": [
+            0,
+            11,
+            -11
+          ],
+          "width": 0.075,
+          "colorIndex": 3
+        },
+        {
+          "start": [
+            5.36,
+            10.46,
+            -16.36
+          ],
+          "end": [
+            0,
+            11,
+            -11
+          ],
+          "width": 0.075,
+          "colorIndex": 3
+        },
+        {
+          "start": [
+            5.36,
+            10.46,
+            -5.64
+          ],
+          "end": [
+            0,
+            11,
+            -11
+          ],
+          "width": 0.075,
+          "colorIndex": 3
+        }
+      ],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 24
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -11.85,
+          -0.85,
+          -22.85
+        ],
+        [
+          11.85,
+          23.85,
+          0.85
+        ]
+      ],
+      "maxReach": 33,
+      "obstruction": "reserve air",
+      "radius": 3.7185,
+      "keepClearRadius": 4.925
+    },
+    "D2": {
+      "controller": "cmnh:magnetic_precision_works",
+      "driver": "MBD2.formed + working",
+      "style": "machine",
+      "offset": [
+        0,
+        4,
+        -12
+      ],
+      "colors": [
+        "#e6fdff",
+        "#60e8ff",
+        "#495bed",
+        "#ff6149"
+      ],
+      "rotatingCubes": [],
+      "movingParts": [
+        {
+          "name": "磁脉冲0",
+          "start": [
+            0,
+            4,
+            -22.91
+          ],
+          "size": [
+            4.72,
+            1.28,
+            0.6
+          ],
+          "travel": [
+            0,
+            0,
+            21.82
+          ],
+          "periodTicks": 74,
+          "surface": "#7ce9ff",
+          "curve": "arc",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0.0,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.383,
+              3.337,
+              -23.233
+            ],
+            [
+              2.383,
+              4.663,
+              -0.767
+            ]
+          ]
+        },
+        {
+          "name": "磁脉冲1",
+          "start": [
+            0,
+            4,
+            -22.91
+          ],
+          "size": [
+            4.72,
+            1.28,
+            0.6
+          ],
+          "travel": [
+            0,
+            0,
+            21.82
+          ],
+          "periodTicks": 74,
+          "surface": "#7ce9ff",
+          "curve": "arc",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0.5,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.383,
+              3.337,
+              -23.233
+            ],
+            [
+              2.383,
+              4.663,
+              -0.767
+            ]
+          ]
+        },
+        {
+          "name": "线圈-2",
+          "start": [
+            0,
+            4,
+            -22
+          ],
+          "size": [
+            4.5,
+            2.72,
+            0.24
+          ],
+          "travel": [
+            0,
+            0,
+            0
+          ],
+          "periodTicks": 37,
+          "surface": "#91cbff",
+          "curve": "coil",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 1.833180568285976,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.273,
+              2.617,
+              -22.143
+            ],
+            [
+              2.273,
+              5.383,
+              -21.857
+            ]
+          ]
+        },
+        {
+          "name": "线圈-1",
+          "start": [
+            0,
+            4,
+            -17
+          ],
+          "size": [
+            4.5,
+            2.72,
+            0.24
+          ],
+          "travel": [
+            0,
+            0,
+            0
+          ],
+          "periodTicks": 37,
+          "surface": "#91cbff",
+          "curve": "coil",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 1.374885426214482,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.273,
+              2.617,
+              -17.143
+            ],
+            [
+              2.273,
+              5.383,
+              -16.857
+            ]
+          ]
+        },
+        {
+          "name": "线圈0",
+          "start": [
+            0,
+            4,
+            -12
+          ],
+          "size": [
+            4.5,
+            2.72,
+            0.24
+          ],
+          "travel": [
+            0,
+            0,
+            0
+          ],
+          "periodTicks": 37,
+          "surface": "#91cbff",
+          "curve": "coil",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0.916590284142988,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.273,
+              2.617,
+              -12.143
+            ],
+            [
+              2.273,
+              5.383,
+              -11.857
+            ]
+          ]
+        },
+        {
+          "name": "线圈1",
+          "start": [
+            0,
+            4,
+            -7
+          ],
+          "size": [
+            4.5,
+            2.72,
+            0.24
+          ],
+          "travel": [
+            0,
+            0,
+            0
+          ],
+          "periodTicks": 37,
+          "surface": "#91cbff",
+          "curve": "coil",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0.458295142071494,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.273,
+              2.617,
+              -7.143
+            ],
+            [
+              2.273,
+              5.383,
+              -6.857
+            ]
+          ]
+        },
+        {
+          "name": "线圈2",
+          "start": [
+            0,
+            4,
+            -2
+          ],
+          "size": [
+            4.5,
+            2.72,
+            0.24
+          ],
+          "travel": [
+            0,
+            0,
+            0
+          ],
+          "periodTicks": 37,
+          "surface": "#91cbff",
+          "curve": "coil",
+          "rotationPerCycleXYZ": [
+            0,
+            0,
+            0
+          ],
+          "phase": 0.0,
+          "emission": 1,
+          "idle": 0,
+          "sweep": [
+            [
+              -2.273,
+              2.617,
+              -2.143
+            ],
+            [
+              2.273,
+              5.383,
+              -1.857
+            ]
+          ]
+        }
+      ],
+      "rings": [],
+      "beams": [],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 6
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -9.85,
+          -0.85,
+          -24.85
+        ],
+        [
+          9.85,
+          15.85,
+          0.85
+        ]
+      ],
+      "maxReach": 29,
+      "obstruction": "reserve air",
+      "radius": 0,
+      "keepClearRadius": 0
+    },
+    "W4": {
+      "controller": "cmnh:astral_mana_tower",
+      "driver": "MBD2.formed + working",
+      "style": "cube",
+      "offset": [
+        0,
+        15,
+        -8
+      ],
+      "colors": [
+        "#ffffff",
+        "#60f5ff",
+        "#9874ff",
+        "#ffdb8e"
+      ],
+      "rotatingCubes": [
+        {
+          "edge": 1.34,
+          "tiltXYZ": [
+            13,
+            25,
+            18
+          ],
+          "texture": "voxel-grid-8x8",
+          "kind": "solid",
+          "tint": "#60f5ff",
+          "lineWidth": 0.0603,
+          "idle": {
+            "degPerTickXYZ": [
+              0.0418,
+              0.361,
+              0.0247
+            ],
+            "alpha": 0.74
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.22,
+              1.9,
+              0.13
+            ],
+            "alpha": 1
+          }
+        },
+        {
+          "edge": 2.04,
+          "tiltXYZ": [
+            34,
+            14,
+            -21
+          ],
+          "texture": "edge-inset",
+          "kind": "glass",
+          "tint": "#9874ff",
+          "lineWidth": 0.0449,
+          "idle": {
+            "degPerTickXYZ": [
+              -0.0247,
+              -0.2223,
+              0.0323
+            ],
+            "alpha": 0.46
+          },
+          "working": {
+            "degPerTickXYZ": [
+              -0.13,
+              -1.17,
+              0.17
+            ],
+            "alpha": 0.92
+          }
+        },
+        {
+          "edge": 2.62,
+          "tiltXYZ": [
+            -14,
+            45,
+            7
+          ],
+          "texture": "edge-inset",
+          "kind": "outline",
+          "tint": "#ffdb8e",
+          "lineWidth": 0.0576,
+          "idle": {
+            "degPerTickXYZ": [
+              0.01292,
+              0.1102,
+              -0.0095
+            ],
+            "alpha": 0.48
+          },
+          "working": {
+            "degPerTickXYZ": [
+              0.068,
+              0.58,
+              -0.05
+            ],
+            "alpha": 0.86
+          }
+        },
+        {
+          "edge": 3.23,
+          "tiltXYZ": [
+            27,
+            -20,
+            -36
+          ],
+          "texture": "edge-inset",
+          "kind": "orbit",
+          "tint": "#ffffff",
+          "lineWidth": 0.0711,
+          "idle": {
+            "degPerTickXYZ": [
+              -0.0209,
+              -0.0741,
+              -0.0095
+            ],
+            "alpha": 0.36
+          },
+          "working": {
+            "degPerTickXYZ": [
+              -0.11,
+              -0.39,
+              -0.05
+            ],
+            "alpha": 0.76
+          }
+        }
+      ],
+      "movingParts": [],
+      "rings": [
+        {
+          "radius": 3.06,
+          "tiltX": 0,
+          "tiltZ": 21,
+          "periodTicks": 273,
+          "width": 0.043
+        },
+        {
+          "radius": 3.22,
+          "tiltX": 22,
+          "tiltZ": -28,
+          "periodTicks": -355,
+          "width": 0.035
+        }
+      ],
+      "beams": [
+        {
+          "start": [
+            -3,
+            10.61,
+            -11
+          ],
+          "end": [
+            0,
+            15,
+            -8
+          ],
+          "width": 0.054,
+          "colorIndex": 0
+        },
+        {
+          "start": [
+            -3,
+            10.61,
+            -5
+          ],
+          "end": [
+            0,
+            15,
+            -8
+          ],
+          "width": 0.054,
+          "colorIndex": 1
+        },
+        {
+          "start": [
+            3,
+            10.61,
+            -11
+          ],
+          "end": [
+            0,
+            15,
+            -8
+          ],
+          "width": 0.054,
+          "colorIndex": 2
+        },
+        {
+          "start": [
+            3,
+            10.61,
+            -5
+          ],
+          "end": [
+            0,
+            15,
+            -8
+          ],
+          "width": 0.054,
+          "colorIndex": 3
+        },
+        {
+          "start": [
+            0,
+            3.63,
+            -8
+          ],
+          "end": [
+            0,
+            31.37,
+            -8
+          ],
+          "width": 0.17,
+          "colorIndex": 1
+        }
+      ],
+      "idle": {
+        "opacity": 0.48,
+        "speed": 0.19,
+        "beams": false,
+        "particles": 0
+      },
+      "working": {
+        "opacity": 0.96,
+        "speed": 1,
+        "beams": true,
+        "particles": 18
+      },
+      "particleType": "spark",
+      "particleTravel": 0.42,
+      "renderBoundsRelative": [
+        [
+          -8.85,
+          -0.85,
+          -16.85
+        ],
+        [
+          8.85,
+          33.85,
+          0.85
+        ]
+      ],
+      "maxReach": 37,
+      "obstruction": "reserve air",
+      "radius": 2.1641,
+      "keepClearRadius": 3.277
+    },
+    "K1": {
+      "controller": "cmnh:starfire_primitive_kiln",
+      "style": "native",
+      "driver": "existing working model and lamp or campfire",
+      "preview": "native controller textures"
+    },
+    "N1": {
+      "controller": "cmnh:glimmer_nursery",
+      "style": "native",
+      "driver": "existing working model and lamp or campfire",
+      "preview": "native controller textures"
+    },
+    "H1": {
+      "controller": "cmnh:starlight_greenhouse",
+      "style": "native",
+      "renderer": "GreenhouseCropRenderer",
+      "policy": "preserve GreenhouseCropRenderer and native visual effects, no preview simulation",
+      "preview": "structure-only"
+    },
+    "H2": {
+      "controller": "cmnh:medium_starlight_greenhouse",
+      "style": "native",
+      "renderer": "GreenhouseCropRenderer",
+      "policy": "preserve GreenhouseCropRenderer and native visual effects, no preview simulation",
+      "preview": "structure-only"
+    },
+    "H3": {
+      "controller": "cmnh:large_starlight_greenhouse",
+      "style": "native",
+      "renderer": "GreenhouseCropRenderer",
+      "policy": "preserve GreenhouseCropRenderer and native visual effects, no preview simulation",
+      "preview": "structure-only"
+    }
+  }
+}

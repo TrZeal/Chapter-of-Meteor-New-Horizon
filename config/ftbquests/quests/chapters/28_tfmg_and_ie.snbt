@@ -1,0 +1,394 @@
+{
+  id: "7228000000000001",
+  filename: "28_tfmg_and_ie",
+  title: "精馏与重工",
+  icon: {
+    id: "tfmg:steel_distillation_controller"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 28,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7228000000000010",
+      title: "工程师锤与沉浸焦炉",
+      description: [
+        "沉浸工程（Immersive Engineering）与机械动力：工厂必须发展（TFMG）共同构成重型冶金、板材冲压与石油精馏工业线。",
+        "",
+        "·&6沉浸焦炉&r：用 27 块焦炉砖砌成 3×3×3 立方体，手持&e工程师锤&r右键侧面中心成型，投入煤炭即可持续产出焦炭与杂酚油。"
+      ],
+      icon: {
+        id: "immersiveengineering:hammer"
+      },
+      tasks: [
+        {
+          id: "7228000000000011",
+          type: "item",
+          item: "immersiveengineering:hammer",
+          title: "工程师锤"
+        },
+        {
+          id: "7228000000000012",
+          type: "item",
+          item: "immersiveengineering:cokebrick",
+          title: "焦炉砖"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000013",
+          type: "item",
+          item: "immersiveengineering:cokebrick",
+          count: 9
+        },
+        {
+          id: "7228000000000014",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -7.50,
+      y: -1.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 390,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7228000000000020",
+      title: "沉浸高炉炼钢",
+      description: [
+        "四路炼钢中的沉浸工程原生态高炉路线：用 27 块高炉砖砌出 3×3×3 结构并以工程师锤右键成型，投入铁锭与焦炭稳定炼出钢锭与炉渣；升级为强化高炉并加装鼓风机后可自动进出料并显著提速。"
+      ],
+      icon: {
+        id: "immersiveengineering:blastbrick"
+      },
+      tasks: [
+        {
+          id: "7228000000000021",
+          type: "item",
+          item: "immersiveengineering:blastbrick",
+          title: "高炉砖"
+        },
+        {
+          id: "7228000000000022",
+          type: "item",
+          item: "immersiveengineering:plate_steel",
+          title: "钢板"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000023",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -4.50,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7228000000000010"],
+      optional: true
+    },
+    {
+      id: "7228000000000030",
+      title: "金属冲压机与带筋蒙皮",
+      description: [
+        "按工程师手册搭起沉浸工程&6金属冲压机&r多方块并接入 FE 电网，向冲压头装入&b金属冲压模具：板&r：",
+        "",
+        "·&e航天关键加工&r：投入铝板经金属冲压机压制，直接成型航空级&7带筋蒙皮&r，用于组装 Ad Astra 一阶钢火箭发动机。"
+      ],
+      icon: {
+        id: "kubejs:ribbed_aluminum_skin"
+      },
+      tasks: [
+        {
+          id: "7228000000000031",
+          type: "item",
+          item: "immersiveengineering:mold_plate",
+          title: "金属冲压模具板"
+        },
+        {
+          id: "7228000000000032",
+          type: "item",
+          item: "immersiveengineering:plate_aluminum",
+          title: "铝板"
+        },
+        {
+          id: "7228000000000033",
+          type: "item",
+          item: "kubejs:ribbed_aluminum_skin",
+          title: "带筋蒙皮"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000034",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -1.50,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7228000000000020"],
+      optional: true
+    },
+    {
+      id: "7228000000000040",
+      title: "电弧炉与耐热发动机衬板",
+      description: [
+        "沉浸工程重型高温冶炼巨构&c电弧炉&r：插入 3 根&8石墨电极&r并接入高功率高压线圈供电，可高速回收装备与批量合炼高级合金。",
+        "",
+        "·&6金星航天锚点&r：登陆金星采回耐热金属锭后，在电弧炉中将耐热金属锭与钢锭、石墨电极高温熔合，铸出&6耐热发动机衬板&r以锻造四阶火箭发动机。"
+      ],
+      icon: {
+        id: "kubejs:thermal_engine_liner"
+      },
+      tasks: [
+        {
+          id: "7228000000000041",
+          type: "item",
+          item: "immersiveengineering:graphite_electrode",
+          title: "石墨电极"
+        },
+        {
+          id: "7228000000000042",
+          type: "item",
+          item: "immersiveengineering:coil_hv",
+          title: "高压线圈块"
+        },
+        {
+          id: "7228000000000043",
+          type: "item",
+          item: "kubejs:thermal_engine_liner",
+          title: "耐热发动机衬板"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000044",
+          type: "xp",
+          xp: 35
+        }
+      ],
+      x: 1.50,
+      y: -1.50,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7228000000000030"],
+      optional: true
+    },
+    {
+      id: "7228000000000050",
+      title: "TFMG 抽油机与原油开采",
+      description: [
+        "踏入 TFMG 石化产线的第一步：勘探基岩油矿层后，在矿点上方搭建&6抽油机底座&r、&e曲柄&r与&7抽油机锤头&r并接入旋转应力，即可源源不断抽出原油。"
+      ],
+      icon: {
+        id: "tfmg:crude_oil_bucket"
+      },
+      tasks: [
+        {
+          id: "7228000000000051",
+          type: "item",
+          item: "tfmg:pumpjack_base",
+          title: "抽油机底座"
+        },
+        {
+          id: "7228000000000052",
+          type: "item",
+          item: "tfmg:pumpjack_crank",
+          title: "抽油机曲柄"
+        },
+        {
+          id: "7228000000000053",
+          type: "item",
+          item: "tfmg:crude_oil_bucket",
+          title: "原油桶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000054",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -7.50,
+      y: 2.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 390,
+      dependencies: ["7C0560CE04C7CCBF"],
+      optional: true
+    },
+    {
+      id: "7228000000000060",
+      title: "钢铁精馏塔",
+      description: [
+        "搭建&b钢铁精馏控制器&r，在底部放置烈焰人燃烧室加热、上方叠放多节工业流体储罐并配齐&e钢铁精馏输出口&r，输入原油即可按沸点分馏出液化气、汽油、石脑油、煤油、柴油与重油。"
+      ],
+      icon: {
+        id: "tfmg:steel_distillation_controller"
+      },
+      tasks: [
+        {
+          id: "7228000000000061",
+          type: "item",
+          item: "tfmg:steel_distillation_controller",
+          title: "钢铁精馏控制器"
+        },
+        {
+          id: "7228000000000062",
+          type: "item",
+          item: "tfmg:steel_distillation_output",
+          title: "钢铁精馏输出口"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000063",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -4.50,
+      y: 2.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7228000000000050"],
+      optional: true
+    },
+    {
+      id: "7228000000000070",
+      title: "石脑油与液态沥青",
+      description: [
+        "分馏产出的两类关键工业化工流体：",
+        "",
+        "1、&e石脑油&r：既是五阶石化路线（机械动力加热搅拌五阶核心）的燃料溶剂，也是高中七阶核心大汇流在化学溶解室内的必交流体；",
+        "2、&8液态沥青&r：由重油继续加工制得，用于&b星帆织造厂&r批量压制太阳帆包与结构梁包。"
+      ],
+      icon: {
+        id: "tfmg:naphtha_bucket"
+      },
+      tasks: [
+        {
+          id: "7228000000000071",
+          type: "item",
+          item: "tfmg:naphtha_bucket",
+          title: "石脑油桶"
+        },
+        {
+          id: "7228000000000072",
+          type: "item",
+          item: "tfmg:liquid_asphalt_bucket",
+          title: "液态沥青桶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000073",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -1.50,
+      y: 2.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7228000000000060"],
+      optional: true
+    },
+    {
+      id: "7228000000000080",
+      title: "重型机壳与钢铁构件",
+      description: [
+        "以重型钢板与序列装配打造&6重型机械机壳&r与&7钢铁构件&r：",
+        "",
+        "·&b重型机械机壳&r用于中型星穹温室、中型五合一输入总成、激光臂、原子锻炉、深空监听站与月兔捣矿台；",
+        "·&e钢铁构件&r搭配石脑油即可在加热搅拌盆直接合出&b奥瑞五阶机器核心&r。"
+      ],
+      icon: {
+        id: "tfmg:steel_mechanism"
+      },
+      tasks: [
+        {
+          id: "7228000000000081",
+          type: "item",
+          item: "tfmg:heavy_plate",
+          title: "重型钢板"
+        },
+        {
+          id: "7228000000000082",
+          type: "item",
+          item: "tfmg:heavy_machinery_casing",
+          title: "重型机械机壳"
+        },
+        {
+          id: "7228000000000083",
+          type: "item",
+          item: "tfmg:steel_mechanism",
+          title: "钢铁构件"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000084",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 1.50,
+      y: 2.00,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7228000000000070"],
+      optional: true
+    },
+    {
+      id: "7228000000000090",
+      title: "重油压板车间",
+      description: [
+        "先压一块重板作样品。八枚钢锭加半桶重油，一次压出八块重板，另收两份沥青。"
+      ],
+      icon: {
+        id: "cmnh:heavy_oil_press"
+      },
+      tasks: [
+        {
+          id: "7228000000000091",
+          type: "item",
+          item: "cmnh:heavy_oil_press",
+          title: "重油压板车间"
+        }
+      ],
+      rewards: [
+        {
+          id: "7228000000000092",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: -1.50,
+      y: 4.50,
+      shape: "gear",
+      size: 1.4,
+      min_width: 370,
+      dependencies: ["7228000000000070"],
+      optional: true
+    }
+  ]
+}

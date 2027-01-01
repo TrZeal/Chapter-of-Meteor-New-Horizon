@@ -38,8 +38,7 @@
       shape: "hexagon",
       size: 2.0,
       min_width: 390,
-      dependencies: ["3A159F6427D1CE16"],
-      optional: true
+      dependencies: ["3A159F6427D1CE16"]
     },
     {
       id: "5C486EAD91C801CA",
@@ -260,7 +259,7 @@
     {
       id: "310B712AE4F949DA",
       title: "资源功能花",
-      description: ["把魔力直接转化为实用矿物与花材的三朵资源功能花：", "", "1、&b粘土花&r：耗魔把周围的沙子瞬间变成粘土球掉落；", "2、&d翡翠苋&r：耗魔在周围草地上自动生长随机16色神秘花，配合漏斗花与收割法术实现花瓣自由；", "3、&e凝矿兰&r：消耗大量魔力把周围的&a普通石头直接转化为各种主世界矿石&r（下界版为凝矿兰·炽焰，把下界岩变下界矿），可搭出全自动魔力造矿机。"],
+      description: ["把魔力直接转化为实用矿物与花材的三朵资源功能花：", "", "1、&b粘土花&r：耗魔把周围的沙子瞬间变成粘土球掉落；", "2、&d翡翠苋&r：耗魔在周围草地上自动生长随机16色神秘花，配合漏斗花与收割法术实现花瓣自由；", "3、&e凝矿兰&r：以泰拉钢锭、魔力钻石与精灵尘在花药台调配而成，消耗魔力把周围的&a普通石头直接转化为各种主世界矿石&r（下界版为凝矿兰·炽焰，把下界岩变下界矿）；推进精灵传送门与泰拉钢阶段后再回头搭建更为顺手。"],
       icon: {
         id: "botania:orechid"
       },
@@ -410,8 +409,7 @@
       x: -6.50,
       y: -1.00,
       min_width: 320,
-      dependencies: ["6E9904B870F9735E"],
-      optional: true
+      dependencies: ["6E9904B870F9735E"]
     },
     {
       id: "688F8F3436BC188C",
@@ -438,8 +436,7 @@
       x: -6.50,
       y: 1.00,
       min_width: 340,
-      dependencies: ["6E9904B870F9735E"],
-      optional: true
+      dependencies: ["6E9904B870F9735E"]
     },
     {
       id: "07AE4D179FFF114E",
@@ -468,8 +465,7 @@
       shape: "gear",
       size: 1.5,
       min_width: 380,
-      dependencies: ["750DF9FA4D46EF83", "688F8F3436BC188C"],
-      optional: true
+      dependencies: ["750DF9FA4D46EF83", "688F8F3436BC188C"]
     },
     {
       id: "5DB8EF21C7801208",
@@ -580,8 +576,8 @@
       shape: "gear",
       size: 1.75,
       min_width: 370,
-      dependencies: ["76156C66B7046D5B"],
-      optional: true
+      hide_dependency_lines: true,
+      dependencies: ["07AE4D179FFF114E"]
     },
     {
       id: "0F048A5DE4298484",
@@ -616,8 +612,7 @@
       shape: "gear",
       size: 1.5,
       min_width: 390,
-      dependencies: ["65292FAC6FC79E8A"],
-      optional: true
+      dependencies: ["65292FAC6FC79E8A"]
     },
     {
       id: "200ABFC6917D4D19",
@@ -698,8 +693,8 @@
       shape: "hexagon",
       size: 2.0,
       min_width: 390,
-      dependencies: ["200ABFC6917D4D19"],
-      optional: true
+      hide_dependency_lines: true,
+      dependencies: ["0F048A5DE4298484"]
     },
     {
       id: "46B1B6DD13096CCF",
@@ -1042,12 +1037,6 @@
           type: "item",
           item: "botania:gaia_ingot",
           title: "盖亚魂锭"
-        },
-        {
-          id: "7F15000000000003",
-          type: "item",
-          item: "botania:rune_of_gluttony",
-          title: "暴食符文"
         }
       ],
       rewards: [
@@ -1062,8 +1051,7 @@
       shape: "octagon",
       size: 1.25,
       min_width: 360,
-      dependencies: ["6B28AFA703FB38D9"],
-      optional: true
+      dependencies: ["6B28AFA703FB38D9"]
     },
     {
       id: "7C14000000000210",

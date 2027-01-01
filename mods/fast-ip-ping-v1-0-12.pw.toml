@@ -1,6 +1,6 @@
 name = "fast-ip-ping-v1-0-12"
 filename = "fast-ip-ping-v1.0.12-mc1.21.1-neoforge.jar"
-side = "both"
+side = "client"
 
 [download]
 hash-format = "sha512"

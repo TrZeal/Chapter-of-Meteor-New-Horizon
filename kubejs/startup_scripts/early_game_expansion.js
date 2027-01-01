@@ -21,12 +21,12 @@ StartupEvents.registry('item', function (event) {
         .tooltip('§d右键闭合的星隙门框内侧，撕开一道星隙裂口')
         .tooltip('§7将原料丢入裂口即可原地完成星隙嬗变，3格内箱子自动收集')
 
-    // 2. 发酵沼气燃料砖（热值 6400 tick = 4 倍煤炭 / 2 倍焦炭，供前期青铜与钢锅炉猛烧蒸汽）
+    // 2. 发酵沼气燃料砖（热值 6400 tick = 4 倍煤炭 / 2 倍焦炭）
     event.create('fermented_poop_briquette')
         .displayName('发酵沼气燃料砖')
         .maxStackSize(64)
         .tooltip('§6高能浓缩生物质固体燃料，单块可烧炼 32 份物品')
-        .tooltip('§7塞进青铜锅炉或钢锅炉持续猛产蒸汽')
+        .tooltip('§7可在星火原始窑批量制成，用作熔炉燃料。')
 
     // 3. 打工人奶娃手办（Curios 护符饰品：佩戴于饰品栏常驻赋予急迫、迅捷与饱食续航）
     event.create('naiwa_worker_figurine')

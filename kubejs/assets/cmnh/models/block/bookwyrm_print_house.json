@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/bookwyrm_print_house_side",
+    "north": "cmnh:block/bookwyrm_print_house_front",
+    "south": "cmnh:block/bookwyrm_print_house_back",
+    "east": "cmnh:block/bookwyrm_print_house_side",
+    "west": "cmnh:block/bookwyrm_print_house_side",
+    "up": "cmnh:block/bookwyrm_print_house_top",
+    "down": "cmnh:block/bookwyrm_print_house_bottom"
+  }
+}

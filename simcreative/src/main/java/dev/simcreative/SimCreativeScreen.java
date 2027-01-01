@@ -79,7 +79,9 @@ public class SimCreativeScreen extends AbstractContainerScreen<SimCreativeMenu> 
 
     private record CatInfo(String id, String parent, Component display, String icon) { }
     private record Tab(CatInfo info, ItemStack icon) { }
-    private record CatalogEntry(int index, String id, String category, ItemStack stack, boolean locked) { }
+    private record CatalogEntry(int index, String id, String category, ItemStack stack, int lockReason, int requiredTier) {
+        boolean locked() { return lockReason >= 0; }
+    }
 
     public SimCreativeScreen(SimCreativeMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -182,7 +184,10 @@ public class SimCreativeScreen extends AbstractContainerScreen<SimCreativeMenu> 
         List<String> ids = snapshot.itemIds();
         List<Integer> indices = snapshot.itemIndices();
         List<String> categories = snapshot.itemCategories();
-        Set<String> locked = new HashSet<>(snapshot.lockedItems());
+        Map<String, ModNetwork.CatalogPayload.LockedEntry> locked = new HashMap<>();
+        for (ModNetwork.CatalogPayload.LockedEntry le : snapshot.lockedEntries()) {
+            locked.put(le.itemId(), le);
+        }
         int size = Math.min(ids.size(), Math.min(indices.size(), categories.size()));
         for (int i = 0; i < size; i++) {
             String id = ids.get(i);
@@ -191,7 +196,10 @@ public class SimCreativeScreen extends AbstractContainerScreen<SimCreativeMenu> 
             if (!allowed.contains(category)) continue;
             ItemStack stack = stackForId(id);
             if (stack.isEmpty()) continue;
-            entries.add(new CatalogEntry(indices.get(i), id, category, stack, locked.contains(id)));
+            ModNetwork.CatalogPayload.LockedEntry le = locked.get(id);
+            int reason = le == null ? -1 : le.reason();
+            int reqTier = le == null ? 0 : le.requiredTier();
+            entries.add(new CatalogEntry(indices.get(i), id, category, stack, reason, reqTier));
         }
     }
 
@@ -410,7 +418,7 @@ public class SimCreativeScreen extends AbstractContainerScreen<SimCreativeMenu> 
             if (item.locked()) {
                 List<Component> lines = new ArrayList<>(item.stack().getTooltipLines(
                         Item.TooltipContext.of(this.minecraft.level), this.minecraft.player, TooltipFlag.NORMAL));
-                lines.add(Component.translatable("tooltip.simcreative.needs_activation").withStyle(ChatFormatting.RED));
+                lines.add(lockReasonComponent(item).copy().withStyle(ChatFormatting.RED));
                 graphics.renderTooltip(this.font, lines, Optional.empty(), mouseX, mouseY);
                 return;
             }
@@ -429,10 +437,16 @@ public class SimCreativeScreen extends AbstractContainerScreen<SimCreativeMenu> 
         }
         int entry = entryAt(mouseX, mouseY);
         if (entry >= 0) {
-            if (entries.get(entry).locked()) return true;
+            CatalogEntry clicked = entries.get(entry);
+            if (clicked.locked()) {
+                if (this.minecraft != null && this.minecraft.player != null) {
+                    this.minecraft.player.displayClientMessage(lockReasonComponent(clicked).copy().withStyle(ChatFormatting.RED), true);
+                }
+                return true;
+            }
             if (button == 0 || button == 1) {
                 boolean single = button == 1 || hasShiftDown();
-                sendTake(entries.get(entry).id(), single ? 1 : 2);
+                sendTake(clicked.id(), single ? 1 : 2);
             }
             return true;
         }
@@ -475,6 +489,19 @@ public class SimCreativeScreen extends AbstractContainerScreen<SimCreativeMenu> 
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    private static Component lockReasonComponent(CatalogEntry entry) {
+        return switch (entry.lockReason()) {
+            case ModNetwork.CatalogPayload.LOCK_BANNED ->
+                    Component.translatable("tooltip.simcreative.locked_banned");
+            case ModNetwork.CatalogPayload.LOCK_TIER_TOO_LOW ->
+                    Component.translatable("tooltip.simcreative.locked_tier_too_low",
+                            UnitTierConfig.tierRoman(Math.max(1, entry.requiredTier())));
+            case ModNetwork.CatalogPayload.LOCK_POLICY_UNAVAILABLE ->
+                    Component.translatable("tooltip.simcreative.locked_policy_unavailable");
+            default -> Component.translatable("tooltip.simcreative.needs_activation");
+        };
     }
 
     private static ResourceLocation[] tabSprites(String prefix) {

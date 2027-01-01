@@ -77,8 +77,15 @@ public final class DomainBlocks {
 
         @Override
         public BlockState getStateForPlacement(BlockPlaceContext context) {
+            Direction facing = context.getHorizontalDirection().getOpposite();
+            if (!DomainProxyBlock.canPlaceGate(context.getLevel(), context.getClickedPos(), facing)) {
+                if (!context.getLevel().isClientSide() && context.getPlayer() instanceof ServerPlayer sp) {
+                    sp.displayClientMessage(Component.literal("秘境之门需要 3×5 净空空间，请清理周围遮挡方块。").withStyle(ChatFormatting.RED), true);
+                }
+                return null;
+            }
             return defaultBlockState()
-                    .setValue(FACING, context.getHorizontalDirection().getOpposite())
+                    .setValue(FACING, facing)
                     .setValue(OPEN, false);
         }
 

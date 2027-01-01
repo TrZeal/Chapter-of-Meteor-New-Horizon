@@ -1,9 +1,9 @@
 {
-  id: "187B944315A9D494",
+  id: "34955F2AE4B91FA1",
   filename: "01_primary_steel",
   title: "小学：荒野与钢铁",
   icon: {
-    id: "modern_industrialization:forge_hammer"
+    id: "oritech:machine_core_1"
   },
   group: "00D8BCA6BBC1F065",
   order_index: 0,
@@ -14,667 +14,67 @@
   quests: [
     {
       id: "1A6B1C96A788148C",
-      title: "锻压台与铁锤",
-      description: ["现代工业化开荒的第一座手作台：用锻压台把铜、锡、铁加工成双层锭、板、粉、杆与齿轮；把&7铁锤&r放进左侧锤槽即可开启低损耗配方，省下近半前期矿锭。", "", "&a开荒路线提示&r：前期可同步切入&a机械动力水车冲压&r与&d植物魔法白雏菊&r，将木炭、活石与板材自动化前置，大幅加速迈向青铜蒸汽时代。"],
+      title: "水车与冲压机",
+      description: [
+        "用安山合金包覆去皮原木，接好水车和冲压机。赶第一炉钢可用原始窑或命血祭坛。拿到四种钢中的任意一种，先把黄铜机壳和精密构件放进背包，再交验钢机壳。"
+      ],
       icon: {
-        id: "modern_industrialization:forge_hammer"
+        id: "create:mechanical_press"
       },
       tasks: [
         {
-          id: "4D82DD39A662FD40",
+          id: "7101000000000011",
           type: "item",
-          item: "modern_industrialization:forge_hammer",
-          title: "锻压台"
+          item: "create:andesite_alloy",
+          title: "安山合金"
         },
         {
-          id: "38541BBE4D55606C",
+          id: "7101000000000012",
           type: "item",
-          item: "modern_industrialization:iron_hammer",
-          title: "铁锤"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "4A522D3D6F6CF3AA"
-        }
-      ],
-      x: -12.50,
-      y: 0.00,
-      min_width: 360,
-      shape: "hexagon",
-      size: 2.0
-    },
-    {
-      id: "34DD870DCAEACCF0",
-      title: "铁板",
-      description: ["制造青铜锅炉、蒸汽机器框架、漏斗与早期强化储物箱的基础骨架板材。", "", "&e省料技巧&r：初期可在锻压台配铁锤敲制，搭起水车后直接交给机械动力&6动力冲压机&r1:1无损压板，或尽早换用&6青铜压缩机&r免去锤子损耗。"],
-      icon: {
-        id: "modern_industrialization:iron_plate"
-      },
-      tasks: [
-        {
-          id: "7626D6F411533C43",
-          type: "item",
-          item: "modern_industrialization:iron_plate",
-          title: "铁板"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "374BC5778048F51B"
-        }
-      ],
-      x: -7.50,
-      y: -3.00,
-      min_width: 340,
-      dependencies: ["1A6B1C96A788148C"]
-    },
-    {
-      id: "317C9F58B07DA192",
-      title: "焦炉与焦炭",
-      description: ["多方块&6焦炉&r（手持MI扳手对准控制器可看结构预览，记得配物品输入/输出仓），烧煤产出&a焦炭&r与焦炉煤油；亦可用白雏菊点化煤炭块、或在星火原始窑与星隙光幕中快速制取焦炭。"],
-      icon: {
-        id: "modern_industrialization:coke_oven"
-      },
-      tasks: [
-        {
-          id: "3B1CAD51A98BC67B",
-          type: "item",
-          item: "modern_industrialization:coke_oven",
-          title: "焦炉"
+          item: "create:water_wheel",
+          title: "水车"
         },
         {
-          id: "434DE48DE443D099",
+          id: "7101000000000013",
           type: "item",
-          item: "modern_industrialization:coke",
-          title: "焦炭"
+          item: "create:mechanical_press",
+          title: "动力冲压机"
         }
       ],
       rewards: [
         {
-          type: "xp",
-          xp: 10,
-          id: "7A2655F0EA0284F1"
-        }
-      ],
-      x: -7.50,
-      y: -1.00,
-      dependencies: ["1A6B1C96A788148C"]
-    },
-    {
-      id: "519CC41E3F0873E8",
-      title: "青铜机器外壳",
-      description: ["青铜蒸汽工坊由&6机械动力&r与&e现代工业化&r传动部件合铸而成：", "", "1、&e铜锡调配青铜板与青铜杆&r：在锻压台或石磨把铜与锡磨成金属粉，按&e3份铜粉加1份锡粉&r调出&6青铜粉&r烧炼为&a青铜锭&r（或在星火原始窑直炼、在烈焰人加热搅拌盆直熔），再压制成青铜板并裁出青铜杆；", "2、&b安山机壳组装&r：以1个机械动力&6安山机壳&r为骨架，配齐4张青铜板、2个&e齿轮&r与2根&6青铜杆&r，即可合出&a青铜机器外壳&r。"],
-      icon: {
-        id: "modern_industrialization:bronze_machine_casing"
-      },
-      tasks: [
-        {
-          id: "08125FEC7DB22367",
+          id: "7101000000000014",
           type: "item",
-          item: "modern_industrialization:bronze_ingot",
-          title: "青铜锭"
-        },
-        {
-          id: "6DA8BB8E3ABB7FCB",
-          type: "item",
-          item: "modern_industrialization:bronze_machine_casing",
-          title: "青铜机器外壳"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 15,
-          id: "7D822F59ED343F89"
-        }
-      ],
-      x: -7.50,
-      y: 1.00,
-      shape: "gear",
-      size: 1.5,
-      dependencies: ["7E01000000000003"]
-    },
-    {
-      id: "28234C0929AE3103",
-      title: "青铜锅炉",
-      description: ["以青铜板、青铜储罐、熔炉与3块&6耐火粘土砖块&r（通过白雏菊点化红砖块、星火原始窑焖烧或星隙光幕嬗变获取）组装而成。", "", "消耗水与固体燃料（推荐焦炭或发酵沼气燃料砖）产蒸汽，蒸汽可经流体管道或直接贴靠输给青铜机器。先通水再放燃料，断水只烧燃料不产汽。"],
-      icon: {
-        id: "modern_industrialization:bronze_boiler"
-      },
-      tasks: [
-        {
-          id: "1E388E1C729DAE60",
-          type: "item",
-          item: "modern_industrialization:bronze_boiler",
-          title: "青铜锅炉"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 20,
-          id: "6780EA04CB6483C3"
-        }
-      ],
-      x: -5.00,
-      y: 0.00,
-      shape: "hexagon",
-      size: 1.75,
-      dependencies: ["34DD870DCAEACCF0", "317C9F58B07DA192", "519CC41E3F0873E8", "7E01000000000007"]
-    },
-    {
-      id: "258F913C9BD7634F",
-      title: "青铜水泵",
-      description: ["在青铜水泵水平四周贴满无限水源方块并接入少量蒸汽，即可源源不断抽水并通过MI流体管道直供锅炉。", "", "&b实用替代&r：若已开启血魔法或新生魔艺，也可以配合&b水之印记&r或全向液体漏斗快速建起零断水的蒸汽供水站。"],
-      icon: {
-        id: "modern_industrialization:bronze_water_pump"
-      },
-      tasks: [
-        {
-          id: "6A7AF40C59D19622",
-          type: "item",
-          item: "modern_industrialization:bronze_water_pump",
-          title: "青铜水泵"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "7CA5F964888D0A38"
-        }
-      ],
-      x: -2.50,
-      y: -5.00,
-      min_width: 340,
-      dependencies: ["28234C0929AE3103"]
-    },
-    {
-      id: "1FE019CE6826E532",
-      title: "青铜研磨机",
-      description: ["通入蒸汽即可将粗矿按&e1.5倍&r磨成矿粉，同时也是把铜粉与锡粉配比成青铜粉、把铁粉与焦炭粉混合成未烧炼钢粉的关键设备。", "", "&e跨模组提示&r：青铜研磨机产出的各类矿粉与焦炭粉同样通用于奥瑞科技起步合金与机械动力加工。"],
-      icon: {
-        id: "modern_industrialization:bronze_macerator"
-      },
-      tasks: [
-        {
-          id: "7E53CD6AB3AC494A",
-          type: "item",
-          item: "modern_industrialization:bronze_macerator",
-          title: "青铜研磨机"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "1483C9BD19F8F13B"
-        }
-      ],
-      x: -2.50,
-      y: -3.00,
-      min_width: 350,
-      dependencies: ["28234C0929AE3103"]
-    },
-    {
-      id: "0E701CFB59D58881",
-      title: "青铜压缩机",
-      description: ["通蒸汽即可直接把金属锭1:1压制成板材与金属环，彻底解放双手并免去锻压台铁锤耐久损耗。", "", "&a优先建设&r：迈入蒸汽时代后建议最先摆出青铜压缩机，后续做钢板、青铜板与奥瑞马达用的钢环全靠它稳步供货。"],
-      icon: {
-        id: "modern_industrialization:bronze_compressor"
-      },
-      tasks: [
-        {
-          id: "0F22C87B6F6AD1F0",
-          type: "item",
-          item: "modern_industrialization:bronze_compressor",
-          title: "青铜压缩机"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "12B1BC1D881A62CE"
-        }
-      ],
-      x: -2.50,
-      y: -1.00,
-      min_width: 340,
-      dependencies: ["28234C0929AE3103"]
-    },
-    {
-      id: "2C5437E182462CF9",
-      title: "青铜切割机",
-      description: ["通入蒸汽与少量水（中期换润滑油更高效）即可把金属锭与板材精密切割成杆、螺栓与齿轮，比在锻压台手搓节省一半以上金属。", "", "&b后续衔接&r：切出的&7青铜齿轮&r与&7钢杆&r不仅支撑MI蒸汽机群，还是合铸奥瑞&61阶机器核心&r与&6电磁线圈&r的必备部件。"],
-      icon: {
-        id: "modern_industrialization:bronze_cutting_machine"
-      },
-      tasks: [
-        {
-          id: "509EF5B4A35738DE",
-          type: "item",
-          item: "modern_industrialization:bronze_cutting_machine",
-          title: "青铜切割机"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "70B6F049779BA00A"
-        }
-      ],
-      x: -2.50,
-      y: 1.00,
-      min_width: 350,
-      dependencies: ["28234C0929AE3103"]
-    },
-    {
-      id: "45EE0AE88C6C876D",
-      title: "青铜炉",
-      description: ["以蒸汽代替煤炭驱动的高效工业熔炉，烧炼速度显著快于原版熔炉，适合紧挨青铜研磨机组成自动碎矿烧锭产线。", "", "&e产线延伸&r：钢锭成型并接通奥瑞发电网后，还可直接升级为电力熔炉接入AE2自动合成网络。"],
-      icon: {
-        id: "modern_industrialization:bronze_furnace"
-      },
-      tasks: [
-        {
-          id: "65A0AB7CC0048B0F",
-          type: "item",
-          item: "modern_industrialization:bronze_furnace",
-          title: "青铜炉"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "76B19EC91E9271BB"
-        }
-      ],
-      x: -2.50,
-      y: 3.00,
-      min_width: 340,
-      dependencies: ["28234C0929AE3103"]
-    },
-    {
-      id: "5D35376C3BCEBF53",
-      title: "蒸汽高炉与钢锭",
-      description: ["以4块&6耐火粘土砖块&r、1张&6青铜弯曲板&r、2根机械动力&6流体管道&r、1个&6铜机壳&r与1台高炉合出&6蒸汽高炉&r控制器，再用耐火粘土砖块搭出炉体（需配青铜物品输入/输出仓与流体输入仓，手持扳手可看预览），通入蒸汽将未烧炼钢粉冶炼为&a钢锭&r。", "", "高炉耗汽较高，建议配多台青铜锅炉持续供汽；也可在星火原始窑中用铁锭配焦炭应急渗碳，或在新生魔艺灌注室用铁块配3份焦炭（500魔源）辅助炼钢。"],
-      icon: {
-        id: "modern_industrialization:steel_ingot"
-      },
-      tasks: [
-        {
-          id: "7E01000000000040",
-          type: "item",
-          item: "modern_industrialization:steam_blast_furnace",
-          title: "蒸汽高炉"
-        },
-        {
-          id: "05D422D122ACF537",
-          type: "item",
-          item: "modern_industrialization:steel_ingot",
-          title: "钢锭"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 25,
-          id: "1F2950748592196D"
-        }
-      ],
-      x: 0.00,
-      y: 0.00,
-      shape: "gear",
-      size: 1.75,
-      dependencies: ["258F913C9BD7634F", "1FE019CE6826E532", "0E701CFB59D58881", "2C5437E182462CF9", "45EE0AE88C6C876D"]
-    },
-    {
-      id: "7E0100000000000C",
-      title: "火红莲与魔力钢锭",
-      description: ["将白雏菊点化的活石与活木进一步组装为&b魔力池&r与&a魔力发射器&r，在花药台酿出&c火红莲&r吞食煤炭或木炭产魔（用森林法杖将发射器绑定至魔力池）；把铁锭丢进存有魔力的魔力池即可凝成&b魔力钢锭&r，提前为初中《蓄能与奥术星网》的魔力管网与符文祭坛备齐基础。"],
-      icon: {
-        id: "botania:manasteel_ingot"
-      },
-      tasks: [
-        {
-          id: "7E01000000000041",
-          type: "item",
-          item: "botania:endoflame",
-          title: "火红莲"
-        },
-        {
-          id: "7E01000000000042",
-          type: "item",
-          item: "botania:mana_pool",
-          title: "魔力池"
-        },
-        {
-          id: "7E01000000000043",
-          type: "item",
-          item: "botania:manasteel_ingot",
-          title: "魔力钢锭"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 20,
-          id: "7E01000000000050"
-        }
-      ],
-      x: -5.00,
-      y: 8.50,
-      shape: "gear",
-      size: 1.5,
-      min_width: 350,
-      dependencies: ["7E01000000000007"],
-      optional: true
-    },
-    {
-      id: "7C0560CE04C7CCBF",
-      title: "钢机器外壳",
-      description: ["黄铜精密传动与钢铁重工交汇的标准工业基座：以1个机械动力&6黄铜机壳&r为核心（黄铜锭可在星火原始窑用铜锭、锌锭与焦炭合炼，或在烈焰人加热搅拌盆熔铸），搭配&e4张钢板&r、1个&7钢齿轮&r、1张&7钢弯曲板&r与2张&6黄铜板&r合铸出&a钢机器外壳&r，同时解锁初中《蓄能与奥术星网》课程。"],
-      icon: {
-        id: "modern_industrialization:steel_machine_casing"
-      },
-      tasks: [
-        {
-          id: "03AF1A241BA124DD",
-          type: "item",
-          item: "modern_industrialization:steel_machine_casing",
-          title: "钢机器外壳"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 25,
-          id: "2DC941B737AF7337"
-        }
-      ],
-      x: 2.50,
-      y: 0.00,
-      shape: "hexagon",
-      size: 2.0,
-      dependencies: ["5D35376C3BCEBF53"]
-    },
-    {
-      id: "607F94DFA8813C4C",
-      title: "钢锅炉",
-      description: ["单台产汽量较青铜锅炉直接翻倍，能同时拖起整排钢制蒸汽机器与多方块蒸汽采石场。", "", "&c供电路线提示&r：钢锅炉专注服务蒸汽高炉、钢机器与采石场；迈入高中LV电气时代后，请直接用&6奥瑞发电机组&r接MI线缆直供EU电力！"],
-      icon: {
-        id: "modern_industrialization:steel_boiler"
-      },
-      tasks: [
-        {
-          id: "27202DE1835B5977",
-          type: "item",
-          item: "modern_industrialization:steel_boiler",
-          title: "钢锅炉"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "52942F81DF8D2C3B"
-        }
-      ],
-      x: 5.00,
-      y: -2.50,
-      min_width: 360,
-      dependencies: ["7C0560CE04C7CCBF"]
-    },
-    {
-      id: "4F1A0399265F8E02",
-      title: "蒸汽采矿手钻与采石场",
-      description: ["蒸汽时代的开矿双绝：&e蒸汽采矿手钻&r装水与焦炭即可启动，按&bY&r切换3×3范围挖掘、潜行右键切换精准采集。", "", "&b多方块蒸汽采石场&r：按MI扳手结构预览搭好后塞入青铜或钢钻头并通入蒸汽，即可持续凭空采出铜、铁、锡、煤、金、红石、镍与铂等海量基础矿产。"],
-      icon: {
-        id: "modern_industrialization:steam_quarry"
-      },
-      tasks: [
-        {
-          id: "623A68ADCADC1E58",
-          type: "item",
-          item: "modern_industrialization:steam_mining_drill",
-          title: "蒸汽采矿手钻"
-        },
-        {
-          id: "5F11544763A80530",
-          type: "item",
-          item: "modern_industrialization:steam_quarry",
-          title: "蒸汽采石场"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 10,
-          id: "79C855650BC88296"
-        }
-      ],
-      x: 7.50,
-      y: -2.50,
-      min_width: 360,
-      dependencies: ["607F94DFA8813C4C"]
-    },
-    {
-      id: "37F310E12E0CA383",
-      title: "橡胶产线与模拟电路板",
-      description: ["备齐绝缘橡胶与电路基板，为序列装配第一代电路铺路：", "", "1、&a早期三条橡胶产线&r：可在机械动力&b动力搅拌器&r中投入&e2份海带、1份煤粉与250mB水&r冷法搅拌直出4张&a橡胶片&r，亦可在&6星火原始窑&r用海带或粘液球焖烧、或把海带丢入&d星隙光幕&r1:1嬗变（橡胶片还可用于制作强化箱子与精妙背包）；", "2、&e模拟电路板压合&r：用机械动力&b机械手&r向铜板贴合1张橡胶片（或在新生魔艺&d灌注室&r中以铜板配两座基座橡胶片灌注），即可制得&a模拟电路板&r。"],
-      icon: {
-        id: "modern_industrialization:analog_circuit_board"
-      },
-      tasks: [
-        {
-          id: "6B4B76060A395B37",
-          type: "item",
-          item: "modern_industrialization:rubber_sheet",
-          title: "橡胶片"
-        },
-        {
-          id: "7E01000000000044",
-          type: "item",
-          item: "modern_industrialization:analog_circuit_board",
-          title: "模拟电路板"
-        },
-        {
-          id: "579D0098B466E32D",
-          type: "item",
-          item: "pneumaticcraft:reinforced_chest",
-          title: "强化箱子"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 15,
-          id: "27DEBA3783019F2B"
-        }
-      ],
-      x: 5.00,
-      y: 0.00,
-      shape: "gear",
-      size: 1.5,
-      min_width: 370,
-      dependencies: ["7C0560CE04C7CCBF"]
-    },
-    {
-      id: "0FF0397BC76F0526",
-      title: "序列装配 LV 模拟电路",
-      description: ["搭建机械动力序列装配传送带，量产第一代核心电路&eLV模拟电路&r：", "", "1、&e传送带四步装配&r：将&a模拟电路板&r送上传送带，依次经过三台机械手装配&d1个电子管&r、&61根铜线&r与&c1份红石粉&r，最后经动力冲压机压合封装，单块基板即可一次产出&e2块LV模拟电路&r；", "2、&b后续电动产线&r：迈入低压电力时代并造出&b电动组装机&r后，还可在电动组装机内开启纯电批量组装产线（同时解锁《星穹温室与神秘农业》与《通用机械》科技支线）。"],
-      icon: {
-        id: "modern_industrialization:analog_circuit"
-      },
-      tasks: [
-        {
-          id: "7C71E2C88654C10D",
-          type: "item",
-          item: "modern_industrialization:analog_circuit",
-          title: "模拟电路"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 25,
-          id: "733A68392DD66D3E"
-        }
-      ],
-      x: 10.00,
-      y: 0.00,
-      shape: "gear",
-      size: 1.75,
-      min_width: 360,
-      dependencies: ["7E01000000000004"]
-    },
-    {
-      id: "7E0100000000000D",
-      title: "压缩铁与基础机器机壳",
-      description: ["迈向电力工业的最后一道跨模组门槛——将&e气动工艺&r的耐压特种金属融入电动底座：", "", "把铁锭或铁块丢在地上以TNT爆炸锤炼（或搭建3×3×3气动压力室无损压制）取得&7压缩铁锭&r；以&e2锭压缩铁锭&r搭配1块&eLV模拟电路&r、2节&c红石电池&r、1块&a钢机器外壳&r与3根&f锡线缆&r，即可合出所有低压电动机器的唯一底座——&b基础机器机壳&r！"],
-      icon: {
-        id: "modern_industrialization:basic_machine_hull"
-      },
-      tasks: [
-        {
-          id: "7E01000000000045",
-          type: "item",
-          item: "pneumaticcraft:ingot_iron_compressed",
-          count: 2L,
-          title: "压缩铁锭"
-        },
-        {
-          id: "7E01000000000046",
-          type: "item",
-          item: "modern_industrialization:basic_machine_hull",
-          title: "基础机器机壳"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 30,
-          id: "7E01000000000051"
-        }
-      ],
-      x: 12.50,
-      y: 0.00,
-      shape: "hexagon",
-      size: 2.0,
-      min_width: 360,
-      dependencies: ["0FF0397BC76F0526"]
-    },
-    {
-      id: "4FB7B6DA8FA1E8B7",
-      title: "锻压台配锤子",
-      description: ["把铁锤或钢锤放进锻压台左侧专用锤槽即可开启低损耗配方——锤子只会消耗少量耐久而不会作为材料消失。", "", "&a避坑提示&r：请务必先放锤子再摆原料，切勿裸手直接硬搓板材或齿轮，否则前期金属消耗量会翻倍。"],
-      icon: {
-        id: "ftbquests:book"
-      },
-      tasks: [
-        {
-          id: "68587FBCD943484C",
-          type: "checkmark",
-          title: "明白"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 5,
-          id: "7BC61058B55A1454"
-        }
-      ],
-      x: -12.50,
-      y: -2.50,
-      min_width: 340,
-      shape: "circle",
-      dependencies: ["1A6B1C96A788148C"],
-      optional: true
-    },
-    {
-      id: "51A1CB363A5970BA",
-      title: "锅炉供水",
-      description: ["锅炉干烧无法产汽，开荒时建议第一时间把青铜水泵贴在2×2无限水源旁，用流体管道连回锅炉实现全自动补水。", "", "&e效率诀窍&r：锅炉温度越高产汽效率越快，建议一直维持燃料连续供给，避免反复熄火重烧浪费煤炭。"],
-      icon: {
-        id: "ftbquests:book"
-      },
-      tasks: [
-        {
-          id: "5C710072D96AD73F",
-          type: "checkmark",
-          title: "明白"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 5,
-          id: "1C53F20EF32E0DA9"
-        }
-      ],
-      x: -6.50,
-      y: -5.00,
-      min_width: 340,
-      shape: "circle",
-      dependencies: ["28234C0929AE3103"],
-      optional: true
-    },
-    {
-      id: "7E01000000000001",
-      title: "微光育苗箱",
-      description: ["&a3×3×3零耗能微光生态箱&r多方块，由植物魔法&a活木&r、神秘农业&e下级耕地与下级精华&r、机械动力&7安山合金&r搭配铜灯与玻璃合出控制器，无需通电或供应魔能即可全自动培育早期农林作物：", "", "1、&e结构搭建&r：底层外圈8格铺任意木板或原木、正中央1格放泥土或苔藓块；中层正面居中放&a微光育苗箱控制器&r，其余外圈为玻璃、中心留空；顶层外圈8格铺玻璃，正中央嵌1块&6原版铜灯&r（对准控制器按U可在JEI查看立体结构预览，亦支持多方块建造工具一键搭出）；", "2、&b双档培育与海带橡胶链&r：主控自带输入与输出槽（支持漏斗或溜槽直连）——左槽放入1颗树苗、小麦种子、甘蔗、竹子、&3海带&r、魔源浆果或魔鬼之梦种子即可&a永久免耗能循环产出&r（母种不消耗）；在第二输入格放入&f骨粉&r或&6粪便&r还会自动切换为5秒一轮的高产催熟模式，产出的海带可直接送入星火原始窑、星隙光幕或动力搅拌器量产&e橡胶片&r。"],
-      icon: {
-        id: "cmnh:glimmer_nursery"
-      },
-      tasks: [
-        {
-          id: "7E01000000000011",
-          type: "item",
-          item: "cmnh:glimmer_nursery",
-          title: "微光育苗箱控制器"
-        }
-      ],
-      rewards: [
-        {
-          id: "7E01000000000021",
-          type: "item",
-          item: "minecraft:kelp",
+          item: "create:andesite_alloy",
           count: 8
         },
         {
-          id: "7E01000000000022",
-          type: "item",
-          item: "minecraft:bone_meal",
-          count: 16
+          id: "7101000000000015",
+          type: "xp",
+          xp: 15
         }
       ],
       x: -7.50,
-      y: 8.50,
-      shape: "gear",
-      size: 1.5,
-      min_width: 360,
-      dependencies: ["7E01000000000007"],
-      optional: true
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 380
     },
     {
-      id: "7E01000000000002",
+      id: "7101000000000020",
       title: "星火原始窑",
-      description: ["&63×3×3早期并列焖烧冶炼窑&r多方块，由机械动力&7安山合金&r搭配现代工业化&6铜齿轮、青铜板与耐火粘土砖块&r合出控制器，主控内置3输入槽与2输出槽，无需额外制作仓口即可直接投料或接漏斗自动化：", "", "1、&e结构搭建&r：底层9格铺红砖块、深板岩砖或耐火粘土砖块；中层正中央放1座&c营火&r（或灵魂营火、岩浆块），正面居中放&6星火原始窑控制器&r，左右两侧可嵌玻璃观察窗或砖块；顶层外圈8格铺砖块，顶面正中央留空排烟；", "2、&a核心焖烧配方&r：支持&e煤炭并列快烧4份焦炭&r（附带硫粉）、&6铜与锡直炼4块青铜锭&r、&e2铜锭配2锌锭与焦炭合炼4块黄铜锭&r（方便快速制作机械手）、&c粘土球配红砖直烧4块耐火粘土砖&r、&a海带或粘液球硫化制橡胶片&r，以及用&b2块铁锭配2份焦炭焖烧应急钢锭&r。"],
+      description: [
+        "以安山合金、齿轮、铜板、高炉、红砖块与营火合成的早期小型多方块窑炉，可对照 JEI 查看 3D 结构。",
+        "",
+        "·&6快速炼焦与合炼&r：一次焖烧 4 份煤炭直出 4 份焦炭并副产硫粉，还能直接合炼青铜、黄铜与早期渗碳钢；",
+        "·&a绝缘带材&r：投入海带或粘液球加燃料即可快速产出传动带，减轻早期备料负担；若走命血祭坛或其他炼钢路线可跳过本窑。"
+      ],
       icon: {
         id: "cmnh:starfire_primitive_kiln"
       },
       tasks: [
         {
-          id: "7E01000000000012",
+          id: "7101000000000021",
           type: "item",
           item: "cmnh:starfire_primitive_kiln",
           title: "星火原始窑控制器"
@@ -682,184 +82,49 @@
       ],
       rewards: [
         {
-          id: "7E01000000000023",
+          id: "7101000000000022",
           type: "item",
           item: "minecraft:coal",
           count: 16
         },
         {
+          id: "7101000000000023",
           type: "xp",
-          xp: 15,
-          id: "7E01000000000024"
+          xp: 15
         }
       ],
-      x: -10.00,
-      y: 3.50,
-      shape: "gear",
-      size: 1.5,
-      min_width: 360,
-      dependencies: ["7E01000000000003", "7E01000000000007"],
-      optional: true
-    },
-    {
-      id: "7E01000000000003",
-      title: "安山机壳与水车冲压",
-      description: ["合成&a青铜机器外壳&r与解放手敲板材的必经机械产线：", "", "• &e安山机壳与水车应力&r：用安山岩与铁粒/锌粒合出安山合金，手持安山合金右键去皮原木制成&6安山机壳&r，搭配大小齿轮与免燃料水车即可驱动整套早期工坊；", "• &a冲压、压弯与冷法橡胶&r：动力冲压机可将铁、铜、锡、青铜、金、钢锭1:1压成金属板（1:1兼容MI板材），机械手握铁锤（不消耗）可压制弯曲板；石磨与动力锯负责磨粉、切杆与裁铜线，动力搅拌器可将&b2份海带、1份煤粉与250mB水&r冷法搅拌为&e4张橡胶片&r。"],
-      icon: {
-        id: "create:mechanical_press"
-      },
-      tasks: [
-        {
-          id: "7E01000000000047",
-          type: "item",
-          item: "create:andesite_casing",
-          title: "安山机壳"
-        },
-        {
-          id: "7E01000000000048",
-          type: "item",
-          item: "create:cogwheel",
-          title: "齿轮"
-        },
-        {
-          id: "7E01000000000013",
-          type: "item",
-          item: "create:mechanical_press",
-          title: "动力冲压机"
-        },
-        {
-          id: "7E01000000000014",
-          type: "item",
-          item: "create:mechanical_mixer",
-          title: "动力搅拌器"
-        }
-      ],
-      rewards: [
-        {
-          id: "7E01000000000025",
-          type: "item",
-          item: "create:large_water_wheel",
-          count: 2
-        },
-        {
-          type: "xp",
-          xp: 15,
-          id: "7E01000000000026"
-        }
-      ],
-      x: -10.00,
-      y: 1.00,
+      x: -5.50,
+      y: -5.00,
       shape: "gear",
       size: 1.5,
       min_width: 370,
-      dependencies: ["1A6B1C96A788148C"]
-    },
-    {
-      id: "7E01000000000004",
-      title: "机械手与电子管",
-      description: ["组装&eLV模拟电路&r序列装配线的核心设备：", "", "1、&d电子管&r：红石与石英合出玫瑰石英，用砂纸打磨为磨制玫瑰石英后配铁板合出&d电子管&r；", "2、&6黄铜与机械手&r：机械手所需的黄铜既可用烈焰人燃烧室加热搅拌铜和锌制取，也可在&6星火原始窑&r中投入&e2块铜锭、2块锌锭与1份焦炭&r直接合炼出4块黄铜锭。"],
-      icon: {
-        id: "create:electron_tube"
-      },
-      tasks: [
-        {
-          id: "7E01000000000015",
-          type: "item",
-          item: "create:deployer",
-          title: "机械手"
-        },
-        {
-          id: "7E01000000000016",
-          type: "item",
-          item: "create:electron_tube",
-          title: "电子管"
-        }
-      ],
-      rewards: [
-        {
-          id: "7E01000000000027",
-          type: "item",
-          item: "modern_industrialization:analog_circuit",
-          count: 2
-        },
-        {
-          type: "xp",
-          xp: 20,
-          id: "7E01000000000028"
-        }
-      ],
-      x: 7.50,
-      y: 0.00,
-      shape: "gear",
-      size: 1.5,
-      min_width: 350,
-      dependencies: ["37F310E12E0CA383"]
-    },
-    {
-      id: "7E01000000000005",
-      title: "荒野战矛与遗迹开荒",
-      description: ["不喜欢闷头敲铁的玩家，开局即可锻造具备超长攻击距离的&6铜战矛&r并配合&a探险者指南针&r搜刮主世界地表营地、沉船与高塔遗迹：", "", "宝箱中的&dRelics可成长遗物&r与&bArtifacts被动饰品&r能提供强力跑图、夜视、隐身与战斗增益（详见《星外奇物与遗迹探索》章节）；完成本项开荒整备还可直接领取一批早期青铜、耐火砖与橡胶工业补给。"],
-      icon: {
-        id: "spearcore:copper_spear"
-      },
-      tasks: [
-        {
-          id: "7E01000000000017",
-          type: "item",
-          item: "spearcore:copper_spear",
-          title: "铜战矛"
-        },
-        {
-          id: "7E01000000000018",
-          type: "item",
-          item: "explorerscompass:explorerscompass",
-          title: "探险者指南针"
-        }
-      ],
-      rewards: [
-        {
-          id: "7E01000000000029",
-          type: "item",
-          item: "modern_industrialization:bronze_ingot",
-          count: 8
-        },
-        {
-          id: "7E0100000000002A",
-          type: "item",
-          item: "modern_industrialization:fire_clay_brick",
-          count: 16
-        },
-        {
-          id: "7E0100000000002B",
-          type: "item",
-          item: "modern_industrialization:rubber_sheet",
-          count: 8
-        }
-      ],
-      x: -12.50,
-      y: 2.50,
-      shape: "rsquare",
-      min_width: 350,
       dependencies: ["1A6B1C96A788148C"],
       optional: true
     },
     {
-      id: "7E01000000000006",
-      title: "星隙门框与裂口嬗变",
-      description: ["汇集新生魔艺&d魔源石与魔源宝石&r、植物魔法&f活石&r、神秘农业&b活化水晶碎片&r以及&e金板&r锻造&d星隙门框&r，再用青铜杆、安山合金、金板、活化水晶碎片与魔源宝石合出&e星火引隙针&r，即可开启星隙光幕投掷嬗变门：", "", "1、&e筑门与光幕展开&r：用&d星隙门框&r围出内宽与内高在2×2至5×5的闭合矩形门框（最小仅需12块门框），手持&e星火引隙针&r右键门框内侧即可撕开一道展开的星云光幕；玩家穿过光幕可获星辉夜视与迅捷祝福；", "2、&b投掷嬗变与自动入箱&r：将原料以掉落物形式丢入光幕即可原地嬗变——&e煤炭→焦炭加硫粉&r、&c粘土球→耐火粘土砖&r、&a海带→橡胶片&r、&d紫水晶碎片→魔源宝石加活化水晶碎片&r、&9青金石→下级精华&r、&6粗铜与粗锡→双倍金属粉&r、&7腐肉→皮革&r；在门旁3格内摆放箱子或木桶即可自动收集全部主副产物。"],
+      id: "7101000000000030",
+      title: "育苗箱与星隙裂口",
+      description: [
+        "给育苗箱放入母种，收集原木和海带。用星隙门框围出矩形，手持引隙针右击内侧，再向光幕投入煤炭或黏土球。旁边摆箱子接住产物。"
+      ],
       icon: {
         id: "cmnh:astral_frame"
       },
       tasks: [
         {
-          id: "7E01000000000019",
+          id: "7101000000000031",
+          type: "item",
+          item: "cmnh:glimmer_nursery",
+          title: "微光育苗箱控制器"
+        },
+        {
+          id: "7101000000000032",
           type: "item",
           item: "cmnh:astral_frame",
-          count: 12L,
           title: "星隙门框"
         },
         {
-          id: "7E0100000000001A",
+          id: "7101000000000033",
           type: "item",
           item: "kubejs:astral_igniter",
           title: "星火引隙针"
@@ -867,213 +132,438 @@
       ],
       rewards: [
         {
-          id: "7E0100000000002C",
-          type: "item",
-          item: "minecraft:amethyst_shard",
-          count: 16
-        },
-        {
+          id: "7101000000000034",
           type: "xp",
-          xp: 20,
-          id: "7E0100000000002D"
+          xp: 20
         }
       ],
-      x: -10.00,
-      y: 8.50,
+      x: -4.50,
+      y: 5.00,
       shape: "gear",
       size: 1.5,
-      min_width: 370,
-      dependencies: ["7E01000000000007"],
+      min_width: 380,
+      dependencies: ["1A6B1C96A788148C"],
       optional: true
     },
     {
-      id: "7E01000000000007",
-      title: "白雏菊与活石耐火砖",
-      description: ["合成&6青铜锅炉&r与&6蒸汽高炉&r耐火砖体的植物魔法破冰线：", "", "• &f活石与活木&r：摘取4片白色神秘花瓣投入注水花药台酿出&f白雏菊&r，在周围摆满石头或原木，静候片刻即蜕变为&f活石&r与&a活木&r；", "• &6耐火粘土砖块与焦炭块&r：在白雏菊周围摆满&c红砖块&r，可直接整块蜕变为锅炉与高炉所需的&6耐火粘土砖块&r（亦可拆为4块耐火粘土砖，或在星火原始窑、星隙光幕中量产）；摆满&8煤炭块&r则可直接蜕变为&e焦炭块&r。"],
+      id: "37F310E12E0CA383",
+      title: "早期绝缘传动带",
+      description: [
+        "制作基础精妙背包与机械传送带的早期绝缘带材，可直接通过机械动力干海带合成，或在星火原始窑、星隙裂口与动力搅拌器处高效制取。"
+      ],
       icon: {
-        id: "botania:pure_daisy"
+        id: "create:belt_connector"
       },
       tasks: [
         {
-          id: "7E0100000000001B",
+          id: "7101000000000042",
           type: "item",
-          item: "botania:pure_daisy",
-          title: "白雏菊"
-        },
-        {
-          id: "7E01000000000049",
-          type: "item",
-          item: "botania:livingrock",
-          count: 8L,
-          title: "活石"
-        },
-        {
-          id: "7E0100000000004A",
-          type: "item",
-          item: "modern_industrialization:fire_clay_bricks",
-          count: 3L,
-          title: "耐火粘土砖块"
+          item: "create:belt_connector",
+          title: "传动带"
         }
       ],
       rewards: [
         {
-          id: "7E0100000000002E",
-          type: "item",
-          item: "minecraft:bricks",
-          count: 8
-        },
-        {
+          id: "7101000000000044",
           type: "xp",
-          xp: 15,
-          id: "7E0100000000002F"
+          xp: 15
         }
       ],
-      x: -10.00,
-      y: 6.00,
-      shape: "gear",
-      size: 1.5,
+      x: -5.50,
+      y: 7.00,
       min_width: 360,
-      dependencies: ["1A6B1C96A788148C"]
-    },
-    {
-      id: "7E01000000000008",
-      title: "魔源灌注与灵火异界石",
-      description: ["前期辅助炼钢、双倍磨矿以及备战初中奥术星网的魔法副线：", "", "• &d灌注室与奥术渗碳&r：用至高木板与金锭合出&d灌注室&r，放入青金石或紫水晶碎片可免魔源凝结&d魔源宝石&r（用于锻造星隙门框与万机星穹锚点）；接入魔源后更能把1块铁块配3份焦炭直炼为6锭钢，或将铜板与橡胶片一次压成2块模拟电路板；", "• &5魔鬼之梦灵火与双倍碎矿&r：打草收集&a魔鬼之梦种子&r并种出果实，丢在地上用打火石点燃紫蓝色&5灵火&r；投入安山岩可炼制&5异界石&r，烧制白粉笔即可召唤1阶碎矿魔精帮你持续双倍磨矿！"],
-      icon: {
-        id: "ars_nouveau:source_gem"
-      },
-      tasks: [
-        {
-          id: "7E0100000000001C",
-          type: "item",
-          item: "ars_nouveau:imbuement_chamber",
-          title: "灌注室"
-        },
-        {
-          id: "7E0100000000004B",
-          type: "item",
-          item: "ars_nouveau:source_gem",
-          count: 2L,
-          title: "魔源宝石"
-        },
-        {
-          id: "7E0100000000001D",
-          type: "item",
-          item: "occultism:datura_seeds",
-          title: "魔鬼之梦种子"
-        },
-        {
-          id: "7E0100000000004C",
-          type: "item",
-          item: "occultism:otherstone",
-          count: 2L,
-          title: "异界石"
-        }
-      ],
-      rewards: [
-        {
-          type: "xp",
-          xp: 20,
-          id: "7E01000000000030"
-        }
-      ],
-      x: -2.50,
-      y: 5.50,
-      shape: "gear",
-      size: 1.5,
-      min_width: 370,
-      dependencies: ["28234C0929AE3103"],
+      dependencies: ["1A6B1C96A788148C"],
       optional: true
     },
     {
-      id: "7E01000000000009",
-      title: "空中厕所与高热沼气砖",
-      description: ["前期蒸汽工坊最具抽象精神的生物质锅炉燃料副线：", "", "站在&e木质厕所&r上按住潜行即可产出粪便——既可投入微光育苗箱充当四倍速有机催熟肥，又能搭配&6干粪便块、焦炭与下级精华&r（或在星火原始窑中配硫粉批量焖制）压制成&6发酵沼气燃料砖&r（单块热值高达6,400刻，顶4块原版煤炭或2块焦炭），塞进青铜锅炉与钢锅炉猛产蒸汽！"],
+      id: "7101000000000045",
+      title: "窑炼焦炭",
+      description: [
+        "把四份煤再加一份煤类燃料放进原始窑。焦炭先留两枚配铁锭炼钢，再分给黄铜。"
+      ],
       icon: {
-        id: "kubejs:fermented_poop_briquette"
+        id: "tfmg:coal_coke"
       },
       tasks: [
         {
-          id: "7E0100000000001E",
+          id: "7101000000000041",
           type: "item",
-          item: "poopsky:wooden_toilet",
-          title: "木质厕所"
-        },
-        {
-          id: "7E0100000000001F",
-          type: "item",
-          item: "kubejs:fermented_poop_briquette",
-          title: "发酵沼气燃料砖"
+          item: "tfmg:coal_coke",
+          title: "TFMG 焦炭"
         }
       ],
       rewards: [
         {
-          id: "7E01000000000031",
+          id: "7101000000000043",
           type: "item",
-          item: "kubejs:fermented_poop_briquette",
+          item: "tfmg:coal_coke",
           count: 8
-        },
-        {
-          type: "xp",
-          xp: 15,
-          id: "7E01000000000032"
         }
       ],
-      x: -5.00,
-      y: -7.00,
-      shape: "gear",
-      size: 1.5,
-      min_width: 360,
-      dependencies: ["28234C0929AE3103"],
+      x: -7.50,
+      y: -5.00,
+      min_width: 370,
+      dependencies: ["1A6B1C96A788148C"],
       optional: true
     },
     {
-      id: "7E0100000000000A",
-      title: "万机星穹传送门",
-      description: ["以&e金板、青铜齿轮、安山机壳、活石与魔源宝石&r锻造4块锚点，即可拉开四角无边框抽象星门，将金银珠宝1:1兑换成&6天空厕所的大便&r，终局亦承接博士后出站授证：", "", "1、&e严格9宽×4高四角无框搭建&r：全程只需4块&e万机星穹锚点&r——先在地面左右两端各摆1块锚点（两块之间严格留空&b7格空气&r，总宽9格），再在它们正上方各隔&b2格空气&r摆上顶部2块锚点（总高4格）；&c四条边与内部共32格位置全部保持留空、不填任何方块&r，第4个角落下瞬间即会自动向四角半格嵌入拉开光幕（若光幕关闭，空手右键任一角锚点即可重开）；", "2、&6一换一大便与终极授证&r：无论将&f银锭&r、&e金锭&r、&a绿宝石&r还是&b钻石&r丢进光幕，一律&e1:1&r原地变成1份&6大便&r（光幕旁3格内放箱子或木桶自动入箱）；待终局锻出&d通用创造单元&r后将其投入本传送门，则会蜕变为终极荣誉&d博士后证书&r！"],
+      id: "7101000000000046",
+      title: "沉浸焦炭",
+      description: [
+        "用工程师锤将焦炉砖组成焦炉，放入煤炭干馏。及时取出杂酚油，焦炭留给高炉。"
+      ],
       icon: {
-        id: "curvy_magic:wanji_portal_anchor"
+        id: "immersiveengineering:coal_coke"
       },
       tasks: [
         {
-          id: "7E01000000000033",
+          id: "7101000000000047",
           type: "item",
-          item: "curvy_magic:wanji_portal_anchor",
-          count: 4L,
-          title: "万机星穹锚点"
+          item: "immersiveengineering:coal_coke",
+          title: "沉浸工程焦炭"
         }
       ],
       rewards: [
         {
-          id: "7E01000000000034",
+          id: "7101000000000048",
           type: "item",
-          item: "minecraft:gold_ingot",
+          item: "immersiveengineering:coal_coke",
+          count: 8
+        }
+      ],
+      x: -7.50,
+      y: 3.00,
+      min_width: 370,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7101000000000050",
+      title: "奥瑞钢锭",
+      description: [
+        "原始窑用两铁两焦烧两钢。也可以把铁块放入命血祭坛，供给 1,500 LP 换六钢，或用魔源和焦炭在灌注室炼钢。"
+      ],
+      icon: {
+        id: "oritech:steel_ingot"
+      },
+      tasks: [
+        {
+          id: "7101000000000051",
+          type: "item",
+          item: "oritech:steel_ingot",
+          title: "奥瑞钢锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7101000000000052",
+          type: "item",
+          item: "minecraft:coal",
           count: 4
         },
         {
+          id: "7101000000000053",
           type: "xp",
-          xp: 15,
-          id: "7E01000000000035"
+          xp: 25
         }
       ],
-      x: 2.50,
-      y: -7.00,
+      x: -4.50,
+      y: -3.00,
       shape: "gear",
-      size: 1.5,
-      min_width: 370,
-      dependencies: ["7E01000000000009"],
+      size: 1.35,
+      min_width: 400,
+      dependencies: ["1A6B1C96A788148C"],
       optional: true
     },
     {
-      id: "7E0100000000000B",
-      title: "打工人奶娃手办",
-      description: ["汇聚蒸汽工业与多系魔法结晶铸造的&d饰品栏护符&r：", "", "1、&e六系合铸&r：以&6两块金块&r铸造金身，融合现代工业化&eLV模拟电路&r、机械动力&6精密构件&r、植物魔法&b魔力钻石&r、新生魔艺&d魔源宝石块&r、神秘农业&a初级精华&r以及在万机星穹传送门兑换的&6大便&r合铸而成；", "2、&a护符栏常驻增益&r：将其装备至饰品栏「&e护符&r」槽位（或手持右键一键穿戴入护符栏），即可常驻享受&a急迫&r、&b迅捷&r与&6自动饱食度续航&r，彻底解放双手！"],
+      id: "7101000000000055",
+      title: "沉浸钢锭",
+      description: [
+        "用工程师锤组起高炉，投入铁锭与焦炭。取出一枚钢锭，接着准备黄铜机壳和精密构件。"
+      ],
+      icon: {
+        id: "immersiveengineering:ingot_steel"
+      },
+      tasks: [
+        {
+          id: "710100000000005A",
+          type: "item",
+          item: "immersiveengineering:ingot_steel",
+          title: "沉浸工程钢锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7101000000000058",
+          type: "item",
+          item: "minecraft:coal",
+          count: 4
+        },
+        {
+          id: "710100000000005B",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -4.50,
+      y: -1.00,
+      shape: "gear",
+      size: 1.35,
+      min_width: 370,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7101000000000056",
+      title: "工业钢锭",
+      description: [
+        "把高炉熔钢送到浇铸设备，收下工业钢锭。它也能和其他钢锭混用。"
+      ],
+      icon: {
+        id: "tfmg:steel_ingot"
+      },
+      tasks: [
+        {
+          id: "710100000000005C",
+          type: "item",
+          item: "tfmg:steel_ingot",
+          title: "TFMG 钢锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7101000000000059",
+          type: "item",
+          item: "minecraft:coal",
+          count: 4
+        },
+        {
+          id: "710100000000005D",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -4.50,
+      y: 1.00,
+      shape: "gear",
+      size: 1.35,
+      min_width: 370,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7101000000000057",
+      title: "通用机械钢锭",
+      description: [
+        "已有钢机壳与精密构件时，可以搭冶金灌注机走碳灌注，再烧炼钢粉。若还没有机壳，先用窑炉或祭坛开第一炉。"
+      ],
+      icon: {
+        id: "mekanism:ingot_steel"
+      },
+      tasks: [
+        {
+          id: "710100000000005E",
+          type: "item",
+          item: "mekanism:ingot_steel",
+          title: "通用机械钢锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7101000000000060",
+          type: "item",
+          item: "minecraft:coal",
+          count: 4
+        },
+        {
+          id: "710100000000005F",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -4.50,
+      y: 3.00,
+      shape: "gear",
+      size: 1.25,
+      min_width: 370,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7C0560CE04C7CCBF",
+      title: "通用钢机壳",
+      description: [
+        "四角放钢锭，四边各放一张铜板，中间放安山机壳。四枚钢锭可以混搭。提前做好的钢机壳请放回背包，等任务点亮再用。接着可以合炼曙光石，也可以去初中准备压力管。"
+      ],
+      icon: {
+        id: "tfmg:steel_casing"
+      },
+      tasks: [
+        {
+          id: "7101000000000061",
+          type: "item",
+          item: "tfmg:steel_casing",
+          title: "钢机壳"
+        }
+      ],
+      rewards: [
+        {
+          id: "7101000000000062",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 1.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["0FF0397BC76F0526"]
+    },
+    {
+      id: "0FF0397BC76F0526",
+      title: "黄铜与精密构件",
+      description: [
+        "用原始窑或加热搅拌盆制取黄铜，用一枚黄铜锭包覆去皮原木做成黄铜机壳。让金板在机械手之间循环装配成精密构件。两件一起放入背包，接着交验钢机壳。"
+      ],
+      icon: {
+        id: "create:precision_mechanism"
+      },
+      tasks: [
+        {
+          id: "7101000000000071",
+          type: "item",
+          item: "create:brass_casing",
+          title: "黄铜机壳"
+        },
+        {
+          id: "7101000000000072",
+          type: "item",
+          item: "create:precision_mechanism",
+          title: "精密构件"
+        }
+      ],
+      rewards: [
+        {
+          id: "7101000000000073",
+          type: "item",
+          item: "create:andesite_alloy",
+          count: 8
+        },
+        {
+          id: "7101000000000074",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -1.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["7101000000000050", "7101000000000055", "7101000000000056", "7101000000000057"],
+      dependency_requirement: "one_completed"
+    },
+    {
+      id: "7101000000000080",
+      title: "余烬曙光石",
+      description: [
+        "让熔融铜和熔融金在混合离心机相遇，将熔液送进压印台。把卡米尼特砖和曙光石锭放进背包，给一阶核心留两枚曙光石锭。"
+      ],
+      icon: {
+        id: "embers:dawnstone_ingot"
+      },
+      tasks: [
+        {
+          id: "7101000000000081",
+          type: "item",
+          item: "embers:caminite_brick",
+          title: "卡米尼特砖"
+        },
+        {
+          id: "7101000000000082",
+          type: "item",
+          item: "embers:dawnstone_ingot",
+          title: "曙光石锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7101000000000083",
+          type: "item",
+          item: "embers:dawnstone_ingot",
+          count: 4
+        },
+        {
+          id: "7101000000000084",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 4.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 370,
+      dependencies: ["7C0560CE04C7CCBF"]
+    },
+    {
+      id: "7E0100000000000D",
+      title: "奥瑞一阶核心",
+      description: [
+        "四枚钢锭、两枚曙光石锭、两份安山合金和一座黄铜机壳可做出一阶核心。多备几枚，后面要成对使用二阶核心。"
+      ],
+      icon: {
+        id: "oritech:machine_core_1"
+      },
+      tasks: [
+        {
+          id: "7101000000000091",
+          type: "item",
+          item: "oritech:machine_core_1",
+          title: "一阶机器核心"
+        }
+      ],
+      rewards: [
+        {
+          id: "7101000000000092",
+          type: "item",
+          item: "minecraft:copper_ingot",
+          count: 8
+        },
+        {
+          id: "7101000000000093",
+          type: "xp",
+          xp: 40
+        }
+      ],
+      x: 7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 390,
+      dependencies: ["7101000000000080"]
+    },
+    {
+      id: "7101000000000100",
+      title: "万机星穹锚点与奶娃手办",
+      description: [
+        "早期实用副线：在四个角摆放 4 块&e万机星穹锚点&r（外尺寸 9 宽 × 4 高、四边与内部 32 格留空）自动展开光幕，可投入银锭、金锭、绿宝石或钻石 1:1 换取大便，进而合铸&6打工人奶娃手办&r。",
+        "",
+        "将打工人奶娃手办佩戴在 Curios 护符栏后，常驻提供急迫 I、迅捷 I 与自动饱食度续航；终局阶段还可向同一光幕投入通用创造单元换取博士后证书。"
+      ],
       icon: {
         id: "kubejs:naiwa_worker_figurine"
       },
       tasks: [
         {
-          id: "7E01000000000020",
+          id: "7101000000000101",
+          type: "item",
+          item: "curvy_magic:wanji_portal_anchor",
+          title: "万机星穹锚点"
+        },
+        {
+          id: "7101000000000102",
           type: "item",
           item: "kubejs:naiwa_worker_figurine",
           title: "打工人奶娃手办"
@@ -1081,201 +571,858 @@
       ],
       rewards: [
         {
+          id: "7101000000000103",
           type: "xp",
-          xp: 35,
-          id: "7E01000000000036"
-        }
-      ],
-      x: 10.00,
-      y: -7.00,
-      shape: "gear",
-      size: 1.5,
-      min_width: 360,
-      dependencies: ["7E0100000000000A", "0FF0397BC76F0526"],
-      optional: true
-    },
-    {
-      id: "7E01000000000210",
-      title: "命血初凝与血淬炼钢",
-      description: [
-        "血魔法在小学阶段即可直接提供免焦炉炼钢、耐火砖点化与电路板蚀刻捷径（完整0~5阶祭坛与血魂苏生体系见左侧《血魔法：命血祭坛与血魂苏生》专章）：",
-        "",
-        "1、&c首枚生命宝珠&r：摆下0级&c命血祭坛&r放入1颗钻石即可自动凝炼&b见习生生命宝珠&r；",
-        "2、&6血淬渗碳与耐火砖&r：向存有生命源质的0级命血祭坛放入1块&f铁块&r（1,500 LP）可直炼&e6块钢锭&r，放入1块&c红砖块&r（400 LP）可点化为&e2块耐火粘土砖块&r；在1级命血台桌中更能用铜板与橡胶片一次蚀刻3块模拟电路板！"
-      ],
-      icon: {
-        id: "neovitae:ara_vitae"
-      },
-      tasks: [
-        {
-          id: "7E01000000000211",
-          type: "item",
-          item: "neovitae:ara_vitae",
-          title: "命血祭坛"
-        },
-        {
-          id: "7E01000000000212",
-          type: "item",
-          item: "neovitae:blood_orb_weak",
-          title: "见习生生命宝珠"
-        }
-      ],
-      rewards: [
-        {
-          id: "7E01000000000213",
-          type: "xp",
-          xp: 20
-        }
-      ],
-      x: -5.00,
-      y: 5.50,
-      shape: "gear",
-      size: 1.5,
-      min_width: 370,
-      dependencies: ["28234C0929AE3103"],
-      optional: true
-    },
-    {
-      id: "7E01000000000220",
-      title: "苍蝇冲击：繁育箱与杂交指南",
-      description: [
-        "空中厕所拓展附属&6苍蝇冲击&r（Flyimpact）提供了趣味杂交养殖与矿物副产体系：",
-        "",
-        "·制作一本&e杂交指南&r并在JEI查阅谱系，在&6简易繁育箱&r与&6铜制苍蝇桶&r中培育不同品系的工蜂苍蝇，即可持续产出基础金属与实用有机副产（越级刷下界之星与稀有核矿的超模配方均作平衡屏蔽）。"
-      ],
-      icon: {
-        id: "flyimpact:copper_fly_barrel"
-      },
-      tasks: [
-        {
-          id: "7E01000000000221",
-          type: "item",
-          item: "flyimpact:hybridization_guide",
-          title: "杂交指南"
-        },
-        {
-          id: "7E01000000000222",
-          type: "item",
-          item: "flyimpact:simple_breeding_chest",
-          title: "简易繁育箱"
-        },
-        {
-          id: "7E01000000000223",
-          type: "item",
-          item: "flyimpact:copper_fly_barrel",
-          title: "铜制苍蝇桶"
-        }
-      ],
-      rewards: [
-        {
-          id: "7E01000000000224",
-          type: "xp",
-          xp: 15
+          xp: 25
         }
       ],
       x: -1.50,
-      y: -9.50,
-      min_width: 360,
-      dependencies: ["7E01000000000009"],
+      y: 2.50,
+      shape: "circle",
+      min_width: 380,
+      dependencies: ["0FF0397BC76F0526"],
       optional: true
     },
     {
-      id: "7E01000000000230",
-      title: "金坷垃与苍蝇桶强化模块",
+      id: "6909010000001600",
+      title: "铜锡合炉",
       description: [
-        "用万机星穹传送门换来的&6大便&r开启高倍农肥与高阶苍蝇桶产线：",
-        "",
-        "1、&e金坷垃极速催熟&r：用粪便、尿素与硝石（或用万机星穹&6大便&r配血魔法硝石与初级精华一键合6袋）制出&e金坷垃&r——投入&a微光育苗箱&r时仅需&c2秒&r即可完成一轮高倍暴产，效率比骨粉快出一倍有余；",
-        "2、&b铁制苍蝇桶与多阶模块&r：以现代工业化铁板、青铜齿轮与大便将铜桶升阶为&f铁制苍蝇桶&r，并插入从铜、铁直至钻石、黑曜石级的&a产量升级模块&r与&b速度升级模块&r大幅提速！"
+        "在原始窑里放三份铜锭和一份锡锭，添煤烧成四枚青铜锭。粗铜和粗锡也能合炼。"
       ],
       icon: {
-        id: "poopsky:jinkela"
+        id: "mekanism:ingot_bronze"
       },
       tasks: [
         {
-          id: "7E01000000000231",
+          id: "6909010000001601",
           type: "item",
-          item: "poopsky:jinkela",
-          count: 4L,
-          title: "金坷垃"
-        },
-        {
-          id: "7E01000000000232",
-          type: "item",
-          item: "flyimpact:iron_fly_barrel",
-          title: "铁制苍蝇桶"
-        },
-        {
-          id: "7E01000000000233",
-          type: "item",
-          item: "flyimpact:iron_yield_upgrade",
-          title: "铁级产量升级模块"
-        },
-        {
-          id: "7E01000000000234",
-          type: "item",
-          item: "flyimpact:iron_speed_upgrade",
-          title: "铁级速度升级模块"
+          item: "mekanism:ingot_bronze",
+          count: 1L,
+          consume_items: false,
+          title: "铜锡合炉"
         }
       ],
       rewards: [
         {
-          id: "7E01000000000235",
+          id: "6909010000001602",
           type: "xp",
-          xp: 20
+          xp: 10
+        }
+      ],
+      x: -1.50,
+      y: -5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000001700"],
+      optional: true
+    },
+    {
+      id: "6909010000001700",
+      title: "卡米尼特砖",
+      description: [
+        "原始窑用四团黏土、四块红砖和一份煤烧出四块卡米尼特砖。留给余烬设备。"
+      ],
+      icon: {
+        id: "embers:caminite_brick"
+      },
+      tasks: [
+        {
+          id: "6909010000001701",
+          type: "item",
+          item: "embers:caminite_brick",
+          count: 1L,
+          consume_items: false,
+          title: "卡米尼特砖"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000001702",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -3.50,
+      y: -5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["7101000000000020"],
+      optional: true
+    },
+    {
+      id: "6909010000001800",
+      title: "包覆安山机壳",
+      description: [
+        "给原木去皮，手持安山合金贴上木面。做冲压机和钢机壳时都要用到它。"
+      ],
+      icon: {
+        id: "create:andesite_casing"
+      },
+      tasks: [
+        {
+          id: "6909010000001801",
+          type: "item",
+          item: "create:andesite_casing",
+          count: 1L,
+          consume_items: false,
+          title: "包覆安山机壳"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000001802",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -7.50,
+      y: -7.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: [],
+      optional: true
+    },
+    {
+      id: "6909010000001900",
+      title: "把水车接上轴",
+      description: [
+        "让水流推动水车，把传动杆接在轮轴上。轴端留出一个接齿轮的位置。"
+      ],
+      icon: {
+        id: "create:shaft"
+      },
+      tasks: [
+        {
+          id: "6909010000001901",
+          type: "item",
+          item: "create:shaft",
+          count: 1L,
+          consume_items: false,
+          title: "把水车接上轴"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000001902",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -5.50,
+      y: -7.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000001800"],
+      optional: true
+    },
+    {
+      id: "6909010000002000",
+      title: "齿轮变速",
+      description: [
+        "用大齿轮斜接小齿轮，把动力从小轮引出。机器停转时先看应力余量。"
+      ],
+      icon: {
+        id: "create:large_cogwheel"
+      },
+      tasks: [
+        {
+          id: "6909010000002001",
+          type: "item",
+          item: "create:large_cogwheel",
+          count: 1L,
+          consume_items: false,
+          title: "齿轮变速"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002002",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -3.50,
+      y: -7.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000001900"],
+      optional: true
+    },
+    {
+      id: "6909010000002100",
+      title: "冲出第一张铁板",
+      description: [
+        "把铁锭放到运转的冲压机下方，压出的铁板可做强化箱子。"
+      ],
+      icon: {
+        id: "create:iron_sheet"
+      },
+      tasks: [
+        {
+          id: "6909010000002101",
+          type: "item",
+          item: "create:iron_sheet",
+          count: 1L,
+          consume_items: false,
+          title: "冲出第一张铁板"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002102",
+          type: "xp",
+          xp: 10
+        }
+      ],
+      x: -1.50,
+      y: -7.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002000"],
+      optional: true
+    },
+    {
+      id: "6909010000002200",
+      title: "四张铜板",
+      description: [
+        "压好四张铜板，和钢锭交错围住安山机壳。钢机壳做好前先把铜板留在背包。"
+      ],
+      icon: {
+        id: "create:copper_sheet"
+      },
+      tasks: [
+        {
+          id: "6909010000002201",
+          type: "item",
+          item: "create:copper_sheet",
+          count: 4L,
+          consume_items: false,
+          title: "四张铜板"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002202",
+          type: "xp",
+          xp: 10
+        }
+      ],
+      x: 0.50,
+      y: -7.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002100"],
+      optional: true
+    },
+    {
+      id: "6909010000002300",
+      title: "黄铜开炉",
+      description: [
+        "两份铜锭、两份锌锭和一份焦炭可在原始窑烧出四枚黄铜锭。也可以用加热搅拌盆。"
+      ],
+      icon: {
+        id: "create:brass_ingot"
+      },
+      tasks: [
+        {
+          id: "6909010000002301",
+          type: "item",
+          item: "create:brass_ingot",
+          count: 1L,
+          consume_items: false,
+          title: "黄铜开炉"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002302",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: 0.50,
+      y: -5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002200"],
+      optional: true
+    },
+    {
+      id: "6909010000002400",
+      title: "打磨玫瑰石英",
+      description: [
+        "用砂纸打磨玫瑰石英，给电子管备料。另留一块黄铜锭包覆去皮原木。"
+      ],
+      icon: {
+        id: "create:polished_rose_quartz"
+      },
+      tasks: [
+        {
+          id: "6909010000002401",
+          type: "item",
+          item: "create:polished_rose_quartz",
+          count: 1L,
+          consume_items: false,
+          title: "打磨玫瑰石英"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002402",
+          type: "xp",
+          xp: 5
         }
       ],
       x: 2.50,
-      y: -9.50,
-      shape: "gear",
-      size: 1.5,
-      min_width: 380,
-      dependencies: ["7E01000000000220", "7E0100000000000A"],
+      y: -5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002300"],
       optional: true
     },
     {
-      id: "7E01000000000240",
-      title: "扭蛋奇珍与灭洛斯武装",
+      id: "6909010000002500",
+      title: "电子管",
       description: [
-        "空中厕所还隐藏着一整套幽默与战力兼具的恶兆武装及娱乐收集：",
-        "",
-        "·收集代币抽取&e扭蛋&r开出小游戏卡带与奇趣道具；提炼&5恶兆污秽锭&r不仅可在锻造台把金制护甲升级为全套&5忌讳套装&r，更能铸出极具视觉冲击力的近战利刃&c灭洛斯剑&r！"
+        "把磨制玫瑰石英和铁板装成电子管，留一枚给机械手。"
       ],
       icon: {
-        id: "poopsky:milos_sword"
+        id: "create:electron_tube"
       },
       tasks: [
         {
-          id: "7E01000000000241",
+          id: "6909010000002501",
           type: "item",
-          item: "poopsky:gachapon",
-          title: "扭蛋"
-        },
-        {
-          id: "7E01000000000242",
-          type: "item",
-          item: "poopsky:ominous_filthy_ingot",
-          title: "恶兆污秽锭"
-        },
-        {
-          id: "7E01000000000243",
-          type: "item",
-          item: "poopsky:milos_sword",
-          title: "灭洛斯剑"
+          item: "create:electron_tube",
+          count: 1L,
+          consume_items: false,
+          title: "电子管"
         }
       ],
       rewards: [
         {
-          id: "7E01000000000244",
+          id: "6909010000002502",
           type: "xp",
-          xp: 20
+          xp: 5
+        }
+      ],
+      x: 4.50,
+      y: -5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002400"],
+      optional: true
+    },
+    {
+      id: "6909010000002600",
+      title: "机械手接力",
+      description: [
+        "按精密构件的装配顺序给机械手备好小齿轮、大齿轮和铁粒。让金板沿传送带循环，成品单独分出。"
+      ],
+      icon: {
+        id: "create:deployer"
+      },
+      tasks: [
+        {
+          id: "6909010000002601",
+          type: "item",
+          item: "create:deployer",
+          count: 1L,
+          consume_items: false,
+          title: "机械手接力"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002602",
+          type: "xp",
+          xp: 7
         }
       ],
       x: 6.50,
-      y: -9.50,
-      min_width: 360,
-      dependencies: ["7E01000000000230"],
+      y: -5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002500"],
       optional: true
+    },
+    {
+      id: "6909010000002700",
+      title: "地底采烬",
+      description: [
+        "带上燃料，把采掘机安在接近基岩的深处，给挖出的余烬晶体留一个出口。"
+      ],
+      icon: {
+        id: "embers:ember_bore"
+      },
+      tasks: [
+        {
+          id: "6909010000002701",
+          type: "item",
+          item: "embers:ember_bore",
+          count: 1L,
+          consume_items: false,
+          title: "地底采烬"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002702",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: 1.50,
+      y: -2.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["7C0560CE04C7CCBF"],
+      optional: true
+    },
+    {
+      id: "6909010000002800",
+      title: "点燃余烬",
+      description: [
+        "把采得的晶体送进活化器。用发射器和接收器把余烬送到熔炉。"
+      ],
+      icon: {
+        id: "embers:ember_activator"
+      },
+      tasks: [
+        {
+          id: "6909010000002801",
+          type: "item",
+          item: "embers:ember_activator",
+          count: 1L,
+          consume_items: false,
+          title: "点燃余烬"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002802",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: 3.50,
+      y: -2.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002700"],
+      optional: true
+    },
+    {
+      id: "6909010000002900",
+      title: "铜金分炉",
+      description: [
+        "分别熔化铜与金。两路熔液先分开存放，再接到混合离心机。"
+      ],
+      icon: {
+        id: "embers:melter"
+      },
+      tasks: [
+        {
+          id: "6909010000002901",
+          type: "item",
+          item: "embers:melter",
+          count: 1L,
+          consume_items: false,
+          title: "铜金分炉"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000002902",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: 5.50,
+      y: -2.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002800"],
+      optional: true
+    },
+    {
+      id: "6909010000003000",
+      title: "合炼曙光石",
+      description: [
+        "送入熔融铜和熔融金，把成品熔液导向装有铸锭模具的压印台。给一阶核心留两锭。"
+      ],
+      icon: {
+        id: "embers:mixer_centrifuge"
+      },
+      tasks: [
+        {
+          id: "6909010000003001",
+          type: "item",
+          item: "embers:mixer_centrifuge",
+          count: 1L,
+          consume_items: false,
+          title: "合炼曙光石"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000003002",
+          type: "xp",
+          xp: 7
+        }
+      ],
+      x: 7.50,
+      y: -2.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000002900"],
+      optional: true
+    },
+    {
+      id: "6909010000003100",
+      title: "白雏菊的石环",
+      description: [
+        "在白雏菊周围放石头，等它们变成活石。万机星穹锚点要用活石。"
+      ],
+      icon: {
+        id: "botania:livingrock"
+      },
+      tasks: [
+        {
+          id: "6909010000003101",
+          type: "item",
+          item: "botania:livingrock",
+          count: 1L,
+          consume_items: false,
+          title: "白雏菊的石环"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000003102",
+          type: "xp",
+          xp: 10
+        }
+      ],
+      x: -2.50,
+      y: 5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["7101000000000030"],
+      optional: true
+    },
+    {
+      id: "6909010000003200",
+      title: "灌注魔源宝石",
+      description: [
+        "把紫水晶碎片放入灌注室，取出魔源宝石。和活石一起留给传送门的四角。"
+      ],
+      icon: {
+        id: "ars_nouveau:source_gem"
+      },
+      tasks: [
+        {
+          id: "6909010000003201",
+          type: "item",
+          item: "ars_nouveau:source_gem",
+          count: 1L,
+          consume_items: false,
+          title: "灌注魔源宝石"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000003202",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -0.50,
+      y: 5.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000003100"],
+      optional: true
+    },
+    {
+      id: "6909010000003300",
+      title: "沉浸高炉砖",
+      description: [
+        "备齐高炉砖，堆成3×3×3 实心方块，用工程师锤敲正面中心，再从高炉送入铁锭与焦炭。"
+      ],
+      icon: {
+        id: "immersiveengineering:blastbrick"
+      },
+      tasks: [
+        {
+          id: "6909010000003301",
+          type: "item",
+          item: "immersiveengineering:blastbrick",
+          count: 1L,
+          consume_items: false,
+          title: "沉浸高炉砖"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000003302",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: -7.50,
+      y: 7.00,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["7101000000000046"],
+      optional: true
+    },
+    {
+      id: "6909010000003400",
+      title: "钢板下线",
+      description: [
+        "任取一种钢锭放到冲压机下，压成钢板。给马达、发电机和铸造器各留一份。"
+      ],
+      icon: {
+        id: "immersiveengineering:plate_steel"
+      },
+      tasks: [
+        {
+          id: "6909010000003401",
+          type: "item",
+          item: "immersiveengineering:plate_steel",
+          count: 1L,
+          consume_items: false,
+          title: "钢板下线"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000003402",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: 3.00,
+      y: 2.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["7C0560CE04C7CCBF"],
+      optional: true
+    },
+    {
+      id: "6909010000003500",
+      title: "第一台马达",
+      description: [
+        "用铜线、镍锭和钢杆绕磁线圈，再把两只线圈配上钢板、钢杆和镍锭装成马达。"
+      ],
+      icon: {
+        id: "oritech:motor"
+      },
+      tasks: [
+        {
+          id: "6909010000003501",
+          type: "item",
+          item: "oritech:motor",
+          count: 1L,
+          consume_items: false,
+          title: "第一台马达"
+        }
+      ],
+      rewards: [
+        {
+          id: "6909010000003502",
+          type: "xp",
+          xp: 5
+        }
+      ],
+      x: 5.50,
+      y: 2.50,
+      shape: "rsquare",
+      size: 1.0,
+      dependencies: ["6909010000003400"],
+      optional: true
+    },
+    {
+      id: "7D15000000000511",
+      title: "维度撕裂祭坛",
+      description: [
+        "完成上方任意一条早期炼钢路线（四钢任选其一）即可开启本节点，出炉钢锭并做出钢机壳后在主世界建造首飞用的&d维度飞升基站&r（17×6×34 内台）：",
+        "",
+        "1、&e合成主控与仓口&r：用铜板、活石、钢机壳、指南针与魔源宝石合成&d维度飞升基站主控&r，并备齐&e小型星穹能量输入仓&r、&b小型星穹魔力输入仓&r与&d小型星穹魔源输入仓&r（小型/中型/大型/巨型各阶独立输入仓均兼容，也可直接用任意阶位五合一&a星穹输入总成&r替代三仓；若计划改用&a星穹输入总成&r替代三仓，请先持三类小型输入仓完成本节点交验后再行合成总成）；",
+        "2、&b搭建内台与发射井&r：在 JEI 查看维度飞升基站 3D 预览或用多方块建造工具搭出内台，将 1 件&7发射台&r放到发射井正中（自动展开为 3×3，上方保持净空），在最底层仓口位接入三类独立输入仓或任意阶位&a星穹输入总成&r，并在前方祭坛围绕主控摆放 8 座注魔基座；",
+        "3、&a原地扩建&r：进入行星远征阶段时，只需沿当前地基向外追加结构升级为 45×18×48 完整体，原有供能仓、祭坛与发射台全留在原位。"
+      ],
+      icon: {
+        id: "cmnh:dimensional_ascension_station"
+      },
+      tasks: [
+        {
+          id: "7D15000000000512",
+          type: "item",
+          item: "cmnh:dimensional_ascension_station",
+          title: "维度飞升基站主控"
+        },
+        {
+          id: "7D15000000000513",
+          type: "item",
+          item: "cmnh:energy_input_hatch",
+          title: "小型星穹能量输入仓"
+        },
+        {
+          id: "7D15000000000514",
+          type: "item",
+          item: "cmnh:mana_input_hatch",
+          title: "小型星穹魔力输入仓"
+        },
+        {
+          id: "7D15000000000515",
+          type: "item",
+          item: "cmnh:source_input_hatch",
+          title: "小型星穹魔源输入仓"
+        },
+        {
+          id: "7D15000000000516",
+          type: "item",
+          item: "ad_astra:launch_pad",
+          title: "发射台"
+        }
+      ],
+      rewards: [
+        {
+          id: "7D15000000000517",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 0.50,
+      y: 7.00,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 400,
+      hide_dependency_lines: true,
+      dependencies: ["7101000000000050", "7101000000000055", "7101000000000056", "7101000000000057"],
+      dependency_requirement: "one_completed",
+      min_required_dependencies: 1
+    },
+    {
+      id: "7F0B000000000010",
+      title: "第一次点火",
+      description: [
+        "把发射台放在圆台正中。可用星火原始窑或天然原油经燃油精炼厂制取&6燃油&r；先在工作台合成&b星纱魔法力场护盾 I&r，再以此在工作台总装地面&e一阶火箭&r。",
+        "",
+        "走到前方祭坛，将黑曜石放进中心，按配方在八座注魔基座摆好煤块、红石块、铜板、魔力钢锭与魔源宝石炼出&6熔心之眼&r，取出后再放回眼座。放入后裂隙经 15 秒展开并保持常开维持，每 60 秒消耗一次单程航费（下界单程为 40,000 FE / 12,000 Mana / 1,000 Source）。",
+        "",
+        "给火箭装满三桶共 3,000 mB 燃油，待裂隙展开并满足完整 20 秒维持缓冲、当次单程航费以及一阶火箭护盾激活魔源 100 Source（无外部持续供能时约需预充 63,334 FE / 19,000 Mana / 1,684 Source 覆盖 15 秒开缝与 20 秒满缓冲），登上火箭按住跳跃键点火。靠近活跃裂隙 6 格内会收到警告，未乘足阶带护盾火箭裸触裂隙黑面会受到致命伤害；每次出发消耗一枚对应维度之眼，返航无需再交眼。"
+      ],
+      icon: {
+        id: "ad_astra:tier_1_rocket"
+      },
+      tasks: [
+        {
+          id: "7F0B000000000011",
+          type: "item",
+          item: "ad_astra:tier_1_rocket",
+          title: "一阶火箭"
+        },
+        {
+          id: "7F0B000000000013",
+          type: "item",
+          item: "ad_astra:fuel_bucket",
+          title: "燃油桶"
+        },
+        {
+          id: "7F0B000000000014",
+          type: "item",
+          item: "cmnh:eye_the_nether",
+          title: "熔心之眼"
+        }
+      ],
+      rewards: [
+        {
+          id: "7F0B000000000015",
+          type: "xp",
+          xp: 35
+        }
+      ],
+      x: 3.00,
+      y: 7.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 400,
+      dependencies: ["7D15000000000511"]
+    },
+    {
+      id: "7D15000000000521",
+      title: "熔心航线",
+      description: [
+        "穿过火橙色天空裂缝降临&c下界&r，采掘石英、荧石并探索下界要塞收集&e烈焰棒&r，为下一阶段的寂星之眼备料。",
+        "",
+        "&a返航须知&r：落地后记住回收舱的位置。探索结束回到舱旁右键返航，能把未领取的火箭与舱货一并带回主世界出发站；野外使用 /cmnh return 紧急救援只带回本人与随身物品，其余火箭与货物留在原落点，下次合法抵达该维度时可再领回。"
+      ],
+      icon: {
+        id: "cmnh:eye_the_nether"
+      },
+      tasks: [
+        {
+          id: "7D15000000000522",
+          type: "dimension",
+          dimension: "minecraft:the_nether",
+          title: "抵达下界"
+        }
+      ],
+      rewards: [
+        {
+          id: "7D15000000000525",
+          type: "xp",
+          xp: 40
+        }
+      ],
+      x: 5.50,
+      y: 7.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7F0B000000000010"]
+    },
+    {
+      id: "7D15000000000531",
+      title: "寂星航线",
+      description: [
+        "从下界带回烈焰棒与荧石后，在前坛中心放入末影之眼，外圈八座基座摆放烈焰棒、黑曜石、末影珍珠、荧石与钻石炼出&d寂星之眼&r。",
+        "",
+        "将寂星之眼放入眼座，末地单程航费为 240,000 FE / 50,000 Mana / 4,000 Source，开缝 15 秒后保持常开维持（每 60 秒消耗一次单程航费）。待满足 20 秒维持缓冲、当次航费与一阶护盾激活魔源 100 Source 后，靠近裂隙 6 格内会收到警告，勿裸触裂隙黑面，乘一阶火箭穿过紫色裂口登陆&5末地&r。飞离末地可随时经回收舱或 /cmnh return 返回主世界，击败末影龙后也可在基站另选外岛安全落区。"
+      ],
+      icon: {
+        id: "cmnh:eye_the_end"
+      },
+      tasks: [
+        {
+          id: "7D15000000000532",
+          type: "item",
+          item: "cmnh:eye_the_end",
+          title: "寂星之眼"
+        },
+        {
+          id: "7D15000000000533",
+          type: "dimension",
+          dimension: "minecraft:the_end",
+          title: "抵达末地"
+        }
+      ],
+      rewards: [
+        {
+          id: "7D15000000000535",
+          type: "xp",
+          xp: 50
+        }
+      ],
+      x: 8.00,
+      y: 7.00,
+      shape: "hexagon",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7D15000000000521"]
     }
   ]
 }

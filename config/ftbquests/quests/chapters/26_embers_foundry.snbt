@@ -1,0 +1,306 @@
+{
+  id: "7226000000000001",
+  filename: "26_embers_foundry",
+  title: "余烬与铸造",
+  icon: {
+    id: "embers:dawnstone_ingot"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 26,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7226000000000010",
+      title: "卡米尼特砖与地底余烬",
+      description: [
+        "余烬（Embers Re-Ignited）以地底基岩层的余烬能源和熔融金属铸造为核心，是小学阶段合炼曙光石与压印炼钢的关键支线。",
+        "",
+        "1、&6卡米尼特砖&r：由粘土、沙子与骨粉调配卡米尼特混合物烧制，也可在星火原始窑、星隙裂口或白雏菊处直接转换；",
+        "2、&e余烬钻机&r：放置于基岩上方并填入煤炭或木炭驱动，即可开采余烬碎片与余烬水晶。"
+      ],
+      icon: {
+        id: "embers:ember_bore"
+      },
+      tasks: [
+        {
+          id: "7226000000000011",
+          type: "item",
+          item: "embers:caminite_brick",
+          title: "卡米尼特砖"
+        },
+        {
+          id: "7226000000000012",
+          type: "item",
+          item: "embers:ember_bore",
+          title: "余烬钻机"
+        }
+      ],
+      rewards: [
+        {
+          id: "7226000000000013",
+          type: "item",
+          item: "embers:caminite_brick",
+          count: 16
+        },
+        {
+          id: "7226000000000014",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -7.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 2.0,
+      min_width: 390,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7226000000000020",
+      title: "余烬活化器与传输网络",
+      description: [
+        "将钻机采出的余烬碎片投入&6余烬活化器&r转化为可用余烬能量，再以&e余烬发射器&r与流体/能量接收端相连：",
+        "",
+        "·&b调谐锤连线&r：手持&6工匠锤&r潜行右键发射器、再右键接收端即可绑定光束传输；给发射器施加红石信号后便会定时发射余烬光束为熔炉与混合机供能。"
+      ],
+      icon: {
+        id: "embers:ember_activator"
+      },
+      tasks: [
+        {
+          id: "7226000000000021",
+          type: "item",
+          item: "embers:ember_activator",
+          title: "余烬活化器"
+        },
+        {
+          id: "7226000000000022",
+          type: "item",
+          item: "embers:ember_emitter",
+          title: "余烬发射器"
+        },
+        {
+          id: "7226000000000023",
+          type: "item",
+          item: "embers:tinker_hammer",
+          title: "工匠锤"
+        }
+      ],
+      rewards: [
+        {
+          id: "7226000000000024",
+          type: "xp",
+          xp: 15
+        }
+      ],
+      x: -4.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7226000000000010"],
+      optional: true
+    },
+    {
+      id: "7226000000000030",
+      title: "熔炉与压印台铸造",
+      description: [
+        "余烬冶金的核心双机：先向&6熔炉&r顶部投入金属矿石或金属锭，通入余烬能量将其化为熔融金属液；再用流体管引至&e压印台&r，底座装入&b铸锭模具&r，通入余烬即可自动冷却浇铸成型。"
+      ],
+      icon: {
+        id: "embers:melter"
+      },
+      tasks: [
+        {
+          id: "7226000000000031",
+          type: "item",
+          item: "embers:melter",
+          title: "熔炉"
+        },
+        {
+          id: "7226000000000032",
+          type: "item",
+          item: "embers:stamper",
+          title: "压印台"
+        },
+        {
+          id: "7226000000000033",
+          type: "item",
+          item: "embers:ingot_stamp",
+          title: "铸锭模具"
+        }
+      ],
+      rewards: [
+        {
+          id: "7226000000000034",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -1.50,
+      y: 0.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["7226000000000020"],
+      optional: true
+    },
+    {
+      id: "7226000000000040",
+      title: "压印台渗碳炼钢",
+      description: [
+        "四路早期炼钢中的余烬原生路线：将铁锭在余烬熔炉中熔为&7熔融铁&r，把 180 mB 熔融铁导入装有&b铸锭模具&r的压印台，并在底座放入 1 份&8焦炭&r，通入余烬即可一次压铸出 &e2 枚钢锭&r。",
+        "",
+        "全流程使用余烬原生熔炼与压印台完成，可配合漏斗与管道稳定自动化量产。"
+      ],
+      icon: {
+        id: "oritech:steel_ingot"
+      },
+      tasks: [
+        {
+          id: "7226000000000041",
+          type: "item",
+          item: "oritech:steel_ingot",
+          title: "钢锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7226000000000042",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -1.50,
+      y: 2.50,
+      min_width: 380,
+      dependencies: ["7226000000000030"],
+      optional: true
+    },
+    {
+      id: "7226000000000050",
+      title: "混合离心机与曙光石",
+      description: [
+        "将两座熔炉分别熔出的&6熔融铜&r与&e熔融金&r引入&b混合离心机&r底部接口，顶部供入余烬能量，即可合炼为&6熔融曙光石&r，经压印台配铸锭模具浇铸成&6曙光石锭&r。",
+        "",
+        "·&a主线锚点&r：曙光石锭与四路钢锭、黄铜机壳共同合铸&b奥瑞一阶机器核心&r，是小学毕业的必经关键金属。"
+      ],
+      icon: {
+        id: "embers:dawnstone_ingot"
+      },
+      tasks: [
+        {
+          id: "7226000000000051",
+          type: "item",
+          item: "embers:mixer_centrifuge",
+          title: "混合离心机"
+        },
+        {
+          id: "7226000000000052",
+          type: "item",
+          item: "embers:dawnstone_ingot",
+          title: "曙光石锭"
+        }
+      ],
+      rewards: [
+        {
+          id: "7226000000000053",
+          type: "item",
+          item: "minecraft:coal",
+          count: 8
+        },
+        {
+          id: "7226000000000054",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 1.50,
+      y: 0.00,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 390,
+      dependencies: ["7226000000000030"],
+      optional: true
+    },
+    {
+      id: "7226000000000060",
+      title: "炉心线圈与烬坛",
+      description: [
+        "进一步拓展余烬工坊的高阶烧炼与精炼设施：",
+        "",
+        "·&6炉心线圈&r：供能后可在上方极速批量熔炼成组物品，也可加装机械核心接入流体与自动物流；",
+        "·&7烬坛&r：将多余物品烧毁转化为&7余烬灰烬&r，作为余烬炼金仪式的基础媒介。"
+      ],
+      icon: {
+        id: "embers:hearth_coil"
+      },
+      tasks: [
+        {
+          id: "7226000000000061",
+          type: "item",
+          item: "embers:hearth_coil",
+          title: "炉心线圈"
+        },
+        {
+          id: "7226000000000062",
+          type: "item",
+          item: "embers:cinder_plinth",
+          title: "烬坛"
+        }
+      ],
+      rewards: [
+        {
+          id: "7226000000000063",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: 4.50,
+      y: -1.50,
+      min_width: 370,
+      dependencies: ["7226000000000050"],
+      optional: true
+    },
+    {
+      id: "7226000000000070",
+      title: "炼金台与曙光石砧",
+      description: [
+        "搭建&b交换石板&r与&e炼金基座&r，投入灰烬与对应相性即可开展余烬炼金合成；&6曙光石砧&r则支持手工锤炼修补、拆解金属制品与铭刻余烬装备升级（请使用余烬原生工匠锤操作）。"
+      ],
+      icon: {
+        id: "embers:dawnstone_anvil"
+      },
+      tasks: [
+        {
+          id: "7226000000000071",
+          type: "item",
+          item: "embers:alchemy_tablet",
+          title: "交换石板"
+        },
+        {
+          id: "7226000000000072",
+          type: "item",
+          item: "embers:dawnstone_anvil",
+          title: "曙光石砧"
+        }
+      ],
+      rewards: [
+        {
+          id: "7226000000000073",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 4.50,
+      y: 1.50,
+      min_width: 370,
+      dependencies: ["7226000000000050"],
+      optional: true
+    }
+  ]
+}

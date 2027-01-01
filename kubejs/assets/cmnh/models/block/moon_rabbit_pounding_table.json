@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/moon_rabbit_pounding_table_side",
+    "north": "cmnh:block/moon_rabbit_pounding_table_front",
+    "south": "cmnh:block/moon_rabbit_pounding_table_back",
+    "east": "cmnh:block/moon_rabbit_pounding_table_side",
+    "west": "cmnh:block/moon_rabbit_pounding_table_side",
+    "up": "cmnh:block/moon_rabbit_pounding_table_top",
+    "down": "cmnh:block/moon_rabbit_pounding_table_bottom"
+  }
+}

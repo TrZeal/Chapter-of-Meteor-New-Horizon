@@ -1,0 +1,14 @@
+{
+  "block.cmnh.dimensional_ascension_station": "Dimensional Ascension Station Controller",
+  "cmnh.dimensional_ascension_station": "Dimensional Ascension Station",
+  "recipe_type.cmnh.dimensional_ascension_station": "Dimensional Ascension Station",
+  "item.cmnh.eye_the_nether": "Eye of the Molten Core",
+  "item.cmnh.eye_the_end": "Eye of the Silent Star",
+  "item.cmnh.eye_moon": "Eye of the Silver Crescent",
+  "item.cmnh.eye_mars": "Eye of the Crimson Sands",
+  "item.cmnh.eye_venus": "Eye of the Scorching Corona",
+  "item.cmnh.eye_mercury": "Eye of the Dawn Mirror",
+  "item.cmnh.eye_glacio": "Eye of the Frost Crown",
+  "death.attack.cmnh.dimensional_rift": "%1$s was torn apart by a dimensional rift",
+  "death.attack.cmnh.dimensional_rift_breach": "%1$s was obliterated breaching a dimensional rift"
+}

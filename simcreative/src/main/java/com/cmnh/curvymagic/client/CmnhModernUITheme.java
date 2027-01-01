@@ -235,19 +235,7 @@ public final class CmnhModernUITheme {
             IGuiTexture.EMPTY,
             FLUID_BAR_ZONE_HOVER
         );
-        walkTree(root, el -> {
-            if (el instanceof Label hintLbl) {
-                String hid = hintLbl.getId();
-                if (hid != null && hid.endsWith("_hint")) {
-                    hintLbl.lss("width", "154", StyleOrigin.INLINE);
-                    hintLbl.lss("height", "11", StyleOrigin.INLINE);
-                    hintLbl.textStyle(s -> s
-                        .adaptiveWidth(false)
-                        .textAlignHorizontal(Horizontal.CENTER)
-                        .textAlignVertical(Vertical.CENTER));
-                }
-            }
-        });
+        normalizeHatchHintLabels(root);
 
         // 4. Bind GTL left-tab & side-config drawer hover states
         bindHoverSkin(ui.selectId(Mbd2SideConfigUI.ID_TAB_BTN).findFirst().orElse(null), TAB_LEFT_NORMAL, TAB_LEFT_HOVER);
@@ -295,13 +283,51 @@ public final class CmnhModernUITheme {
     public static void applyToRecipeUI(String recipeTypeId, UIElement root) {
         if (root == null) return;
         try {
-            boolean isAltar = recipeTypeId != null
-                && (recipeTypeId.contains("infusion_altar") || recipeTypeId.contains("awakening_altar"));
+            boolean hasGoldCenterSlot = recipeTypeId != null
+                && (recipeTypeId.contains("infusion_altar")
+                    || recipeTypeId.contains("awakening_altar")
+                    || recipeTypeId.contains("dimensional_ascension_eye")
+                    || recipeTypeId.contains("dimensional_ascension_station"));
             applyShellAndCards(root, true);
-            styleSlotsAndBars(root, true, isAltar, false);
+            styleSlotsAndBars(root, true, hasGoldCenterSlot, false);
+            normalizeJeiRecipeLabels(root);
         } catch (Throwable t) {
             CurvyMagicMod.LOGGER.error("Failed to apply GTL JEI theme to {}", recipeTypeId, t);
         }
+    }
+
+    private static void normalizeJeiRecipeLabels(UIElement root) {
+        walkTree(root, el -> {
+            if (!(el instanceof Label lbl)) return;
+            String lid = lbl.getId();
+            if (lid == null) return;
+            if ("lbl_jei_catalyst".equals(lid)
+                || "lbl_jei_in_title".equals(lid)
+                || "lbl_jei_fluid_title".equals(lid)
+                || "lbl_jei_out_title".equals(lid)
+                || "lbl_jei_note".equals(lid)
+                || "lbl_jei_time".equals(lid)
+                || "lbl_jei_title".equals(lid)
+                || "lbl_altar_center".equals(lid)
+                || "lbl_altar_ring".equals(lid)) {
+                lbl.textStyle(s -> s
+                    .adaptiveWidth(false)
+                    .textAlignHorizontal(Horizontal.CENTER)
+                    .textAlignVertical(Vertical.CENTER));
+                lbl.lss("width", "100%", StyleOrigin.INLINE);
+                if ("lbl_jei_time".equals(lid)) {
+                    lbl.lss("min-width", "32", StyleOrigin.INLINE);
+                }
+            } else if ("lbl_route_target".equals(lid)
+                || "lbl_route_req".equals(lid)
+                || lid.startsWith("lbl_route_")) {
+                lbl.textStyle(s -> s
+                    .adaptiveWidth(false)
+                    .textAlignHorizontal(Horizontal.LEFT)
+                    .textAlignVertical(Vertical.CENTER));
+                lbl.lss("width", "100%", StyleOrigin.INLINE);
+            }
+        });
     }
 
     private static void applyShellAndCards(UIElement root, boolean isRecipeUI) {
@@ -333,6 +359,7 @@ public final class CmnhModernUITheme {
                     || "chubby_nailong_ui".equals(id)
                     || "muscular_nailong_ui".equals(id)
                     || "naidou_ui".equals(id)
+                    || "space_machine_ui".equals(id)
                     || id.endsWith("_hatch_ui")
                     || "trait_ui".equals(id)) {
                     el.getStyle().backgroundTexture(GTL_CHASSIS_BG);
@@ -369,6 +396,15 @@ public final class CmnhModernUITheme {
             fSlot.getStyle().backgroundTexture(GTL_SLOT_DARK);
             fSlot.getStyle().overlay(IGuiTexture.EMPTY);
             fSlot.slotStyle(s -> s.hoverOverlay(SLOT_HOVER_DARK));
+            if (isRecipeUI) {
+                fSlot.lss("width", "18", StyleOrigin.INLINE);
+                fSlot.lss("height", "18", StyleOrigin.INLINE);
+                fSlot.lss("min-width", "18", StyleOrigin.INLINE);
+                fSlot.lss("max-width", "18", StyleOrigin.INLINE);
+                fSlot.lss("min-height", "18", StyleOrigin.INLINE);
+                fSlot.lss("max-height", "18", StyleOrigin.INLINE);
+                fSlot.lss("flex-shrink", "0", StyleOrigin.INLINE);
+            }
         } else if (node instanceof ProgressBar bar) {
             // Keep @progress_bar arrow untouched; style resource bars as GTL dark recessed CRT gauges
             if (!"@progress_bar".equals(id)) {
@@ -517,6 +553,30 @@ public final class CmnhModernUITheme {
         el.getStyle().backgroundTexture(normal);
         el.addEventListener(UIEvents.MOUSE_ENTER, e -> el.getStyle().backgroundTexture(hover));
         el.addEventListener(UIEvents.MOUSE_LEAVE, e -> el.getStyle().backgroundTexture(normal));
+    }
+
+    public static final String ID_PLANTING_HINT = "planting_hatch_ui_hint";
+
+    /**
+     * Normalizes single-line {@code *_hint} labels to {@code 154x11} centered styling,
+     * strictly excluding {@code planting_hatch_ui_hint} so its {@code 164x24} two-line
+     * wrapped status card layout is preserved intact.
+     */
+    public static void normalizeHatchHintLabels(UIElement root) {
+        if (root == null) return;
+        walkTree(root, el -> {
+            if (el instanceof Label hintLbl) {
+                String hid = hintLbl.getId();
+                if (hid != null && hid.endsWith("_hint") && !ID_PLANTING_HINT.equals(hid)) {
+                    hintLbl.lss("width", "154", StyleOrigin.INLINE);
+                    hintLbl.lss("height", "11", StyleOrigin.INLINE);
+                    hintLbl.textStyle(s -> s
+                        .adaptiveWidth(false)
+                        .textAlignHorizontal(Horizontal.CENTER)
+                        .textAlignVertical(Vertical.CENTER));
+                }
+            }
+        });
     }
 
     private static void walkTree(UIElement node, java.util.function.Consumer<UIElement> visitor) {

@@ -1,11 +1,12 @@
 // 整合包高危 / 破坏平衡 / 创造无限复制 / 防炸档统一禁用与收紧脚本
 
-const CMNH_BANNED_CRAFT_AND_USE = [
+var CMNH_BANNED_CRAFT_AND_USE = [
     // 一、炸服 / 毁图 / 坏档高危物品
     'oritech:nuke',
     'oritech:low_yield_nuke',
     'oritech:black_hole_block',
     'alexscaves:nuclear_bomb',
+    'industrialforegoing:infinity_nuke',
     'sophisticatedbackpacks:inception_upgrade',
     'sophisticatedbackpacks:stack_upgrade_omega_tier',
     'sophisticatedstorage:stack_upgrade_omega_tier',
@@ -33,7 +34,7 @@ const CMNH_BANNED_CRAFT_AND_USE = [
 ]
 
 // 四、各模组创造类物品与无尽联动创造组件：仅移除合成配方（统一收口至通用创造单元与创造模式获取），允许正常放置与使用
-const CMNH_CREATIVE_RECIPE_ONLY = [
+var CMNH_CREATIVE_RECIPE_ONLY = [
     'mekanism:creative_bin',
     'mekanism:creative_energy_cube',
     'mekanism:creative_fluid_tank',
@@ -63,14 +64,11 @@ const CMNH_CREATIVE_RECIPE_ONLY = [
     'create:creative_blaze_cake',
     'ars_nouveau:creative_source_jar',
     'ars_nouveau:creative_spell_book',
-    'modern_industrialization:creative_tank',
-    'modern_industrialization:creative_barrel',
-    'modern_industrialization:creative_storage_unit',
     'oritech:creative_tank_block',
     'oritech:creative_storage_block',
 ]
 
-const CMNH_BANNED_BLOCKS = [
+var CMNH_BANNED_BLOCKS = [
     'oritech:nuke',
     'oritech:low_yield_nuke',
     'oritech:black_hole_block',
@@ -83,6 +81,10 @@ const CMNH_BANNED_BLOCKS = [
     'ars_nouveau:mycelial_sourcelink',
     'ars_nouveau:vitalic_sourcelink',
     'ars_nouveau:agronomic_sourcelink',
+]
+
+var CMNH_BANNED_ENTITIES = [
+    'industrialforegoing:infinity_nuke',
 ]
 
 function isCmnhBannedId(id) {
@@ -100,6 +102,11 @@ function isCmnhBannedBlockId(id) {
     if (id.indexOf('avaritia_expand:') === 0 && /tnt/i.test(id)) return true
     if (id.indexOf('poopsky:') === 0 && /(tnt|time|freeze|stop|clock)/i.test(id)) return true
     return false
+}
+
+function isCmnhBannedEntityId(id) {
+    if (!id) return false
+    return CMNH_BANNED_ENTITIES.indexOf(id) !== -1
 }
 
 ServerEvents.recipes(function (event) {
@@ -125,10 +132,12 @@ ServerEvents.recipes(function (event) {
         'avaritia:botania_creative_pool',
         'avaritia:botania_mana_tablet',
         'avaritia:creative_storage_upgrade',
+        'avaritia:eio_creative_power',
         'avaritia:mek_creative_bin',
         'avaritia:mek_creative_chemical_tank',
         'avaritia:mek_creative_energy_cube',
         'avaritia:mek_creative_fluid_tank',
+        'industrialforegoing:dissolution_chamber/infinity_nuke',
         'avaritia_integration:infinity_mana_pool',
         'avaritia_integration:creative_compressed_iron',
         'avaritia_integration:create/creative_compound',
@@ -168,19 +177,51 @@ ServerEvents.recipes(function (event) {
 BlockEvents.placed(function (event) {
     var id = String(event.block.id)
     if (!isCmnhBannedBlockId(id)) return
-    event.cancel()
     if (event.entity && event.entity.isPlayer()) {
         event.entity.tell('§c[整合包保护] 该方块已被禁用，无法放置。')
     }
+    event.cancel()
 })
 
 BlockEvents.rightClicked(function (event) {
-    var id = String(event.block.id)
-    if (!isCmnhBannedBlockId(id)) return
-    event.cancel()
-    if (event.player) {
-        event.player.tell('§c[整合包保护] 该方块已被禁用，无法交互。')
+    var blockId = event.block ? String(event.block.id) : ''
+    if (isCmnhBannedBlockId(blockId)) {
+        if (event.player) {
+            event.player.tell('§c[整合包保护] 该方块已被禁用，无法交互。')
+        }
+        event.cancel()
+        return
     }
+    var itemId = event.item ? String(event.item.id) : ''
+    if (!isCmnhBannedEntityId(itemId)) return
+    if (event.player) {
+        event.player.tell('§c[整合包保护] 该物品已被整合包禁用。')
+    }
+    event.cancel()
+})
+
+EntityEvents.spawned(function (event) {
+    if (event.level && event.level.clientSide) return
+    var entityType = event.entity ? String(event.entity.type) : ''
+    if (!isCmnhBannedEntityId(entityType)) return
+    event.cancel()
+})
+
+ItemEvents.entityInteracted(function (event) {
+    var targetType = event.target ? String(event.target.type) : ''
+    if (isCmnhBannedEntityId(targetType)) {
+        if (event.player) {
+            event.player.tell('§c[整合包保护] 该实体已被禁用，无法交互。')
+        }
+        event.cancel()
+        return
+    }
+    var itemId = event.item ? String(event.item.id) : ''
+    if (!isCmnhBannedEntityId(itemId)) return
+    if (event.player) {
+        event.player.tell('§c[整合包保护] 该物品已被整合包禁用。')
+    }
+    event.cancel()
 })
 
 ItemEvents.rightClicked(function (event) {

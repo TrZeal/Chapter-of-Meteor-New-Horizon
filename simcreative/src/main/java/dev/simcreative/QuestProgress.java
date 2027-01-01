@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
@@ -23,6 +24,8 @@ public final class QuestProgress {
             advancement("quest/terminal_take");
     public static final ResourceLocation GENERAL_CREATIVE_CRAFTED =
             advancement("quest/general_creative_crafted");
+    public static final ResourceLocation W4_TEAM_PRODUCTION =
+            advancement("quest/w4_team_production");
 
     private static final double WITNESS_RADIUS = 32.0;
 
@@ -34,6 +37,9 @@ public final class QuestProgress {
 
     public static void onItemCrafted(PlayerEvent.ItemCraftedEvent event) {
         if (event.getEntity() instanceof ServerPlayer player
+                && !(player instanceof FakePlayer)
+                && !player.isSpectator()
+                && !event.getCrafting().isEmpty()
                 && event.getCrafting().is(ModRegistry.CREATIVE_UNIT.get())) {
             award(player, GENERAL_CREATIVE_CRAFTED);
         }
@@ -54,6 +60,19 @@ public final class QuestProgress {
 
     public static void terminalItemTaken(ServerPlayer player) {
         award(player, TERMINAL_TAKE);
+    }
+
+    public static void w4TeamProductionCompleted(ServerPlayer player) {
+        if (player == null || player instanceof FakePlayer || player.isSpectator()) return;
+        award(player, W4_TEAM_PRODUCTION);
+    }
+
+    public static void revokeW4TeamProduction(ServerPlayer player) {
+        if (player == null || player instanceof FakePlayer || player.getServer() == null) return;
+        var holder = player.getServer().getAdvancements().get(W4_TEAM_PRODUCTION);
+        if (holder != null) {
+            player.getAdvancements().revoke(holder, "witness");
+        }
     }
 
     private static void awardNearest(ServerLevel level, BlockPos pos, ResourceLocation id) {

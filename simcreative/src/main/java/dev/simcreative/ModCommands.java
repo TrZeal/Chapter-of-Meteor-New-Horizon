@@ -4,6 +4,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -16,11 +17,16 @@ public final class ModCommands {
     public static void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("simcreative")
                 .then(Commands.literal("reload").requires(source -> source.hasPermission(2)).executes(ctx -> {
-                    UnitTierConfig.reload();
+                    boolean tierOk = UnitTierConfig.reload();
                     GameplayConfig.reload();
+                    PacketDistributor.sendToAllPlayers(UnitTierConfig.toClientPayload());
                     AuthorityService.refreshOnline(ctx.getSource().getServer());
-                    ctx.getSource().sendSuccess(() -> Component.translatable("commands.simcreative.reloaded"), true);
-                    return 1;
+                    if (tierOk) {
+                        ctx.getSource().sendSuccess(() -> Component.translatable("commands.simcreative.reloaded"), true);
+                    } else {
+                        ctx.getSource().sendFailure(Component.translatable("commands.simcreative.reload_tier_failed"));
+                    }
+                    return tierOk ? 1 : 0;
                 }))
                 .then(Commands.literal("stats").requires(source -> source.hasPermission(2)).executes(ctx -> {
                     int cores = 0;

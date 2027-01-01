@@ -33,6 +33,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
@@ -180,6 +181,11 @@ public final class DomainEventHandler {
         });
         NeoForge.EVENT_BUS.addListener(BlockEvent.EntityPlaceEvent.class, e -> {
             if (e.getLevel() instanceof Level level && DomainDimensionManager.isDomainLevel(level)) {
+                if (level instanceof ServerLevel sl
+                        && DomainArenaBuilder.isForbiddenDomainDropBlock(sl, e.getPos(), e.getPlacedBlock())) {
+                    e.setCanceled(true);
+                    return;
+                }
                 if (e.getEntity() instanceof ServerPlayer sp) {
                     if (sp.isCreative() && sp.hasPermissions(2)) return;
                     DomainInstance inst = DomainManager.getByLevel(sp.serverLevel());
@@ -220,17 +226,18 @@ public final class DomainEventHandler {
             }
         });
 
-        // Purge Cataclysm Boss Respawner cages dropped at Boss feet when killed/removed inside a domain
+        // Purge Cataclysm Boss Respawner cages dropped at Boss feet when killed/removed inside a domain (boss-like only)
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, EntityLeaveLevelEvent.class, e -> {
             if (!(e.getLevel() instanceof ServerLevel sl)) return;
             if (!DomainDimensionManager.isDomainLevel(sl)) return;
-            if (e.getEntity() instanceof LivingEntity living && !(living instanceof Player)) {
+            if (e.getEntity() instanceof LivingEntity living && !(living instanceof Player)
+                    && DomainWaveEngine.isBossLikeEntity(living)) {
                 DomainInstance inst = DomainManager.getByLevel(sl);
                 boolean underwater = inst != null && inst.layout().type() == DomainConfig.ArenaType.VAST_OCEAN;
                 if (inst != null) {
                     inst.recordBossPos(living.blockPosition());
                 }
-                DomainArenaBuilder.purgeBossRespawnersNear(sl, living.blockPosition(), 8, 6, underwater);
+                DomainArenaBuilder.purgeBossRespawnersNear(sl, living.blockPosition(), 6, 4, underwater);
             }
         });
 
@@ -240,6 +247,7 @@ public final class DomainEventHandler {
                 e.setCanceled(true);
                 DomainManager.handlePlayerDowned(sp);
             } else if (e.getEntity() instanceof LivingEntity living && !(living instanceof Player)
+                    && DomainWaveEngine.isBossLikeEntity(living)
                     && living.level() instanceof ServerLevel sl && DomainDimensionManager.isDomainLevel(sl)) {
                 DomainInstance inst = DomainManager.getByLevel(sl);
                 boolean underwater = inst != null && inst.layout().type() == DomainConfig.ArenaType.VAST_OCEAN;
@@ -333,8 +341,82 @@ public final class DomainEventHandler {
                 return;
             }
             if (inst.state() == DomainInstance.State.LOOTING && e.getPos().equals(inst.rewardChestPos())) {
-                if (!DomainManager.tryPayLootTicket(sp, inst)) {
+                // Control sneak interactions strictly so players cannot bypass or place blocks against the reward chest
+                if (sp.isSecondaryUseActive()) {
+                    inst.clearPendingChestOpen(sp.getUUID());
                     e.setCanceled(true);
+                    sp.displayClientMessage(Component.literal("请松开潜行后再开启秘境战利品箱。")
+                            .withStyle(ChatFormatting.YELLOW), true);
+                    return;
+                }
+                if (!DomainManager.isValidRewardChest(sl, inst, e.getPos(), false)) {
+                    inst.clearPendingChestOpen(sp.getUUID());
+                    e.setCanceled(true);
+                    sp.displayClientMessage(Component.literal("秘境战利品箱无效或尚未就绪，未扣除秘钥。")
+                            .withStyle(ChatFormatting.RED), true);
+                    return;
+                }
+                if (!inst.hasPaidTicket(sp.getUUID())) {
+                    // Phase 1: read-only pre-check (never consume key before container actually opens)
+                    if (!DomainManager.canAffordLootTicket(sp, inst)) {
+                        inst.clearPendingChestOpen(sp.getUUID());
+                        e.setCanceled(true);
+                        return;
+                    }
+                    inst.armPendingChestOpen(sp.getUUID(), e.getPos(), sl.dimension(), sl.getGameTime(), true);
+                }
+            }
+        });
+
+        // If any downstream handler cancels the RightClickBlock on the reward chest, clear the armed pre-check immediately
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, true, PlayerInteractEvent.RightClickBlock.class, e -> {
+            if (!e.isCanceled()) return;
+            if (!(e.getEntity() instanceof ServerPlayer sp)) return;
+            if (!DomainDimensionManager.isDomainLevel(sp.serverLevel())) return;
+            DomainInstance inst = DomainManager.getByLevel(sp.serverLevel());
+            if (inst != null && e.getPos().equals(inst.rewardChestPos())) {
+                inst.clearPendingChestOpen(sp.getUUID());
+            }
+        });
+
+        // Phase 2: commit ticket payment ONLY when PlayerContainerEvent.Open confirms the menu actually belongs to rewardChestPos
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, PlayerContainerEvent.Open.class, e -> {
+            if (!(e.getEntity() instanceof ServerPlayer sp)) return;
+            if (!DomainDimensionManager.isDomainLevel(sp.serverLevel())) return;
+            DomainInstance inst = DomainManager.getByLevel(sp.serverLevel());
+            if (inst == null || inst.state() != DomainInstance.State.LOOTING) return;
+
+            boolean fromRewardChest = DomainManager.isMenuFromRewardChest(sp, e.getContainer(), inst);
+            if (fromRewardChest) {
+                if (inst.hasPaidTicket(sp.getUUID())) return;
+                DomainInstance.PendingChestOpen pending = inst.consumePendingChestOpen(
+                        sp.getUUID(), inst.rewardChestPos(), sp.serverLevel().dimension(), sp.serverLevel().getGameTime());
+                if (pending == null || !DomainManager.commitLootTicketPayment(sp, inst, pending.firstOpenAuthorized())) {
+                    sp.closeContainer();
+                }
+                return;
+            }
+
+            // Never touch unrelated containers (backpacks, furnaces, ender chests, double chests, virtual SimpleContainers,
+            // or other BE chests). Only guard against an unverified Lootr/reward ChestMenu opened in the exact same tick
+            // as our reward-chest RightClickBlock pre-check.
+            if (!inst.hasPaidTicket(sp.getUUID())
+                    && e.getContainer() instanceof net.minecraft.world.inventory.ChestMenu chestMenu
+                    && inst.hasFreshPendingChestOpen(sp.getUUID(), inst.rewardChestPos(),
+                            sp.serverLevel().dimension(), sp.serverLevel().getGameTime())) {
+                net.minecraft.world.Container c = chestMenu.getContainer();
+                boolean provablyUnrelated = (c == null)
+                        || (c instanceof net.minecraft.world.inventory.PlayerEnderChestContainer)
+                        || (c instanceof net.minecraft.world.CompoundContainer)
+                        || (c.getClass() == net.minecraft.world.SimpleContainer.class)
+                        || (c instanceof BlockEntity be
+                                && (!inst.rewardChestPos().equals(be.getBlockPos()) || be.getLevel() != sp.serverLevel()));
+                if (!provablyUnrelated && c.getClass().getName().contains("lootr")) {
+                    inst.clearPendingChestOpen(sp.getUUID());
+                    sp.closeContainer();
+                    dev.simcreative.SimCreativeMod.LOGGER.warn(
+                            "[Domain] Closed unverified Lootr ChestMenu ({}) during reward-chest precheck for player {}",
+                            c.getClass().getName(), sp.getGameProfile().getName());
                 }
             }
         });

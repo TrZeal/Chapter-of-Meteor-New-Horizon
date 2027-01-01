@@ -16,8 +16,20 @@ public final class CurvyMagicMixinPlugin implements IMixinConfigPlugin {
         "com.cmnh.curvymagic.mixin.AlchemicalSourcelinkTileMixin";
     private static final String MBD2_TRAIT_TYPE_MIXIN =
         "com.cmnh.curvymagic.mixin.SimpleCapabilityTraitTypeMixin";
+    private static final String MBD2_ITEM_AUTOIO_MIXIN =
+        "com.cmnh.curvymagic.mixin.ItemSlotCapabilityTraitMixin";
+    private static final String MBD2_MACHINE_DEF_MIXIN =
+        "com.cmnh.curvymagic.mixin.Mbd2MachineDefinitionMixin";
     private static final String ARCANEGRID_SPIRIT_MIXIN =
         "com.cmnh.curvymagic.mixin.SpiritCensusMixin";
+    private static final String AD_ASTRA_ROCKET_MIXIN =
+        "com.cmnh.curvymagic.mixin.AdAstraRocketMixin";
+    private static final String AD_ASTRA_MOD_UTILS_MIXIN =
+        "com.cmnh.curvymagic.mixin.AdAstraModUtilsMixin";
+    private static final String AD_ASTRA_PACKETS_MIXIN =
+        "com.cmnh.curvymagic.mixin.AdAstraPacketsMixin";
+    private static final String AD_ASTRA_NASA_WORKBENCH_MIXIN =
+        "com.cmnh.curvymagic.mixin.AdAstraNasaWorkbenchMixin";
 
     @Override
     public void onLoad(String mixinPackage) {}
@@ -32,11 +44,19 @@ public final class CurvyMagicMixinPlugin implements IMixinConfigPlugin {
         if (ARS_ALCHEMICAL_MIXIN.equals(mixinClassName)) {
             return isModPresent("ars_nouveau") && isClassAvailable(targetClassName);
         }
-        if (MBD2_TRAIT_TYPE_MIXIN.equals(mixinClassName)) {
+        if (MBD2_TRAIT_TYPE_MIXIN.equals(mixinClassName)
+            || MBD2_ITEM_AUTOIO_MIXIN.equals(mixinClassName)
+            || MBD2_MACHINE_DEF_MIXIN.equals(mixinClassName)) {
             return isModPresent("mbd2") && isClassAvailable(targetClassName);
         }
         if (ARCANEGRID_SPIRIT_MIXIN.equals(mixinClassName)) {
             return isModPresent("arcanegrid");
+        }
+        if (AD_ASTRA_ROCKET_MIXIN.equals(mixinClassName)
+            || AD_ASTRA_MOD_UTILS_MIXIN.equals(mixinClassName)
+            || AD_ASTRA_PACKETS_MIXIN.equals(mixinClassName)
+            || AD_ASTRA_NASA_WORKBENCH_MIXIN.equals(mixinClassName)) {
+            return isModPresent("ad_astra") && isClassAvailable(targetClassName);
         }
         return true;
     }

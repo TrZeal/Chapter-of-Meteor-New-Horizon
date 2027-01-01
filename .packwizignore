@@ -42,3 +42,4 @@ run/
 cache/
 .cache/
 caches/
+.mcp-trash/

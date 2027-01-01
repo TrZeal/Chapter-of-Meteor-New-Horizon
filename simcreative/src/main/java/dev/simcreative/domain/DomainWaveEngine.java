@@ -40,8 +40,26 @@ import java.util.UUID;
  */
 public final class DomainWaveEngine {
     public static final String DOMAIN_MOB_TAG = "cmnh_domain_mob";
+    public static final String DOMAIN_BOSS_TAG = "cmnh_domain_boss";
     /** Huge aggro/follow range covering the entire spherical bowl arena from any corner. */
     public static final double DOMAIN_FOLLOW_RANGE = 128.0;
+
+    /** Result of attempting to spawn a wave, separating real spawns from config/entity creation failures. */
+    public record WaveSpawnResult(List<UUID> spawnedIds, boolean bossFailed, boolean waveInvalid,
+                                  int spawnedBossCount, List<String> failedEntities) {
+        public boolean isEmpty() { return spawnedIds.isEmpty(); }
+    }
+
+    /** Returns true if an entity inside a domain is a boss or boss-like entity that could drop spawner blocks. */
+    public static boolean isBossLikeEntity(LivingEntity living) {
+        if (living == null) return false;
+        if (living.getTags().contains(DOMAIN_BOSS_TAG)) return true;
+        ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(living.getType());
+        if (key != null && "cataclysm".equals(key.getNamespace())) {
+            return living.getMaxHealth() >= 100.0F;
+        }
+        return living.getMaxHealth() >= 200.0F;
+    }
 
     /** Land-compatible mod bosses eligible for Endless Abyss every 5th floor (excludes aquatic-only Leviathan & Hullbreaker). */
     private static final List<String> ENDLESS_LAND_BOSSES = List.of(
@@ -160,10 +178,17 @@ public final class DomainWaveEngine {
         return List.of(fallback);
     }
 
-    /** Spawns all entities of a wave, drives their stats via L2Hostility (with fallback), and returns their UUIDs. */
-    public static List<UUID> spawnWave(ServerLevel level, DomainInstance inst, DomainConfig.WaveDef wave) {
+    /** Spawns all entities of a wave, validates non-empty/boss presence, drives stats via L2Hostility, and reports failures. */
+    public static WaveSpawnResult spawnWave(ServerLevel level, DomainInstance inst, DomainConfig.WaveDef wave, boolean requireBoss) {
         List<UUID> spawned = new ArrayList<>();
-        if (wave == null || wave.spawns == null || wave.spawns.isEmpty()) return spawned;
+        List<String> failed = new ArrayList<>();
+        boolean bossFailed = false;
+        int spawnedBossCount = 0;
+        if (wave == null || wave.spawns == null || wave.spawns.isEmpty()) {
+            SimCreativeMod.LOGGER.error("秘境 {} 存在空波次配置，已拒绝按通关结算", inst.definition().id);
+            failed.add("<empty_wave>");
+            return new WaveSpawnResult(spawned, requireBoss, true, 0, failed);
+        }
 
         DomainConfig.Settings s = DomainConfig.settings();
         int tier = Math.max(1, Math.min(5, inst.tier()));
@@ -198,12 +223,27 @@ public final class DomainWaveEngine {
         int spawnIndex = 0;
 
         for (DomainConfig.SpawnEntry entry : wave.spawns) {
-            if (entry == null || entry.entity == null || entry.entity.isBlank() || entry.count <= 0) continue;
+            if (entry == null) continue;
+            if (entry.entity == null || entry.entity.isBlank() || entry.count <= 0) {
+                if (entry.boss) {
+                    SimCreativeMod.LOGGER.error("秘境 {} 首领波次条目为空或数量<=0，已中止挑战", inst.definition().id);
+                    failed.add("<invalid_boss_entry>");
+                    bossFailed = true;
+                }
+                continue;
+            }
             ResourceLocation entityLoc = ResourceLocation.tryParse(entry.entity.trim());
-            if (entityLoc == null) continue;
+            if (entityLoc == null) {
+                SimCreativeMod.LOGGER.error("秘境 {} 波次实体 ID 非法: {}", inst.definition().id, entry.entity);
+                failed.add(entry.entity);
+                if (entry.boss) bossFailed = true;
+                continue;
+            }
             Optional<EntityType<?>> typeOpt = BuiltInRegistries.ENTITY_TYPE.getOptional(entityLoc);
             if (typeOpt.isEmpty()) {
-                SimCreativeMod.LOGGER.warn("秘境 {} 波次实体未注册，已跳过: {}", inst.definition().id, entry.entity);
+                SimCreativeMod.LOGGER.error("秘境 {} 波次实体未注册: {}", inst.definition().id, entry.entity);
+                failed.add(entry.entity);
+                if (entry.boss) bossFailed = true;
                 continue;
             }
             EntityType<?> type = typeOpt.get();
@@ -216,12 +256,19 @@ public final class DomainWaveEngine {
             double hpMult = tierHp * partyHp * leyHp * Math.max(0.1, entry.health_mult);
             double dmgMult = tierDmg * leyDmg * Math.max(0.1, entry.damage_mult);
 
+            int entrySpawned = 0;
             for (int i = 0; i < spawnCount; i++) {
                 Vec3 pos = pickSpawnPoint(level, inst.layout(), entry.boss, spawnIndex++, Math.max(1, totalToSpawn), random);
                 Entity entity = type.create(level);
-                if (entity == null) continue;
+                if (entity == null) {
+                    SimCreativeMod.LOGGER.error("秘境 {} 无法实例化实体: {}", inst.definition().id, entry.entity);
+                    continue;
+                }
                 entity.moveTo(pos.x, pos.y, pos.z, random.nextFloat() * 360.0F, 0.0F);
                 entity.addTag(DOMAIN_MOB_TAG);
+                if (entry.boss) {
+                    entity.addTag(DOMAIN_BOSS_TAG);
+                }
 
                 if (entity instanceof Mob mob) {
                     mob.setPersistenceRequired();
@@ -233,7 +280,9 @@ public final class DomainWaveEngine {
                 }
 
                 if (level.addFreshEntity(entity)) {
+                    entrySpawned++;
                     if (entry.boss) {
+                        spawnedBossCount++;
                         inst.recordBossPos(entity.blockPosition());
                     }
                     if (entity instanceof LivingEntity living) {
@@ -247,10 +296,22 @@ public final class DomainWaveEngine {
                         }
                     }
                     spawned.add(entity.getUUID());
+                } else {
+                    SimCreativeMod.LOGGER.error("秘境 {} 实体加入世界失败: {}", inst.definition().id, entry.entity);
                 }
             }
+            if (entrySpawned == 0) {
+                failed.add(entry.entity);
+                if (entry.boss) bossFailed = true;
+            }
         }
-        return spawned;
+        if (requireBoss && spawnedBossCount == 0) {
+            SimCreativeMod.LOGGER.error("秘境 {} 要求首领波次但未成功生成任何首领实体", inst.definition().id);
+            failed.add("<missing_required_boss>");
+            bossFailed = true;
+        }
+        boolean waveInvalid = spawned.isEmpty();
+        return new WaveSpawnResult(spawned, bossFailed, waveInvalid, spawnedBossCount, failed);
     }
 
     private static int effectiveSpawnCount(DomainConfig.SpawnEntry entry, double tierCountScale, int maxPerEntry) {

@@ -556,7 +556,9 @@ def main():
         save(strip, ITEM_DIR, name)
         (ITEM_DIR / (name + ".png.mcmeta")).write_text(
             json.dumps({"animation": {"frametime": 4, "interpolate": True}}, indent=2) + "\n", encoding="utf-8")
-    save(binding_card(), ITEM_DIR, "binding_card")
+    # Preserve player-approved custom binding_card.png if already present
+    if not (ITEM_DIR / "binding_card.png").exists():
+        save(binding_card(), ITEM_DIR, "binding_card")
     save(authority_terminal(), ITEM_DIR, "authority_terminal")
     save(make_logo(peak_frame(Image.open(ITEM_DIR / "creative_unit.png").convert("RGBA"))),
          ROOT / "src" / "main" / "resources", "simcreative_logo")

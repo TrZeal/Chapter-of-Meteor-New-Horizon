@@ -8,5 +8,10 @@
   "item.kubejs.naiwa_worker_figurine": "打工人奶娃手办",
   "item.kubejs.incomplete_analog_circuit": "模拟电路半成品",
   "item.kubejs.incomplete_botania_vial": "植魔精酿小瓶半成品",
-  "item.kubejs.incomplete_botania_flask": "植魔精酿烧瓶半成品"
+  "item.kubejs.incomplete_botania_flask": "植魔精酿烧瓶半成品",
+  "item.kubejs.four_phase_stardust": "四相星砂",
+  "item.kubejs.magic_field_shield_1": "星纱魔法力场护盾 I",
+  "item.kubejs.magic_field_shield_2": "月织魔法力场护盾 II",
+  "item.kubejs.magic_field_shield_3": "赤曜魔法力场护盾 III",
+  "item.kubejs.magic_field_shield_4": "霜冕魔法力场护盾 IV"
 }

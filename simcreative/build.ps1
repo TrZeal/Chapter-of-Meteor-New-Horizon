@@ -5,8 +5,8 @@
 
 $ErrorActionPreference = 'Stop'
 $project = Split-Path -Parent $MyInvocation.MyCommand.Path
+$workspace = Split-Path -Parent (Split-Path -Parent $project)
 if (-not $PackDir) {
-    $workspace = Split-Path -Parent (Split-Path -Parent $project)
     $pack = Get-ChildItem -LiteralPath $workspace -Directory |
         Where-Object { $_.Name -like 'Chapter Of Meteor*' } |
         Select-Object -First 1
@@ -29,16 +29,22 @@ $versionDir = Get-ChildItem -LiteralPath (Join-Path $PackDir 'versions') -Direct
     Select-Object -First 1
 if (-not $versionDir) { throw "Instance directory not found under $PackDir\versions." }
 $modsDir = Join-Path $versionDir.FullName 'mods'
+$qaClientModsDir = Join-Path $workspace '.qa_runtime\v020_test\client\mods'
+$qaServerModsDir = Join-Path $workspace '.qa_runtime\v020_test\server\mods'
+$modSearchDirs = @($modsDir, $qaClientModsDir, $qaServerModsDir)
 
 $buildDir = Join-Path $project 'build'
 New-Item -ItemType Directory -Force -Path $buildDir | Out-Null
 
 function Find-ModJar([string]$Filter, [string]$ExcludeRegex = '(sources|javadoc)') {
-    $found = Get-ChildItem -LiteralPath $modsDir -Filter $Filter |
-        Where-Object { -not $ExcludeRegex -or $_.Name -notmatch $ExcludeRegex } |
-        Select-Object -First 1
-    if (-not $found) { throw "Required mod jar matching '$Filter' not found in $modsDir." }
-    return $found
+    foreach ($dir in $modSearchDirs) {
+        if (-not (Test-Path -LiteralPath $dir)) { continue }
+        $found = Get-ChildItem -LiteralPath $dir -Filter $Filter |
+            Where-Object { -not $ExcludeRegex -or $_.Name -notmatch $ExcludeRegex } |
+            Select-Object -First 1
+        if ($found) { return $found }
+    }
+    throw "Required mod jar matching '$Filter' not found in: $($modSearchDirs -join ', ')."
 }
 
 function Sync-ApiJar($srcFile, $dstPath) {
@@ -63,8 +69,24 @@ $score = Find-ModJar '*sophisticatedcore-*.jar'
 $l2artifacts = Find-ModJar 'l2artifacts-*.jar'
 $l2library = Find-ModJar 'l2library-*.jar'
 $curios = Find-ModJar 'curios-neoforge-*.jar'
+$ftbteams = Find-ModJar '*ftb-teams-neoforge-*.jar'
+$ftbquests = Find-ModJar '*ftb-quests-neoforge-*.jar'
+$ftblibrary = Find-ModJar '*ftb-library-neoforge-*.jar'
+$architectury = Find-ModJar 'architectury-*.jar'
+$adastra = Find-ModJar '*adastra-*.jar'
+$resourcefullib = Find-ModJar '*resourcefullib-*.jar'
+$resourcefulconfig = Find-ModJar '*resourcefulconfig-*.jar'
+$neovitae = Find-ModJar '*neovitae-*.jar'
+$ironsspellbooks = Find-ModJar '*irons_spellbooks-*.jar'
+$mekanism = Find-ModJar 'Mekanism-1.21.1-*.jar'
+$ftbessentials = Find-ModJar '*ftb-essentials-*.jar'
+$ftbchunks = Find-ModJar '*ftb-chunks-*.jar'
 
-$vendorArcaneGrid = Get-Item -LiteralPath (Join-Path $project 'vendor\arcanegrid-1.0.1.jar') -ErrorAction Stop
+$vendorArcaneGridPath = Join-Path $project 'vendor\arcanegrid-1.0.1.jar'
+if (-not (Test-Path -LiteralPath $vendorArcaneGridPath)) {
+    $vendorArcaneGridPath = Join-Path $buildDir 'arcanegrid-api.jar'
+}
+$vendorArcaneGrid = Get-Item -LiteralPath $vendorArcaneGridPath -ErrorAction Stop
 
 $apiPairs = @(
     @($avaritia, 'avaritia-api.jar'),
@@ -83,6 +105,18 @@ $apiPairs = @(
     @($l2artifacts, 'l2artifacts-api.jar'),
     @($l2library, 'l2library-api.jar'),
     @($curios, 'curios-api.jar'),
+    @($ftbteams, 'ftb-teams-api.jar'),
+    @($ftbquests, 'ftb-quests-api.jar'),
+    @($ftblibrary, 'ftb-library-api.jar'),
+    @($architectury, 'architectury-api.jar'),
+    @($adastra, 'adastra-api.jar'),
+    @($resourcefullib, 'resourcefullib-api.jar'),
+    @($resourcefulconfig, 'resourcefulconfig-api.jar'),
+    @($neovitae, 'neovitae-api.jar'),
+    @($ironsspellbooks, 'irons-spellbooks-api.jar'),
+    @($mekanism, 'mekanism-api.jar'),
+    @($ftbessentials, 'ftb-essentials-api.jar'),
+    @($ftbchunks, 'ftb-chunks-api.jar'),
     @($vendorArcaneGrid, 'arcanegrid-api.jar')
 )
 $apiJars = @()
@@ -118,19 +152,25 @@ New-Item -ItemType Directory -Force -Path $classes, $libs | Out-Null
 
 $javaFiles = Get-ChildItem -LiteralPath (Join-Path $project 'src\main\java') -Recurse -Filter '*.java' |
     ForEach-Object FullName
-$javacArgs = @(
-    '-encoding', 'UTF-8',
-    '--release', '21',
-    '-proc:none',
-    '-nowarn',
-    '-cp', $classpath,
-    '-d', $classes
-) + $javaFiles
+$argFile = Join-Path $buildDir 'javac.args'
+$argLines = @(
+    '-encoding'
+    'UTF-8'
+    '--release'
+    '21'
+    '-proc:none'
+    '-nowarn'
+    '-cp'
+    ('"' + ($classpath -replace '\\', '/') + '"')
+    '-d'
+    ('"' + ($classes -replace '\\', '/') + '"')
+) + ($javaFiles | ForEach-Object { '"' + ($_ -replace '\\', '/') + '"' })
+[System.IO.File]::WriteAllLines($argFile, [string[]]$argLines, [System.Text.UTF8Encoding]::new($false))
 
 Write-Host "Compiling $($javaFiles.Count) unified CMNHcore Java files against NeoForge 21.1.268 + mod APIs..."
 $previousEap = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
-$compileOutput = & $javac @javacArgs 2>&1
+$compileOutput = & $javac ("@" + $argFile) 2>&1
 $compileExit = $LASTEXITCODE
 $ErrorActionPreference = $previousEap
 $compileOutput | Set-Content -LiteralPath (Join-Path $buildDir 'javac.log') -Encoding UTF8

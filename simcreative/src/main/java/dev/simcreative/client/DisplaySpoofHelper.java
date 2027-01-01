@@ -52,6 +52,10 @@ public final class DisplaySpoofHelper {
         return state.debugOverlay || state.titleScreen;
     }
 
+    public static boolean isTitleScreenActive() {
+        return SCOPE.get().titleScreen;
+    }
+
     /** Zero-allocation fast-path scan before running regex or rebuilding text structures. */
     public static boolean containsTargetKeyword(CharSequence cs) {
         if (cs == null) return false;

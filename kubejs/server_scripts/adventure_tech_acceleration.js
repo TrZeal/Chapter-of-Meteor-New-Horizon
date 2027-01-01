@@ -1,549 +1,638 @@
 // KubeJS 7 / NeoForge 1.21.1
-// 冒险 ↔ 科技高收益双向加速回路（不卡主线，全部为高性价比工业加速 / 战利品反哺 / 脸黑兜底）
+// 冒险 ↔ 科技高收益双向加速回路（v0.2.0 2222 汇流主线版 · 零 MI 依赖 · 严禁静默降级）
+// 原则：不卡主线、不跳过七阶核心，全部为高性价比工业加速 / 战利品反哺 / 脸黑兜底 / 上游断链修复。
 
 ServerEvents.recipes(event => {
-    // ──────────────────────────────────────────────────────────────────
-    // 一、末地创世（End Remastered）防脸黑科技兜底配方（气动压力室 3.5 bar）
-    // ──────────────────────────────────────────────────────────────────
-    if (Platform.isLoaded('endrem') && Platform.isLoaded('pneumaticcraft')) {
-        // 邪恶之眼（原需满级牧师交易）→ 压力室高压融合
-        if (Item.exists('endrem:evil_eye')) {
-            event.custom({
-                type: 'pneumaticcraft:pressure_chamber',
-                inputs: [
-                    { count: 1, item: 'minecraft:ender_eye' },
-                    { count: 2, item: 'minecraft:emerald_block' },
-                    { count: 1, item: 'minecraft:totem_of_undying' },
-                    { count: 2, item: 'pneumaticcraft:printed_circuit_board' }
-                ],
-                pressure: 3.5,
-                results: [{ count: 1, id: 'endrem:evil_eye' }]
-            }).id('cmnh:adv_tech/endrem_evil_eye_pressure')
-        }
-        // 神秘之眼（原需附魔台随机触发）→ 压力室高压融合
-        if (Item.exists('endrem:cryptic_eye')) {
-            event.custom({
-                type: 'pneumaticcraft:pressure_chamber',
-                inputs: [
-                    { count: 1, item: 'minecraft:ender_eye' },
-                    { count: 4, item: 'minecraft:lapis_block' },
-                    { count: 2, item: 'ars_nouveau:source_gem_block' },
-                    { count: 2, item: 'pneumaticcraft:printed_circuit_board' }
-                ],
-                pressure: 3.5,
-                results: [{ count: 1, id: 'endrem:cryptic_eye' }]
-            }).id('cmnh:adv_tech/endrem_cryptic_eye_pressure')
-        }
+  var addOritechAssembler = (id, ingredients, resultId, resultCount, timeTicks) => {
+    if (ingredients.length > 4) {
+      throw new Error(`[adventure_tech_acceleration] Oritech assembler recipe ${id} exceeds 4 inputs`)
     }
+    event.custom({
+      type: 'oritech:assembler',
+      ingredients: ingredients,
+      results: [{ count: resultCount, id: resultId }],
+      time: timeTicks,
+    }).id(id)
+  }
 
-    // ──────────────────────────────────────────────────────────────────
-    // 二、科技加速冒险（奥瑞铸造炉高效冶炼莱特兰神金 + MI 装配机古遗物材料升阶）
-    // ──────────────────────────────────────────────────────────────────
-    if (Platform.isLoaded('oritech') && Platform.isLoaded('l2complements')) {
-        // 生命锭：1 生命精华 + 2 金锭 → 2 生命锭（翻倍高产）
-        if (Item.exists('l2complements:totemic_gold_ingot') && Item.exists('l2complements:life_essence')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'l2complements:life_essence' },
-                    { tag: 'c:ingots/gold' }
-                ],
-                results: [{ count: 2, id: 'l2complements:totemic_gold_ingot' }],
-                time: 120
-            }).id('cmnh:adv_tech/l2_totemic_gold_foundry')
-        }
-        // 海神锭：1 海洋之心 + 1 奥瑞坚金 → 2 海神锭
-        if (Item.exists('l2complements:poseidite_ingot')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'minecraft:heart_of_the_sea' },
-                    { item: 'oritech:adamant_ingot' }
-                ],
-                results: [{ count: 2, id: 'l2complements:poseidite_ingot' }],
-                time: 140
-            }).id('cmnh:adv_tech/l2_poseidite_foundry')
-        }
-        // 潜影锭：1 潜影壳 + 1 下界合金锭 → 2 潜影锭
-        if (Item.exists('l2complements:shulkerate_ingot')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'minecraft:shulker_shell' },
-                    { item: 'minecraft:netherite_ingot' }
-                ],
-                results: [{ count: 2, id: 'l2complements:shulkerate_ingot' }],
-                time: 160
-            }).id('cmnh:adv_tech/l2_shulkerate_foundry')
-        }
-        // 幽匿锭：1 回响碎片 + 1 奥瑞坚钢 → 2 幽匿锭
-        if (Item.exists('l2complements:sculkium_ingot')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'minecraft:echo_shard' },
-                    { item: 'oritech:duratium_ingot' }
-                ],
-                results: [{ count: 2, id: 'l2complements:sculkium_ingot' }],
-                time: 180
-            }).id('cmnh:adv_tech/l2_sculkium_foundry')
-        }
+  var addOritechFoundry = (id, ingA, ingB, resultId, resultCount, timeTicks) => {
+    event.custom({
+      type: 'oritech:foundry',
+      ingredients: [ingA, ingB],
+      results: [{ count: resultCount, id: resultId }],
+      time: timeTicks,
+    }).id(id)
+  }
+
+  var addPressureChamber = (id, inputs, pressure, results) => {
+    event.custom({
+      type: 'pneumaticcraft:pressure_chamber',
+      inputs: inputs,
+      pressure: pressure,
+      results: results,
+    }).id(id)
+  }
+
+  var addCreateMixing = (id, ingredients, results, heatRequirement) => {
+    var recipe = {
+      type: 'create:mixing',
+      ingredients: ingredients,
+      results: results,
     }
-
-    // 古遗物经验 & 词条充能水晶跨阶升级（MI 装配机，4 个低阶 + 对应阶段电路 → 1 个高阶）
-    if (Platform.isLoaded('modern_industrialization') && Platform.isLoaded('l2artifacts')) {
-        var upgradeSteps = [
-            { from: 1, to: 2, circuit: 'modern_industrialization:analog_circuit', eu: 8 },
-            { from: 2, to: 3, circuit: 'modern_industrialization:electronic_circuit', eu: 16 },
-            { from: 3, to: 4, circuit: 'modern_industrialization:digital_circuit', eu: 32 },
-            { from: 4, to: 5, circuit: 'modern_industrialization:quantum_circuit', eu: 64 }
-        ]
-        upgradeSteps.forEach(step => {
-            ['artifact_experience', 'boost_main', 'boost_sub'].forEach(kind => {
-                var inId = `l2artifacts:${kind}_${step.from}`
-                var outId = `l2artifacts:${kind}_${step.to}`
-                if (Item.exists(inId) && Item.exists(outId)) {
-                    event.custom({
-                        type: 'modern_industrialization:assembler',
-                        eu: step.eu,
-                        duration: 160,
-                        item_inputs: [
-                            { item: inId, amount: 4 },
-                            { item: step.circuit, amount: 1 }
-                        ],
-                        item_outputs: [{ item: outId, amount: 1 }]
-                    }).id(`cmnh:adv_tech/l2_${kind}_${step.from}_to_${step.to}`)
-                }
-            })
-        })
+    if (heatRequirement) {
+      recipe.heat_requirement = heatRequirement
     }
+    event.custom(recipe).id(id)
+  }
 
-    // ──────────────────────────────────────────────────────────────────
-    // 三、冒险加速科技（毒化洞穴高倍核燃料 + 秘境/洞穴/Boss 掉落直出高性价比超频升级）
-    // ──────────────────────────────────────────────────────────────────
-    if (Platform.isLoaded('alexscaves')) {
-        // 1 颗 Alex 毒化铀晶 → Mekanism 富集仓 4× 黄饼
-        if (Platform.isLoaded('mekanism') && Item.exists('mekanism:yellow_cake_uranium')) {
-            event.custom({
-                type: 'mekanism:enriching',
-                input: { count: 1, item: 'alexscaves:uranium' },
-                output: { count: 4, id: 'mekanism:yellow_cake_uranium' }
-            }).id('cmnh:adv_tech/alex_uranium_to_yellow_cake')
-        }
-        // 1 颗 Alex 毒化铀晶 + 2 铁板 → MI 装配机直出 2× 铀燃料棒（跳过漫长离心浓缩）
-        if (Platform.isLoaded('modern_industrialization') && Item.exists('modern_industrialization:uranium_fuel_rod')) {
-            event.custom({
-                type: 'modern_industrialization:assembler',
-                eu: 32,
-                duration: 200,
-                item_inputs: [
-                    { item: 'alexscaves:uranium', amount: 2 },
-                    { item: 'modern_industrialization:steel_plate', amount: 4 }
-                ],
-                item_outputs: [{ item: 'modern_industrialization:uranium_fuel_rod', amount: 2 }]
-            }).id('cmnh:adv_tech/alex_uranium_to_mi_fuel_rod')
-        }
+  var addDissolutionChamber = (id, inputs, fluidId, fluidAmount, outputId, outputCount, processingTime) => {
+    event.custom({
+      type: 'industrialforegoing:dissolution_chamber',
+      input: inputs,
+      inputFluid: {
+        amount: fluidAmount,
+        fluid: fluidId,
+      },
+      output: {
+        count: outputCount,
+        id: outputId,
+      },
+      processingTime: processingTime,
+    }).id(id)
+  }
+
+  // ──────────────────────────────────────────────────────────────────
+  // 一、科技加速冒险（奥瑞铸造炉冶炼莱特兰神金 + 奥瑞装配机古遗物材料跨阶升级）
+  // ──────────────────────────────────────────────────────────────────
+  if (Platform.isLoaded('oritech') && Platform.isLoaded('l2complements')) {
+    if (Item.exists('l2complements:totemic_gold_ingot') && Item.exists('l2complements:life_essence')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/l2_totemic_gold_foundry',
+        { item: 'l2complements:life_essence' },
+        { tag: 'c:ingots/gold' },
+        'l2complements:totemic_gold_ingot',
+        2,
+        120
+      )
     }
-
-    // 秘境古遗物经验 + 冒险首领/洞穴掉落 → MI 五阶超频升级 2× 高性价比捷径
-    if (Platform.isLoaded('modern_industrialization') && Platform.isLoaded('l2artifacts')) {
-        event.shaped('2x modern_industrialization:basic_upgrade', [
-            'SES',
-            'ACA',
-            'SES'
-        ], {
-            S: 'modern_industrialization:steel_plate',
-            E: 'l2artifacts:artifact_experience_1',
-            A: 'modern_industrialization:analog_circuit',
-            C: 'minecraft:redstone_block'
-        }).id('cmnh:adv_tech/mi_basic_upgrade_shortcut')
-
-        event.shaped('2x modern_industrialization:advanced_upgrade', [
-            'AEA',
-            'ICI',
-            'AEA'
-        ], {
-            A: 'modern_industrialization:aluminum_plate',
-            E: 'l2artifacts:artifact_experience_2',
-            I: Item.exists('irons_spellbooks:arcane_ingot') ? 'irons_spellbooks:arcane_ingot' : 'modern_industrialization:electronic_circuit',
-            C: 'modern_industrialization:electronic_circuit'
-        }).id('cmnh:adv_tech/mi_advanced_upgrade_shortcut')
-
-        event.shaped('2x modern_industrialization:turbo_upgrade', [
-            'RER',
-            'BCB',
-            'RER'
-        ], {
-            R: Item.exists('alexscaves:scarlet_neodymium_ingot') ? 'alexscaves:scarlet_neodymium_ingot' : 'modern_industrialization:titanium_plate',
-            B: Item.exists('alexscaves:azure_neodymium_ingot') ? 'alexscaves:azure_neodymium_ingot' : 'modern_industrialization:titanium_plate',
-            E: 'l2artifacts:artifact_experience_3',
-            C: 'modern_industrialization:digital_circuit'
-        }).id('cmnh:adv_tech/mi_turbo_upgrade_shortcut')
-
-        event.shaped('2x modern_industrialization:highly_advanced_upgrade', [
-            'TET',
-            'PCP',
-            'TET'
-        ], {
-            T: Item.exists('alexscaves:tectonic_shard') ? 'alexscaves:tectonic_shard' : 'modern_industrialization:tungsten_plate',
-            E: 'l2artifacts:artifact_experience_4',
-            P: 'modern_industrialization:processing_unit',
-            C: 'modern_industrialization:iridium_plate'
-        }).id('cmnh:adv_tech/mi_highly_advanced_upgrade_shortcut')
-
-        event.shaped('modern_industrialization:quantum_upgrade', [
-            'QEQ',
-            'MCM',
-            'QEQ'
-        ], {
-            Q: 'modern_industrialization:quantum_circuit',
-            E: 'l2artifacts:artifact_experience_5',
-            M: Item.exists('l2hostility:chaos_ingot') ? 'l2hostility:chaos_ingot' : 'avaritia:crystal_matrix_ingot',
-            C: 'oritech:superconductor'
-        }).id('cmnh:adv_tech/mi_quantum_upgrade_shortcut')
+    if (Item.exists('l2complements:poseidite_ingot')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/l2_poseidite_foundry',
+        { item: 'minecraft:heart_of_the_sea' },
+        { item: 'oritech:adamant_ingot' },
+        'l2complements:poseidite_ingot',
+        2,
+        140
+      )
     }
-
-    // 秘境古遗物经验 → 奥瑞科技速度插件 & 效率插件 2× 捷径
-    if (Platform.isLoaded('oritech') && Platform.isLoaded('l2artifacts')) {
-        event.shaped('2x oritech:machine_speed_addon', [
-            'BEB',
-            'CMC',
-            'BEB'
-        ], {
-            B: 'oritech:biosteel_ingot',
-            E: 'l2artifacts:artifact_experience_2',
-            C: 'oritech:magnetic_coil',
-            M: 'oritech:motor'
-        }).id('cmnh:adv_tech/oritech_speed_addon_shortcut')
-
-        event.shaped('2x oritech:machine_efficiency_addon', [
-            'BEB',
-            'SMS',
-            'BEB'
-        ], {
-            B: 'oritech:biosteel_ingot',
-            E: 'l2artifacts:artifact_experience_2',
-            S: 'ars_nouveau:source_gem',
-            M: 'oritech:machine_core_2'
-        }).id('cmnh:adv_tech/oritech_efficiency_addon_shortcut')
+    if (Item.exists('l2complements:shulkerate_ingot')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/l2_shulkerate_foundry',
+        { item: 'minecraft:shulker_shell' },
+        { item: 'minecraft:netherite_ingot' },
+        'l2complements:shulkerate_ingot',
+        2,
+        160
+      )
     }
-
-    // ──────────────────────────────────────────────────────────────────
-    // 四、灵灾（Malum）× 诡厄巫法（Goety）× 铁魔法（Iron's Spells）工业化高产加速
-    // （首次经对应魔法仪式/探险获取样本后，可用奥瑞铸造炉/MI 装配机工业化翻倍冶炼）
-    // ──────────────────────────────────────────────────────────────────
-    if (Platform.isLoaded('oritech')) {
-        // 灵灾 · 魂染钢锭（MI 钢锭 + 奥术精魂 → 2× 魂染钢锭）
-        if (Item.exists('malum:soul_stained_steel_ingot') && Item.exists('malum:arcane_spirit')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'modern_industrialization:steel_ingot' },
-                    { item: 'malum:arcane_spirit' }
-                ],
-                results: [{ count: 2, id: 'malum:soul_stained_steel_ingot' }],
-                time: 100
-            }).id('cmnh:adv_tech/malum_soul_steel_foundry')
-        }
-        // 灵灾 · 神圣金锭（金锭 + 神圣精魂 → 2× 神圣金锭）
-        if (Item.exists('malum:hallowed_gold_ingot') && Item.exists('malum:sacred_spirit')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { tag: 'c:ingots/gold' },
-                    { item: 'malum:sacred_spirit' }
-                ],
-                results: [{ count: 2, id: 'malum:hallowed_gold_ingot' }],
-                time: 100
-            }).id('cmnh:adv_tech/malum_hallowed_gold_foundry')
-        }
-        // 诡厄巫法 · 诅咒金属锭（MI 钢锭 + 灵质 → 2× 诅咒金属锭）
-        if (Item.exists('goety:cursed_ingot') && Item.exists('goety:ectoplasm')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'modern_industrialization:steel_ingot' },
-                    { item: 'goety:ectoplasm' }
-                ],
-                results: [{ count: 2, id: 'goety:cursed_ingot' }],
-                time: 100
-            }).id('cmnh:adv_tech/goety_cursed_ingot_foundry')
-        }
-        // 诡厄巫法 · 黑暗金属锭（诅咒金属锭 + 暗影精粹 → 2× 黑暗金属锭）
-        if (Item.exists('goety:dark_ingot') && Item.exists('goety:shadow_essence')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'goety:cursed_ingot' },
-                    { item: 'goety:shadow_essence' }
-                ],
-                results: [{ count: 2, id: 'goety:dark_ingot' }],
-                time: 140
-            }).id('cmnh:adv_tech/goety_dark_ingot_foundry')
-        }
-        // 铁魔法 · 奥术锭（金锭 + 奥术源质 → 2× 奥术锭）
-        if (Item.exists('irons_spellbooks:arcane_ingot') && Item.exists('irons_spellbooks:arcane_essence')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { tag: 'c:ingots/gold' },
-                    { item: 'irons_spellbooks:arcane_essence' }
-                ],
-                results: [{ count: 2, id: 'irons_spellbooks:arcane_ingot' }],
-                time: 100
-            }).id('cmnh:adv_tech/irons_arcane_ingot_foundry')
-        }
-        // 铁魔法 · 炽金锭（下界合金锭 + 灰烬源质 → 2× 炽金锭）
-        if (Item.exists('irons_spellbooks:pyrium_ingot') && Item.exists('irons_spellbooks:cinder_essence')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'minecraft:netherite_ingot' },
-                    { item: 'irons_spellbooks:cinder_essence' }
-                ],
-                results: [{ count: 2, id: 'irons_spellbooks:pyrium_ingot' }],
-                time: 160
-            }).id('cmnh:adv_tech/irons_pyrium_ingot_foundry')
-        }
+    if (Item.exists('l2complements:sculkium_ingot')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/l2_sculkium_foundry',
+        { item: 'minecraft:echo_shard' },
+        { item: 'oritech:duratium_ingot' },
+        'l2complements:sculkium_ingot',
+        2,
+        180
+      )
     }
+  }
 
-    // ──────────────────────────────────────────────────────────────────
-    // 五、上游断链修复 + 衍生秘术 × 现代工业化/奥瑞科技/气动工艺双向加速回路
-    // ──────────────────────────────────────────────────────────────────
-
-    // 5.1 修复上游配方断链：
-    // - 异律石「锋刀誓言符文」原引用 Malum 旧 ID rune_of_sacrificial_empowerment，补正为 1.8.2 的 rune_of_radial_empowerment
-    if (Platform.isLoaded('malstone') && Platform.isLoaded('malum') && Item.exists('malstone:blade_dath') && Item.exists('malum:rune_of_radial_empowerment')) {
-        event.custom({
-            type: 'malum:runeworking',
-            input: { count: 1, item: 'malum:rune_of_radial_empowerment' },
-            secondaryInput: { count: 6, item: 'malum:malignant_pewter_ingot' },
-            result: { count: 1, id: 'malstone:blade_dath' },
-            soundType: 'malum:runic_workbench_shapes_void_rune'
-        }).id('cmnh:adv_tech/malstone_blade_dath_fix')
-    }
-
-    // - 灾变：法术书「深渊术士护腿」锻造台配方原误产靴子，修正产出为深渊术士护腿
-    if (Platform.isLoaded('cataclysm_spellbooks') && Item.exists('cataclysm_spellbooks:abyssal_warlock_leggings') && Item.exists('cataclysm_spellbooks:abyssal_rune')) {
-        event.remove({ id: 'cataclysm_spellbooks:smithing/abyssal_warloock_leggings_smithing' })
-        event.custom({
-            type: 'minecraft:smithing_transform',
-            template: { item: 'cataclysm_spellbooks:abyssal_rune' },
-            base: { tag: 'irons_spellbooks:wizard_base_leggings' },
-            addition: { item: 'irons_spellbooks:arcane_essence' },
-            result: { count: 1, id: 'cataclysm_spellbooks:abyssal_warlock_leggings' }
-        }).id('cmnh:adv_tech/cataclysm_abyssal_warlock_leggings_smithing_fix')
-    }
-
-    // 5.2 灵灾与铁魔法高阶金属工业翻倍冶炼（奥瑞铸造炉）
-    if (Platform.isLoaded('oritech')) {
-        // 恶念白镴锭：恶念之铅 + 魂染钢锭 → 2× 恶念白镴锭（服务量子框架与异律石高阶饰品）
-        if (Item.exists('malum:malignant_pewter_ingot') && Item.exists('malum:malignant_lead') && Item.exists('malum:soul_stained_steel_ingot')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'malum:malignant_lead' },
-                    { item: 'malum:soul_stained_steel_ingot' }
-                ],
-                results: [{ count: 2, id: 'malum:malignant_pewter_ingot' }],
-                time: 160
-            }).id('cmnh:adv_tech/malum_malignant_pewter_foundry')
-        }
-        // 秘银锭：秘银碎片 + 奥术锭 → 2× 秘银锭
-        if (Item.exists('irons_spellbooks:mithril_ingot') && Item.exists('irons_spellbooks:mithril_scrap') && Item.exists('irons_spellbooks:arcane_ingot')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'irons_spellbooks:mithril_scrap' },
-                    { item: 'irons_spellbooks:arcane_ingot' }
-                ],
-                results: [{ count: 2, id: 'irons_spellbooks:mithril_ingot' }],
-                time: 140
-            }).id('cmnh:adv_tech/irons_mithril_ingot_foundry')
-        }
-        // 远古琥珀：远古金属锭 + 骸龙骨 → 2× 远古琥珀（无需烧毁珍贵沙漠法术书）
-        if (Item.exists('cataclysm_spellbooks:ancient_amber') && Item.exists('cataclysm:ancient_metal_ingot') && Item.exists('cataclysm:koboleton_bone')) {
-            event.custom({
-                type: 'oritech:foundry',
-                ingredients: [
-                    { item: 'cataclysm:ancient_metal_ingot' },
-                    { item: 'cataclysm:koboleton_bone' }
-                ],
-                results: [{ count: 2, id: 'cataclysm_spellbooks:ancient_amber' }],
-                time: 120
-            }).id('cmnh:adv_tech/cataclysm_ancient_amber_foundry')
-        }
-    }
-
-    // 5.3 灾变：法术书 · 机械秘术工业产线（MI 装配机 + 奥瑞装配器）
-    if (Platform.isLoaded('cataclysm_spellbooks') && Platform.isLoaded('modern_industrialization')) {
-        // 奥术齿轮高效产线：2× 奥术锭 + 2× 红石 + 1× 奥术源质 → 4× 奥术齿轮
-        if (Item.exists('cataclysm_spellbooks:arcane_cog') && Item.exists('irons_spellbooks:arcane_ingot') && Item.exists('irons_spellbooks:arcane_essence')) {
-            event.custom({
-                type: 'modern_industrialization:assembler',
-                eu: 16,
-                duration: 120,
-                item_inputs: [
-                    { item: 'irons_spellbooks:arcane_ingot', amount: 2 },
-                    { item: 'minecraft:redstone', amount: 2 },
-                    { item: 'irons_spellbooks:arcane_essence', amount: 1 }
-                ],
-                item_outputs: [{ item: 'cataclysm_spellbooks:arcane_cog', amount: 4 }]
-            }).id('cmnh:adv_tech/cataclysm_arcane_cog_assembler')
-        }
-        // 机械秘术符文工业折扣：1 空白符文 + 3 奥术齿轮 + 1 电子电路 → 1 机械秘术符文
-        if (Item.exists('cataclysm_spellbooks:technomancy_rune') && Item.exists('cataclysm_spellbooks:arcane_cog') && Item.exists('irons_spellbooks:blank_rune')) {
-            event.custom({
-                type: 'modern_industrialization:assembler',
-                eu: 32,
-                duration: 160,
-                item_inputs: [
-                    { item: 'irons_spellbooks:blank_rune', amount: 1 },
-                    { item: 'cataclysm_spellbooks:arcane_cog', amount: 3 },
-                    { item: 'modern_industrialization:electronic_circuit', amount: 1 }
-                ],
-                item_outputs: [{ item: 'cataclysm_spellbooks:technomancy_rune', amount: 1 }]
-            }).id('cmnh:adv_tech/technomancy_rune_assembler')
-        }
-    }
-
-    // 5.4 诡厄灾变 · 构装与精华工业量产
-    if (Platform.isLoaded('goety_cataclysm')) {
-        if (Platform.isLoaded('modern_industrialization')) {
-            // 机械铁块工业压合：4 铁板 + 4 红石 + 1 诅咒金属锭 → 2 机械铁块（供器械加工厂）
-            if (Item.exists('goety_cataclysm:mechanized_iron_block') && Item.exists('goety:cursed_ingot')) {
-                event.custom({
-                    type: 'modern_industrialization:assembler',
-                    eu: 16,
-                    duration: 120,
-                    item_inputs: [
-                        { item: 'modern_industrialization:iron_plate', amount: 4 },
-                        { item: 'minecraft:redstone', amount: 4 },
-                        { item: 'goety:cursed_ingot', amount: 1 }
-                    ],
-                    item_outputs: [{ item: 'goety_cataclysm:mechanized_iron_block', amount: 2 }]
-                }).id('cmnh:adv_tech/goety_cataclysm_mechanized_iron_assembler')
-            }
-            // 镀层下界合金块省料压合：2 下界合金锭 + 2 烈焰棒 + 1 黑曜石 → 2 镀层下界合金块
-            if (Item.exists('goety_cataclysm:netherite_plating')) {
-                event.custom({
-                    type: 'modern_industrialization:assembler',
-                    eu: 32,
-                    duration: 180,
-                    item_inputs: [
-                        { item: 'minecraft:netherite_ingot', amount: 2 },
-                        { item: 'minecraft:blaze_rod', amount: 2 },
-                        { item: 'minecraft:obsidian', amount: 1 }
-                    ],
-                    item_outputs: [{ item: 'goety_cataclysm:netherite_plating', amount: 2 }]
-                }).id('cmnh:adv_tech/goety_cataclysm_netherite_plating_assembler')
-            }
-        }
-        // 渊没精华气动高压增殖（3.5 bar）：1 渊没精华 + 2 哭泣黑曜石 + 2 黑曜石 → 3 渊没精华（净赚 2 份）
-        if (Platform.isLoaded('pneumaticcraft') && Item.exists('goety_cataclysm:abyss_essence')) {
-            event.custom({
-                type: 'pneumaticcraft:pressure_chamber',
-                inputs: [
-                    { count: 1, item: 'goety_cataclysm:abyss_essence' },
-                    { count: 2, item: 'minecraft:crying_obsidian' },
-                    { count: 2, item: 'minecraft:obsidian' }
-                ],
-                pressure: 3.5,
-                results: [{ count: 3, id: 'goety_cataclysm:abyss_essence' }]
-            }).id('cmnh:adv_tech/goety_cataclysm_abyss_essence_pressure')
-        }
-    }
-
-    // 5.5 诡厄巫法 / 诡厄敌意 × 铁魔法化学精炼（MI 化学反应釜）
-    if (Platform.isLoaded('modern_industrialization') && Platform.isLoaded('irons_spellbooks')) {
-        // 灵质 + 奥术源质 → 稀有墨水 ×2
-        if (Item.exists('goety:ectoplasm') && Item.exists('irons_spellbooks:rare_ink') && Item.exists('irons_spellbooks:arcane_essence')) {
-            event.custom({
-                type: 'modern_industrialization:chemical_reactor',
-                eu: 16,
-                duration: 160,
-                item_inputs: [
-                    { item: 'goety:ectoplasm', amount: 4 },
-                    { item: 'irons_spellbooks:arcane_essence', amount: 4 },
-                    { item: 'minecraft:glass_bottle', amount: 2 }
-                ],
-                item_outputs: [{ item: 'irons_spellbooks:rare_ink', amount: 2 }]
-            }).id('cmnh:adv_tech/goety_ectoplasm_to_rare_ink')
-        }
-        // 暗影精粹 + 奥术源质 → 史诗墨水 ×2
-        if (Item.exists('goety:shadow_essence') && Item.exists('irons_spellbooks:epic_ink') && Item.exists('irons_spellbooks:arcane_essence')) {
-            event.custom({
-                type: 'modern_industrialization:chemical_reactor',
-                eu: 32,
-                duration: 200,
-                item_inputs: [
-                    { item: 'goety:shadow_essence', amount: 2 },
-                    { item: 'irons_spellbooks:arcane_essence', amount: 4 },
-                    { item: 'minecraft:glass_bottle', amount: 2 }
-                ],
-                item_outputs: [{ item: 'irons_spellbooks:epic_ink', amount: 2 }]
-            }).id('cmnh:adv_tech/goety_shadow_essence_to_epic_ink')
-        }
-        // 下界炽焰炼狱「冷却的岩浆块」+ 灵质 + 烈焰粉 → 4× 灰烬源质（提纯炼狱余烬）
-        if (Item.exists('goetyhostility:cooled_magma_block') && Item.exists('goety:ectoplasm') && Item.exists('irons_spellbooks:cinder_essence')) {
-            event.custom({
-                type: 'modern_industrialization:chemical_reactor',
-                eu: 32,
-                duration: 180,
-                item_inputs: [
-                    { item: 'goetyhostility:cooled_magma_block', amount: 4 },
-                    { item: 'goety:ectoplasm', amount: 2 },
-                    { item: 'minecraft:blaze_powder', amount: 2 }
-                ],
-                item_outputs: [{ item: 'irons_spellbooks:cinder_essence', amount: 4 }]
-            }).id('cmnh:adv_tech/goetyhostility_magma_to_cinder_essence')
-        }
-    }
-
-    // 5.6 衍生秘术反哺科技主线高收益跳产红利
-    if (Platform.isLoaded('modern_industrialization')) {
-        // 机械秘术反哺：奥术齿轮 ×2 + 电子电路板 + 奥瑞硅片 → 2× MV 电子电路（大幅简化 MV 电子产线）
-        if (Item.exists('cataclysm_spellbooks:arcane_cog') && Item.exists('oritech:silicon_wafer')) {
-            event.custom({
-                type: 'modern_industrialization:assembler',
-                eu: 16,
-                duration: 160,
-                item_inputs: [
-                    { item: 'cataclysm_spellbooks:arcane_cog', amount: 2 },
-                    { item: 'modern_industrialization:electronic_circuit_board', amount: 1 },
-                    { item: 'oritech:silicon_wafer', amount: 1 }
-                ],
-                item_outputs: [{ item: 'modern_industrialization:electronic_circuit', amount: 2 }]
-            }).id('cmnh:adv_tech/arcane_cog_to_mi_electronic_circuit')
-        }
-        // 诡厄灾变反哺：原始精粹 + 钛板 ×4 + 数字电路 ×2 → 4× MI 涡轮超频升级
-        if (Item.exists('goety_cataclysm:primordial_essence')) {
-            event.custom({
-                type: 'modern_industrialization:assembler',
-                eu: 64,
-                duration: 240,
-                item_inputs: [
-                    { item: 'goety_cataclysm:primordial_essence', amount: 1 },
-                    { item: 'modern_industrialization:titanium_plate', amount: 4 },
-                    { item: 'modern_industrialization:digital_circuit', amount: 2 }
-                ],
-                item_outputs: [{ item: 'modern_industrialization:turbo_upgrade', amount: 4 }]
-            }).id('cmnh:adv_tech/primordial_essence_to_mi_turbo_upgrade')
-        }
-    }
-
-    // 异律石反哺奥瑞高阶产线：魂钢构件 + 5 阶机器核心 + 坚钢锭 ×2 → 2× 奥瑞 6 阶机器核心
-    if (Platform.isLoaded('oritech') && Item.exists('malstone:soul_steel_components') && Item.exists('oritech:machine_core_6')) {
-        event.custom({
-            type: 'oritech:assembler',
-            ingredients: [
-                { item: 'malstone:soul_steel_components' },
-                { item: 'oritech:machine_core_5' },
-                { item: 'oritech:duratium_ingot' },
-                { item: 'oritech:duratium_ingot' }
+  // 古遗物经验 & 词条充能水晶跨阶升阶（严格保留 2222 主线稿第 172 行四合一升阶口径：4 低阶 + 1 对应阶段电路 → 1 高阶）
+  // 1→2 走机械动力搅拌盆（精密构件）；2→3 / 3→4 / 4→5 走气动压力室（PCB / 处理单元 / 高级计算引擎）
+  // 注：KubeJS/Rhino 引擎中禁止在 if/for 块内声明 const（会触发 redeclaration of var 异常），此处统一使用 var + forEach
+  if (Platform.isLoaded('l2artifacts')) {
+    var l2UpgradeSteps = [
+      { from: 1, to: 2, circuit: 'create:precision_mechanism', mode: 'mixing', pressure: 0 },
+      { from: 2, to: 3, circuit: 'pneumaticcraft:printed_circuit_board', mode: 'pressure', pressure: 2.5 },
+      { from: 3, to: 4, circuit: 'oritech:processing_unit', mode: 'pressure', pressure: 3.0 },
+      { from: 4, to: 5, circuit: 'oritech:advanced_computing_engine', mode: 'pressure', pressure: 3.5 },
+    ]
+    var l2UpgradeKinds = ['artifact_experience', 'boost_main', 'boost_sub']
+    l2UpgradeSteps.forEach(step => {
+      l2UpgradeKinds.forEach(kind => {
+        var inId = `l2artifacts:${kind}_${step.from}`
+        var outId = `l2artifacts:${kind}_${step.to}`
+        if (!Item.exists(inId) || !Item.exists(outId) || !Item.exists(step.circuit)) return
+        if (step.mode === 'mixing' && Platform.isLoaded('create')) {
+          addCreateMixing(
+            `cmnh:adv_tech/l2_${kind}_${step.from}_to_${step.to}`,
+            [
+              { item: inId },
+              { item: inId },
+              { item: inId },
+              { item: inId },
+              { item: step.circuit },
             ],
-            results: [{ id: 'oritech:machine_core_6', count: 2 }],
-            time: 180
-        }).id('cmnh:adv_tech/malstone_soul_steel_to_oritech_core6')
+            [{ id: outId, count: 1 }],
+            'heated'
+          )
+        } else if (step.mode === 'pressure' && Platform.isLoaded('pneumaticcraft')) {
+          addPressureChamber(
+            `cmnh:adv_tech/l2_${kind}_${step.from}_to_${step.to}`,
+            [
+              { count: 4, item: inId },
+              { count: 1, item: step.circuit },
+            ],
+            step.pressure,
+            [{ count: 1, id: outId }]
+          )
+        }
+      })
+    })
+  }
+
+  // ──────────────────────────────────────────────────────────────────
+  // 三、冒险加速科技（毒化洞穴高倍核燃料 + 秘境/洞穴/Boss 掉落直出工业升级捷径）
+  // ──────────────────────────────────────────────────────────────────
+  if (Platform.isLoaded('alexscaves') && Platform.isLoaded('mekanism') && Item.exists('mekanism:yellow_cake_uranium')) {
+    // 1 颗 Alex 毒化铀晶 → Mekanism 富集仓 4× 黄饼
+    event.custom({
+      type: 'mekanism:enriching',
+      input: { count: 1, item: 'alexscaves:uranium' },
+      output: { count: 4, id: 'mekanism:yellow_cake_uranium' },
+    }).id('cmnh:adv_tech/alex_uranium_to_yellow_cake')
+
+    // 高压增殖替代原 MI 铀燃料棒捷径：2 颗毒化铀晶 + 萤石 + 烈焰粉 → 6× 黄饼铀
+    if (Platform.isLoaded('pneumaticcraft')) {
+      addPressureChamber(
+        'cmnh:adv_tech/alex_uranium_pressure_yellow_cake',
+        [
+          { count: 2, item: 'alexscaves:uranium' },
+          { count: 1, item: 'mekanism:fluorite_gem' },
+          { count: 1, item: 'minecraft:blaze_powder' },
+        ],
+        3.0,
+        [{ count: 6, id: 'mekanism:yellow_cake_uranium' }]
+      )
     }
+  }
+
+  // 秘境古遗物经验 → 奥瑞科技速度插件 & 效率插件 2× 捷径
+  if (Platform.isLoaded('oritech') && Platform.isLoaded('l2artifacts')) {
+    event.shaped('2x oritech:machine_speed_addon', [
+      'BEB',
+      'CMC',
+      'BEB',
+    ], {
+      B: 'oritech:biosteel_ingot',
+      E: 'l2artifacts:artifact_experience_2',
+      C: 'oritech:magnetic_coil',
+      M: 'oritech:motor',
+    }).id('cmnh:adv_tech/oritech_speed_addon_shortcut')
+
+    event.shaped('2x oritech:machine_efficiency_addon', [
+      'BEB',
+      'SMS',
+      'BEB',
+    ], {
+      B: 'oritech:biosteel_ingot',
+      E: 'l2artifacts:artifact_experience_2',
+      S: 'ars_nouveau:source_gem',
+      M: 'oritech:machine_core_2',
+    }).id('cmnh:adv_tech/oritech_efficiency_addon_shortcut')
+  }
+
+  // 秘境古遗物经验 + 洞穴/冒险掉落 → Mekanism 与气动工艺常规工业升级 2× 捷径（替代原 MI 五阶升级）
+  if (Platform.isLoaded('l2artifacts')) {
+    if (Platform.isLoaded('mekanism') && Platform.isLoaded('oritech')) {
+      addOritechAssembler(
+        'cmnh:adv_tech/mek_speed_upgrade_shortcut',
+        [
+          { item: 'l2artifacts:artifact_experience_2' },
+          { item: 'mekanism:alloy_infused' },
+          { item: 'minecraft:glass' },
+          { tag: 'c:ingots/osmium' },
+        ],
+        'mekanism:upgrade_speed',
+        2,
+        120
+      )
+      addOritechAssembler(
+        'cmnh:adv_tech/mek_energy_upgrade_shortcut',
+        [
+          { item: 'l2artifacts:artifact_experience_2' },
+          { item: 'mekanism:alloy_infused' },
+          { item: 'minecraft:glass' },
+          { tag: 'c:ingots/gold' },
+        ],
+        'mekanism:upgrade_energy',
+        2,
+        120
+      )
+    }
+
+    if (Platform.isLoaded('pneumaticcraft') && Item.exists('pneumaticcraft:speed_upgrade') && Item.exists('pneumaticcraft:upgrade_matrix')) {
+      addPressureChamber(
+        'cmnh:adv_tech/pnc_speed_upgrade_shortcut',
+        [
+          { count: 1, item: 'l2artifacts:artifact_experience_2' },
+          { count: 2, item: 'pneumaticcraft:glycerol' },
+          { count: 2, item: 'minecraft:sugar' },
+          { count: 1, item: 'pneumaticcraft:upgrade_matrix' },
+        ],
+        2.5,
+        [{ count: 2, id: 'pneumaticcraft:speed_upgrade' }]
+      )
+    }
+
+    // 毒化/磁力洞穴铷磁锭 + 古遗物经验 → 2× 奥瑞处理单元（中后期芯片并行加速）
+    if (Platform.isLoaded('oritech') && Platform.isLoaded('alexscaves')
+      && Item.exists('alexscaves:scarlet_neodymium_ingot')
+      && Item.exists('alexscaves:azure_neodymium_ingot')) {
+      addOritechAssembler(
+        'cmnh:adv_tech/neodymium_processing_unit_shortcut',
+        [
+          { item: 'alexscaves:scarlet_neodymium_ingot' },
+          { item: 'alexscaves:azure_neodymium_ingot' },
+          { item: 'l2artifacts:artifact_experience_3' },
+          { item: 'pneumaticcraft:printed_circuit_board' },
+        ],
+        'oritech:processing_unit',
+        2,
+        160
+      )
+    }
+  }
+
+  // ──────────────────────────────────────────────────────────────────
+  // 四、灵灾（Malum）× 诡厄巫法（Goety）× 铁魔法（Iron's Spells）工业化高产加速
+  // （全部改用标准 #c:ingots/steel 标签，零 MI 依赖）
+  // ──────────────────────────────────────────────────────────────────
+  if (Platform.isLoaded('oritech')) {
+    if (Item.exists('malum:soul_stained_steel_ingot') && Item.exists('malum:arcane_spirit')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/malum_soul_steel_foundry',
+        { tag: 'c:ingots/steel' },
+        { item: 'malum:arcane_spirit' },
+        'malum:soul_stained_steel_ingot',
+        2,
+        100
+      )
+    }
+    if (Item.exists('malum:hallowed_gold_ingot') && Item.exists('malum:sacred_spirit')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/malum_hallowed_gold_foundry',
+        { tag: 'c:ingots/gold' },
+        { item: 'malum:sacred_spirit' },
+        'malum:hallowed_gold_ingot',
+        2,
+        100
+      )
+    }
+    if (Item.exists('goety:cursed_ingot') && Item.exists('goety:ectoplasm')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/goety_cursed_ingot_foundry',
+        { tag: 'c:ingots/steel' },
+        { item: 'goety:ectoplasm' },
+        'goety:cursed_ingot',
+        2,
+        100
+      )
+    }
+    if (Item.exists('goety:dark_ingot') && Item.exists('goety:shadow_essence')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/goety_dark_ingot_foundry',
+        { item: 'goety:cursed_ingot' },
+        { item: 'goety:shadow_essence' },
+        'goety:dark_ingot',
+        2,
+        140
+      )
+    }
+    if (Item.exists('irons_spellbooks:arcane_ingot') && Item.exists('irons_spellbooks:arcane_essence')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/irons_arcane_ingot_foundry',
+        { tag: 'c:ingots/gold' },
+        { item: 'irons_spellbooks:arcane_essence' },
+        'irons_spellbooks:arcane_ingot',
+        2,
+        100
+      )
+    }
+    if (Item.exists('irons_spellbooks:pyrium_ingot') && Item.exists('irons_spellbooks:cinder_essence')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/irons_pyrium_ingot_foundry',
+        { item: 'minecraft:netherite_ingot' },
+        { item: 'irons_spellbooks:cinder_essence' },
+        'irons_spellbooks:pyrium_ingot',
+        2,
+        160
+      )
+    }
+  }
+
+  // ──────────────────────────────────────────────────────────────────
+  // 五、上游断链修复 + 衍生秘术 × 奥瑞科技 / 气动工艺 / 机械动力双向加速回路
+  // ──────────────────────────────────────────────────────────────────
+
+  // 5.1 修复上游配方断链（完整保留）：
+  // - 异律石「锋刀誓言符文」原引用 Malum 旧 ID rune_of_sacrificial_empowerment，补正为 rune_of_radial_empowerment
+  if (Platform.isLoaded('malstone') && Platform.isLoaded('malum')
+    && Item.exists('malstone:blade_dath')
+    && Item.exists('malum:rune_of_radial_empowerment')) {
+    event.custom({
+      type: 'malum:runeworking',
+      input: { count: 1, item: 'malum:rune_of_radial_empowerment' },
+      secondaryInput: { count: 6, item: 'malum:malignant_pewter_ingot' },
+      result: { count: 1, id: 'malstone:blade_dath' },
+      soundType: 'malum:runic_workbench_shapes_void_rune',
+    }).id('cmnh:adv_tech/malstone_blade_dath_fix')
+  }
+
+  // - 灾变：法术书「深渊术士护腿」锻造台配方原误产靴子，修正产出为深渊术士护腿
+  if (Platform.isLoaded('cataclysm_spellbooks')
+    && Item.exists('cataclysm_spellbooks:abyssal_warlock_leggings')
+    && Item.exists('cataclysm_spellbooks:abyssal_rune')) {
+    event.remove({ id: 'cataclysm_spellbooks:smithing/abyssal_warloock_leggings_smithing' })
+    event.custom({
+      type: 'minecraft:smithing_transform',
+      template: { item: 'cataclysm_spellbooks:abyssal_rune' },
+      base: { tag: 'irons_spellbooks:wizard_base_leggings' },
+      addition: { item: 'irons_spellbooks:arcane_essence' },
+      result: { count: 1, id: 'cataclysm_spellbooks:abyssal_warlock_leggings' },
+    }).id('cmnh:adv_tech/cataclysm_abyssal_warlock_leggings_smithing_fix')
+  }
+
+  // 5.2 灵灾与铁魔法高阶金属工业翻倍冶炼（奥瑞铸造炉）
+  if (Platform.isLoaded('oritech')) {
+    if (Item.exists('malum:malignant_pewter_ingot') && Item.exists('malum:malignant_lead') && Item.exists('malum:soul_stained_steel_ingot')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/malum_malignant_pewter_foundry',
+        { item: 'malum:malignant_lead' },
+        { item: 'malum:soul_stained_steel_ingot' },
+        'malum:malignant_pewter_ingot',
+        2,
+        160
+      )
+    }
+    if (Item.exists('irons_spellbooks:mithril_ingot') && Item.exists('irons_spellbooks:mithril_scrap') && Item.exists('irons_spellbooks:arcane_ingot')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/irons_mithril_ingot_foundry',
+        { item: 'irons_spellbooks:mithril_scrap' },
+        { item: 'irons_spellbooks:arcane_ingot' },
+        'irons_spellbooks:mithril_ingot',
+        2,
+        140
+      )
+    }
+    if (Item.exists('cataclysm_spellbooks:ancient_amber') && Item.exists('cataclysm:ancient_metal_ingot') && Item.exists('cataclysm:koboleton_bone')) {
+      addOritechFoundry(
+        'cmnh:adv_tech/cataclysm_ancient_amber_foundry',
+        { item: 'cataclysm:ancient_metal_ingot' },
+        { item: 'cataclysm:koboleton_bone' },
+        'cataclysm_spellbooks:ancient_amber',
+        2,
+        120
+      )
+    }
+  }
+
+  // 5.3 灾变：法术书 · 机械秘术工业产线（迁移至奥瑞装配机）
+  if (Platform.isLoaded('cataclysm_spellbooks') && Platform.isLoaded('oritech')) {
+    if (Item.exists('cataclysm_spellbooks:arcane_cog')
+      && Item.exists('irons_spellbooks:arcane_ingot')
+      && Item.exists('irons_spellbooks:arcane_essence')) {
+      addOritechAssembler(
+        'cmnh:adv_tech/cataclysm_arcane_cog_assembler',
+        [
+          { item: 'irons_spellbooks:arcane_ingot' },
+          { item: 'irons_spellbooks:arcane_ingot' },
+          { item: 'minecraft:redstone' },
+          { item: 'irons_spellbooks:arcane_essence' },
+        ],
+        'cataclysm_spellbooks:arcane_cog',
+        4,
+        120
+      )
+    }
+    if (Item.exists('cataclysm_spellbooks:technomancy_rune')
+      && Item.exists('cataclysm_spellbooks:arcane_cog')
+      && Item.exists('irons_spellbooks:blank_rune')) {
+      addOritechAssembler(
+        'cmnh:adv_tech/technomancy_rune_assembler',
+        [
+          { item: 'irons_spellbooks:blank_rune' },
+          { item: 'cataclysm_spellbooks:arcane_cog' },
+          { item: 'cataclysm_spellbooks:arcane_cog' },
+          { item: 'pneumaticcraft:printed_circuit_board' },
+        ],
+        'cataclysm_spellbooks:technomancy_rune',
+        1,
+        160
+      )
+    }
+  }
+
+  // 5.4 诡厄灾变 · 构装与精华工业量产（迁移至奥瑞装配机 + 气动压力室）
+  if (Platform.isLoaded('goety_cataclysm')) {
+    if (Platform.isLoaded('oritech')) {
+      if (Item.exists('goety_cataclysm:mechanized_iron_block') && Item.exists('goety:cursed_ingot')) {
+        addOritechAssembler(
+          'cmnh:adv_tech/goety_cataclysm_mechanized_iron_assembler',
+          [
+            { item: 'create:iron_sheet' },
+            { item: 'create:iron_sheet' },
+            { item: 'minecraft:redstone_block' },
+            { item: 'goety:cursed_ingot' },
+          ],
+          'goety_cataclysm:mechanized_iron_block',
+          2,
+          120
+        )
+      }
+      if (Item.exists('goety_cataclysm:netherite_plating')) {
+        addOritechAssembler(
+          'cmnh:adv_tech/goety_cataclysm_netherite_plating_assembler',
+          [
+            { item: 'minecraft:netherite_ingot' },
+            { item: 'minecraft:netherite_ingot' },
+            { item: 'minecraft:blaze_rod' },
+            { item: 'minecraft:obsidian' },
+          ],
+          'goety_cataclysm:netherite_plating',
+          2,
+          180
+        )
+      }
+    }
+    if (Platform.isLoaded('pneumaticcraft') && Item.exists('goety_cataclysm:abyss_essence')) {
+      addPressureChamber(
+        'cmnh:adv_tech/goety_cataclysm_abyss_essence_pressure',
+        [
+          { count: 1, item: 'goety_cataclysm:abyss_essence' },
+          { count: 2, item: 'minecraft:crying_obsidian' },
+          { count: 2, item: 'minecraft:obsidian' },
+        ],
+        3.5,
+        [{ count: 3, id: 'goety_cataclysm:abyss_essence' }]
+      )
+    }
+  }
+
+  // 5.5 诡厄巫法 / 诡厄敌意 × 铁魔法精炼（机械动力加热搅拌盆基础线 + 工业先锋化学溶解室高产并行线）
+  if (Platform.isLoaded('create') && Platform.isLoaded('irons_spellbooks')) {
+    if (Item.exists('goety:ectoplasm') && Item.exists('irons_spellbooks:rare_ink') && Item.exists('irons_spellbooks:arcane_essence')) {
+      addCreateMixing(
+        'cmnh:adv_tech/goety_ectoplasm_to_rare_ink',
+        [
+          { item: 'goety:ectoplasm' },
+          { item: 'goety:ectoplasm' },
+          { item: 'irons_spellbooks:arcane_essence' },
+          { item: 'irons_spellbooks:arcane_essence' },
+          { item: 'minecraft:glass_bottle' },
+          { item: 'minecraft:glass_bottle' },
+        ],
+        [{ id: 'irons_spellbooks:rare_ink', count: 2 }],
+        'heated'
+      )
+    }
+    if (Item.exists('goety:shadow_essence') && Item.exists('irons_spellbooks:epic_ink') && Item.exists('irons_spellbooks:arcane_essence')) {
+      addCreateMixing(
+        'cmnh:adv_tech/goety_shadow_essence_to_epic_ink',
+        [
+          { item: 'goety:shadow_essence' },
+          { item: 'goety:shadow_essence' },
+          { item: 'irons_spellbooks:arcane_essence' },
+          { item: 'irons_spellbooks:arcane_essence' },
+          { item: 'minecraft:glass_bottle' },
+          { item: 'minecraft:glass_bottle' },
+        ],
+        [{ id: 'irons_spellbooks:epic_ink', count: 2 }],
+        'heated'
+      )
+    }
+    if (Item.exists('goetyhostility:cooled_magma_block') && Item.exists('goety:ectoplasm') && Item.exists('irons_spellbooks:cinder_essence')) {
+      addCreateMixing(
+        'cmnh:adv_tech/goetyhostility_magma_to_cinder_essence',
+        [
+          { item: 'goetyhostility:cooled_magma_block' },
+          { item: 'goetyhostility:cooled_magma_block' },
+          { item: 'goety:ectoplasm' },
+          { item: 'minecraft:blaze_powder' },
+          { item: 'minecraft:blaze_powder' },
+        ],
+        [{ id: 'irons_spellbooks:cinder_essence', count: 4 }],
+        'heated'
+      )
+    }
+  }
+
+  // 工业先锋化学溶解室（industrialforegoing:dissolution_chamber）液态精华高产并行线（Batch 0 实测格式校验）
+  if (Platform.isLoaded('industrialforegoing') && Platform.isLoaded('irons_spellbooks')) {
+    if (Item.exists('goety:ectoplasm') && Item.exists('irons_spellbooks:rare_ink') && Item.exists('irons_spellbooks:arcane_essence')) {
+      addDissolutionChamber(
+        'cmnh:adv_tech/goety_ectoplasm_to_rare_ink_dissolution',
+        [
+          { item: 'goety:ectoplasm' },
+          { item: 'goety:ectoplasm' },
+          { item: 'irons_spellbooks:arcane_essence' },
+          { item: 'irons_spellbooks:arcane_essence' },
+          { item: 'minecraft:glass_bottle' },
+          { item: 'minecraft:glass_bottle' },
+          { item: 'minecraft:glass_bottle' },
+        ],
+        'industrialforegoing:essence',
+        250,
+        'irons_spellbooks:rare_ink',
+        3,
+        160
+      )
+    }
+    if (Item.exists('goety:shadow_essence') && Item.exists('irons_spellbooks:epic_ink') && Item.exists('irons_spellbooks:arcane_essence')) {
+      addDissolutionChamber(
+        'cmnh:adv_tech/goety_shadow_essence_to_epic_ink_dissolution',
+        [
+          { item: 'goety:shadow_essence' },
+          { item: 'goety:shadow_essence' },
+          { item: 'irons_spellbooks:arcane_essence' },
+          { item: 'irons_spellbooks:arcane_essence' },
+          { item: 'minecraft:glass_bottle' },
+          { item: 'minecraft:glass_bottle' },
+          { item: 'minecraft:glass_bottle' },
+        ],
+        'industrialforegoing:essence',
+        500,
+        'irons_spellbooks:epic_ink',
+        3,
+        200
+      )
+    }
+    if (Item.exists('goetyhostility:cooled_magma_block') && Item.exists('goety:ectoplasm') && Item.exists('irons_spellbooks:cinder_essence')) {
+      addDissolutionChamber(
+        'cmnh:adv_tech/goetyhostility_magma_to_cinder_essence_dissolution',
+        [
+          { item: 'goetyhostility:cooled_magma_block' },
+          { item: 'goetyhostility:cooled_magma_block' },
+          { item: 'goety:ectoplasm' },
+          { item: 'goety:ectoplasm' },
+          { item: 'minecraft:blaze_powder' },
+          { item: 'minecraft:blaze_powder' },
+        ],
+        'industrialforegoing:essence',
+        250,
+        'irons_spellbooks:cinder_essence',
+        6,
+        180
+      )
+    }
+  }
+
+  // 5.6 衍生秘术反哺科技产线高收益加速（迁移至 Oritech 装配机，替代原 MI 电子电路/涡轮升级捷径）
+  if (Platform.isLoaded('oritech')) {
+    // 机械秘术反哺：奥术齿轮 ×2 + 气动 PCB + 奥瑞硅片 → 2× 奥瑞处理单元
+    if (Item.exists('cataclysm_spellbooks:arcane_cog') && Item.exists('oritech:silicon_wafer')) {
+      addOritechAssembler(
+        'cmnh:adv_tech/arcane_cog_to_oritech_processing_unit',
+        [
+          { item: 'cataclysm_spellbooks:arcane_cog' },
+          { item: 'cataclysm_spellbooks:arcane_cog' },
+          { item: 'pneumaticcraft:printed_circuit_board' },
+          { item: 'oritech:silicon_wafer' },
+        ],
+        'oritech:processing_unit',
+        2,
+        160
+      )
+    }
+    // 诡厄灾变反哺：1× 奥瑞高级计算引擎（必须先经原子锻炉获取首件）+ 原始精粹 + 坚钢锭 + 处理单元 → 2× 奥瑞高级计算引擎（倍增加速，严禁绕过原子锻炉）
+    if (Item.exists('goety_cataclysm:primordial_essence') && Item.exists('oritech:advanced_computing_engine')) {
+      addOritechAssembler(
+        'cmnh:adv_tech/primordial_essence_to_adv_computing',
+        [
+          { item: 'oritech:advanced_computing_engine' },
+          { item: 'goety_cataclysm:primordial_essence' },
+          { item: 'oritech:duratium_ingot' },
+          { item: 'oritech:processing_unit' },
+        ],
+        'oritech:advanced_computing_engine',
+        2,
+        220
+      )
+    }
+    // 异律石反哺奥瑞高阶产线：魂钢构件 + 5 阶机器核心 + 坚钢锭 ×2 → 2× 奥瑞 6 阶机器核心
+    if (Item.exists('malstone:soul_steel_components') && Item.exists('oritech:machine_core_6')) {
+      addOritechAssembler(
+        'cmnh:adv_tech/malstone_soul_steel_to_oritech_core6',
+        [
+          { item: 'malstone:soul_steel_components' },
+          { item: 'oritech:machine_core_5' },
+          { item: 'oritech:duratium_ingot' },
+          { item: 'oritech:duratium_ingot' },
+        ],
+        'oritech:machine_core_6',
+        2,
+        180
+      )
+    }
+  }
 })

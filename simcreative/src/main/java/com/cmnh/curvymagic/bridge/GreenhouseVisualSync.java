@@ -46,9 +46,9 @@ public final class GreenhouseVisualSync {
 
     public record TileVisualEntry(int slotIdx, String seedId, int progressPermille, int durationTicks) {}
 
-    private static final int[][] SMALL_SOIL_OFFSETS = buildInteriorOffsets(3, 11);
-    private static final int[][] MEDIUM_SOIL_OFFSETS = buildInteriorOffsets(4, 19);
-    private static final int[][] LARGE_SOIL_OFFSETS = buildInteriorOffsets(5, 27);
+    private static final int[][] SMALL_SOIL_OFFSETS = buildSquareInteriorOffsets(3);
+    private static final int[][] MEDIUM_SOIL_OFFSETS = buildSquareInteriorOffsets(4);
+    private static final int[][] LARGE_SOIL_OFFSETS = buildSquareInteriorOffsets(5);
 
     private record WaterTicketEntry(BlockPos baseCenter, int radius, AABBTicket ticket) {}
 
@@ -67,29 +67,24 @@ public final class GreenhouseVisualSync {
         CurvyMagicMod.LOGGER.info("Registered Starlight Greenhouse hydration manager & per-tile visual sync.");
     }
 
-    private static int[][] buildInteriorOffsets(int radius, int threshold) {
-        List<int[]> list = new ArrayList<>();
-        for (int dz = -radius; dz <= radius; dz++) {
-            for (int dx = -radius; dx <= radius; dx++) {
-                if (!isInside(dx, 0, dz, threshold)) continue;
-                if (isShell(dx, 0, dz, threshold)) continue;
+    public static int[][] soilOffsetsForTier(int tier) {
+        return switch (tier) {
+            case 1 -> SMALL_SOIL_OFFSETS;
+            case 2 -> MEDIUM_SOIL_OFFSETS;
+            case 3 -> LARGE_SOIL_OFFSETS;
+            default -> new int[0][];
+        };
+    }
+
+    private static int[][] buildSquareInteriorOffsets(int radius) {
+        int half = radius - 1;
+        List<int[]> list = new ArrayList<>((2 * half + 1) * (2 * half + 1));
+        for (int dz = -half; dz <= half; dz++) {
+            for (int dx = -half; dx <= half; dx++) {
                 list.add(new int[]{dx, dz});
             }
         }
         return list.toArray(new int[0][]);
-    }
-
-    private static boolean isInside(int dx, int y, int dz, int threshold) {
-        return dx * dx + y * y + dz * dz <= threshold;
-    }
-
-    private static boolean isShell(int dx, int y, int dz, int threshold) {
-        if (!isInside(dx, y, dz, threshold)) return false;
-        return !isInside(dx + 1, y, dz, threshold)
-            || !isInside(dx - 1, y, dz, threshold)
-            || !isInside(dx, y + 1, dz, threshold)
-            || !isInside(dx, y, dz + 1, threshold)
-            || !isInside(dx, y, dz - 1, threshold);
     }
 
     private static int radiusFor(ResourceLocation ctrlId) {

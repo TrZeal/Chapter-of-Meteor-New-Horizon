@@ -8,6 +8,7 @@ import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
 import com.lowdragmc.lowdraglib2.gui.ui.elements.Label;
 import com.lowdragmc.lowdraglib2.gui.ui.style.StyleOrigin;
+import com.lowdragmc.mbd2.api.capability.recipe.IO;
 import com.lowdragmc.mbd2.api.machine.IMultiController;
 import com.lowdragmc.mbd2.api.machine.IMultiPart;
 import com.lowdragmc.mbd2.api.recipe.MBDRecipe;
@@ -21,6 +22,8 @@ import com.lowdragmc.mbd2.common.capability.recipe.ItemRecipeCapability;
 import com.lowdragmc.mbd2.common.machine.MBDMachine;
 import com.lowdragmc.mbd2.common.machine.MBDMultiblockMachine;
 import com.lowdragmc.mbd2.common.machine.MBDPartMachine;
+import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineOnLoadEvent;
+import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineRemovedEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineTickEvent;
 import com.lowdragmc.mbd2.common.machine.definition.config.event.MachineUIEvent;
 import com.lowdragmc.mbd2.common.recipe.BlockCondition;
@@ -32,13 +35,21 @@ import com.lowdragmc.mbd2.integration.arsnouveau.ArsSourceRecipeCapability;
 import com.lowdragmc.mbd2.integration.arsnouveau.trait.SourceStorageCapabilityTrait;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.BooleanSupplier;
+import java.util.function.Consumer;
+import java.util.function.IntSupplier;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -49,6 +60,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -59,20 +72,27 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.SlotItemHandler;
 
 /**
  * Spatial 1:1 per-tile planting hatch &amp; controller-centralized cultivation engine
- * for all three Starlight Greenhouses (Small = 21 tiles, Medium = 37 tiles, Large = 61 tiles).
+ * for all three Starlight Greenhouses (Small = 25 tiles 5×5, Medium = 49 tiles 7×7,
+ * Large = 81 tiles 9×9).
  *
  * <ul>
- *   <li>Concentric canonical slot layout {@code 0..60} mapped 1:1 to physical farmland tiles
- *       with the bottom of the UI disc facing the greenhouse controller front.</li>
+ *   <li>Concentric square canonical slot layout {@code 0..80} mapped 1:1 to physical farmland tiles
+ *       with the bottom of the UI grid facing the greenhouse controller front.</li>
+ *   <li>Automatic one-time, idempotent, fail-closed migration from legacy circular layouts
+ *       ({@code 21 / 37 / 61} slots) via {@link #LEGACY_TO_SQUARE}.</li>
  *   <li>Seed resource costs scale exponentially by {@code 2^seedTier} across Tiers 0–6
  *       ({@code 1×, 2×, 4×, 8×, 16×, 32×, 64×}).</li>
  *   <li>Each individual farmland tile independently evaluates its own {@code tileSoilTier}
@@ -84,17 +104,29 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
  * </ul>
  */
 public final class GreenhousePlantingManager {
-    public static final int SMALL_SLOT_COUNT = 21;
-    public static final int MEDIUM_SLOT_COUNT = 37;
-    public static final int LARGE_SLOT_COUNT = 61;
+    public static final int SMALL_SLOT_COUNT = 25;
+    public static final int MEDIUM_SLOT_COUNT = 49;
+    public static final int LARGE_SLOT_COUNT = 81;
+    public static final int LEGACY_LARGE_SLOT_COUNT = 61;
+    public static final int LAYOUT_VERSION_SQUARE = 2;
 
     public static final String TAG_PLANTING_STATE = "cmnh_plant_cfg";
     public static final String KEY_CUR_TIER = "cur_tier";
     public static final String KEY_LAST_TIER = "last_tier";
+    public static final String KEY_LAYOUT_VER = "layout_ver";
+    public static final String KEY_MIGRATION_WAL = "cmnh_migrate_wal";
+    public static final String KEY_MIGRATION_LOCKED = "cmnh_migrate_locked";
 
     public static final String TAG_TILE_RUNS = "cmnh_gh_tile_runs";
+    public static final String KEY_CTRL_LAYOUT_VER = "cmnh_gh_layout_ver";
     public static final ResourceLocation RECIPE_TYPE_ID =
         ResourceLocation.fromNamespaceAndPath("cmnh", "starlight_greenhouse");
+
+    public enum MigrationResult {
+        ALREADY_CURRENT,
+        MIGRATED,
+        FAILED_CLOSED
+    }
 
     public record TileSlot(int index, int gx, int gy, int minGhTier) {}
 
@@ -160,7 +192,7 @@ public final class GreenhousePlantingManager {
 
     private record ShowcaseGroup(CropRecipeSpec spec, int bestProgress, int cycleTicks, int sumParallel) {}
 
-    /** Duration multiplier per efficiency level Lv.0..Lv.6 (60s -> 50s -> 40s -> 30s -> 20s -> 15s -> 10s). */
+    /** Duration multiplier per efficiency level Lv.0..Lv.6 (30s -> 25s -> 20s -> 15s -> 10s -> 7.5s -> 5s). */
     private static final double[] EFF_DUR = {
         1.0, 5.0 / 6.0, 2.0 / 3.0, 0.5, 1.0 / 3.0, 0.25, 1.0 / 6.0
     };
@@ -193,6 +225,7 @@ public final class GreenhousePlantingManager {
     );
 
     public static final TileSlot[] TILE_SLOTS;
+    public static final int[] LEGACY_TO_SQUARE;
     private static final int[][] GRID_TO_SLOT = new int[9][9];
     private static final int[][] GRID_TO_TIER = new int[9][9];
 
@@ -204,28 +237,58 @@ public final class GreenhousePlantingManager {
             }
         }
         List<TileSlot> slots = new ArrayList<>(LARGE_SLOT_COUNT);
+        // Tier 1: full 5x5 square (25 tiles, indices 0..24)
         for (int gy = -2; gy <= 2; gy++) {
             for (int gx = -2; gx <= 2; gx++) {
-                if (isInteriorTile(gx, gy, 11)) {
-                    addCanonicalSlot(slots, gx, gy, 1);
-                }
+                addCanonicalSlot(slots, gx, gy, 1);
             }
         }
+        // Tier 2: 7x7 outer ring (24 tiles, indices 25..48)
         for (int gy = -3; gy <= 3; gy++) {
             for (int gx = -3; gx <= 3; gx++) {
-                if (isInteriorTile(gx, gy, 19) && !isInteriorTile(gx, gy, 11)) {
+                if (Math.max(Math.abs(gx), Math.abs(gy)) == 3) {
                     addCanonicalSlot(slots, gx, gy, 2);
                 }
             }
         }
+        // Tier 3: 9x9 outer ring (32 tiles, indices 49..80)
         for (int gy = -4; gy <= 4; gy++) {
             for (int gx = -4; gx <= 4; gx++) {
-                if (isInteriorTile(gx, gy, 27) && !isInteriorTile(gx, gy, 19)) {
+                if (Math.max(Math.abs(gx), Math.abs(gy)) == 4) {
                     addCanonicalSlot(slots, gx, gy, 3);
                 }
             }
         }
         TILE_SLOTS = slots.toArray(new TileSlot[0]);
+
+        // Deterministic coordinate-preserving remap from legacy circular slots (0..60) to square slots (0..80)
+        int[] legacyMap = new int[LEGACY_LARGE_SLOT_COUNT];
+        int li = 0;
+        for (int gy = -2; gy <= 2; gy++) {
+            for (int gx = -2; gx <= 2; gx++) {
+                if (isLegacyInteriorTile(gx, gy, 11)) {
+                    legacyMap[li++] = GRID_TO_SLOT[gy + 4][gx + 4];
+                }
+            }
+        }
+        for (int gy = -3; gy <= 3; gy++) {
+            for (int gx = -3; gx <= 3; gx++) {
+                if (isLegacyInteriorTile(gx, gy, 19) && !isLegacyInteriorTile(gx, gy, 11)) {
+                    legacyMap[li++] = GRID_TO_SLOT[gy + 4][gx + 4];
+                }
+            }
+        }
+        for (int gy = -4; gy <= 4; gy++) {
+            for (int gx = -4; gx <= 4; gx++) {
+                if (isLegacyInteriorTile(gx, gy, 27) && !isLegacyInteriorTile(gx, gy, 19)) {
+                    legacyMap[li++] = GRID_TO_SLOT[gy + 4][gx + 4];
+                }
+            }
+        }
+        if (li != LEGACY_LARGE_SLOT_COUNT) {
+            throw new IllegalStateException("Unexpected legacy greenhouse slot count: " + li);
+        }
+        LEGACY_TO_SQUARE = legacyMap;
     }
 
     private static void addCanonicalSlot(List<TileSlot> list, int gx, int gy, int tier) {
@@ -235,17 +298,17 @@ public final class GreenhousePlantingManager {
         GRID_TO_TIER[gy + 4][gx + 4] = tier;
     }
 
-    private static boolean isInsideDome(int dx, int y, int dz, int threshold) {
+    private static boolean isLegacyInsideDome(int dx, int y, int dz, int threshold) {
         return dx * dx + y * y + dz * dz <= threshold;
     }
 
-    private static boolean isInteriorTile(int dx, int dz, int threshold) {
-        if (!isInsideDome(dx, 0, dz, threshold)) return false;
-        return isInsideDome(dx + 1, 0, dz, threshold)
-            && isInsideDome(dx - 1, 0, dz, threshold)
-            && isInsideDome(dx, 1, dz, threshold)
-            && isInsideDome(dx, 0, dz + 1, threshold)
-            && isInsideDome(dx, 0, dz - 1, threshold);
+    private static boolean isLegacyInteriorTile(int dx, int dz, int threshold) {
+        if (!isLegacyInsideDome(dx, 0, dz, threshold)) return false;
+        return isLegacyInsideDome(dx + 1, 0, dz, threshold)
+            && isLegacyInsideDome(dx - 1, 0, dz, threshold)
+            && isLegacyInsideDome(dx, 1, dz, threshold)
+            && isLegacyInsideDome(dx, 0, dz + 1, threshold)
+            && isLegacyInsideDome(dx, 0, dz - 1, threshold);
     }
 
     public static int slotIndexAt(int gx, int gy) {
@@ -314,6 +377,11 @@ public final class GreenhousePlantingManager {
 
     private static final Map<GlobalPos, ControllerRunContext> LIVE_CTX = new HashMap<>();
     private static final Map<GlobalPos, GreenhouseStatusSnapshot> LIVE_STATUS = new HashMap<>();
+    private static final Set<GlobalPos> RUNTIME_HATCH_FAILED_LOCKS = new HashSet<>();
+    private static final Set<GlobalPos> RUNTIME_CTRL_FAILED_LOCKS = new HashSet<>();
+    private static final Set<GlobalPos> VERIFIED_CTRL_V2 = new HashSet<>();
+    private static final Map<GlobalPos, Set<String>> LAST_LOGGED_FAILURE_REASON = new HashMap<>();
+    private static final AtomicLong TOTAL_DEDUPED_FAILURE_LOGS = new AtomicLong(0L);
 
     private static boolean registered = false;
 
@@ -322,10 +390,91 @@ public final class GreenhousePlantingManager {
     public static void registerEvents() {
         if (registered) return;
         registered = true;
+        NeoForge.EVENT_BUS.addListener(GreenhousePlantingManager::onMachineLoad);
+        NeoForge.EVENT_BUS.addListener(GreenhousePlantingManager::onMachineRemoved);
         NeoForge.EVENT_BUS.addListener(GreenhousePlantingManager::onMachineTick);
         NeoForge.EVENT_BUS.addListener(GreenhousePlantingManager::onMachineUI);
         NeoForge.EVENT_BUS.addListener(GreenhousePlantingManager::onLevelUnload);
+        NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, GreenhousePlantingManager::onServerStopping);
         CurvyMagicMod.LOGGER.info("Registered per-tile 2^tier Starlight Greenhouse resource & planting engine.");
+    }
+
+    @Nullable
+    private static GlobalPos machineKey(@Nullable MBDMachine machine) {
+        if (machine == null || machine.getLevel() == null) return null;
+        return GlobalPos.of(machine.getLevel().dimension(), machine.getPos());
+    }
+
+    private static void onMachineLoad(MachineOnLoadEvent event) {
+        MBDMachine machine = event.machine;
+        if (machine == null || !(machine.getLevel() instanceof ServerLevel sl)) return;
+        ResourceLocation defId = machine.getDefinition().id();
+        if (HatchSideConfigManager.ID_PLANTING.equals(defId)) {
+            ensureHatchMigrated(machine);
+            return;
+        }
+        if (machine instanceof MBDMultiblockMachine mb && HatchSideConfigManager.isGreenhouseControllerId(defId)) {
+            GlobalPos gp = GlobalPos.of(sl.dimension(), mb.getPos());
+            VERIFIED_CTRL_V2.remove(gp);
+            ensureControllerMigrated(gp, mb);
+        }
+    }
+
+    private static void onMachineRemoved(MachineRemovedEvent event) {
+        MBDMachine machine = event.machine;
+        GlobalPos gp = machineKey(machine);
+        if (gp == null) return;
+        RUNTIME_HATCH_FAILED_LOCKS.remove(gp);
+        RUNTIME_CTRL_FAILED_LOCKS.remove(gp);
+        VERIFIED_CTRL_V2.remove(gp);
+        LAST_LOGGED_FAILURE_REASON.remove(gp);
+        LIVE_CTX.remove(gp);
+        LIVE_STATUS.remove(gp);
+    }
+
+    private static void onServerStopping(ServerStoppingEvent event) {
+        clearRuntimeState();
+    }
+
+    /** Clears in-memory runtime caches, failure locks, and log-dedup state (server stop / tests). */
+    public static void clearRuntimeState() {
+        LIVE_CTX.clear();
+        LIVE_STATUS.clear();
+        RUNTIME_HATCH_FAILED_LOCKS.clear();
+        RUNTIME_CTRL_FAILED_LOCKS.clear();
+        VERIFIED_CTRL_V2.clear();
+        LAST_LOGGED_FAILURE_REASON.clear();
+    }
+
+    /**
+     * Deduplicates repeated migration failure logs per {@code (GlobalPos, reason)} across an entire
+     * fault episode (retaining a set of already-emitted reasons per position until recovery, removal,
+     * unload, or server stop) so alternating exception + rollback notices never spam logs on retries.
+     * Returns {@code true} if an ERROR log entry was emitted.
+     */
+    public static boolean logMigrationFailureOnce(@Nullable GlobalPos gp, String reason) {
+        if (gp == null) {
+            TOTAL_DEDUPED_FAILURE_LOGS.incrementAndGet();
+            CurvyMagicMod.LOGGER.error("{}", reason);
+            return true;
+        }
+        Set<String> seen = LAST_LOGGED_FAILURE_REASON.computeIfAbsent(gp, k -> new HashSet<>());
+        if (!seen.add(reason)) {
+            return false;
+        }
+        TOTAL_DEDUPED_FAILURE_LOGS.incrementAndGet();
+        CurvyMagicMod.LOGGER.error("{} [at {} {}]", reason, gp.dimension().location(), gp.pos().toShortString());
+        return true;
+    }
+
+    public static void clearMigrationFailureLog(@Nullable GlobalPos gp) {
+        if (gp != null) {
+            LAST_LOGGED_FAILURE_REASON.remove(gp);
+        }
+    }
+
+    public static long getEmittedFailureLogCount() {
+        return TOTAL_DEDUPED_FAILURE_LOGS.get();
     }
 
     public static GreenhouseStatusSnapshot getStatus(@Nullable MBDMachine machine) {
@@ -359,6 +508,10 @@ public final class GreenhousePlantingManager {
         if (!(event.getLevel() instanceof ServerLevel sl)) return;
         LIVE_CTX.keySet().removeIf(gp -> gp.dimension().equals(sl.dimension()));
         LIVE_STATUS.keySet().removeIf(gp -> gp.dimension().equals(sl.dimension()));
+        RUNTIME_HATCH_FAILED_LOCKS.removeIf(gp -> gp.dimension().equals(sl.dimension()));
+        RUNTIME_CTRL_FAILED_LOCKS.removeIf(gp -> gp.dimension().equals(sl.dimension()));
+        VERIFIED_CTRL_V2.removeIf(gp -> gp.dimension().equals(sl.dimension()));
+        LAST_LOGGED_FAILURE_REASON.keySet().removeIf(gp -> gp.dimension().equals(sl.dimension()));
     }
 
     private static void onMachineTick(MachineTickEvent event) {
@@ -419,7 +572,1076 @@ public final class GreenhousePlantingManager {
         return false;
     }
 
+    // ── Lossless One-Time Legacy Circular -> Square Layout Migration (v2) + WAL & Bounded Access ──
+
+    private static volatile HolderLookup.Provider fallbackRegistries;
+
+    private static HolderLookup.Provider resolveRegistries(@Nullable HolderLookup.Provider supplied) {
+        if (supplied != null) return supplied;
+        HolderLookup.Provider cached = fallbackRegistries;
+        if (cached != null) return cached;
+        cached = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        fallbackRegistries = cached;
+        return cached;
+    }
+
+    /**
+     * Returns {@code true} if the planting hatch's persisted NBT has malformed/unsupported
+     * layout metadata or an unrecovered migration WAL lock (must stay read-only &amp; halted).
+     */
+    public static boolean isHatchMigrationLocked(@Nullable CompoundTag customData) {
+        if (customData == null) return false;
+        if (!customData.contains(TAG_PLANTING_STATE)) return false;
+        if (customData.getTagType(TAG_PLANTING_STATE) != Tag.TAG_COMPOUND) return true;
+        CompoundTag cfg = customData.getCompound(TAG_PLANTING_STATE);
+        if (cfg.contains(KEY_MIGRATION_LOCKED)) {
+            if (cfg.getTagType(KEY_MIGRATION_LOCKED) != Tag.TAG_BYTE || cfg.getBoolean(KEY_MIGRATION_LOCKED)) {
+                return true;
+            }
+        }
+        if (cfg.contains(KEY_MIGRATION_WAL)) {
+            return true;
+        }
+        if (cfg.contains(KEY_LAYOUT_VER)) {
+            if (cfg.getTagType(KEY_LAYOUT_VER) != Tag.TAG_INT) {
+                return true;
+            }
+            int v = cfg.getInt(KEY_LAYOUT_VER);
+            if (v < 0 || v > LAYOUT_VERSION_SQUARE) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static boolean isHatchMigrationLocked(@Nullable MBDMachine hatch) {
+        if (hatch == null) return false;
+        if (isHatchMigrationLocked(hatch.getCustomData())) return true;
+        GlobalPos gp = machineKey(hatch);
+        if (gp != null && RUNTIME_HATCH_FAILED_LOCKS.contains(gp)) return true;
+        return false;
+    }
+
+    public static boolean isControllerMigrationLocked(@Nullable GlobalPos gp) {
+        return gp != null && RUNTIME_CTRL_FAILED_LOCKS.contains(gp);
+    }
+
+    /**
+     * Validates a greenhouse controller's persisted {@code cmnh_gh_tile_runs} for the given
+     * {@code GlobalPos}, registering/clearing {@link #RUNTIME_CTRL_FAILED_LOCKS} accordingly.
+     * Used by both live server ticks and offline regression tests.
+     */
+    public static MigrationResult validateAndTrackControllerMigration(
+        GlobalPos gp,
+        @Nullable CompoundTag customData
+    ) {
+        MigrationResult res = migrateControllerRunsIfNeeded(customData, reason -> logMigrationFailureOnce(gp, reason));
+        if (res == MigrationResult.FAILED_CLOSED) {
+            RUNTIME_CTRL_FAILED_LOCKS.add(gp);
+            VERIFIED_CTRL_V2.remove(gp);
+            LIVE_CTX.remove(gp);
+        } else {
+            RUNTIME_CTRL_FAILED_LOCKS.remove(gp);
+            VERIFIED_CTRL_V2.add(gp);
+            clearMigrationFailureLog(gp);
+        }
+        return res;
+    }
+
+    /**
+     * Maximum slot index (exclusive) currently open for external pipes, hoppers, and UI insertion
+     * on this planting hatch: {@code 25 / 49 / 81} for formed H1 / H2 / H3, or {@code 0} when
+     * unformed or locked in {@link MigrationResult#FAILED_CLOSED}.
+     */
+    public static int allowedInsertSlotLimit(@Nullable MBDMachine hatch) {
+        if (hatch == null) return 0;
+        if (hatch.getLevel() instanceof ServerLevel) {
+            if (!ensureHatchReadyForMutation(hatch)) return 0;
+        } else if (isHatchMigrationLocked(hatch)) {
+            return 0;
+        }
+        return slotCountForTier(detectFormedGreenhouseTier(hatch));
+    }
+
+    private static boolean ensureHatchReadyForMutation(@Nullable MBDMachine hatch) {
+        if (hatch == null) return false;
+        if (hatch.getLevel() instanceof ServerLevel) {
+            return ensureHatchMigrated(hatch) != MigrationResult.FAILED_CLOSED
+                && !isHatchMigrationLocked(hatch);
+        }
+        return !isHatchMigrationLocked(hatch);
+    }
+
+    public static boolean isWrappedPlantingHandler(@Nullable IItemHandler handler) {
+        return handler instanceof PlantingExternalItemHandler;
+    }
+
+    /**
+     * Executes side-config Auto-Pull / Auto-Eject for {@code cmnh:planting_hatch} strictly through
+     * the guarded {@link #wrapExternalPlantingHandler} proxy so formed slot bounds (25/49/81),
+     * unformed pull refusal, and {@code FAILED_CLOSED} lock (blocking both pull and eject) are
+     * enforced identically to external pipes.
+     */
+    public static void handlePlantingHatchAutoIO(
+        ItemSlotCapabilityTrait trait,
+        MBDMachine machine,
+        BlockPos port,
+        Direction side,
+        IO io
+    ) {
+        if (trait == null || machine == null || port == null || side == null || io == null || io == IO.NONE) {
+            return;
+        }
+        if (!(machine.getLevel() instanceof ServerLevel sl) || trait.storage == null) {
+            return;
+        }
+        if (!ensureHatchReadyForMutation(machine)) {
+            return;
+        }
+        IItemHandler neighbor = sl.getCapability(
+            Capabilities.ItemHandler.BLOCK,
+            port.relative(side),
+            side.getOpposite()
+        );
+        if (neighbor == null) {
+            return;
+        }
+        IItemHandler rawIn = trait.getCapContent(IO.IN);
+        IItemHandler rawOut = trait.getCapContent(IO.OUT);
+        IItemHandler guardedIn = rawIn != null ? wrapExternalPlantingHandler(machine, rawIn) : null;
+        IItemHandler guardedOut = rawOut != null ? wrapExternalPlantingHandler(machine, rawOut) : null;
+        executePlantingAutoIO(
+            guardedIn,
+            guardedOut,
+            trait.storage,
+            neighbor,
+            io,
+            () -> isHatchMigrationLocked(machine),
+            () -> allowedInsertSlotLimit(machine),
+            rem -> Containers.dropItemStack(sl, port.getX() + 0.5, port.getY() + 1.0, port.getZ() + 0.5, rem)
+        );
+    }
+
+    /**
+     * Full item-conserving Auto-Pull / Auto-Eject core for {@code cmnh:planting_hatch}:
+     * <ul>
+     *   <li><b>Pull</b>: if inserting extracted items into {@code guardedSelfIn} leaves a non-empty
+     *       remainder (e.g. mid-callback tier drop or lock), returns it to the neighbor's original
+     *       slot or another accepting neighbor slot, and if the neighbor is extract-only / refuses,
+     *       safely emits the remaining stack via {@code fallbackDropper}.</li>
+     *   <li><b>Eject</b>: never inserts remainders back into the extract-only {@code guardedSelfOut};
+     *       safely restores into the original slot of {@code selfBackingStorage} ONLY when unlocked,
+     *       within active tier bounds, and empty or stack-compatible without overwriting any new item;
+     *       otherwise emits the full remainder via {@code fallbackDropper}.</li>
+     * </ul>
+     */
+    public static void executePlantingAutoIO(
+        @Nullable IItemHandler guardedSelfIn,
+        @Nullable IItemHandler guardedSelfOut,
+        @Nullable IItemHandlerModifiable selfBackingStorage,
+        @Nullable IItemHandler neighbor,
+        @Nullable IO io,
+        BooleanSupplier lockedSupplier,
+        IntSupplier allowedSlotsSupplier,
+        @Nullable Consumer<ItemStack> fallbackDropper
+    ) {
+        if (neighbor == null || io == null || io == IO.NONE) return;
+        if (lockedSupplier.getAsBoolean()) return;
+
+        if (io.support(IO.IN) && guardedSelfIn != null) {
+            int limit = allowedSlotsSupplier.getAsInt();
+            if (limit > 0 && !lockedSupplier.getAsBoolean()) {
+                int nSlots = neighbor.getSlots();
+                for (int s = 0; s < nSlots; s++) {
+                    if (lockedSupplier.getAsBoolean()) break;
+                    ItemStack simExtract = neighbor.extractItem(s, 64, true);
+                    if (simExtract.isEmpty()) continue;
+                    ItemStack simRem = ItemHandlerHelper.insertItemStacked(guardedSelfIn, simExtract.copy(), true);
+                    int canMove = simExtract.getCount() - simRem.getCount();
+                    if (canMove <= 0) continue;
+                    ItemStack taken = neighbor.extractItem(s, canMove, false);
+                    if (taken.isEmpty()) continue;
+                    ItemStack rem = ItemHandlerHelper.insertItemStacked(guardedSelfIn, taken, false);
+                    if (!rem.isEmpty()) {
+                        if (s < neighbor.getSlots()) {
+                            rem = neighbor.insertItem(s, rem, false);
+                        }
+                        if (!rem.isEmpty()) {
+                            rem = ItemHandlerHelper.insertItemStacked(neighbor, rem, false);
+                        }
+                        if (!rem.isEmpty() && fallbackDropper != null) {
+                            fallbackDropper.accept(rem.copy());
+                        }
+                    }
+                }
+            }
+        }
+
+        if (io.support(IO.OUT) && guardedSelfOut != null && !lockedSupplier.getAsBoolean()) {
+            int sSlots = guardedSelfOut.getSlots();
+            for (int s = 0; s < sSlots; s++) {
+                if (lockedSupplier.getAsBoolean()) break;
+                ItemStack simExtract = guardedSelfOut.extractItem(s, 64, true);
+                if (simExtract.isEmpty()) continue;
+                ItemStack simRem = ItemHandlerHelper.insertItemStacked(neighbor, simExtract.copy(), true);
+                int canMove = simExtract.getCount() - simRem.getCount();
+                if (canMove <= 0) continue;
+                ItemStack taken = guardedSelfOut.extractItem(s, canMove, false);
+                if (taken.isEmpty()) continue;
+                ItemStack rem = ItemHandlerHelper.insertItemStacked(neighbor, taken, false);
+                if (!rem.isEmpty()) {
+                    if (selfBackingStorage != null
+                        && !lockedSupplier.getAsBoolean()
+                        && s >= 0 && s < allowedSlotsSupplier.getAsInt()
+                        && s < selfBackingStorage.getSlots()) {
+                        ItemStack curInOrigin = selfBackingStorage.getStackInSlot(s);
+                        int slotMax = Math.min(rem.getMaxStackSize(), selfBackingStorage.getSlotLimit(s));
+                        if (curInOrigin == null || curInOrigin.isEmpty()) {
+                            if (slotMax > 0 && selfBackingStorage.isItemValid(s, rem)) {
+                                int put = Math.min(rem.getCount(), slotMax);
+                                ItemStack toPut = rem.copyWithCount(put);
+                                selfBackingStorage.setStackInSlot(s, toPut);
+                                if (matchesExactStack(selfBackingStorage.getStackInSlot(s), toPut)) {
+                                    rem = rem.getCount() > put
+                                        ? rem.copyWithCount(rem.getCount() - put)
+                                        : ItemStack.EMPTY;
+                                }
+                            }
+                        } else if (ItemStack.isSameItemSameComponents(curInOrigin, rem)
+                            && curInOrigin.getCount() < slotMax) {
+                            int add = Math.min(rem.getCount(), slotMax - curInOrigin.getCount());
+                            ItemStack merged = curInOrigin.copyWithCount(curInOrigin.getCount() + add);
+                            selfBackingStorage.setStackInSlot(s, merged);
+                            if (matchesExactStack(selfBackingStorage.getStackInSlot(s), merged)) {
+                                rem = rem.getCount() > add
+                                    ? rem.copyWithCount(rem.getCount() - add)
+                                    : ItemStack.EMPTY;
+                            }
+                        }
+                    }
+                    if (!rem.isEmpty() && fallbackDropper != null) {
+                        fallbackDropper.accept(rem.copy());
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Wraps a planting hatch's external {@link IItemHandler} capability so pipes, hoppers, and
+     * automated buses synchronously run one-time v2 layout migration before any actual mutation
+     * and immediately reject insertions into slots outside the currently formed greenhouse
+     * capacity ({@code 25 / 49 / 81}) or while locked in {@code FAILED_CLOSED}.
+     */
+    public static IItemHandler wrapExternalPlantingHandler(MBDMachine hatch, IItemHandler delegate) {
+        return new PlantingExternalItemHandler(
+            () -> allowedInsertSlotLimit(hatch),
+            () -> isHatchMigrationLocked(hatch),
+            () -> ensureHatchReadyForMutation(hatch),
+            delegate
+        );
+    }
+
+    /**
+     * Testable bounded {@link IItemHandlerModifiable} wrapper enforcing dynamic slot limits
+     * and read-only lock across both external pipes ({@code insertItem}/{@code isItemValid})
+     * and container UI slots.
+     */
+    public static IItemHandlerModifiable wrapPlantingItemHandler(
+        IntSupplier allowedSlotsSupplier,
+        BooleanSupplier lockedSupplier,
+        IItemHandlerModifiable delegate
+    ) {
+        return wrapPlantingItemHandler(
+            allowedSlotsSupplier,
+            lockedSupplier,
+            () -> !lockedSupplier.getAsBoolean(),
+            delegate
+        );
+    }
+
+    /**
+     * Testable bounded {@link IItemHandlerModifiable} wrapper that additionally invokes
+     * {@code ensureReadyForMutation} synchronously before every non-simulated insert/extract/set.
+     */
+    public static IItemHandlerModifiable wrapPlantingItemHandler(
+        IntSupplier allowedSlotsSupplier,
+        BooleanSupplier lockedSupplier,
+        BooleanSupplier ensureReadyForMutation,
+        IItemHandlerModifiable delegate
+    ) {
+        return new PlantingBoundedModifiableHandler(
+            allowedSlotsSupplier,
+            lockedSupplier,
+            ensureReadyForMutation,
+            delegate
+        );
+    }
+
+    /**
+     * Creates a container {@link Slot} bound to {@code boundedHandler} that rejects manual clicks
+     * and Shift-click quick-moves into out-of-range slots or while locked in {@code FAILED_CLOSED}.
+     */
+    public static Slot createGuardedPlantingSlot(
+        IItemHandlerModifiable boundedHandler,
+        int slotIndex,
+        IntSupplier allowedSlotsSupplier,
+        BooleanSupplier lockedSupplier
+    ) {
+        return createGuardedPlantingSlot(
+            boundedHandler,
+            slotIndex,
+            allowedSlotsSupplier,
+            lockedSupplier,
+            () -> !lockedSupplier.getAsBoolean()
+        );
+    }
+
+    /**
+     * Creates a container {@link Slot} that additionally runs {@code ensureReadyForMutation}
+     * before actual writes or removals.
+     */
+    public static Slot createGuardedPlantingSlot(
+        IItemHandlerModifiable boundedHandler,
+        int slotIndex,
+        IntSupplier allowedSlotsSupplier,
+        BooleanSupplier lockedSupplier,
+        BooleanSupplier ensureReadyForMutation
+    ) {
+        return new GuardedPlantingSlot(
+            boundedHandler,
+            slotIndex,
+            allowedSlotsSupplier,
+            lockedSupplier,
+            ensureReadyForMutation
+        );
+    }
+
+    private static class PlantingExternalItemHandler implements IItemHandler {
+        protected final IntSupplier allowedSlotsSupplier;
+        protected final BooleanSupplier lockedSupplier;
+        protected final BooleanSupplier ensureReadyForMutation;
+        protected final IItemHandler delegate;
+
+        PlantingExternalItemHandler(
+            IntSupplier allowedSlotsSupplier,
+            BooleanSupplier lockedSupplier,
+            BooleanSupplier ensureReadyForMutation,
+            IItemHandler delegate
+        ) {
+            this.allowedSlotsSupplier = allowedSlotsSupplier;
+            this.lockedSupplier = lockedSupplier;
+            this.ensureReadyForMutation = ensureReadyForMutation;
+            this.delegate = delegate;
+        }
+
+        protected final boolean isReadyAndUnlocked() {
+            if (lockedSupplier.getAsBoolean()) return false;
+            return ensureReadyForMutation.getAsBoolean() && !lockedSupplier.getAsBoolean();
+        }
+
+        @Override
+        public int getSlots() {
+            return delegate.getSlots();
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return delegate.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (stack.isEmpty()) return ItemStack.EMPTY;
+            if (!isReadyAndUnlocked()) return stack;
+            int limit = allowedSlotsSupplier.getAsInt();
+            if (slot < 0 || slot >= limit) return stack;
+            return delegate.insertItem(slot, stack, simulate);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            if (!isReadyAndUnlocked()) return ItemStack.EMPTY;
+            return delegate.extractItem(slot, amount, simulate);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            if (!isReadyAndUnlocked()) return 0;
+            int limit = allowedSlotsSupplier.getAsInt();
+            if (slot < 0 || slot >= limit) return 0;
+            return delegate.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            if (!isReadyAndUnlocked()) return false;
+            int limit = allowedSlotsSupplier.getAsInt();
+            if (slot < 0 || slot >= limit) return false;
+            return delegate.isItemValid(slot, stack);
+        }
+    }
+
+    private static final class PlantingBoundedModifiableHandler
+        extends PlantingExternalItemHandler
+        implements IItemHandlerModifiable {
+        private final IItemHandlerModifiable modifiableDelegate;
+
+        PlantingBoundedModifiableHandler(
+            IntSupplier allowedSlotsSupplier,
+            BooleanSupplier lockedSupplier,
+            BooleanSupplier ensureReadyForMutation,
+            IItemHandlerModifiable delegate
+        ) {
+            super(allowedSlotsSupplier, lockedSupplier, ensureReadyForMutation, delegate);
+            this.modifiableDelegate = delegate;
+        }
+
+        @Override
+        public void setStackInSlot(int slot, ItemStack stack) {
+            if (!isReadyAndUnlocked()) return;
+            if (!stack.isEmpty()) {
+                int limit = allowedSlotsSupplier.getAsInt();
+                if (slot < 0 || slot >= limit) return;
+            }
+            modifiableDelegate.setStackInSlot(slot, stack);
+        }
+    }
+
+    private static final class GuardedPlantingSlot extends SlotItemHandler {
+        private final int slotIndex;
+        private final IntSupplier allowedSlotsSupplier;
+        private final BooleanSupplier lockedSupplier;
+        private final BooleanSupplier ensureReadyForMutation;
+
+        GuardedPlantingSlot(
+            IItemHandlerModifiable itemHandler,
+            int index,
+            IntSupplier allowedSlotsSupplier,
+            BooleanSupplier lockedSupplier,
+            BooleanSupplier ensureReadyForMutation
+        ) {
+            super(itemHandler, index, 0, 0);
+            this.slotIndex = index;
+            this.allowedSlotsSupplier = allowedSlotsSupplier;
+            this.lockedSupplier = lockedSupplier;
+            this.ensureReadyForMutation = ensureReadyForMutation;
+        }
+
+        private boolean isReadyAndUnlocked() {
+            if (lockedSupplier.getAsBoolean()) return false;
+            return ensureReadyForMutation.getAsBoolean() && !lockedSupplier.getAsBoolean();
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            if (stack.isEmpty() || !isReadyAndUnlocked()) return false;
+            if (slotIndex < 0 || slotIndex >= allowedSlotsSupplier.getAsInt()) return false;
+            return super.mayPlace(stack);
+        }
+
+        @Override
+        public boolean mayPickup(Player playerIn) {
+            if (!isReadyAndUnlocked()) return false;
+            return super.mayPickup(playerIn);
+        }
+
+        @Override
+        public void set(ItemStack stack) {
+            if (!isReadyAndUnlocked()) return;
+            if (!stack.isEmpty() && (slotIndex < 0 || slotIndex >= allowedSlotsSupplier.getAsInt())) {
+                return;
+            }
+            super.set(stack);
+        }
+
+        @Override
+        public ItemStack remove(int amount) {
+            if (!isReadyAndUnlocked()) return ItemStack.EMPTY;
+            return super.remove(amount);
+        }
+
+        @Override
+        public int getMaxStackSize() {
+            if (!isReadyAndUnlocked() || slotIndex < 0 || slotIndex >= allowedSlotsSupplier.getAsInt()) {
+                return 0;
+            }
+            return super.getMaxStackSize();
+        }
+
+        @Override
+        public int getMaxStackSize(ItemStack stack) {
+            if (!isReadyAndUnlocked() || slotIndex < 0 || slotIndex >= allowedSlotsSupplier.getAsInt()) {
+                return 0;
+            }
+            return super.getMaxStackSize(stack);
+        }
+    }
+
+    private static boolean matchesExactStack(@Nullable ItemStack actual, ItemStack expected) {
+        if (expected.isEmpty()) {
+            return actual == null || actual.isEmpty();
+        }
+        return actual != null
+            && !actual.isEmpty()
+            && actual.getCount() == expected.getCount()
+            && ItemStack.isSameItemSameComponents(actual, expected);
+    }
+
+    private static boolean verifyAllSlots(IItemHandler storage, ItemStack[] expected, int totalSlots) {
+        for (int i = 0; i < totalSlots; i++) {
+            ItemStack actual = storage.getStackInSlot(i);
+            if (!matchesExactStack(actual, expected[i])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static CompoundTag encodeMigrationWal(ItemStack[] snapshot, int totalSlots, HolderLookup.Provider registries) {
+        ListTag items = new ListTag();
+        int nonEmpty = 0;
+        long totalCount = 0L;
+        for (int i = 0; i < totalSlots; i++) {
+            ItemStack st = snapshot[i];
+            if (st == null || st.isEmpty()) continue;
+            CompoundTag entry = new CompoundTag();
+            entry.putInt("s", i);
+            entry.put("item", st.save(registries));
+            items.add(entry);
+            nonEmpty++;
+            totalCount += st.getCount();
+        }
+        CompoundTag wal = new CompoundTag();
+        wal.put("items", items);
+        wal.putInt("count", nonEmpty);
+        wal.putLong("total", totalCount);
+        return wal;
+    }
+
+    @Nullable
+    private static ItemStack[] decodeMigrationWal(CompoundTag wal, int totalSlots, HolderLookup.Provider registries) {
+        if (!wal.contains("items") || wal.getTagType("items") != Tag.TAG_LIST) return null;
+        if (!wal.contains("count") || wal.getTagType("count") != Tag.TAG_INT) return null;
+        if (!wal.contains("total") || wal.getTagType("total") != Tag.TAG_LONG) return null;
+
+        ListTag items = (ListTag) wal.get("items");
+        if (!items.isEmpty() && items.getElementType() != Tag.TAG_COMPOUND) return null;
+
+        ItemStack[] snapshot = new ItemStack[totalSlots];
+        for (int i = 0; i < totalSlots; i++) snapshot[i] = ItemStack.EMPTY;
+
+        int decodedCount = 0;
+        long decodedTotal = 0L;
+        boolean[] seen = new boolean[totalSlots];
+        for (int i = 0; i < items.size(); i++) {
+            Tag elem = items.get(i);
+            if (!(elem instanceof CompoundTag entry)) return null;
+            if (!entry.contains("s") || entry.getTagType("s") != Tag.TAG_INT) return null;
+            if (!entry.contains("item") || entry.getTagType("item") != Tag.TAG_COMPOUND) return null;
+            int slot = entry.getInt("s");
+            if (slot < 0 || slot >= LEGACY_LARGE_SLOT_COUNT || slot >= totalSlots || seen[slot]) return null;
+            var parsedOpt = ItemStack.parse(registries, entry.getCompound("item"));
+            if (parsedOpt.isEmpty() || parsedOpt.get().isEmpty()) return null;
+            ItemStack st = parsedOpt.get();
+            seen[slot] = true;
+            snapshot[slot] = st;
+            decodedCount++;
+            decodedTotal += st.getCount();
+        }
+        if (decodedCount != wal.getInt("count") || decodedTotal != wal.getLong("total")) {
+            return null;
+        }
+        return snapshot;
+    }
+
+    /**
+     * Migrates a planting hatch's {@code seed_in} inventory from legacy circular slots ({@code 0..60})
+     * to canonical square slots ({@code 0..80}) via {@link #LEGACY_TO_SQUARE}.
+     */
+    public static MigrationResult migrateHatchInventoryIfNeeded(
+        @Nullable IItemHandlerModifiable storage,
+        @Nullable CompoundTag customData
+    ) {
+        return migrateHatchInventoryIfNeeded(storage, customData, null, null);
+    }
+
+    /**
+     * Full WAL-backed, per-slot verified, idempotent, fail-closed migration for planting hatch storage.
+     *
+     * <p>Strictly distinguishes missing keys from malformed NBT types (e.g. {@code layout_ver: 2b}
+     * fails closed without mutating NBT or moving items), persists a pre-migration WAL snapshot
+     * before modifying storage, verifies every target slot with {@link ItemStack#isSameItemSameComponents}
+     * and exact count, and retains the persisted WAL + lock whenever rollback also fails so subsequent
+     * retries recover losslessly once storage becomes writable again.</p>
+     */
+    public static MigrationResult migrateHatchInventoryIfNeeded(
+        @Nullable IItemHandlerModifiable storage,
+        @Nullable CompoundTag customData,
+        @Nullable HolderLookup.Provider registries,
+        @Nullable Consumer<CompoundTag> walPersister
+    ) {
+        return migrateHatchInventoryIfNeeded(storage, customData, registries, walPersister, null);
+    }
+
+    public static MigrationResult migrateHatchInventoryIfNeeded(
+        @Nullable IItemHandlerModifiable storage,
+        @Nullable CompoundTag customData,
+        @Nullable HolderLookup.Provider registries,
+        @Nullable Consumer<CompoundTag> walPersister,
+        @Nullable Consumer<String> errorLogger
+    ) {
+        Consumer<String> logErr = errorLogger != null ? errorLogger : msg -> CurvyMagicMod.LOGGER.error("{}", msg);
+        if (storage == null || customData == null) {
+            return MigrationResult.FAILED_CLOSED;
+        }
+        if (customData.contains(TAG_PLANTING_STATE)
+            && customData.getTagType(TAG_PLANTING_STATE) != Tag.TAG_COMPOUND) {
+            logErr.accept("Greenhouse planting hatch migration failed closed: " + TAG_PLANTING_STATE + " is not a CompoundTag");
+            return MigrationResult.FAILED_CLOSED;
+        }
+        CompoundTag cfg = customData.contains(TAG_PLANTING_STATE)
+            ? customData.getCompound(TAG_PLANTING_STATE)
+            : null;
+
+        if (cfg != null && cfg.contains(KEY_LAYOUT_VER) && cfg.getTagType(KEY_LAYOUT_VER) != Tag.TAG_INT) {
+            logErr.accept("Greenhouse planting hatch migration failed closed: " + KEY_LAYOUT_VER + " has invalid tag type " + cfg.getTagType(KEY_LAYOUT_VER));
+            return MigrationResult.FAILED_CLOSED;
+        }
+        if (cfg != null && cfg.contains(KEY_MIGRATION_LOCKED)
+            && cfg.getTagType(KEY_MIGRATION_LOCKED) != Tag.TAG_BYTE) {
+            logErr.accept("Greenhouse planting hatch migration failed closed: " + KEY_MIGRATION_LOCKED + " has invalid tag type " + cfg.getTagType(KEY_MIGRATION_LOCKED));
+            return MigrationResult.FAILED_CLOSED;
+        }
+
+        if (cfg != null && cfg.contains(KEY_MIGRATION_WAL)
+            && cfg.getTagType(KEY_MIGRATION_WAL) != Tag.TAG_COMPOUND) {
+            logErr.accept("Greenhouse planting hatch migration failed closed: " + KEY_MIGRATION_WAL + " has invalid tag type " + cfg.getTagType(KEY_MIGRATION_WAL));
+            return MigrationResult.FAILED_CLOSED;
+        }
+
+        int ver = (cfg != null && cfg.contains(KEY_LAYOUT_VER))
+            ? cfg.getInt(KEY_LAYOUT_VER)
+            : 0;
+        boolean hasWal = cfg != null && cfg.contains(KEY_MIGRATION_WAL);
+        boolean lockedFlag = cfg != null && cfg.contains(KEY_MIGRATION_LOCKED) && cfg.getBoolean(KEY_MIGRATION_LOCKED);
+
+        // 1. Strict version legality BEFORE any WAL recovery or migration
+        if (ver != 0 && ver != 1 && ver != LAYOUT_VERSION_SQUARE) {
+            logErr.accept("Greenhouse planting hatch migration failed closed: unsupported layout_ver=" + ver);
+            return MigrationResult.FAILED_CLOSED;
+        }
+        if (ver == LAYOUT_VERSION_SQUARE) {
+            if (hasWal || lockedFlag) {
+                logErr.accept("Greenhouse planting hatch failed closed: layout_ver=2 has unexpected lock=" + lockedFlag + " or wal=" + hasWal);
+                return MigrationResult.FAILED_CLOSED;
+            }
+            return MigrationResult.ALREADY_CURRENT;
+        }
+
+        // 2. Strict lock <-> WAL pairing check for v0/v1 (never unlock lock-without-WAL or recover WAL-without-lock)
+        if (hasWal != lockedFlag) {
+            logErr.accept("Greenhouse planting hatch migration failed closed: mismatched lock/WAL state (ver=" + ver + ", locked=" + lockedFlag + ", hasWal=" + hasWal + ")");
+            return MigrationResult.FAILED_CLOSED;
+        }
+
+        int totalSlots = storage.getSlots();
+        HolderLookup.Provider reg = resolveRegistries(registries);
+
+        // 3. Recovery path: resume ONLY from strictly paired lock + WAL on v0/v1, after verifying every live slot
+        if (hasWal) {
+            if (totalSlots < LARGE_SLOT_COUNT) {
+                logErr.accept("Greenhouse planting hatch WAL recovery failed closed: slot count " + totalSlots + " < " + LARGE_SLOT_COUNT);
+                return MigrationResult.FAILED_CLOSED;
+            }
+            ItemStack[] walSnapshot = decodeMigrationWal(cfg.getCompound(KEY_MIGRATION_WAL), totalSlots, reg);
+            if (walSnapshot == null) {
+                logErr.accept("Greenhouse planting hatch WAL recovery failed closed: corrupt WAL payload");
+                return MigrationResult.FAILED_CLOSED;
+            }
+            ItemStack[] walRemapped = buildRemappedArray(walSnapshot, totalSlots, logErr);
+            if (walRemapped == null) {
+                return MigrationResult.FAILED_CLOSED;
+            }
+            // Every live non-empty slot MUST match either the pre-migration WAL snapshot OR the target layout
+            // (any unrelated / newly injected item fails closed without touching storage or NBT!)
+            for (int i = 0; i < totalSlots; i++) {
+                ItemStack live = storage.getStackInSlot(i);
+                if (live == null || live.isEmpty()) continue;
+                boolean matchesPre = !walSnapshot[i].isEmpty() && matchesExactStack(live, walSnapshot[i]);
+                boolean matchesPost = !walRemapped[i].isEmpty() && matchesExactStack(live, walRemapped[i]);
+                if (!matchesPre && !matchesPost) {
+                    logErr.accept("Greenhouse planting hatch WAL recovery failed closed: unexpected live item " + live.getItem() + " in slot " + i + " not matching WAL snapshot or target");
+                    return MigrationResult.FAILED_CLOSED;
+                }
+            }
+            if (tryWriteAndVerifyAllSlots(storage, walRemapped, totalSlots, logErr)) {
+                CompoundTag nextCfg = cfg.copy();
+                nextCfg.remove(KEY_MIGRATION_WAL);
+                nextCfg.remove(KEY_MIGRATION_LOCKED);
+                nextCfg.putInt(KEY_LAYOUT_VER, LAYOUT_VERSION_SQUARE);
+                customData.put(TAG_PLANTING_STATE, nextCfg);
+                if (walPersister != null) {
+                    walPersister.accept(customData);
+                }
+                return MigrationResult.MIGRATED;
+            }
+            // Still failing: keep persisted WAL & lock intact so future retry recovers losslessly
+            return MigrationResult.FAILED_CLOSED;
+        }
+
+        if (totalSlots < LARGE_SLOT_COUNT) {
+            logErr.accept("Greenhouse planting hatch migration failed closed: slot count " + totalSlots + " < " + LARGE_SLOT_COUNT);
+            return MigrationResult.FAILED_CLOSED;
+        }
+        for (int i = LEGACY_LARGE_SLOT_COUNT; i < totalSlots; i++) {
+            ItemStack extra = storage.getStackInSlot(i);
+            if (extra != null && !extra.isEmpty()) {
+                logErr.accept("Greenhouse planting hatch migration failed closed: unexpected item in slot " + i + " before v2 migration");
+                return MigrationResult.FAILED_CLOSED;
+            }
+        }
+
+        ItemStack[] snapshot = new ItemStack[totalSlots];
+        int beforeNonEmpty = 0;
+        for (int i = 0; i < totalSlots; i++) {
+            ItemStack cur = storage.getStackInSlot(i);
+            snapshot[i] = (cur == null || cur.isEmpty()) ? ItemStack.EMPTY : cur.copy();
+            if (!snapshot[i].isEmpty()) beforeNonEmpty++;
+        }
+
+        if (beforeNonEmpty == 0) {
+            CompoundTag nextCfg = cfg == null ? new CompoundTag() : cfg.copy();
+            nextCfg.remove(KEY_MIGRATION_WAL);
+            nextCfg.remove(KEY_MIGRATION_LOCKED);
+            nextCfg.putInt(KEY_LAYOUT_VER, LAYOUT_VERSION_SQUARE);
+            customData.put(TAG_PLANTING_STATE, nextCfg);
+            if (walPersister != null) {
+                walPersister.accept(customData);
+            }
+            return MigrationResult.MIGRATED;
+        }
+
+        ItemStack[] remapped = buildRemappedArray(snapshot, totalSlots, logErr);
+        if (remapped == null) {
+            return MigrationResult.FAILED_CLOSED;
+        }
+
+        // Persist pre-migration WAL snapshot BEFORE touching any storage slot
+        CompoundTag prevCustomBackup = customData.copy();
+        CompoundTag walTag;
+        try {
+            walTag = encodeMigrationWal(snapshot, totalSlots, reg);
+            CompoundTag walCfg = cfg == null ? new CompoundTag() : cfg.copy();
+            walCfg.put(KEY_MIGRATION_WAL, walTag);
+            walCfg.putBoolean(KEY_MIGRATION_LOCKED, true);
+            customData.put(TAG_PLANTING_STATE, walCfg);
+            if (walPersister != null) {
+                walPersister.accept(customData);
+            }
+        } catch (RuntimeException walEx) {
+            logErr.accept("Greenhouse planting hatch WAL pre-write failed (" + walEx.getMessage() + "); aborting without mutating storage");
+            // Restore customData to exact pre-call state
+            customData.getAllKeys().clear();
+            for (String k : prevCustomBackup.getAllKeys()) {
+                Tag t = prevCustomBackup.get(k);
+                if (t != null) customData.put(k, t.copy());
+            }
+            return MigrationResult.FAILED_CLOSED;
+        }
+
+        if (tryWriteAndVerifyAllSlots(storage, remapped, totalSlots, logErr)) {
+            CompoundTag doneCfg = customData.getCompound(TAG_PLANTING_STATE).copy();
+            doneCfg.remove(KEY_MIGRATION_WAL);
+            doneCfg.remove(KEY_MIGRATION_LOCKED);
+            doneCfg.putInt(KEY_LAYOUT_VER, LAYOUT_VERSION_SQUARE);
+            customData.put(TAG_PLANTING_STATE, doneCfg);
+            if (walPersister != null) {
+                walPersister.accept(customData);
+            }
+            return MigrationResult.MIGRATED;
+        }
+
+        // Write or per-slot content verification failed: attempt full verified rollback
+        logErr.accept("Greenhouse planting hatch migration write/verify failed; attempting verified rollback");
+        boolean rollbackVerified = tryWriteAndVerifyAllSlots(storage, snapshot, totalSlots, logErr);
+        if (rollbackVerified) {
+            // Live inventory is verified identical to pre-migration snapshot; clear WAL, do NOT bump layout_ver
+            CompoundTag rolledBackCfg = cfg == null ? new CompoundTag() : cfg.copy();
+            rolledBackCfg.remove(KEY_MIGRATION_WAL);
+            rolledBackCfg.remove(KEY_MIGRATION_LOCKED);
+            if (cfg == null && rolledBackCfg.isEmpty()) {
+                customData.remove(TAG_PLANTING_STATE);
+            } else {
+                customData.put(TAG_PLANTING_STATE, rolledBackCfg);
+            }
+            if (walPersister != null) {
+                try {
+                    walPersister.accept(customData);
+                } catch (RuntimeException ignored) {
+                    // Best-effort clear after verified rollback
+                }
+            }
+        } else {
+            // Rollback ALSO failed: retain persisted WAL + lock so recovery restores exact snapshot once writable
+            logErr.accept("Greenhouse planting hatch rollback also failed; retaining persisted WAL & lock for future recovery");
+        }
+        return MigrationResult.FAILED_CLOSED;
+    }
+
+    @Nullable
+    private static ItemStack[] buildRemappedArray(
+        ItemStack[] snapshot,
+        int totalSlots,
+        Consumer<String> logErr
+    ) {
+        ItemStack[] remapped = new ItemStack[totalSlots];
+        for (int i = 0; i < totalSlots; i++) remapped[i] = ItemStack.EMPTY;
+        for (int oldIdx = 0; oldIdx < LEGACY_LARGE_SLOT_COUNT && oldIdx < totalSlots; oldIdx++) {
+            ItemStack st = snapshot[oldIdx];
+            if (st == null || st.isEmpty()) continue;
+            int newIdx = LEGACY_TO_SQUARE[oldIdx];
+            if (newIdx < 0 || newIdx >= LARGE_SLOT_COUNT || !remapped[newIdx].isEmpty()) {
+                logErr.accept("Greenhouse planting hatch migration failed closed: invalid/colliding target " + newIdx + " from " + oldIdx);
+                return null;
+            }
+            remapped[newIdx] = st.copy();
+        }
+        return remapped;
+    }
+
+    private static boolean tryWriteAndVerifyAllSlots(
+        IItemHandlerModifiable storage,
+        ItemStack[] target,
+        int totalSlots,
+        Consumer<String> logErr
+    ) {
+        try {
+            for (int i = 0; i < totalSlots; i++) {
+                storage.setStackInSlot(i, target[i].isEmpty() ? ItemStack.EMPTY : target[i].copy());
+            }
+            return verifyAllSlots(storage, target, totalSlots);
+        } catch (RuntimeException ex) {
+            logErr.accept("Greenhouse planting hatch slot write/verify exception: " + ex.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Migrates a greenhouse controller's persisted {@code cmnh_gh_tile_runs} list from legacy circular
+     * slot indices ({@code 0..60}) to canonical square indices ({@code 0..80}).
+     *
+     * <p>Strictly validates tag types and list element types (e.g. rejects {@code [5]} without
+     * overwriting or stamping {@code v2}) and leaves {@code customData} untouched on failure.</p>
+     */
+    public static MigrationResult migrateControllerRunsIfNeeded(@Nullable CompoundTag customData) {
+        return migrateControllerRunsIfNeeded(customData, null);
+    }
+
+    public static MigrationResult migrateControllerRunsIfNeeded(
+        @Nullable CompoundTag customData,
+        @Nullable Consumer<String> errorLogger
+    ) {
+        Consumer<String> logErr = errorLogger != null ? errorLogger : msg -> CurvyMagicMod.LOGGER.error("{}", msg);
+        if (customData == null) {
+            return MigrationResult.FAILED_CLOSED;
+        }
+        if (customData.contains(KEY_CTRL_LAYOUT_VER)
+            && customData.getTagType(KEY_CTRL_LAYOUT_VER) != Tag.TAG_INT) {
+            logErr.accept("Greenhouse controller run migration failed closed: " + KEY_CTRL_LAYOUT_VER + " has invalid tag type " + customData.getTagType(KEY_CTRL_LAYOUT_VER));
+            return MigrationResult.FAILED_CLOSED;
+        }
+        int ver = customData.contains(KEY_CTRL_LAYOUT_VER)
+            ? customData.getInt(KEY_CTRL_LAYOUT_VER)
+            : 0;
+        if (ver == LAYOUT_VERSION_SQUARE) {
+            if (!customData.contains(TAG_TILE_RUNS)) {
+                return MigrationResult.ALREADY_CURRENT;
+            }
+            if (customData.getTagType(TAG_TILE_RUNS) != Tag.TAG_LIST) {
+                logErr.accept("Greenhouse controller v2 run validation failed closed: " + TAG_TILE_RUNS + " is not a ListTag (type=" + customData.getTagType(TAG_TILE_RUNS) + ")");
+                return MigrationResult.FAILED_CLOSED;
+            }
+            Tag rawV2 = customData.get(TAG_TILE_RUNS);
+            if (!(rawV2 instanceof ListTag v2List)) {
+                return MigrationResult.FAILED_CLOSED;
+            }
+            if (!v2List.isEmpty() && v2List.getElementType() != Tag.TAG_COMPOUND) {
+                logErr.accept("Greenhouse controller v2 run validation failed closed: " + TAG_TILE_RUNS + " has non-compound element type " + v2List.getElementType());
+                return MigrationResult.FAILED_CLOSED;
+            }
+            boolean[] seenV2 = new boolean[LARGE_SLOT_COUNT];
+            for (int i = 0; i < v2List.size(); i++) {
+                Tag elem = v2List.get(i);
+                if (!(elem instanceof CompoundTag e)) {
+                    logErr.accept("Greenhouse controller v2 run validation failed closed: entry " + i + " is not a CompoundTag");
+                    return MigrationResult.FAILED_CLOSED;
+                }
+                if (!e.contains("s") || e.getTagType("s") != Tag.TAG_INT) {
+                    logErr.accept("Greenhouse controller v2 run validation failed closed: entry " + i + " missing int slot key 's'");
+                    return MigrationResult.FAILED_CLOSED;
+                }
+                if (!e.contains("id") || e.getTagType("id") != Tag.TAG_STRING
+                    || ResourceLocation.tryParse(e.getString("id")) == null) {
+                    logErr.accept("Greenhouse controller v2 run validation failed closed: entry " + i + " has invalid 'id'");
+                    return MigrationResult.FAILED_CLOSED;
+                }
+                if (e.contains("p") && e.getTagType("p") != Tag.TAG_INT) {
+                    logErr.accept("Greenhouse controller v2 run validation failed closed: entry " + i + " has non-int 'p'");
+                    return MigrationResult.FAILED_CLOSED;
+                }
+                if (e.contains("w") && e.getTagType("w") != Tag.TAG_BYTE) {
+                    logErr.accept("Greenhouse controller v2 run validation failed closed: entry " + i + " has non-byte 'w'");
+                    return MigrationResult.FAILED_CLOSED;
+                }
+                int slot = e.getInt("s");
+                if (slot < 0 || slot >= LARGE_SLOT_COUNT || seenV2[slot]) {
+                    logErr.accept("Greenhouse controller v2 run validation failed closed: invalid or duplicate slot " + slot);
+                    return MigrationResult.FAILED_CLOSED;
+                }
+                seenV2[slot] = true;
+            }
+            return MigrationResult.ALREADY_CURRENT;
+        }
+        if (ver != 0 && ver != 1) {
+            logErr.accept("Greenhouse controller run migration failed closed: unsupported cmnh_gh_layout_ver=" + ver);
+            return MigrationResult.FAILED_CLOSED;
+        }
+        if (!customData.contains(TAG_TILE_RUNS)) {
+            customData.putInt(KEY_CTRL_LAYOUT_VER, LAYOUT_VERSION_SQUARE);
+            return MigrationResult.MIGRATED;
+        }
+        if (customData.getTagType(TAG_TILE_RUNS) != Tag.TAG_LIST) {
+            logErr.accept("Greenhouse controller run migration failed closed: " + TAG_TILE_RUNS + " is not a ListTag (type=" + customData.getTagType(TAG_TILE_RUNS) + ")");
+            return MigrationResult.FAILED_CLOSED;
+        }
+        Tag rawTag = customData.get(TAG_TILE_RUNS);
+        if (!(rawTag instanceof ListTag oldList)) {
+            return MigrationResult.FAILED_CLOSED;
+        }
+        if (!oldList.isEmpty() && oldList.getElementType() != Tag.TAG_COMPOUND) {
+            logErr.accept("Greenhouse controller run migration failed closed: " + TAG_TILE_RUNS + " has non-compound element type " + oldList.getElementType());
+            return MigrationResult.FAILED_CLOSED;
+        }
+        boolean[] seenOld = new boolean[LEGACY_LARGE_SLOT_COUNT];
+        boolean[] seenNew = new boolean[LARGE_SLOT_COUNT];
+        ListTag newList = new ListTag();
+        for (int i = 0; i < oldList.size(); i++) {
+            Tag elem = oldList.get(i);
+            if (!(elem instanceof CompoundTag e)) {
+                logErr.accept("Greenhouse controller run migration failed closed: entry " + i + " is not a CompoundTag");
+                return MigrationResult.FAILED_CLOSED;
+            }
+            if (!e.contains("s") || e.getTagType("s") != Tag.TAG_INT) {
+                logErr.accept("Greenhouse controller run migration failed closed: entry " + i + " missing int slot key 's'");
+                return MigrationResult.FAILED_CLOSED;
+            }
+            if (!e.contains("id") || e.getTagType("id") != Tag.TAG_STRING
+                || ResourceLocation.tryParse(e.getString("id")) == null) {
+                logErr.accept("Greenhouse controller run migration failed closed: entry " + i + " has invalid 'id'");
+                return MigrationResult.FAILED_CLOSED;
+            }
+            if (e.contains("p") && e.getTagType("p") != Tag.TAG_INT) {
+                logErr.accept("Greenhouse controller run migration failed closed: entry " + i + " has non-int 'p'");
+                return MigrationResult.FAILED_CLOSED;
+            }
+            if (e.contains("w") && e.getTagType("w") != Tag.TAG_BYTE) {
+                logErr.accept("Greenhouse controller run migration failed closed: entry " + i + " has non-byte 'w'");
+                return MigrationResult.FAILED_CLOSED;
+            }
+            int oldSlot = e.getInt("s");
+            if (oldSlot < 0 || oldSlot >= LEGACY_LARGE_SLOT_COUNT || seenOld[oldSlot]) {
+                logErr.accept("Greenhouse controller run migration failed closed: invalid or duplicate legacy slot " + oldSlot);
+                return MigrationResult.FAILED_CLOSED;
+            }
+            int newSlot = LEGACY_TO_SQUARE[oldSlot];
+            if (newSlot < 0 || newSlot >= LARGE_SLOT_COUNT || seenNew[newSlot]) {
+                logErr.accept("Greenhouse controller run migration failed closed: invalid mapped slot " + newSlot + " from " + oldSlot);
+                return MigrationResult.FAILED_CLOSED;
+            }
+            seenOld[oldSlot] = true;
+            seenNew[newSlot] = true;
+            CompoundTag copied = e.copy();
+            copied.putInt("s", newSlot);
+            newList.add(copied);
+        }
+        customData.put(TAG_TILE_RUNS, newList);
+        customData.putInt(KEY_CTRL_LAYOUT_VER, LAYOUT_VERSION_SQUARE);
+        return MigrationResult.MIGRATED;
+    }
+
+    private static MigrationResult ensureHatchMigrated(MBDMachine hatch) {
+        GlobalPos gp = machineKey(hatch);
+        ITrait trait = hatch.getTraitByName("seed_in");
+        if (!(trait instanceof ItemSlotCapabilityTrait itemTrait) || itemTrait.storage == null) {
+            if (gp != null) RUNTIME_HATCH_FAILED_LOCKS.add(gp);
+            logMigrationFailureOnce(gp, "Greenhouse planting hatch migration failed closed: missing seed_in storage");
+            return MigrationResult.FAILED_CLOSED;
+        }
+        CompoundTag custom = hatch.getCustomData();
+        if (custom != null && custom.contains(TAG_PLANTING_STATE)
+            && custom.getTagType(TAG_PLANTING_STATE) == Tag.TAG_COMPOUND) {
+            CompoundTag cfg = custom.getCompound(TAG_PLANTING_STATE);
+            boolean hasWal = cfg.contains(KEY_MIGRATION_WAL);
+            boolean lockedBadOrTrue = cfg.contains(KEY_MIGRATION_LOCKED)
+                && (cfg.getTagType(KEY_MIGRATION_LOCKED) != Tag.TAG_BYTE || cfg.getBoolean(KEY_MIGRATION_LOCKED));
+            if (!hasWal && !lockedBadOrTrue
+                && cfg.contains(KEY_LAYOUT_VER)
+                && cfg.getTagType(KEY_LAYOUT_VER) == Tag.TAG_INT
+                && cfg.getInt(KEY_LAYOUT_VER) == LAYOUT_VERSION_SQUARE) {
+                if (gp != null) RUNTIME_HATCH_FAILED_LOCKS.remove(gp);
+                clearMigrationFailureLog(gp);
+                return MigrationResult.ALREADY_CURRENT;
+            }
+        }
+        CompoundTag working = custom == null ? new CompoundTag() : custom.copy();
+        HolderLookup.Provider reg = (hatch.getLevel() != null) ? hatch.getLevel().registryAccess() : null;
+        MigrationResult res = migrateHatchInventoryIfNeeded(
+            itemTrait.storage,
+            working,
+            reg,
+            persisted -> {
+                hatch.setCustomData(persisted.copy());
+                hatch.markDirty();
+            },
+            reason -> logMigrationFailureOnce(gp, reason)
+        );
+        if (res == MigrationResult.FAILED_CLOSED) {
+            if (gp != null) RUNTIME_HATCH_FAILED_LOCKS.add(gp);
+        } else {
+            if (gp != null) RUNTIME_HATCH_FAILED_LOCKS.remove(gp);
+            clearMigrationFailureLog(gp);
+            if (res == MigrationResult.MIGRATED) {
+                itemTrait.onContentsChanged();
+                hatch.markDirty();
+            }
+        }
+        return res;
+    }
+
+    private static MigrationResult ensureControllerMigrated(GlobalPos gp, MBDMultiblockMachine mb) {
+        CompoundTag custom = mb.getCustomData();
+        if (VERIFIED_CTRL_V2.contains(gp) && !RUNTIME_CTRL_FAILED_LOCKS.contains(gp)
+            && custom != null
+            && custom.contains(KEY_CTRL_LAYOUT_VER)
+            && custom.getTagType(KEY_CTRL_LAYOUT_VER) == Tag.TAG_INT
+            && custom.getInt(KEY_CTRL_LAYOUT_VER) == LAYOUT_VERSION_SQUARE) {
+            return MigrationResult.ALREADY_CURRENT;
+        }
+        CompoundTag working = custom == null ? new CompoundTag() : custom.copy();
+        MigrationResult res = validateAndTrackControllerMigration(gp, working);
+        if (res == MigrationResult.MIGRATED) {
+            mb.setCustomData(working);
+            mb.markDirty();
+            LIVE_CTX.remove(gp);
+        }
+        return res;
+    }
+
     private static void tickPlantingHatch(ServerLevel sl, MBDMachine hatch) {
+        if (ensureHatchMigrated(hatch) == MigrationResult.FAILED_CLOSED) {
+            return;
+        }
         int curTier = detectFormedGreenhouseTier(hatch);
         CompoundTag custom = hatch.getCustomData();
         CompoundTag prev = (custom != null && custom.contains(TAG_PLANTING_STATE, Tag.TAG_COMPOUND))
@@ -430,9 +1652,10 @@ public final class GreenhousePlantingManager {
         int nextLast = curTier > 0 ? curTier : prevLast;
 
         if (curTier != prevCur || nextLast != prevLast) {
-            CompoundTag cfg = new CompoundTag();
+            CompoundTag cfg = prev == null ? new CompoundTag() : prev.copy();
             cfg.putInt(KEY_CUR_TIER, curTier);
             cfg.putInt(KEY_LAST_TIER, nextLast);
+            cfg.putInt(KEY_LAYOUT_VER, LAYOUT_VERSION_SQUARE);
             CompoundTag copy = custom == null ? new CompoundTag() : custom.copy();
             copy.put(TAG_PLANTING_STATE, cfg);
             hatch.setCustomData(copy);
@@ -484,49 +1707,101 @@ public final class GreenhousePlantingManager {
         if (machine == null || ui == null) return;
         if (!HatchSideConfigManager.ID_PLANTING.equals(machine.getDefinition().id())) return;
 
+        final boolean isServer = machine.getLevel() instanceof ServerLevel;
+        boolean initialLocked;
+        if (isServer) {
+            MigrationResult mig = ensureHatchMigrated(machine);
+            initialLocked = (mig == MigrationResult.FAILED_CLOSED) || isHatchMigrationLocked(machine);
+        } else {
+            initialLocked = isHatchMigrationLocked(machine);
+        }
+
         final int[] stateRef = new int[] {
             isCurrentlyFormedWithGreenhouse(machine) ? 1 : 0,
-            resolveDisplayTier(machine)
+            resolveDisplayTier(machine),
+            initialLocked ? 1 : 0
         };
-        applyPlantingDiscLayout(ui, stateRef[0] == 1, stateRef[1]);
+
+        // Rebind every seed_in ItemSlot through a slot-guarded handler & SlotItemHandler.
+        // Because LDLib2 DataBindingBuilder only runs remoteSetter on the client, server-side
+        // suppliers MUST read live server state directly (never short-circuiting on stateRef[2])
+        // so recovery inside the same open UI window takes effect immediately.
+        ITrait seedTraitRaw = machine.getTraitByName("seed_in");
+        if (seedTraitRaw instanceof ItemSlotCapabilityTrait seedTrait && seedTrait.storage != null) {
+            IntSupplier limitSup = isServer
+                ? () -> allowedInsertSlotLimit(machine)
+                : () -> (stateRef[2] == 1) ? 0 : allowedInsertSlotLimit(machine);
+            BooleanSupplier lockSup = isServer
+                ? () -> isHatchMigrationLocked(machine)
+                : () -> (stateRef[2] == 1) || isHatchMigrationLocked(machine);
+            BooleanSupplier readySup = isServer
+                ? () -> ensureHatchReadyForMutation(machine)
+                : () -> (stateRef[2] != 1) && !isHatchMigrationLocked(machine);
+            IItemHandlerModifiable bounded = wrapPlantingItemHandler(limitSup, lockSup, readySup, seedTrait.storage);
+            for (TileSlot ts : TILE_SLOTS) {
+                final int slotIdx = ts.index();
+                ui.selectId("seed_in_" + slotIdx, ItemSlot.class).forEach(slot ->
+                    slot.bind(createGuardedPlantingSlot(bounded, slotIdx, limitSup, lockSup, readySup))
+                );
+            }
+        }
+
+        applyPlantingDiscLayout(ui, stateRef[0] == 1, stateRef[1], stateRef[2] == 1);
 
         ui.selectId("planting_hatch_ui_hint", Label.class).forEach(hintLbl -> {
             var packedSync = DataBindingBuilder.intValS2C(() -> {
+                boolean lockedNow = (machine.getLevel() instanceof ServerLevel)
+                    ? !ensureHatchReadyForMutation(machine)
+                    : isHatchMigrationLocked(machine);
+                int lockedBit = lockedNow ? 1 : 0;
                 int formedBit = detectFormedGreenhouseTier(machine) > 0 ? 1 : 0;
                 int dispTier = resolveDisplayTier(machine);
-                return (formedBit << 4) | (dispTier & 0xF);
+                return (lockedBit << 5) | (formedBit << 4) | (dispTier & 0xF);
             }).remoteSetter(packed -> {
+                int l = (packed >>> 5) & 1;
                 int f = (packed >>> 4) & 1;
                 int t = packed & 0xF;
-                if (f != stateRef[0] || t != stateRef[1]) {
+                if (l != stateRef[2] || f != stateRef[0] || t != stateRef[1]) {
+                    stateRef[2] = l;
                     stateRef[0] = f;
                     stateRef[1] = t;
-                    applyPlantingDiscLayout(ui, f == 1, t);
+                    applyPlantingDiscLayout(ui, f == 1, t, l == 1);
                 }
             }).build();
             hintLbl.addSyncValue(packedSync.getSyncValue());
             hintLbl.bindDataSource(SupplierDataSource.of(() ->
-                Component.literal(formatPlantingHint(stateRef[0] == 1, stateRef[1]))
+                Component.literal(formatPlantingHint(stateRef[0] == 1, stateRef[1], stateRef[2] == 1))
             ));
         });
     }
 
-    private static void applyPlantingDiscLayout(UI ui, boolean formed, int dispTier) {
+    public static String formatPlantingBanner(boolean locked) {
+        if (locked) {
+            return "§c种植仓迁移数据异常，已只读锁定并停止运行";
+        }
+        return "§7未接入成型的星穹温室";
+    }
+
+    private static void applyPlantingDiscLayout(UI ui, boolean formed, int dispTier, boolean locked) {
         int maxR = maxRadiusForTier(dispTier);
+        boolean showGrid = !locked && dispTier > 0;
         ui.selectId("planting_unformed_box").forEach(box ->
-            box.lss("display", dispTier <= 0 ? "flex" : "none", StyleOrigin.INLINE)
+            box.lss("display", showGrid ? "none" : "flex", StyleOrigin.INLINE)
+        );
+        ui.selectId("planting_unformed_lbl", Label.class).forEach(lbl ->
+            lbl.setText(Component.literal(formatPlantingBanner(locked)))
         );
         ui.selectId("planting_disc_panel").forEach(panel ->
-            panel.lss("display", dispTier > 0 ? "flex" : "none", StyleOrigin.INLINE)
+            panel.lss("display", showGrid ? "flex" : "none", StyleOrigin.INLINE)
         );
         for (int gy = -4; gy <= 4; gy++) {
-            boolean rowVis = dispTier > 0 && Math.abs(gy) <= maxR;
+            boolean rowVis = showGrid && Math.abs(gy) <= maxR;
             ui.selectId("planting_row_" + (gy + 4)).forEach(row ->
                 row.lss("display", rowVis ? "flex" : "none", StyleOrigin.INLINE)
             );
         }
         for (TileSlot ts : TILE_SLOTS) {
-            boolean slotVis = dispTier > 0 && ts.minGhTier() <= dispTier;
+            boolean slotVis = showGrid && ts.minGhTier() <= dispTier;
             ui.selectId("seed_in_" + ts.index(), ItemSlot.class).forEach(slot -> {
                 slot.lss("display", slotVis ? "flex" : "none", StyleOrigin.INLINE);
                 slot.setActive(slotVis);
@@ -534,14 +1809,17 @@ public final class GreenhousePlantingManager {
         }
     }
 
-    private static String formatPlantingHint(boolean formed, int dispTier) {
+    public static String formatPlantingHint(boolean formed, int dispTier, boolean locked) {
+        if (locked) {
+            return "§7修复异常存档数据后将自动恢复操作";
+        }
         if (dispTier <= 0) {
             return "§e装入星穹温室成型后自动展开槽位";
         }
         String tierLabel = switch (dispTier) {
-            case 1 -> "§a小型 21 格";
-            case 2 -> "§b中型 37 格";
-            default -> "§d大型 61 格";
+            case 1 -> "§a小型 25 格";
+            case 2 -> "§b中型 49 格";
+            default -> "§d大型 81 格";
         };
         if (!formed) {
             return tierLabel + " §7· §e温室未成型";
@@ -651,7 +1929,7 @@ public final class GreenhousePlantingManager {
                 minSoilTier = bestMin;
             }
 
-            int dur = Math.max(20, rec.duration > 0 ? rec.duration : 1200);
+            int dur = Math.max(20, rec.duration > 0 ? rec.duration : 600);
             return new CropRecipeSpec(
                 seedItem, seedId, outTemplate, baseOutCount,
                 waterMb, manaCost, sourceCost, fePerTick, dur, minSoilTier
@@ -768,6 +2046,15 @@ public final class GreenhousePlantingManager {
 
         ITrait seedTraitRaw = plantingHatch.getTraitByName("seed_in");
         if (!(seedTraitRaw instanceof ItemSlotCapabilityTrait seedTrait) || seedTrait.storage == null) {
+            setBulbLit(sl, bulbPos, bulbState, false);
+            setControllerWorkingState(mb, false);
+            LIVE_STATUS.put(gp, idleWithSoil);
+            GreenhouseVisualSync.syncTileVisuals(mb, false, List.of());
+            return;
+        }
+
+        if (ensureControllerMigrated(gp, mb) == MigrationResult.FAILED_CLOSED
+            || ensureHatchMigrated(plantingHatch) == MigrationResult.FAILED_CLOSED) {
             setBulbLit(sl, bulbPos, bulbState, false);
             setControllerWorkingState(mb, false);
             LIVE_STATUS.put(gp, idleWithSoil);
@@ -973,7 +2260,7 @@ public final class GreenhousePlantingManager {
         }
 
         GreenhouseVisualSync.syncTileVisuals(mb, anyActivelyGrowing && !tileVisuals.isEmpty(), tileVisuals);
-        if ((sl.getGameTime() % 40L) == 0L) {
+        if ((sl.getGameTime() % 40L) == 0L && !RUNTIME_CTRL_FAILED_LOCKS.contains(gp)) {
             saveRunContext(mb, ctx, activeSlots);
         }
     }
@@ -1154,6 +2441,7 @@ public final class GreenhousePlantingManager {
         CompoundTag custom = mb.getCustomData();
         CompoundTag copy = custom == null ? new CompoundTag() : custom.copy();
         copy.put(TAG_TILE_RUNS, list);
+        copy.putInt(KEY_CTRL_LAYOUT_VER, LAYOUT_VERSION_SQUARE);
         mb.setCustomData(copy);
     }
 }

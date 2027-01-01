@@ -1,0 +1,14 @@
+{
+  "block.cmnh.dimensional_ascension_station": "维度飞升基站控制器",
+  "cmnh.dimensional_ascension_station": "维度飞升基站",
+  "recipe_type.cmnh.dimensional_ascension_station": "维度飞升基站",
+  "item.cmnh.eye_the_nether": "熔心之眼",
+  "item.cmnh.eye_the_end": "寂星之眼",
+  "item.cmnh.eye_moon": "银弦之眼",
+  "item.cmnh.eye_mars": "赤砂之眼",
+  "item.cmnh.eye_venus": "灼冠之眼",
+  "item.cmnh.eye_mercury": "曙镜之眼",
+  "item.cmnh.eye_glacio": "霜冕之眼",
+  "death.attack.cmnh.dimensional_rift": "%1$s 被维度裂隙撕碎了",
+  "death.attack.cmnh.dimensional_rift_breach": "%1$s 强闯维度裂隙时连同火箭一同粉身碎骨"
+}

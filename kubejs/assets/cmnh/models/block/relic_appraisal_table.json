@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/relic_appraisal_table_side",
+    "north": "cmnh:block/relic_appraisal_table_front",
+    "south": "cmnh:block/relic_appraisal_table_back",
+    "east": "cmnh:block/relic_appraisal_table_side",
+    "west": "cmnh:block/relic_appraisal_table_side",
+    "up": "cmnh:block/relic_appraisal_table_top",
+    "down": "cmnh:block/relic_appraisal_table_bottom"
+  }
+}

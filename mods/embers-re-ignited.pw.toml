@@ -1,0 +1,16 @@
+name = "Embers Re-Ignited"
+filename = "embers-reignited-1.21.1-1.5.9.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "7e0f7b72f6c3516f28f3fc4b7539088c1ae320d557a0c80fb01dd80d5479ce504f4ff2a8bedf2a8f90bae9d8445baabe0fd887aef4afd61efa2d239fffcbf361"
+url = "https://cdn.modrinth.com/data/8znVCTxA/versions/2r51o0lC/embers-reignited-1.21.1-1.5.9.jar"
+
+[update]
+[update.curseforge]
+file-id = 9130942
+project-id = 1579725
+[update.modrinth]
+mod-id = "8znVCTxA"
+version = "2r51o0lC"

@@ -2,12 +2,456 @@
 
 《星之篇章：新视野》的独立权能拆分模组（`0.11.0` 起已彻底脱离 AE2）：把物品样本投入已成型的**奶豆核心**（`cmnh:naidou_controller`）写入**创造资源单元**，把权能卡写入**创造权能单元**，分别装入**圆墩墩奶龙核心**（承载资源与通用创造单元）与**肌肉奶龙核心**（承载创造权能单元）；玩家使用**权能绑定卡**授权，手持便携无线**权能终端**随时打开创造目录取用物品。
 
-- 版本：`0.12.3`
+- 版本：`0.19.10`
 - 环境：Minecraft `1.21.1`、NeoForge `21.1.268`、Re-Avaritia `1.4.5`、Curvy Pipes `1.15+`
 - 模组 ID：`simcreative`（统一承载 `simcreative:*` 与 `curvy_magic:*` 命名空间，并通过 NeoForge 官方 Jar-in-Jar 内嵌 `arcanegrid`）
-- 已打包文件：[build/libs/CMNHcore-0.12.3.jar](build/libs/CMNHcore-0.12.3.jar)
-- 贴图预览：[docs/texture_preview.png](docs/texture_preview.png)
+- 已打包文件：[build/libs/CMNHcore-0.19.10.jar](build/libs/CMNHcore-0.19.10.jar)
+- 贴图预览：[docs/texture_preview.png](docs/texture_preview.png) · [docs/rift_void_and_planets_preview.png](docs/rift_void_and_planets_preview.png)
 - 玩家指南：[GUIDE.md](GUIDE.md)
+
+## 0.19.10 变更
+
+- **W4 多配方共存诊断优先级收口（`SpaceMultiblockEngine` / `M24RegressionTest` Suite 8）**：
+  - `SpaceMultiblockEngine.tickEngine` 新增 `sawAuthInputsMatched`：在 W4 未授权状态下，仅当已匹配需授权配方原料或空载无匹配普通配方时才回报 `STATUS_AWAITING_AUTH`；当仓内已备齐普通三能浓缩配方原料但存在输出仓满或供电不足时，优先精确回报 `STATUS_OUTPUT_FULL` / `STATUS_POWER_PAUSED`，避免主控界面与 Jade 误导玩家去授权；
+  - `M24RegressionTest.java` 在 Suite 8 补齐普通输入仓放料+0 FE（返回 `STATUS_POWER_PAUSED`）、满输出仓（返回 `STATUS_OUTPUT_FULL`）与星砂放料未授权（返回 `STATUS_AWAITING_AUTH`）三组回归；`validate_jar.py` 同步升版至 `0.19.10`。
+
+## 0.19.9 变更
+
+- **方案 A 多维度星际多方块空载状态修复（`SpaceMultiblockEngine` / `M23` & `M24` 回归）**：
+  - `SpaceMultiblockEngine.tickEngine` 修复同一多方块挂载多个不同 `requiredDimension` 配方（如 `L2 月兔捣矿台` 覆盖月球/火星/金星/水星/霜原星五维）时的空载诊断逻辑：改为追踪 `sawMatchingDim`、`sawWrongDim` 与 `sawWrongDimInputMatched`，仅当当前维度无任何可执行配方或仓内投入了其他维度配方原料时才回报 `STATUS_WRONG_DIM`，避免在合法星球上空载误报“维度不符”；
+  - `M23RegressionTest.java` 新增多维度 `L2` 诊断与跨星加工回归，`M24RegressionTest.java` 新增 `W4` 授权四相星砂与非授权留样大宗配方共存且不污染 `W4ProductionLedger` / `05.20` 的回归测试；`validate_jar.py` 同步升版至 `0.19.9`。
+
+## 0.19.8 变更
+
+- **0.19.7 唯一 P2 压轴收口（零 discard `RENDERTYPE_BEACON_BEAM_SHADER` + `DefaultVertexFormat.BLOCK`）**：
+  - `DimensionalRiftRenderer.RiftRenderTypes.createPlanetTypes()` 将 5 个星球 `RenderType` 切换为原版无 `0.1` discard 阈值的 `RENDERTYPE_BEACON_BEAM_SHADER` 与 `DefaultVertexFormat.BLOCK`，并在 `emitClippedPlanetVertex` 链式补齐 `.setNormal(0.0f, 1.0f, 0.0f)`，彻底消除 `|h| = 0.803 -> 0.802`（`alpha 26 -> 25`）时的片元丢弃断层，实现 `[0.45, 2.25]` 全区间双侧丝滑淡出；
+  - `M11RegressionTest.java` 在 Suite 26f 新增全部 5 个星球 `RenderType` 的格式与 `RENDERTYPE_BEACON_BEAM_SHADER` 校验，并覆盖双侧 `±2.5, ±1.80, ±1.35, ±0.90, ±0.803(26), ±0.802(25), ±0.55(2), ±0.451(0), ±0.449(0)` 连续透明度验证；`validate_jar.py` 同步升版至 `0.19.8`。
+
+## 0.19.7 变更
+
+- **0.19.6 独立审计 1×P1 + 1×P2 精准清零（`DimensionalRiftRenderer` / Suite 26e–26f）**：
+  - **[P1] 彻底取消星球投影顶点 `±0.018` Y 偏移**：`emitPlanetPassForRift` 与 `emitClippedPlanetVertex` 严格落于 `AscensionGeometry.riftPlaneY(xOut, zOut)`（Pass 1A/1B/1C 均为 `COLOR_WRITE` 不写深度且按序 `endBatch`，零深度冲突），根治斜视角下屏幕射线反投影溢入相邻短列；
+  - **[P2] 双侧 `[0.45, 2.25]` 贴面平滑淡出**：`RIFT_PLANET_TYPES` 切换为 `TRANSLUCENT_TRANSPARENCY`，新增公开方法 `computePlanetGrazingAlpha(double hCam)` 以 smoothstep 在 `|hCam| ∈ [0.45, 2.25]` 区间平滑淡出至 0（`< 0.45` 不输出冗余顶点），彻底消除穿面硬切突跳；
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 在 Suite 26e 新增逐三角形屏幕射线反投影同列硬断言、新增 Suite 26f 覆盖双侧 7 档高度平滑单调渐隐，`validate_jar.py` 同步升版至 `0.19.7`。
+
+## 0.19.6 变更
+
+- **真传送门窗口内部 3D 方块星球（深空视差投影 + 72 列 Sutherland-Hodgman 严格裁切 + 移除外盒，`DimensionalRiftRenderer` / Suite 26e）**：
+  - `RIFT_PLANET_TYPES` 调整为 `NO_CULL` + `LEQUAL_DEPTH_TEST` + `COLOR_WRITE`、缓冲扩容至 `8192`，确保仰视与俯视双面可见且不干扰裂隙电弧与世界前景遮挡；
+  - 彻底移除 `emitCorePassForRift` 中星球半透明玻璃方盒外罩，保持极简原版 MC 方块星球悬浮于无尽末地门星空之中；
+  - `emitPlanetPassForRift` 升级为将 5 颗 3D 自转方块星球置于相机对侧深空（`D = 12` 格、半边长 `R = 2.6 * planetScale`），执行凸立方体背面剔除、透视校正射线投影到裂隙平面，并逐列进行 72 列 Sutherland-Hodgman 精确 2D 裁切与扇形三角化提交（严守仅沿 Y 微偏防 Z-fighting、零横向越界、贴面 `|hCam| < 0.45` 安全隐去）；
+  - `M11RegressionTest.java` 新增 9 参 `renderSingleRiftForTest` 重载与 Suite 26e，对全部 5 颗星球 × 4 视角验证 72 列零越界、真实背后窗口 3D 视差、双面可见与贴面安全护栏。
+
+## 0.19.5 变更
+
+- **裂隙动画时钟独立化（审计 P2 彻底收口）+ 极简硬边 MC 像素风定版（`DimensionalRiftRenderer` / 12 张贴图 / Suite 26d）**：
+  - **[P2] 独立连续动画时钟 `animTimeSec`**：`VisibleRift` 新增与 `serverStartTick` 完全解耦的连续时钟 `animTimeSec = (gameTime + partialTick) / 20.0`，并通过双精度取模纯辅助 `computePlanetSpinRadians`、`computePlanetBobOffsetY`、`wrapUnitDrift` 驱动 Pass 1B 空间视差漂移、Pass 1C 3D 星球升降与自转以及 Pass 1D 星球大气光晕壳，彻底消除 `OPENING→READY`、`READY→IGNITED_LOCKED`、`READY→CLOSING` 阶段切换时的视觉跳变与大 `gameTime` 浮点精度退化；开合几何、缝合与坍缩仍严格沿用阶段计时；
+  - **极简原版 MC 硬边像素风定版**：7 张维度空间视差贴图定版为 `16×16` 硬边大像素且 `RIFT_SPACE_OVERLAY_TYPES` 切换为无模糊近邻采样（`blur=false`、`x/12.0`、`z/12.0` 平铺尺度），5 张 `64×48` 粗像素方块星球贴图搭配 1:1:1 等距预览；
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 在 Suite 26 新增 26d 捕获渲染顶点校验三组跨阶段切换连续性与大时钟精度，`validate_jar.py` 同步更新 7 张空间贴图 `16×16` 尺寸校验并升版至 `0.19.5`。
+
+## 0.19.4 变更
+
+- **裂隙末地门无尽虚空 + 7 维度空间视差 + 5 星球 3D 自转方块星球（`DimensionalRiftRenderer` / 12 张效果贴图）**：
+  - 彻底移除造成 72 列泥棕竖纹的旧逐列左右渐变 `emitQuad` 渲染路径，新增复用原版 `RENDERTYPE_END_PORTAL_SHADER` + `TheEndPortalRenderer.END_SKY_LOCATION` / `END_PORTAL_LOCATION` 的无深度写入双面专用 `RIFT_VOID_PORTAL_TYPE`（`NO_CULL` + `LEQUAL_DEPTH_TEST` + `COLOR_WRITE`，复用原版 End Portal 着色器与标准多纹理状态（实屏效果待双端客户端实测）），仰视与俯视均呈现无缝无尽末地门深空虚空；
+  - 新增 7 张 `64×64` 无缝维度空间视差贴图（`assets/cmnh/textures/effect/rift_void_{nether,end,moon,mars,venus,mercury,glacio}.png`）与 7 个专用 `RIFT_SPACE_OVERLAY_TYPES`，按局部 `(x, z)` 连续 UV 与相机视角视差无缝叠加（下界/末地双层深度视差、五星球轻薄星云视差，彻底零列缝）；
+  - 新增 5 张 `64×48`（6 面 `16×16` 展开）原版像素风星球贴图（`rift_planet_{moon,mars,venus,mercury,glacio}.png`）与 5 个不透明真 3D 深度写入 `RIFT_PLANET_TYPES`：月球/火星/金星/水星/霜原星裂隙开启（`openFrac > 0.08`）后于裂口中央悬浮缓慢自转且带轴倾角与柔和大气光晕壳的 3D 方块星球，关闭/缝合归零态不残留，下界/末地保持纯异界空间无星球；
+  - 新增 `DimensionalRiftRenderer.dryRunLayerBreakdown` 分层离线检验接口与 `simcreative/docs/rift_void_and_planets_preview.png` 预览拼图。
+- **前坛 8 基座无序多重集匹配与 JEI 同料合槽（`AscensionConstants` / `AscensionStationService` / KubeJS）**：
+  - `AscensionConstants.matchesUnorderedRing` 统一驱动 `matchAltarRecipe`、`findRecipeByIngredients` 与 `tickAltarCrafting` 完成扣料，9 条前坛配方支持 8 基座任意顺序摆放且原子扣料；
+  - `dimensional_ascension_station.js` 的 `emitAltarJeiRecipe` 将相同基座材料合并为堆叠数量槽位（如 `2x 黑曜石`），`mbd2_jei_ui.js` 对 `cmnh:dimensional_ascension_eye` 与 `bm_*` 同步自动隐藏多余空槽与空行，移除全部 JEI 文案中的“顺时针”字样；
+  - `M11RegressionTest.java` 与 `validate_jar.py` 同步补强 12 张贴图校验、分层干跑与无序多重集回归。
+
+## 0.19.3 变更
+
+- **0.19.2 终审最后 2 项收口（1×P1 + 1×P2）+ JEI 宽裕精修**：
+  - **[P1] 维持缓冲与失稳等级严格读取真实维持余量（`AscensionStationService`）**：`getJadeInfo` 与右键主控状态提示 `formatReadyRiftStatusMessage` 统一改回基于 `computeEquivalentBufferTicks` 展示真实维持缓冲与失稳等级（与每刻实扣与 S2C 裂隙同步 100% 一致），同时保留 `evaluateLaunchEnergyReadiness` 驱动点火资格、状态文案（`补足本班航费中`/`缓冲补能中`/`补足护盾魔源中`）与分母，消除续班补眼后维持缓冲突降 `0.0s`/等级 3 的错报。
+  - **[P2] 分离暂缓开裂/重载冷却与接触警示清理（`AscensionStationService`）**：新增独立 `DEFER_WARN_TICKS` 与 `shouldEmitDeferWarning`、`clearStationHazardTracking`、`clearStationDeferWarnings`，非活跃刻（`CHARGING`/`IDLE`/`EYE_LOADED`）仅清接触警示而不清暂缓冷却，65 刻连续暂缓严格仅触发 2 次（60t 节流）。
+  - **JEI 宽裕精修（`dimensional_ascension_station.js` / `mbd2_jei_ui.js`）**：`lbl_jei_note_2` 收紧为 `§d护盾魔源 I-IV 100/1.8K/4.8K/16K`（实宽 `158px <= 170px`，留足 `12px` 边距）。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 25 完整覆盖上述 2 项，`validate_jar.py` 同步升版校验至 `0.19.3`。
+
+## 0.19.2 变更
+
+- **0.19.1 复审最后 4 项收口（2×P1 + 2×P2）**：
+  - **[P1-1] 蓝图精确推导区块覆盖（`AscensionStationService`）**：移除硬编码 `-15..18` / `-23..24` 范围，新增 `computeRequiredChunkKeys` 严格按 `StageBlueprint` 原点与尺寸并集发射台、净空区、主控与已认领仓口推导覆盖区块，四朝向（含 `NORTH` `lz=25`）全纳入且反侧零多算。
+  - **[P1-2] 续班发射就绪度同源统一与 UI/文案对齐（`AscensionStationService` / `AscensionFlightService` / KubeJS）**：新增只读 `LaunchEnergyReadiness` 与 `evaluateLaunchEnergyReadiness` 供点火门控、续班补眼提示与 Jade 共享，消除续班缺航费/缺护盾魔源时的误报；JEI 航线第 2 行与 Jade 明确展示按阶护盾魔源 `I:100 II:1.8K III:4.8K IV:16K`。
+  - **[P2-3] 缓冲秒数 0.1s 向下截断与冻结倒计时暂停（`AscensionStationService`）**：新增 `floorBufferSecondsTenth` / `formatBufferSecondsFloor`（`399t -> 19.9s`、`400t -> 20.0s`），冻结或重载暂缓恢复时 Jade 倒计时暂停并明确提示 `等待区块加载` / `等待附近玩家离开`。
+  - **[P2-4] 玩家+基站组合键生产限频路径（`AscensionStationService`）**：新增 `evaluateHazardProximityWarning` 按 `playerUuid@ctrlPos` 独立追踪进入/离开与声音重响，消除多玩家遮蔽与跨站串扰。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 对齐 Suite 23b/23d 并新增 Suite 24 完整覆盖上述 4 项，`validate_jar.py` 同步升版校验至 `0.19.2`。
+
+## 0.19.1 变更
+
+- **0.19.0 审计返工全面清零（1×P0 + 3×P1 + 1×P2）**：
+  - **[P0] 持续供能满 400t 缓冲 + 无外供 35s 预充 + 续班（`AscensionStationService`）**：抽离 `computePeriodicEnergyTargets`，开裂前预充上限提升至单程航费 + 35s（700t）维持（开裂触发仍为单程 + 400t），活跃维持期目标增加当刻待扣增量 `nextDelta`，同刻扣后净余额精准达 400t（`20.0s`），断供 1 刻立即跌破 400t 拦截点火，首班飞走后自动补齐未预留航费支持无等待续班。
+  - **[P1-2] 消除 `Long.MIN_VALUE` 溢出导致首次预警失效（`AscensionStationService`）**：新增无溢出节流 `shouldEmitThrottledWarning`，替换开裂暂缓、6 格动作栏警示、入界警示音与心跳同步的全部 `Long.MIN_VALUE` 哨兵。
+  - **[P1-3] 部分区块卸载冻结、绝对时钟补偿与重载 6 格安全复核（`AscensionLedgerData` / `AscensionStationService`）**：持久化 `StationRecord.lastActiveTick`，新增 `areStructureChunksLoaded` 与 `computeUnloadFreezeAdjustedStartTick`，活跃无航次基站遇部分区块未载齐时静默冻结不误判损毁；重全后平滑顺延 `phaseStartTick`，若 6 格内有生存/冒险玩家则暂缓恢复并限频提示离开。
+  - **[P1-4] JEI 航线两行防溢出与按箭阶护盾费 + Jade 分母/状态/小数统一（`dimensional_ascension_station.js` / `mbd2_jei_ui.js` / `AscensionStationService`）**：JEI 航线卡拆为 `lbl_jei_note`（单程与每分维持）+ `lbl_jei_note_2`（按实际箭阶 `100/1.8K/4.8K/16K`）；Jade 进度分母严格对齐含 400t 缓冲门槛、`READY` 缓冲不足报 `缓冲补能中`、维持缓冲秒数统一 `toFixed(1) + 's'`。
+  - **[P2-5] 护盾同状态心跳不重播闭合动画（`AscensionFlightService` / `AscensionNetwork`）**：服务端 `resolveRocketShieldStartTick` 与客户端 `applyClientRocketShieldSync` 双端保留同状态 `serverStartTick`，仅状态切换时重置。
+  - **回归与校验同步**：`M11RegressionTest.java` 新增 Suite 23 完整覆盖上述 5 项修复，`validate_jar.py` 同步升版校验至 `0.19.1`。
+
+## 0.19.0 变更
+
+- **11.3 R7 维度裂隙与火箭护盾大版本（模块 A–E 全面交付）**：
+  - **模块 A（4 阶星穹输入总成 + 逐刻补能 + P2 中文提示）**：维度飞升基站 `P` 仓口白名单由 12 项扩容至 16 项，原生接入 4 阶星穹输入总成（单台即同时满足能量/魔力/魔源三仓且单物理坐标独占，三通道独立读取原生 `energy_in`/`mana_in`/`source_in` trait 绝不触碰通用物品/流体槽）；`onServerTickPost` 将补能与 5 刻结构复查解耦为逐刻补能并解除活跃阶段拦截；预检与缺块状态提示全面中文化，零英文内部注册名。
+  - **模块 B（11.3 R7 裂隙时序、精确维持、20s 缓冲坍缩、常开多班与 72 列裸触/强闯）**：展开升级为 300 刻、常开稳态无固定关窗上限（`WINDOW_TICKS=0`）、正常缝合 100 刻、断供急坍缩 20 刻（前 16 刻判伤/后 4 刻无伤余辉）；新增按航线模 1200 精确整数维持账本（任意 `k` 刻和严格等于 `ceil(k*perTrip/1200)`、零溢出、与航费/护盾挂账严格隔离）、20 秒（400 刻）满缓冲门槛与 10s/5s 失稳分级；共享 72 列方块断口几何驱动服务端连续扫掠裸触致死（`cmnh:dimensional_rift` 保留图腾/无敌/复苏保命并安全退回）与 6 格限频预警；新增空眼禁飞、满缓冲门槛、4 阶护盾激活魔源幂等扣费（`[100, 1800, 4800, 16000]`）与已确认低阶强闯爆毁结算（`cmnh:dimensional_rift_breach` 独立致死、毁箭失油、十槽货物进出发残骸、持续供能保持常开）。
+  - **模块 C（11.3 R7 裂隙仪式与 4 阶火箭魔法力场护盾渲染）**：`DimensionalRiftSpec`/`DimensionalRiftRenderer` 同源接入 72 列直角台阶暗星海黑面、15 秒引弧/生长/蓄力/睁眼仪式、四主束+双翼 3 股绞合光丝与 24 刻方形脉冲块、100 刻起缝/交叉缝针与 20 刻急坍缩、缺眼熄灭与低粒子保留核心结构；新增 `RocketShieldRenderer`（独立固定缓冲）渲染 4 阶对应配色力场方片外壳、底部 1–4 层棱形亮带、近裂面分叉电弧、足阶穿面退隐与强闯过载/12 刻爆裂。
+  - **模块 D（4 阶魔法力场护盾物品、Plan C 配方、NASA Mixin 加固与禁学）**：新增 `kubejs:magic_field_shield_1..4` 物品/贴图生成脚本/模型/双语汉化与 Plan C 配方，5 条火箭总装入口全部接入对应护盾（NASA 1–4 阶槽 3 替换），`AdAstraNasaWorkbenchMixin` 加固 14 槽全扣料与护盾校验，`unit_tiers.json` 将 4 阶护盾与 1–4 阶火箭纳入禁学清单，JEI 航线页与 Jade 同步展示维持与护盾激活魔源。
+  - **模块 E（星穹温室效率 ×2 与产物 ×2）**：全部星穹温室配方（神秘农业、28 种常规作物、3 种血魔法灵植）基准周期由 `1200t`（60s）减半至 `600t`（30s）且基础产物全部翻倍，`GreenhousePlantingManager` 默认回退工时与 JEI 占位同步至 `600t`/`30.0s`。
+  - **回归与校验同步**：`M11RegressionTest.java` 新增 Suite 20–22 全面覆盖模块 A–C 核心不变量，`validate_jar.py` 同步升版校验至 `0.19.0` 并新增 11.3 伤害类型/标签、`RocketShieldRenderer.class`、双语死亡消息与最新蓝图/特效 SHA-256 校验。
+
+## 0.18.13 变更
+
+- **0.18.12 复审最后 4 项（2×P0 + 2×P1）+ Mixin 范围收紧精准清零**：
+  - **P0-1 Rhino 重载消歧（`Mbd2ShapeInfoBridge`）**：将变参重载收口为私有 `createDisabledRecipeLogicSettingsMulti`，保留 `createDisabledRecipeLogicSettings(ResourceLocation, ResourceLocation)` 为全类唯一公开同名方法并清理未使用的 `java.util.Collection` 导入，彻底消除 KubeJS/Rhino 重载歧义报错。
+  - **P0-2 全计划写入范围跨站防误毁与不兼容保留位预检（`AscensionStationService`）**：`liveProbe.isClaimedByOtherStation` 同步识别其他未毁主控坐标与 `cmnh:dimensional_ascension_station` 方块；`validateCreativeOuterPreflight` 对全部计划体素（含实体块、仓位、净空 `airClear`）与 9 格发射台无条件校验跨站冲突，同时拦截不兼容受保护方块（`PROTECTED_CONFLICT`），0 格写入阻断防半建与跨站误毁。
+  - **P1-3 临界高度与 `AscensionGeometry.isValidOriginHeight` 彻底统一（`AscensionStationService`）**：`CreativePreflightProbe` 新增 `minBuildHeight()` / `maxBuildHeight()`，与 `origin.above(SAFETY_MARGIN_Y)` 共同纳入预检，主控 `Y=292`（`O+31=320`）在动工前即被 `OUT_OF_BOUNDS` 拒绝、`Y=291` 正常通过。
+  - **P1-4 已有仓口分配顺序修正 + 容量预检 + 失败提示全中文化（`AscensionStationService`）**：新增 `OuterHatchAllocation` 与 `planMissingOuterHatches`，写入循环优先落实缺失仓口分配（不再被既有 `polished_deepslate` 跳过）且在 27 仓口全满无空闲时提前以 `INSUFFICIENT_PORT_CAPACITY` 拒绝；新增 `formatStructureFailureForPlayer` 将全部结构校验失败原因映射为纯中文提示。
+  - **P2 Mixin 精准收紧（`Mbd2MachineDefinitionMixin`）**：仅对 `cmnh:dimensional_ascension_station` + `cmnh:dimensional_ascension_eye` 生效，绝不影响其他任何 MBD2 机器定义。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 19 全量覆盖上述 5 项，`validate_jar.py` 同步升版校验至 `0.18.13`。
+
+## 0.18.12 变更
+
+- **0.18.11 复核四项阻断精准清零（2×P0 + 2×P1）**：
+  - **P0-1 创造 `MULTIBLOCK_BUILDER` 首击达成 `Stage.INNER` + 二击升级 `Stage.OUTER`（`AscensionStationService`）**：新增 `isInnerShellBuilt` 与 `PENDING_CREATIVE_INNER_HATCH_FILLS` 同刻/次刻后置补仓队列，创造首击放行 MBD2 原生内台建造后自动补齐缺失的能量/魔力/魔源默认三仓（绝不覆盖既有合法仓口），实达 `Stage.INNER`；二击普通/潜行右键直接识别内壳或成型态并升级至 `Stage.OUTER`。
+  - **P0-2 创造完整体建造全范围原子预检 + 终态实测核验（`AscensionStationService`）**：新增 `validateCreativeOuterPreflight`，在写入世界任何 1 格前全量核验世界建筑高度、所有计划体素与完整 9 格发射台不可破坏方块/基岩、领地交互权及多基站独占冲突，任一违例即 0 格写入阻断；写入后仅当实测 `Stage.OUTER` 成型且零冲突才提示成功。
+  - **P1-1 副手工具流转 + 严格校验 `MBDGadgetsItem.Mode.MULTIBLOCK_BUILDER`（`AscensionStationService`）**：新增 `isMbdGadgetMultiblockBuilderMode`（默认 `RECIPE_DEBUGGER` 模式即使创造+潜行亦严格放行绝不触发建造）与 `shouldYieldMainHandToOffhandGadget`（主手持非维度之眼物品+副手持工具时主手不取消、顺利流转至副手执行）。
+  - **P1-2 修复 `cmnh:dimensional_ascension_eye` JEI 图标、主控催化与客户端零脚本报错（`Mbd2ShapeInfoBridge` / `Mbd2MachineDefinitionMixin` / `PortalTransformJeiPlugin` / `dimensional_ascension_station.js` / `mbd2_jei_ui.js`）**：彻底移除 `mbd2_jei_ui.js` 对未知事件 `RecipeViewerEvents.registerCatalysts` / `JEIEvents.addRecipeCatalysts` 的调用；通过 `Mbd2ShapeInfoBridge.createDisabledRecipeLogicSettings` 写入 MBD2 原生 `additionalRecipeLogics`（全程 `enable=false` 不启用 MBD2 运行期配方逻辑）并配合 `Mbd2MachineDefinitionMixin` 使 `MBDMachineDefinition#runsRecipeType(eyeRt)` 返回 `true`，由 MBD2 原生 `MBDRecipeTypeCategory` 自动完成制眼页主控图标（非屏障）与主控催化注册，同时保留 `PortalTransformJeiPlugin` 去重兜底。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 18 全覆盖四项阻断回归，`validate_jar.py` 同步升版校验至 `0.18.12`。
+
+## 0.18.11 变更
+
+- **实机修单：维度飞升基站 `mbd2:mbd_gadgets` 放行与完整体一键补建 + JEI UI 主题防溢出加固**：
+  - **P0 `mbd2:mbd_gadgets` 放行与创造模式完整体一键补建（`AscensionStationService`）**：`onRightClickBlock` 识别主/副手 `mbd2:mbd_gadgets`，经 `evaluateMbdGadgetRightClick` 对生存模式及创造模式未潜行且内台未成型情形完全放行 MBD2 原生预览与 17×6×34 内台一键建造，对创造模式潜行或内台已成型情形执行服务端 `planCreativeOuterBuild` / `buildCreativeOuterStation` 按四朝向一键补建 45×18×48 完整体（保留基岩、既有仓口、基座与发射台，并自动触发原生 3×3 发射台展开与复核）。
+  - **P1 JEI 主题双保险防撑爆与金色中心框（`CmnhModernUITheme`）**：严格限定 `isRecipeUI` 与 `cmnh:*`，锁定 JEI `FluidSlot` 为 `18×18` 方形槽防 LDLib2 `18×54` 默认液罐撑爆；统一居中防溢出 `lbl_jei_*`/`lbl_altar_*` 与左对齐防越界 `lbl_route_*` 标签；为 `cmnh:dimensional_ascension_eye` 与 `cmnh:dimensional_ascension_station` 的中心槽 `@item_import_0` 套用 `GTL_SLOT_GOLD_RING` 金色内框。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 17 覆盖 `evaluateMbdGadgetRightClick` 全真值表与四朝向 `planCreativeOuterBuild` 完整体成型/基岩保护/既有仓口保留回归，`validate_jar.py` 同步升版校验至 `0.18.11`。
+
+## 0.18.10 变更
+
+- **11.2 维度飞升基站 QA P0 双阶段强类型预览桥接 + 十审 2 项微 P2 收口**：
+  - **QA P0 强类型双阶段预览工厂（`Mbd2ShapeInfoBridge` / `dimensional_ascension_station.js`）**：新增 `Mbd2ShapeInfoBridge.dualPreviewFactory(...)`，严格通过 `list.toArray(new MultiblockShapeInfo[0])` 返回强类型 `MultiblockShapeInfo[]`（支持单侧异常优雅回退单元素强类型数组与非空缓存），移除 KubeJS 启动脚本中 Rhino `ArrayList.toArray` 回调，彻底修复 JEI 3D 预览与一键建造 `ClassCastException`。
+  - **微 P2-1 未追踪火箭 `tick HEAD` `O(1)` 索引短路（`AscensionLedgerData` / `AscensionFlightService`）**：新增 `unsettledVoyageByRocketUuid` 内存索引并在 `load`/`registerVoyage`/`transitionVoyage`/`markCargoHandedOverOnce`/`recordPostIgnitionFuel` 等状态点同步维护，`findLatestUnsettledVoyageByRocket` 改为 `O(1)` 直查消除对全部历史航次的线性扫描。
+  - **微 P2-2 无绑定火箭 `Y >= 500` 空爆清理燃油追踪缓存（`AscensionFlightService`）**：新增 `clearRocketFuelTrackingCaches` 统一清理 `POST_IGNITION_FUEL_BY_ROCKET` 与 `LAST_NATIVE_BURN_TICK_BY_ROCKET`，并接入 `detonateRocketNonDestructive` 与无绑定高空/喉道空爆终止路径，确保零内存残留。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 16 覆盖 `dualPreviewFactory` 强类型与异常回退、1,050 条历史航次下 `O(1)` 未结索引短路及无绑定空爆缓存清理，`validate_jar.py` 同步升版校验至 `0.18.10`。
+
+## 0.18.9 变更
+
+- **11.2 维度飞升基站十轮单点收口（P1 原生倒计时槽位合法补油/取油/换油同步更新可信油量）**：
+  - **原生 `Rocket#tick()` 槽位 0↔1 合法转液追踪（`AdAstraRocketMixin` / `AscensionFlightService`）**：在 `Rocket#tick()` 的 `HEAD`/`RETURN` 注入轻量化快照 `captureRocketTickFuelHead` / `onRocketTickFuelReturn`（防御性拷贝槽 0、槽 1，空槽且未追踪时直接零开销跳过），并在同一 tick 内发生 `consumeFuel(false)` 时自动以扣后油量为基线；仅当 `slotsChanged == true`（真实发生原生槽位 0↔1 双向转液）且处于点火后追踪态时，经 `applyNativeSlotFluidTransfer` 更新航次持久化可信油量（完整支持补油 `0→1000` / `2000→3000`、空桶取油 `2000→1000` / `1000→0` 与归零后换油种 `0→1000 cryo_fuel`）并同步 `ad_astra:fluids` 持久化附件；未发生槽位转液的旧存档回弹高值仍由 `reconcilePostBurnFuel` 严格拦截。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 15 全量覆盖满箱预放第 4 桶普通油/高效油合法补油、空桶取油、归零换油种、无转液回弹拦截与单次领取幂等，`validate_jar.py` 同步升版校验至 `0.18.9`。
+
+## 0.18.8 变更
+
+- **11.2 维度飞升基站九轮压轴单点收口（P1 原生扣油同步持久化油箱 + 航次记录扣后实值防冷启回弹）**：
+  - **原生扣油后同步持久化油箱（`AdAstraRocketMixin` / `AscensionFlightService`）**：在 `Rocket#consumeFuel(boolean)` 的 `@At("RETURN")` 注入回调 `AscensionFlightService.onRocketNativeFuelConsumed`，实时读取扣后较小非负余油（`0 mB` 作为一等有效值），同步通知原生流体容器、排清能力差值并经 NeoForge 公共 `ATTACHMENT_TYPES` 同步 `ad_astra:fluids` 持久化附件（`0 mB` 清除附件，`> 0 mB` 通过 `patchSerializedFluidAttachmentTag` 递归更新并写回），彻底消除停服 `.mca` 残留旧油量；同时修复 `readRocketFuelInfoReadOnly` 在实时油箱为 `0 mB` 时误回退读旧实体 NBT 的问题。
+  - **航次持久化扣后实值与冷启防回弹对账（`AscensionLedgerData` / `AscensionFlightService`）**：`VoyageRecord` 新增持久化 `postIgnitionFuelRecorded`、`postIgnitionFuelFluidId`、`postIgnitionFuelMb` 字段及 `recordPostIgnitionFuel` / `findLatestUnsettledVoyageByRocket`；新增 `reconcilePostBurnFuel` 防回弹对账并接入当场源世界回收、迟到实箭拦截与喉道穿面封存，确保普通油 `3000 → 0 mB` 与高效油 `3000 → 2000 mB` 跨冷重启均严防回弹且不二次扣费。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 14 覆盖普通油/高效油冷启防回弹、合法降油保留、NeoForge/Botarium 序列化油箱补丁与单次领取幂等，`validate_jar.py` 同步升版校验至 `0.18.8`。
+
+## 0.18.7 变更
+
+- **11.2 维度飞升基站八轮唯一单点收口（P0 破站迟到源箭持久化待回收拦截）**：
+  - **持久化待回收账本与火箭 UUID 独立索引（`AscensionLedgerData` / `AscensionStationService`）**：`VoyageRecord` 新增并持久化 `pendingSourceRocketRecovery`（`"PendingSourceRocketRecovery"`），`AscensionLedgerData` 维护 `load` 自动重建的 `pendingRecoveryByRocketUuid` 索引并提供 `markPendingSourceRocketRecovery`、`clearPendingSourceRocketRecovery`、`findPendingSourceRecoveryByRocket` 与 `getPendingSourceRecoveryVoyages`，完全独立于已毁基站与原址新建基站；`settleBrokenStationRecord` 对破站时尚未完成实箭回收的 `IGNITED` 航次同步保底挂起待回收。
+  - **分离当场实箭回收与延迟待回收 + 三重迟到实箭优先拦截（`AscensionFlightService`）**：`abortAndSafelyRecoverInSourceWorld` 严格区分实体已加载当场回收与实体未加载转入 `pendingSourceRocketRecovery`（未加载时绝不按快照发待领货、绝不误报已安全回收，通过 `formatDeferredSourceRecoveryNotice` 准确告知玩家待区块加载自动安全回收且保持离线 0 票）；新增 `tryInterceptPendingSourceRecovery` 接入 `onEntityJoinLevel` 最前端（早于 `loadedFromDisk()` 过滤并取消加入）、`onRocketFlightTick` 最前端（早于常规飞行与 Y500 无证空爆）及 `onServerTickPost` 轻量兜底巡检 `reconcilePendingSourceRecoveries`（零离线区块票，仅原主在线且源点 3×3 自然实体加载连续 2 刻无箭才安全结案），捕获后唯一交付/待领给 `voyage.riderUuid` 并输出 `formatLateSourceRecoveryCompletedNotice`。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 13 全链路覆盖冷重启破站实体晚到拦截、原址新建主控隔离、二次冷重启幂等与连续 2 刻无箭安全结案，`validate_jar.py` 同步升版校验至 `0.18.7`。
+
+## 0.18.6 变更
+
+- **11.2 维度飞升基站七轮终极收口（最后 1×P0 + 1×P2 + 1 处提示文案清零）**：
+  - **P0 `IGNITED` 期间拆主控 / 心跳主控缺失统一源世界安全回收（`AscensionLedgerData` / `AscensionStationService` / `AscensionFlightService`）**：新增 `stationBrokenIgnitedAbortHandler` 回调与统一入口 `settleBrokenControllerRecord`，覆盖 `onBlockBreak` 与心跳检出主控缺失两条路径；存在活跃 `IGNITED` 航次时先标记基站损毁并触发 `abortIgnitedVoyageOnBrokenController` 执行源世界安全回收（清弃存活源箭防 Y500 无证空爆、安全安置乘员、将带原生余油的火箭与十槽货物唯一归属 `voyage.riderUuid`）；`refundEyeOnAbort` 与 `settleBrokenStationRecord` 严格锁定锁眼待领归属为 `voyage.riderUuid`（回退 `station.eyeOwnerUuid`，绝不退给拆除者），同时彻底释放 `station.voyageEnergyHolds` 并杜绝原址重建或重启后能量挂账泄漏；完整保留 `TRANSFERRING` 延迟裁决与未锁眼 `RESERVED` 零退款。
+  - **P2 `READY` 自动转 `CLOSING` 同步撤预载（`AscensionStationService`）**：抽出 `tickReadyAutoClosing`，在 `READY` 结构失效与窗口到期自动转 `CLOSING` 两条路径中均即时调用 `notifyCancelPreloads` 中止关联 `RESERVED` 预约并释放预载区块票与映射。
+  - **UI 提示文案按眼实际去向精确区分（`AscensionFlightService`）**：新增 `formatAbortedEyeOutcomeNotice`，冷重启破站转场中止时按 `ledger.hasPendingEyeClaimForVoyage` 区分「退回完好基站」与「原基站已损毁，维度之眼已转入待领记录，右键任意维度飞升基站主控即可领取」，全程零说教括号。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 12 全量覆盖七轮收口项，`validate_jar.py` 同步升版校验至 `0.18.6`。
+
+## 0.18.5 变更
+
+- **11.2 维度飞升基站六轮压轴收口（最后 3 处极细边角全清零）**：
+  - **P0 `TRANSFERRING` 待对账期间破站持锁眼持久转存归属（`AscensionLedgerData` / `AscensionStationService`）**：`VoyageRecord` 新增持久化 `detachedLockedEyeId` 字段，`AscensionLedgerData` 新增按 `voyageId` 幂等去重的 `hasPendingEyeClaimForVoyage`；基站破损时若被 `TRANSFERRING` 航次实锁，先将锁眼转存至 `voyage.detachedLockedEyeId` 暂不发待领眼；最终裁决若 `eyeConsumed=true`（成功 `LANDED`）直接核销发 0 条待领眼，若 `eyeConsumed=false`（对账中止 `ABORTED`）按 `voyageId` 幂等发放且仅发放 1 条 `PendingEyeClaim`，即使原主控已拆除或原址已重建新主控均零干扰、零刷眼。
+  - **P1 首次点火 `rocket` 严格绑定原生 `CENTER` 格与主/副手并移除邻格扫描（`AscensionStationService` / `AscensionFlightService`）**：新增 `isLaunchPadCenterState` 严格校验 `ad_astra:launch_pad` 的原生 `PART == CENTER`（拒绝 `bottom/top/left/right` 等边格）；`RightClickBlock` 改用 `event.getItemStack()` 原生兼容主/副手按精确中心格坐标与期望火箭 ID 登记短时令牌；`EntityJoinLevelEvent` 彻底删除邻格扫描，仅查精确中心发射台坐标并核对 `!loadedFromDisk` 与期望火箭 ID。
+  - **P2 取消开缝即时撤预载 + 下界/行星预选补边界与 `mayInteract` 校验（`AscensionStationService` / `AscensionFlightService`）**：新增 `stationCancelPreloadsHandler` 在 `handleCancelOrClose`、破站与结构失效时立即中止该主控全部未点火 `RESERVED` 预载并释放预载区块票与映射（不动眼槽、不退眼）；下界与行星落点预选全面补齐世界边界与 `mayInteract` 保护检查，跳过不合格候选继续搜寻后续安全点。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 11 全量覆盖六轮收口项，`validate_jar.py` 同步升版校验至 `0.18.5`。
+
+## 0.18.4 变更
+
+- **11.2 维度飞升基站五轮最终收口（5 项精准缺口全清零）**：
+  - **P0 `RESERVED` 未锁眼预载严禁退眼/动站/误删同箭新航次（`AscensionLedgerData` / `AscensionFlightService`）**：`StationRecord.refundEyeOnAbort` 与 `commitEyeConsumption` 严格校验物理锁持有权（`voyageId.equals(eyeReservedByVoyageId)`），未锁眼的 `RESERVED` 预载绝不在槽空时补回第 2 枚眼或在破站时发待领眼；预载超时/取消/替换改走专用 `abortReservedPreloadOnly`，仅标记 `ABORTED`（`eyeSettled=true, energySettled=true`）并按精确 `(rocketUuid, voyageId)` 条件释放映射。
+  - **P1-1 单一受航次约束原子结算入口（`AscensionStationService` / `AscensionFlightService`）**：移除调用 `onVoyageSettledOrAborted` 前提前清眼的重复逻辑，统一收敛至 `settleStationForVoyage(...)`：清 ID 前判定 `matchesCurrent`、清眼前回捕 `closingRouteIndex`、按 `voyageId` 原子结算眼与独立三能预留，仅当匹配当前站时切入 36 刻 `CLOSING` 并立即触发 `RiftSyncPayload`（成功 `hasEye=false` 36 刻后回 `IDLE`，中止保眼保能 36 刻后回 `EYE_LOADED`，杜绝 `IGNITED_LOCKED` 残留与旧航次误清新航次）。
+  - **P1-2 首次点火 `rocket` 装配严格绑定真实放置者并排除磁盘重载（`AscensionFlightService`）**：`EntityJoinLevelEvent` 入口立即过滤 `event.loadedFromDisk()` 并移除 6 格最近玩家回退；`RightClickBlock` 手持精确 `tier_1..4_rocket` 点击发射台仅登记短时（`<= 2` 刻）放置令牌，紧随其后的真实火箭生成事件消耗对应令牌仅归真实放置者及其队伍，杜绝旁观者误记与重载重记。
+  - **P1-3 `RESERVED` 200 刻全期硬限时 + 非阻塞候选区搜索 + 启动清理无主预约（`AscensionFlightService` / `AscensionLedgerData`）**：移除候选落点搜索中全部同步 `getChunk` 改为非阻塞 `hasChunk` 收集缺块加入预载票；预载清扫提升至每刻执行且每次点火入口先验 200 刻硬限时；`reconcileTransientStatesOnStartup` 自动清理无主 `RESERVED` 预约。
+  - **P2 离线 `TRANSFERRING` 仅冻结零常驻票 + 返程保底台全失败安全拒绝（`AscensionFlightService`）**：启动对离线 `TRANSFERRING` 航次仅冻结不挂 9 票，玩家上线时挂票核验、新增 `PlayerLoggedOutEvent` 断线即释 9 票并清零连续就绪计数；`findSafeReturnSpotEnsureSafe` 全候选与临时安全台复核皆失败时返回 `null`，调用方安全中止返程并完整保留 `ReturnRight` 与 `LANDED` 状态。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 10 全量覆盖五轮收口项，`validate_jar.py` 同步升版校验至 `0.18.4`。
+
+## 0.18.3 变更
+
+- **11.2 维度飞升基站四轮终审收口（2×P0 + 5×P1 + `CLOSING` 收束渲染缺口清零）**：
+  - **P0-1 乘员变更中止财物唯一归属原预约人（`AscensionFlightService`）**：`abortAndSafelyRecoverInSourceWorld`、喉道乘员不符中止与非破坏解体统一调用 `resolveRecoveryCargoRecipient(voyage.riderUuid, occupantUuid)`；替换乘员仅安全卸下与地面安置、零获利，火箭（含原生余油）与 10 槽货物严格仅交付本人或按 `voyage.riderUuid` + `voyage.voyageId` 记入 `WreckageClaim`。
+  - **P0-2 冷重启 `TRANSFERRING` 跨 tick 3×3 实体段就绪对账（`AscensionFlightService`）**：对源点周边 3×3 共 9 个区块挂接 `ASCENSION_CHUNK_TICKET`，跨 `ServerTickEvent.Post` 校验全部 9 区块 `areEntitiesLoaded` 与 `isPositionEntityTicking` 连续 `>= 2` 刻就绪前强制冻结（绝不单次 `getEntity == null` 误发残骸）；就绪后经 3×3 范围 UUID 扫描完成唯一裁决并成对释放 9 块区块票。
+  - **P1-1 航次独立三能预留跨 `CLOSING` 持久防白嫖（`AscensionLedgerData` / `AscensionStationService` / `AscensionFlightService`）**：`StationRecord` 新增持久化 `voyageEnergyHolds` 与 `VoyageRecord` 新增 `reservedFe/Mana/Source`、`energySettled`；点火锁站时挂账至 `voyageId`，`CLOSING` 与 `releaseLockedStationUiOnly` 仅清临时未绑定预留绝不清除挂账；全路径改用 5 参 `onVoyageSettledOrAborted(..., voyageId, eyeConsumed, nowTick)` 精准核销或退还。
+  - **P1-2~P1-5 全量收口（`AscensionFlightService` / `AscensionStationService` / `AscensionNetwork`）**：移除模糊 `path.contains("rocket")` 物品判定与 `RightClickBlock` 提前记账，新增 `isExactRocketItemId`（仅认 `ad_astra:tier_1..4_rocket`）并改在真实完整火箭 `EntityJoinLevelEvent` 落于发射台后记录 `7F0B` 火箭分项；点火前改为真异步 `RESERVED` 200 刻预载（目标未载时挂票提示稍候再点，超时自动回收），并绑定 `stationIgnitionTimeoutHandler` 统一走源世界安全回收；轨道落点/建站全量补齐 `mayInteract` 保护校验，返程临时安全石台搭设后强制复核立足面与 2 格净空；`UnderTierReleasePayload` 经 `underTierReleaseEntityHandler` 严格核对当前骑乘 `rocketEntityId` 拒绝切载具迟到包。
+  - **UI `CLOSING` 收束航线保留与已核销眼座隔离（`AscensionStationService` / `AscensionNetwork` / `DimensionalRiftRenderer`）**：核销眼进入 36 刻 `CLOSING` 时在 `station.closingRouteIndex` 保留原航线索引至收束结束，`RiftSyncPayload` 显式携带 `boolean hasEye`；`DimensionalRiftRenderer` 仅在 `hasEye && routeIndex >= 0` 时绘制悬浮眼、专属 3D 光环与眼座粒子（绝不将 `-1` 回落路线 0 发下界火星），同时以原航线色完整渲染 36 刻裂隙收束。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 9 全量覆盖四轮收口项，`validate_jar.py` 同步升版校验至 `0.18.3`。
+
+## 0.18.2 变更
+
+- **11.2 维度飞升基站三轮终审收口（3×P0 + 4×P1 + 眼座与客户端缓存全清零）**：
+  - **P0-1 独立区块票与 200 刻预载/航次期限分离（`AscensionFlightService`）**：移除 `setChunkForced(false)`，改用独立 `TicketType<String> ASCENSION_CHUNK_TICKET` 成对 `addRegionTicket` / `removeRegionTicket` 绝不干扰他人强加载区块；仅 `RESERVED` 等待落区受 200 刻预载超时约束，`IGNITED` 绑定 600 刻航次驻留期限（完整覆盖 200 刻原生倒计时与约 287 刻爬升穿面），绝不在起飞倒计时结束时误中止。
+  - **P0-2 返航传送确认抵达主世界后再结清（`AscensionFlightService`）**：正常返航、`/cmnh return` 紧急救援与轨道虚空救援统一先传送并显式核验 `player.level() == overworld`；传送被取消或失败时释放引导锁、恢复 `LANDED`、完整保留 `ReturnRight`/回收舱/货物不扣不停放，确认抵达后再交付或停放并结清 `SETTLED`。
+  - **P0-3 `TRANSFERRING` 重启跨世界防复制对账 & `IGNITED_LOCKED` 保护（`AscensionFlightService` / `AscensionStationService`）**：重启/登录对账加载源区块核查源箭存活态，源箭存活且玩家未达目标时严禁凭快照建 `WreckageClaim`，源箭存活且玩家已达目标时先清弃并核验 `!isAlive()` 再经 `hasClaimForVoyage` 去重停放，源区块不可核验则冻结待核；`IGNITED_LOCKED` 超时或受损不再误退 `TRANSFERRING`/`LANDED`/`RECOVERING`/`SETTLED` 航次。
+  - **P1-1~P1-4 全量加固（`AscensionLedgerData` / `AscensionStationService` / `AscensionFlightService`）**：NASA 工作台改为 `dim@pos` 维度隔离且仅放置成功时按 `registerNasaWorkbenchOwnerIfAbsent` 登记（杜绝右键覆写）；首飞 `7F0B000000000010` 改为 `rocket`/`fuel`/`eye` 三项独立记录与单子任务补判，移除空手触碰空火箭误判；删除两刻未尝试推定松键并严格核验真实 C2S 松键与当前火箭 UUID；发射台校验 `findStationByLaunchpadCenter` 唯一中心箭，飞行途中失效在源世界安全回收箭货防 Y500 空爆；末地落点严验真实 `3×3` 立足面与净高且绝不盲删方块，返程无立足面时非破坏铺设临时安全石台，建站失败全额退料清块；落地回收舱严验本人+精确航次+12 格距离，分离潜行右键舱旁分批取货、普通右键正常返航与 `/cmnh return` 紧急救援三条路径。
+  - **眼座持续显示与客户端跨维缓存卫生（`AscensionStationService` / `AscensionNetwork` / `DimensionalRiftRenderer`）**：`EYE_LOADED` 与 `0% CHARGING` 持续渲染眼座悬浮自转与 7 眼专属 3D 光环，仅 `OPENING`/`READY`/`IGNITED_LOCKED`/`CLOSING` 展开 36×12 空间裂缝；新增 `ClientRiftEntry` 与 `pruneExpiredOrOtherDimRifts` 实现主世界独占渲染、换维即清缓存与 100 刻心跳过期清理。
+  - **离线回归与构建校验同步**：`M11RegressionTest.java` 新增 Suite 8 覆盖全部三审收口项（含 200t 倒计时+爬升精确动力学模拟），`validate_jar.py` 同步校验 `0.18.2`。
+
+## 0.18.1 变更
+
+- **11.2 维度飞升基站深度审计收口（P0/P1 全闭环）与 7 枚维度之眼动态特效升级**：
+  - **P0 重启对账、死亡留货分批领回与出发原子提交（`AscensionLedgerData` / `AscensionFlightService`）**：重载时强制复位 `ReturnRight` 瞬态返航锁并提供 `reconcileTransientStatesOnStartup()`，启动与登录自动对账 `RECOVERING` / `TRANSFERRING` 航次；死亡先于注销 `ReturnRight` 原子停放未领火箭/原生燃料 ID/舱货至 `StrandedCargoRecord`，异星滞留货与出发残骸支持背包满时原地分批领取；喉道穿面改为先复核目标与完成跨维传送并显式校验抵达后，再清弃源箭、核销眼与三能、写入地表实访与返航权。
+  - **P1 基站三能预留、前坛原子回滚、真实祭坛/真满氧/原生余油与 Mixin 加固（`AscensionStationService` / `AscensionNetwork` / `AdAstraRocketMixin` / `AdAstraNasaWorkbenchMixin`）**：开缝改为 `reserveEnergyForOpening` 预留并在取消/超时/中止时完整退还，潜行右键主控可直接取消 `OPENING`/`READY` 开缝，`IGNITED_LOCKED` 实时复核结构完整性；前坛制眼与血魔法保底升级为逐槽验证抽取与失败逆序回滚（零提前扣能）；血魔法祭坛修正为真实方块 ID `neovitae:ara_vitae`；新增 `UnderTierReleasePayload` 与 `RocketLaunchDeniedPayload` 打通低阶 5 秒松键双端同步；宇航服严格校验满量 `ad_astra:oxygen`，火箭余油改用原生 `FluidHandler.ITEM` / `FluidApi.ITEM` 写回；NASA 工作台建立设备归属队伍登记表并精确核验打开菜单的操作者；新增 200 刻 `setChunkForced` 预载票、非破坏轨道/末地落区与 `7F0B000000000010` 已装配补判。
+  - **7 枚维度之眼 16 帧动画与专属 3D 光环/粒子（`generate_ascension_textures.py` / `DimensionalRiftRenderer`）**：全部 7 枚眼升级为 `16×256` 16 帧无缝循环动态贴图及 `.png.mcmeta`（`frametime=3, interpolate=true`）；眼座 `(0, 5.2, 18)` 新增阶段加速 3D 自转、7 套航线专属 3D 光环（48/96/160 LOD 递减）、装/取眼共鸣粒子音效，以及眼座环境粒子与手持轻量粒子。
+  - **UI / Jade / 任务书与验收回归同步**：优化飞升基站 JEI 页隐藏航线虚拟耗时与零能耗空条并加宽维度之眼列宽；Jade 严格保持 3 条原生能量条并将前坛聚能百分比并入状态行；`01_primary_steel.snbt` 任务 `7F0B000000000010` 移除多余原油桶项；`M11RegressionTest.java` 新增 Suite 7 覆盖全部二轮审计与 7 眼 3D 光环回归，`validate_jar.py` 同步校验 `0.18.1` 与 `16×256` 动画眼资产。
+
+## 0.18.0 变更
+
+- **v0.2.0 11.2 / ABBA「维度飞升基站」全量落地**：
+  - **两阶段多方块结构与几何内核（`AscensionConstants` / `AscensionGeometry`）**：内嵌冻结蓝图 `assets/cmnh/dimensional_ascension_blueprint.json`（内阶 `17×6×34` / 879 格、外阶 `45×18×48` / 3,367 格，主控位于局部 `(0,3,18)`），支持四向水平旋转、`OUTER → INNER` 优先判定、8 态切制铜变体、`ad_astra:launch_pad` 九格 `PART` 精确对齐、井道净空 `[-3..3]×[3..30]` 固/液阻挡校验（豁免 `[-1..1]×[3]` 发射台）、`O.y + 31 < 500` 安全顶限、27 处 `P` 仓口三能必检（12 种 FE/Mana/Source 仓口混搭）与双主控独占防共用。
+  - **ABBA 持久化账本与航次状态机（`AscensionLedgerData` / `AscensionStationService` / `AscensionFlightService`）**：实现 64 位 `long` 三能分批记账（高价换低价保留差额）、②B 维度之眼预留/幂等核销（仅 `transfer_committed` 与 `confirmed_under_tier_burst`）/中止退还与主控毁坏 `PendingEyeClaim` 托管、十槽原子单次移交与出发点残骸防双领、③B 正常返航与 `/cmnh return` 紧急撤离（火箭/余油/舱货转 `StrandedCargoRecord` 仅限同维物理近距本人领回，死亡仅注销 `ReturnRight`）、地表实访/NASA T1 授证/血魔法四阶祭坛队伍账本、穿面数学（`H = O.y + 23`、喉口半径 `1.5`）、低阶火箭 5 秒松手二次强闯与非站 `Y >= 500` 空爆。
+  - **全域跨维拦截与 Mixin 守卫（`DimensionGateGuard` & 6 枚新增 Mixin）**：在 `curvy_magic.mixins.json` 新增 `AdAstraRocketMixin`、`AdAstraModUtilsMixin`、`AdAstraPacketsMixin`、`AdAstraNasaWorkbenchMixin`、`VanillaPortalGuardMixin`、`OrbitBelowWorldMixin`（Ad Astra 相关 Mixin 受 `CurvyMagicMixinPlugin` 模组/类存在守卫）；封堵无票跨维传送与 `ae2:spatial_storage` 活体承载，完整保留同维机制、无人运输与 ④A 已验证星穹秘境往返。
+  - **7 枚维度之眼物品、七色 36×12 空间裂隙渲染与主控资产（`AscensionItems` / `DimensionalRiftSpec` / `DimensionalRiftRenderer` / `AdaptiveHatchRenderer`）**：注册 `cmnh:eye_{the_nether,the_end,moon,mars,venus,mercury,glacio}` 及中英文语言键与 16×16 贴图模型；内嵌冻结 `assets/cmnh/dimensional_rift_effects.json`，以独立固定缓冲双趟渲染（`48/96/160` LOD 与视锥体裁剪）呈现七色动态空间裂隙；`AdaptiveHatchRenderer` 新增 `cmnh:dimensional_ascension_station` 伪装映射，配套主控 6 面及 5px `front_emissive` 贴图。
+  - **离线 JVM 回归与构建验收**：新增 `simcreative/tools/M11RegressionTest.java` 与 `run_m11_tests.ps1`（覆盖几何/账本/穿面与空爆/跨维门卫/11.2 七项故障注入/裂隙离线顶点与 LOD 回归），并同步更新 `validate_jar.py` 校验 0.18.0 全部资产、SHA-256 与 Mixin 契约。
+
+## 0.17.7 变更
+
+- **终审 `P1-1` + `P2-1 / P2-2 / P2-3` 精准闭环**：
+  - **P1-1（`planting_hatch_ui` 侧边 IO 配置抽屉右栏内嵌定位防窄屏越界）**：`Mbd2SideConfigUI` 仅针对 `planting_hatch_ui` 将配置按钮（`[338..360] × [6..28]`）与 `78×106` 配置抽屉（`[233..311] × [36..142]`）定位在 `366×184` 根面板右栏内部（全正坐标，720p GUI 3 与 1080p GUI 4 零出屏），展开抽屉时同步隐藏并禁用被遮挡的 `planting_right_col`（含状态提示卡与玩家背包子树，防穿透误点），收起时完整恢复；其余普通仓口保持原 `left = -80` 与 `tab = -21` 零回退。
+  - **P2-1（保留 `planting_hatch_ui_hint` `164×24` 双行尺寸）**：`CmnhModernUITheme.normalizeHatchHintLabels` 仅排除 `planting_hatch_ui_hint`，其余机器与仓口的 `*_hint` 继续保持 `154×11`。
+  - **P2-2 / P2-3（两处 KubeJS 提示文案精准对齐）**：更新 `kubejs/client_scripts/early_game_jei.js` 魔导印制件说明（加热搅拌制得，用于量子机壳与工作台扩产高级计算引擎）及 `kubejs/startup_scripts/early_game_expansion.js` 发酵沼气燃料砖说明（星火原始窑批量制成，用作熔炉燃料）。
+  - `M10RegressionTest.java` 新增 Suite 7 实类回归：覆盖 `planting_hatch_ui` 抽屉坐标越界检查、右栏显隐与子树激活切换、非种植仓 `left=-80` 零回退以及 `CmnhModernUITheme.normalizeHatchHintLabels` 尺寸保留断言。
+
+## 0.17.6 变更
+
+- **玩家过审 26 项自定义物品外观资产全面落盘（纯美术/模型更新，零 Java 源码改动）**：
+  - **6 件星穹秘境物品真 3D 立体 JSON 模型与 16×16 材质贴图**（均含 `"gui_light": "side"`、完整 `"elements"` 与 `"display"`）：`domain_key_1..5`（秘境钥匙 I–V）与 `domain_memory_chip`（秘境记忆芯片）。
+  - **3 件核心平面物品新版 16×16 像素贴图**：`simcreative:binding_card`（权能绑定卡）、`curvy_magic:artifact_inlay_smithing_template`（神器镶嵌锻造模板）与 `curvy_magic:backpack_plus_smithing_template`（背包扩容锻造模板）。
+  - **配合整包 KubeJS 17 张物品贴图全面换新**（12 张跨模组科技组件 + `astral_igniter`、`fermented_poop_briquette`、`four_phase_stardust`、`naiwa_worker_figurine`、`starlight_altar_core`）；`alien_music_disc`、`domain_bot`、7 件宇宙呼吸灯创造单元、9 张呼吸灯权能卡与 `authority_terminal` / `postdoc_certificate` 均原样保留。
+  - `simcreative/tools/generate_textures.py` 保护现有过审 `binding_card.png` 不被重跑覆盖；`simcreative/tools/validate_jar.py` 新增 6 件真 3D 模型结构与 `binding_card.png` 16×16 校验断言。
+
+## 0.17.5 变更
+
+- **v0.2.0 收官精修 + `0.17.4` 最后 2 项非阻断 P2 清零**：
+  - **P2-1（同故障期多原因集合去重）**：`GreenhousePlantingManager.LAST_LOGGED_FAILURE_REASON` 由 `Map<GlobalPos, String>` 升级为 `Map<GlobalPos, Set<String>>`，同一故障期内按位置去重所有已记录原因集合（恢复正常、拆机、卸载及停服时清除），杜绝“具体异常 + 回滚提示”两条交替覆盖反复刷屏。
+  - **P2-2（移除旧 6 参数 `executePlantingAutoIO` 重载）**：删除传入空原仓与空掉落回调的旧 6 参数重载，全仓统一强制使用完整 8 参数余量守恒接口（`M10RegressionTest` 全部 4 处旧调用已同步迁移）。
+  - 配合整包收官：12 张 `kubejs:*` 物品贴图重绘为 16×16 立体像素风；`planting_hatch_ui` 升级为 `366×≤198px` 左右双栏布局适配高缩放；`05_grad_infinity` 章节图标改用 `avaritia:neutron_ingot`；更新 `fermented_poop_briquette` 提示与 `arcane_printed_matrix` JEI 说明；`config/fml.toml` 设为 `maxThreads = 1` 与 `earlyWindowControl = false`。
+
+## 0.17.4 变更
+
+- **v0.2.0 10.4 三轮终审最后 1×P1 + 2×P2 精准闭环（仅 `GreenhousePlantingManager.java`）**：
+  - **P1（`executePlantingAutoIO` 弹出与吸入双路余量严格守恒）**：弹出路径遇邻箱模拟收/实际拒收或部分接收时，绝不再插回只出不进的 `guardedSelfOut`，改为仅在未锁且原槽在合法容量内、原槽为空或可无损堆叠时安全恢复原槽（绝不覆盖新物、绝不写隐藏格、绝不绕过锁），仍无法放回则立刻经 `fallbackDropper` 安全掉出世界；吸入路径遇实插余量先尝试回插邻箱原槽/其余可收槽，若邻箱只出不进继续拒收同样立即经 `fallbackDropper` 掉出世界，全程总物品数与组件严格守恒。
+  - **P2-1（同窗口锁→恢复实时生效 + 消除重复红字）**：`onMachineUI` 区分服务端与客户端构造槽位守卫（服务端实时读取真实状态绝不被仅客户端刷新的 `stateRef[2]` 短路，客户端读取 `remoteSetter` 同步值），实现同一打开窗口内由锁态恢复正常后立即可操作；底部提示 `formatPlantingHint` 锁态改为简短灰色引导语（`§7修复异常存档数据后将自动恢复操作`），不再与顶部红色主告警重复。
+  - **P2-2（持续异常按 `(GlobalPos, reason)` 去重记日志）**：新增 `LAST_LOGGED_FAILURE_REASON` 与 `logMigrationFailureOnce`（于恢复正常、拆机、卸载及停服时清理），同位置同原因仅首次记录 `LOGGER.error`、原因变更或恢复后再失败正常记录，彻底消除每 2 tick 刷屏 ERROR；同步补注 `0.17.2` 历史条目关于 `setAllowSameItems` 语义的更正说明。
+
+## 0.17.3 变更
+
+- **v0.2.0 10.4 二轮终审 4×P1 + 3×P2 精准闭环**：
+  - **P1-1（统一种植仓运行态失败锁贯穿显示/槽位/模拟/实写与自动化）**：`GreenhousePlantingManager` 新增按 `GlobalPos` 隔离的运行态失败锁集合（`RUNTIME_HATCH_FAILED_LOCKS`，于 `MachineRemovedEvent` / `LevelEvent.Unload` / `ServerStoppingEvent` 清理，且绝不污染原异常 NBT）；`isHatchMigrationLocked`、`allowedInsertSlotLimit`、`PlantingExternalItemHandler`（`insertItem`/`extractItem`/`getSlotLimit`/`isItemValid` 不分 `simulate`）、`PlantingBoundedModifiableHandler`、`GuardedPlantingSlot`（`mayPlace`/`mayPickup`/`getMaxStackSize`/`set`/`remove`）与 UI 同步全部统一走 `isReadyAndUnlocked()`，杜绝空 `custom` + 槽 61 残留时 `Slot.safeInsert` 吞掉手持物品。
+  - **P1-2（WAL 恢复严格校验版本、锁/WAL 配对与盘面合法性）**：进入迁移/恢复前先校验 `layout_ver`（仅 `0`/`1` 允许迁移，`v2` 携带锁/WAL 或 `99` 等非法版本一律 `FAILED_CLOSED`）、强制锁与 WAL 严格成对（`hasWal != lockedFlag` 一律 `FAILED_CLOSED`），并在合法配对 WAL 恢复前逐槽核对当前盘面每格仅允许为 WAL 原快照物、目标预期物或空槽（如槽 80 存在无关新增物品立即 `FAILED_CLOSED` 完整保留库存与 NBT）。
+  - **P1-3（封堵 `cmnh:planting_hatch` 空方向与自动 IO 两条自动化绕过路径）**：`SimpleCapabilityTraitTypeMixin` 对 `cmnh:planting_hatch` 的 `side == null` 能力与合并结果同样强制经 `wrapExternalPlantingHandler` 封装（零影响其他仓口）；新增 `ItemSlotCapabilityTraitMixin`（受 `CurvyMagicMixinPlugin` `mbd2` 存在守卫）仅对 `cmnh:planting_hatch` 拦截 `handleAutoIO` 并转交 `GreenhousePlantingManager.handlePlantingHatchAutoIO`，在 H1 满 25 / H2 满 49 时严格停手留源端，未成型拒吸、锁态同时禁吸禁弹。
+  - **P1-4（`cmnh_gh_layout_ver: 2` 主控首次读取严格校验 `cmnh_gh_tile_runs`）**：主控即便已标 `v2`，首次读取仍逐条校验 `cmnh_gh_tile_runs` 元素类型、字段类型、`0..80` 槽位范围与槽位唯一性，异常一律置 `RUNTIME_CTRL_FAILED_LOCKS` 停机并禁止 40 刻持久化覆写。
+  - **P2-1（按 MBD2 21.1.3 `ItemHandlerWrapper` 反向语义放开多格同种灌料）**：`kubejs/startup_scripts/mbd2_machines.js` 将 `plantingTrait.setAllowSameItems(false)`（MBD2 21.1.3 中 `allowSameItems=false` 才允许不同槽位放入同一种子，保持 `setSlotLimit(1)` 与种子白名单不变），并在 `M10RegressionTest` 使用真实 `LargeItemStackTransfer` + `ItemHandlerWrapper(IO.IN, false)` 实测 `25/25`、`49/49`、`81/81` 同种满填及越界拒收。
+  - **P2-2（拆分种植仓「未成型」与「异常只读锁定」UI 文案）**：`mbd2_machines.js` 为提示标签新增 `planting_unformed_lbl` 并将提示栏扩至 `172px`；`GreenhousePlantingManager.formatPlantingBanner` / `formatPlantingHint` 严格区分未成型（“未接入成型的星穹温室”）与异常锁态（“种植仓迁移数据异常，已只读锁定并停止运行”）。
+  - **P2-3（验收口径严谨表述）**：同步修正下方 `0.17.1` 中对 `M10RegressionTest` 渲染验证的表述为离线 `HeadlessRealBufferSource` + `RegisterRenderBuffersEvent` 顶点提交回归。
+
+## 0.17.2 变更
+
+- **隔离专服 QA 拦截的温室种植仓 P1 竞态根治 + 多格同种种子放开**：
+  - **P1 首次 tick 前迁移竞态根治（`GreenhousePlantingManager.java`）**：
+    - 在 `registerEvents()` 新增 `MachineOnLoadEvent` 监听（`onMachineLoad`），服务端加载/放置种植仓与温室主控时第一时间执行 `ensureHatchMigrated` / `ensureControllerMigrated`，全新空仓立即落盘 `layout_ver = 2`、旧档第一时间安全迁移；
+    - 在入口层加硬防线：`wrapExternalPlantingHandler` / `PlantingExternalItemHandler`（`insertItem` / `extractItem` 当 `!simulate`）、`PlantingBoundedModifiableHandler.setStackInSlot` 以及 `onMachineUI` / `GuardedPlantingSlot`（`set` / `remove`）在任何实际变更前先同步执行 `ensureHatchReadyForMutation`（内置 `layout_ver == 2` 零拷贝快路径），确保全新 H3 首次 tick 前外插 `slot 80` 正常落盘且降级 `H3 → H1` 100% 退种、旧档未迁移仓先无损迁移再插入、异常 NBT 仓立即 `FAILED_CLOSED` 拒收且不覆写 NBT。
+  - **多格同种种子支持（`kubejs/startup_scripts/mbd2_machines.js`）**：当时初版误按常规语义设置 `plantingTrait.setAllowSameItems(true)`（在 MBD2 21.1.3 `ItemHandlerWrapper` 反向语义下实际仍拒收同种），已于 `0.17.3` 更正为 `plantingTrait.setAllowSameItems(false)` 生效（保持 `setSlotLimit(1)` 与种子白名单不变）。
+  - `M10RegressionTest.java` 新增 4 组专项回归（全新 H3 首次 tick 前外插 `slot 80` 与 `H3→H1` 退种、旧档未迁移先迁后插及碰撞拒覆写、畸形 NBT 与预存 `slot 80` 脏数据拒收、H1 连续投入 26 粒同种小麦种子前 25 粒填满且第 26 粒拒收）。
+
+## 0.17.1 变更
+
+- **v0.2.0 10.4 终审 1×P0 + 4×P1 + 1×P2-1 精准收口**：
+  - **P0-1（固定渲染缓冲注册 + 严格按 `RenderType` 分批提交 + `PoseStack` 异常防护）**：`CurvyMagicClient` 在客户端模组总线注册 `RegisterRenderBuffersEvent`，为 `RenderType.debugQuads()`、`RenderType.lightning()` 及 `MultiblockEffectsRenderer` 的专用 `RenderType` 注册独立固定缓冲（零修改锁定文件 `GreenhouseCropRenderer.java` 同步根治连续取缓冲崩溃）；`MultiblockEffectsRenderer` 改为按 `RenderType` 严格分四趟批处理并全量 `try/finally` 守卫 `PoseStack`。
+  - **P1-1（温室异常 NBT 失败关闭禁编）**：`GreenhousePlantingManager` 严格校验 `cmnh_plant_cfg`、`layout_ver`（拒绝 `2b` 等非整型）、`cmnh_gh_layout_ver` 及 `cmnh_gh_tile_runs` 元素类型（拒绝 `[5]` 等非复合列表），遇非法 NBT 一律 `FAILED_CLOSED` 原样保留且在 UI 层禁用全部 81 格放置与拾取。
+  - **P1-2（迁移前持久化 WAL 快照 + 逐槽组件级校验）**：迁移写入前先落盘 `cmnh_migrate_wal` 与 `cmnh_migrate_locked`，写回后逐槽核验 `ItemStack.isSameItemSameComponents` 与精确数量；写回异常或被篡改即回滚校验，回滚亦拒写时保留 WAL 与锁，待恢复可写后重入无损恢复且零重发。
+  - **P1-3（种植仓外部管道/漏斗/UI 快捷移动越界实时拒收）**：通过 `SimpleCapabilityTraitTypeMixin` 与 `GreenhousePlantingManager` 槽级守卫（`wrapExternalPlantingHandler` / `wrapPlantingItemHandler` / `createGuardedPlantingSlot`），在外部 `IItemHandler` 与容器 `Slot` 层实时按当前成型温室阶位（25/49/81，未成型与锁态为 0）拒收越界槽，同时完整保留降级退种机制。
+  - **P1-4（动效与 10.4 冻结预览 100% 视觉对齐）**：修正 `idle: 0` 为 0 相位静止展示（5 机 14 件实机运动件待机可见，仅 4 类纯能量光效待机隐藏）；13 件绑定模组方块 ID 的运动件改用真实方块图集纹理、旋转方芯改用内嵌 `assets/cmnh/textures/misc/voxel_grid_8x8.png`；三轴旋转改为严格 `X → Y → Z`（`mulPose(Z) → Y → X`）。
+  - **P2-1（`W2` `activeLight` 恢复 `12` + 16 主控正面 5 像素 `5/15` 局部自发光）**：`m23_factory_multiblocks.js` 恢复 `W2` `activeLight = 12`；16 座主控 `*_active.json` 通过原生 5 像素透明叠加层与 `neoforge_data.block_light = 5` / `light_emission = 5` 实现局部自发光且不改世界光照。
+  - `M10RegressionTest.java` 补充离线 `HeadlessRealBufferSource` + `RegisterRenderBuffersEvent` 的 22/22 动效与温室 3 档顶点提交回归（离线 JVM 缓冲/姿态栈验证，非完整进世界客户端渲染验收），以及异常 NBT/WAL 恢复/越界拒收/XYZ 欧拉数值断言。
+
+## 0.17.0 变更
+
+- **v0.2.0 10.4 全包 16 座多方块美学与动效全量重构 + 方形满耕地温室升级**：
+  - **严格蓝图匹配与显示分离（`Mbd2ShapeInfoBridge`）**：新增 `requireBlock`、`strictBlock`、`matchWithDisplay` 与 `padPredicate`，杜绝缺方块静默回退为铁块，并将所有 `P` 仓口垫展示统一为单一外壳 `BlockInfo`（JEI 与 `mbd2:mbd_gadgets` 预览零仓口，匹配放行全部 `pad.allow` 与全局限 1 种植仓）。
+  - **全 16 座主控六面伪装与仓口映射（`AdaptiveHatchRenderer`）**：新增 `resolveShellBlockIdForController` 与 `CTRL_PRIMITIVE_KILN` / `CTRL_GLIMMER_NURSERY` 映射，将全部 16 座多方块仓口伪装底壳对齐至 10.4 冻结蓝图外壳方块（同时完整保留祭坛/奶龙/奶豆既有逻辑）。
+  - **方形满耕地温室与无损一次性迁移（`GreenhousePlantingManager` / `GreenhouseVisualSync`）**：小/中/大温室槽位由 `21 / 37 / 61` 升级为 `25 / 49 / 81`（`5×5 / 7×7 / 9×9` 满耕地），实现按坐标保真映射表 `LEGACY_TO_SQUARE` 的种植仓物品与主控 `cmnh_gh_tile_runs` 一次性幂等迁移（`layout_ver = 2`，异常严格失败关闭且不丢物），并保持 `GreenhouseCropRenderer.java` 零字节修改。
+  - **统一客户端动态特效渲染器（`MultiblockEffectsSpec` / `MultiblockEffectsRenderer`）**：内嵌冻结资源 `assets/cmnh/multiblock_effects.json`，严格仅作用于 11 座启用动效主机（5 座立方型含 16 旋转立方/8 环/15 光束 + 6 座机械型含 25 运动件/5 光束），支持四朝向右手局部坐标系变换、视锥体扩展包围盒裁剪、三档距离 LOD（`40 / 80 / 128` 格）与 `off / idle / working` 状态机，绝不触碰 `K1 / N1 / H1 / H2 / H3` 及其他 MBD2 机器。
+  - 新增 `simcreative/tools/M10RegressionTest.java` 与 `run_m10_tests.ps1`，全量验证方形温室槽位/保湿/无损迁移/故障回滚、特效规格数学/曲线/LOD/包围盒及 16 主控外壳映射。
+
+## 0.16.3 变更
+
+- **M2.4 三轮终审 `W4FtbBridge.java` 最后 1×P0 + 1×P1 精准闭环（`P2 = 0`）**：
+  - **P0（无实产新队沿 FTB Quests 任务图拓扑重算所有下游父任务完成态）**：`W4FtbBridge.reconcileTeamData(false)` 清除 `05.20` 后（即使旧存档中 `05.20` 自身已干净），继续从 `05.20` 出发沿 `BaseQuestFile` 任务依赖图按 BFS + Kahn 拓扑序遍历全部直接与间接下游任务（覆盖 `06.12`、`07.1` 及任意未来依赖 `05.20` 的任务）；凡 `isCompleted(dq) && !areDependenciesComplete(dq)` 的下游任务仅清除其父 `completed / started` 时间戳（及相应章完成缓存位），严格保留下游子任务进度（如 `06.12` 个人合成见证 `1L`）、已领奖标记（防止补实产后重复领奖）及非下游无关任务；当新队补齐真实 W4 实产后，`reconcileTeamData(true)` 按拓扑序自然恢复满足前置与子任务条件的 `05.20 → 06.12 → 07.1` 且不重置已领奖标记。
+  - **P1（提前实产严禁越过 `03.11` 前置强写 `05.20` 父完成时间戳）**：`W4FtbBridge.reconcileTeamData(true)` 移除无条件强写 `setCompleted(q0520.id, now)`，仅确保子任务 `0x7105000000000201L` 进度为 `1L`；若 `!areDependenciesComplete(q0520)`（例如 `03.11` 未完成），保留子进度 `1L` 与账本记录，同时拦截并清理任何违规/旧存档残留的父完成时间戳，使 `05.20` 保持未完成且 150 XP 奖励处于 `CANT_CLAIM`；仅当 `03.11` 等前置全部完成后才自然置起 `05.20` 与 `CAN_CLAIM`。
+  - `simcreative/tools/M24RegressionTest.java` 新增 Suite 7（真实服务端 `BaseQuestFile(isServerSide=true)` + 原生 `TeamData / Quest / CustomTask / AdvancementTask / ItemTask / XPReward(150)`），实测 `03.11 → 05.20 → 06.12 (+ 6 项实际前置) → 07.1` 完整链路。
+
+## 0.16.2 变更
+
+- **M2.4 二轮终审最后 1×P0 + 1×P1 + 1×P2 精准闭环**：
+  - **P0（彻底清除无记录新队继承的 `05.20` 父任务完成态 + 下一刻 `post-copyData/mergeData` 强制校正）**：`W4FtbBridge.reconcileTeamData` 在目标队伍无账本记录时同时核查 `getProgress(task) != 0L`、`isCompleted(quest)` 与 `isStarted(quest)`（绝不因 `cur == 0L` 跳过），完整清零子任务 `0x7105000000000201L` 与父任务 `0x7105000000000200L`（`setProgress(0L)`、`setCompleted(null)`、`setStarted(null)`、`clearCachedProgress()`、`markDirty()`，零误清其他任务或奖励）；`TeamEvent.PLAYER_CHANGED` 将新/旧队 UUID 均入队至按服隔离的 `DEFERRED_TEAM_SYNC_QUEUE`，于紧接着的 `ServerTickEvent.Post`（在 FTB Quests 原生 `copyData/mergeData` 完成后）强制按 `W4ProductionLedgerData` 校正，全面覆盖创队、入队、离线换队、登录与旧存档残余。
+  - **P1（拆塔未记账批次先持久移交 `SpaceRemovalReceiptData` 再清 BE，永不因 200 刻超时或停服重启丢失）**：`SpaceRemovalReceiptData` 新增持久化表 `PendingLedgerCompletions`（支持完整 `save / load`）；拆塔遇账本不可用时先落盘移交 `SpaceRemovalReceiptData` 并 `setDirty()` 再清 BE；后台重试超过 200 刻后仅降频轮询（每 100 刻一次）永不丢弃；停服释放内存强引用同时完整保留 `SavedData` 持久化队列，下次开服（`ServerStartedEvent` / 周期 tick / `flushPersistedPendingLedgerCompletions`）自动幂等补记且绝不二次出货。
+  - **P2（`computeStatus` 锁态优先展示可信历史作业冻结归属）**：在 `STATUS_LOCK_BROKEN` 等所有状态分支前按 `CmnhSpaceJob → CmnhPendingLedgerCompletions → CmnhSpaceStaging → CmnhW4Auth` 顺序解析展示归属，故障锁态严禁被根部新授权覆写。
+  - `simcreative/tools/M24RegressionTest.java` 新增 Suite 6，直接使用真实 `ftb-quests` `TeamData / Quest / CustomTask` 实测 `copyData`、`mergeData`、旧存档残余、离线延迟队列、250 刻断账、拆塔停服重载与锁态 `computeStatus` 归属。
+
+## 0.16.1 变更
+
+- **M2.4 首轮审计 1×P0 + 2×P1 + 2×P2 彻底根治**：
+  - **P0（`05.20` 改用原生 `type: "custom"` 并按当前队伍存档账本直连 FTB Quests `TeamData`）**：新增编译校验桥接 `W4FtbBridge.java`，通过 FTB Teams 与 FTB Quests 官方公开 API 监听 `TeamEvent.PLAYER_CHANGED` 与登录事件，按 `W4ProductionLedgerData.hasOwnerRecord(ownerKey)` 精确同步 `05.20`（`0x7105000000000201`）至所属队伍 `TeamData`，彻底斩断个人 `AdvancementTask` 换队偷跑；新成员加入已完成队伍当场同步，换入未产砂新队绝不放行并撤销装饰性进度；`ftbteams` 已加载时查队异常或为空严格失败关闭（绝不冒充 `solo`）；保留 `06.12` 本人亲手合成见证不变。
+  - **P1-1（`CmnhPendingLedgerCompletions` 持久化待补记账本队列）**：W4 完工出货与清除 `CmnhSpaceJob` 同一次原子写盘并落盘 `CmnhPendingLedgerCompletions`，若当刻账本暂不可用则在后续刻与拆机路径自动重试（拆机时转交按服隔离的 `PENDING_FAILED_LEDGER_COMPLETIONS`），绝不漏记也绝不二次出货。
+  - **P1-2（`copyActiveJob` 完整保留冻结归属三字段）**：`copyActiveJob` 完整复制 `InitiatorUuid`、`OwnerKey`、`InitiatorTeamName`，`computeStatus` 严禁用主控根部可重授权的 `CmnhW4Auth` 篡改历史作业归属。
+  - **P2-1（未完整入仓进度严格封顶 `99%` / `0.99`）**：`SpaceMachineStatus` 新增 `displayProgressPercent()` / `displayProgressRatio()`，`m24_astral_mana_tower.js` UI 与 Jade 在 `STATUS_OUTPUT_FULL` 等挂起态（含 `600/600`）一律封顶 `99%` 与 `0.99`。
+  - **P2-2（修复汉化包 `pack.mcmeta`）**：统一 `pack.description` 为 `4,018` 条并移除顶层重复字段。
+  - `simcreative/tools/M24RegressionTest.java` 新增 Suite 5 完整覆盖上述全部 P0/P1/P2 回归用例并实跑全绿。
+
+## 0.16.0 变更
+
+- **v0.2.0 M2.4 魔法工业与 W4 星界魔力聚合塔里程碑全量落地 + M2.3 遗留 P2 清零**：
+  - **W4 星界魔力聚合塔（`cmnh:astral_mana_tower`）与 Botania 魔力真实适配**：`SpaceMultiblockEngine` 新增 `ID_ASTRAL_MANA_TOWER`、`STATUS_AWAITING_AUTH = 8`、`NBT_W4_AUTH`、`authorizeW4Initiator`、`registerAuthorizedFactoryRecipe`；加固 `wrapMana` 真实魔力流体适配器（严格校验 `CurvyMagicMod.isManaFluid(fs) && fs.getComponentsPatch().isEmpty()`、按 `CurvyMagicMod.manaStack` 实扣/空罐回填并 `onContentsChanged()`）；`AdaptiveHatchRenderer` 新增 `cmnh:astral_mana_tower` → `minecraft:smooth_quartz` 伪装底壳映射；`SpaceMachineStatus` 同步魔力储量与授权归属显示。
+  - **W4 团队/单人实产归属账本（`W4ProductionLedger` & `simcreative:quest/w4_team_production`）**：接入 FTB Teams 公开 API（`team:<teamUuid>` / 单人 `solo:<playerUuid>`），开工瞬间将发起人及队伍快照冻结进 `CmnhSpaceJob`（换队不转移、离队/退服保留原队归属、严拒旁观者与 FakePlayer、无人授权不自动开工）；仅当 6 枚四相星砂完整入仓且作业提交清盘后，幂等写入世界级存档隔离 `W4ProductionLedgerData`（`SavedData`，完整 `save/load`），并在完工与登录同步时仅为所属队伍有真实记录的非旁观成员授予进度 `simcreative:quest/w4_team_production`。
+  - **M2.3 八轮终审遗留 P2 清零**：`resolveReceiptDataChecked` 在实时服务器获取 `SpaceRemovalReceiptData` 异常时失败关闭挂起重试，同服 `serverScope` 下 `isRemovalAlreadySettled` / `markRemovalSettled` 双向对账同步（关闭 `null ↔ receipts` 交替 `1+1`，同时保持独立存档严格 `1+1`），并在 `M23RegressionTest` 补齐 `13f` 双向回归。
+  - 新增 `simcreative/tools/M24RegressionTest.java` 与 `run_m24_tests.ps1`，全量覆盖 W4 10 批 64 位账本（`4.8M Mana + 240K Source + 36B FE → 60 星砂`）、故障回滚/满仓/断电重启/拆机守恒、W4 团队归属全矩阵与九卡/高级计算引擎防绕过校验。
+
+## 0.15.7 变更
+
+- **M2.3 七轮终审 `SpaceMultiblockEngine` 最后 2 项隔离边界 P1 彻底闭环（`P0 = 0 / P2 = 0`）**：
+  - **P1-1（去重表绑定存档生命周期，杜绝跨存档串键）**：彻底移除无作用域的进程全局 `SETTLED_REMOVAL_KEYS`；当存在世界级 `SpaceRemovalReceiptData` 时，`isRemovalAlreadySettled` 与 `markRemovalSettled` 唯一且直接以该存档各自的 `SavedData` 为准，绝不跨存档串键；无 `SavedData` 时的内存兜底改用按 `serverScope` 分桶的 `SCOPED_SETTLED_REMOVAL_KEYS`，并在 `ServerStoppingEvent` / `retryAndEvictPendingFailedRemovalsForServer` 中随对应服务器一并清理。
+  - **P1-2（未决失败拆除独立 `trackingId` 追踪，严禁同址覆盖或误删旧存根）**：每笔入队的未决失败拆除分配独立唯一 UUID `trackingId`，队列改按 `PendingFailedKey(serverScope, trackingId)` 独立索引，持久化存根键改为 `dim@posLong:readfail:<trackingId>`；同址两台不同实例先后读错拆除可全部恢复结算（1+2=3），同一实例重复通知恢复后仍按统一 `settlementKey` 严格去重仅退 1 本，且新笔结清时仅清除自身 `stubKey` 绝不抹掉同址已卸载遗留的旧未决存根。
+  - `simcreative/tools/M23RegressionTest.java` 新增 Suite 13（`13a/13b/13c/13d/13e`）完整覆盖上述 5 组对照场景并实跑全绿。
+
+## 0.15.6 变更
+
+- **M2.3 六轮终审 `SpaceMultiblockEngine` 最后 1 项 P1 与 1 项 P2 彻底闭环**：
+  - **P1（遗留纯退款 NBT 去重键彻底改用规范化载荷 SHA-256，摆脱 `System.identityHashCode(store)`）**：彻底移除 `SpaceMultiblockEngine.java` 内全部 `System.identityHashCode` 依赖；对无 `CmnhSpaceInstanceId` 与 `BatchId` 的 0.15.3 遗留纯退款/锁 NBT，递归按键名字典序规范化序列化全部退款/锁/审计载荷字段并计算 `SHA-256` 摘要，生成稳定去重键 `legacy:<dim>@<posLong>:sha256:<64-hex>`（若仍无法提炼唯一有效负载则按未确认审计凭据留存绝不盲发）；无论每次新建 `StateStore` 代理还是跨 `SpaceRemovalReceiptData.save/load` 重载后复调均严格 `1 + 0`，且同坐标新放 0.15.4+ 新机自有实例键绝不被误吞。
+  - **P2（`PENDING_FAILED_REMOVALS` 单服隔离与停服/卸载强引用释放）**：`PendingFailedRemoval` 改按 `PendingFailedKey(serverScope, dimId, pos)` 隔离存储并记录归属 `MinecraftServer`；`ServerTickEvent.Post` 仅通过 `retryPendingFailedRemovalsForServer(event.getServer())` 重试当前服条目；`LevelEvent.Unload` 与 `ServerStoppingEvent` 执行完末次重试后保留 `SpaceRemovalReceiptData` 持久化未决存根，同时立即清除内存中归属该卸载维度/停止服务器的全部条目，彻底消除对旧 `ServerLevel` 与旧机器的强引用泄露。
+  - `simcreative/tools/M23RegressionTest.java` 新增 Suite 12（`12a/12b/12c/12d`）完整验证新代理复调、凭据重载复调、同坐标新机零误吞、以及停服/卸载清理与单服隔离。
+
+## 0.15.5 变更
+
+- **M2.3 五轮终审 `SpaceMultiblockEngine` 最后 2 组 P1 与 2 组 P2 彻底闭环**：
+  - **P1-1（瞬时读错可恢复交接 + 旧纯退款 NBT 统一稳定去重键）**：`settleNonCancelableRemoval` 遇 `getCustomData()` 瞬时异常时先执行 1 次受控立即重读；持续读失败绝不盲发，将其转入 `PENDING_FAILED_REMOVALS`（由 `ServerTickEvent.Post` 与公开 `retryPendingFailedRemovals()` 有限重试结算）并在 `SpaceRemovalReceiptData` 持久化未决存根；入口查重与失败登记统一通过 `buildRemovalSettlementKey(mk, store, custom, journal)` 计算同一稳定键（对无 `instanceId`/`batchId` 的 0.15.3 遗留纯退款 NBT 生成固定 `legacy:dim@pos:identityHashCode(store)`），复调旧 Store 严格返回空掉落、绝不双发。
+  - **P1-2（`SpaceRemovalReceiptData` 完整持久化带组件审计凭据 `RemovalAuditRecord`）**：`SpaceRemovalReceiptData` 完整实现 `save(CompoundTag, Provider)` 与 `load(CompoundTag, Provider)`，按 `settlementKey` 持久化保存带全部 `DataComponents` 的 `unverifiedAuditItems`、`unverifiedAuditFluids`、`unreturnedFluids` 及魔源/魔力/跳过计数，生产 `onMachineRemoved` 与 `settleNonCancelableRemoval` 产生审计/未返还凭据时自动落盘并 `setDirty()`（保持 `verifiedDrops` 为空不盲发）。
+  - **P2-1（流体预检、快照与实扣统一纯净准入）**：`FluidRequirement.matches` 增加 `stack.getComponentsPatch().isEmpty()` 校验，且 `collectPlannedStartSnapshot` 改为从真实 `fluidInputs` 按同一谓词采集，带自定义组件的流体在扣任何物品前直接拒启（0 物品实扣、0 流体实扣、0 虚假 staging）。
+  - **P2-2（测试注释与变更记录如实对齐）**：修正 `0.15.4` 变更说明与 `M23RegressionTest.java` Suite 9a-ii 注释，并新增 Suite 11 完整覆盖上述 4 项五轮终审场景且实跑全绿。
+
+## 0.15.4 变更
+
+- **M2.3 四轮终审 `SpaceMultiblockEngine` 最后 2 组 P1 与 1 组 P2 彻底闭环**：
+  - **P1-1（`CmnhSpaceInstanceId` 实例唯一归属隔离 + 不可取消移除单次去重交接）**：主控首次进入 Staging/Job 时持久化唯一 `CmnhSpaceInstanceId`；所有内存 `PENDING_FAULT_JOURNALS` 与 `RUNTIME_BROKEN_LATCH` 按 `OwnerKey(MachineKey, instanceId)` 绑定，任何 `tickEngine` / `tryFlushFaultJournal` / `isRuntimeLocked` / `settleRemoval` 生效前均严格核对实例归属，同坐标全新空白 Store 或不同实例新机绝不继承旧账或被误锁；生产 `onMachineRemoved` 改走 `settleNonCancelableRemoval` 并引入 `SETTLED_REMOVAL_KEYS` + 世界级 `SpaceRemovalReceiptData`（`SavedData`）单次去重交接，即使濒死 BE 拒写清盘也能准确交付留样且任何重复调用均返回空、绝不双发。
+  - **P1-2（首扣前真实带组件快照 Staging WAL + 跨重启拆机守卫与审计凭据）**：新增 `collectPlannedStartSnapshot` 在扣任何资源前从仓口采集完整真实 `ItemStack`（含全部 `DataComponents`）与 `FluidStack` 写入 `CmnhSpaceStaging`（`StagedInputItems` / `StagedKeepItems` / `StagedFluids` / `StagedSource` / `StagedMana`）；跨进程重启遇到未结清 `CmnhSpaceStaging` 或 `CmnhPendingFeTick` 时，`shouldBlockCancelableBreak` 严格保持 `true`，不可取消拆机不凭配方盲补 `verifiedDrops`，而将全部带组件物品与流体实况完整保留于 `RemovalDrops.unverifiedAuditItems` / `unverifiedAuditFluids` / `unverifiedAuditSource` / `unverifiedAuditMana`。
+  - **P2（`getStatus` / `computeStatus` 与 `tickServer` 对 `!parts.allPartsValid()` 严格一致）**：任一非能源仓口失效时即使能源仓健康有电也绝不重算为 `STATUS_RUNNING`，保持暂停态（保留进度且 `fePerTick = 0L`，UI 与 Jade 一致显示 `0 FE/t`），仓口恢复后自动恢复 `STATUS_RUNNING`。
+  - 修正 `M23RegressionTest.java` Suite 9a-ii 为如实断言第 1 次写后 `markDirty` 抛错即通过 `AppliedFaultTxIds` 读回确认生效、后续刻零重写（`mdFails == 1`），并新增 Suite 10 完整覆盖上述 4 项四轮终审场景且实跑全绿。
+
+## 0.15.3 变更
+
+- **M2.3 三轮终审 `SpaceMultiblockEngine` 3 组 P1 幂等/WAL/安全拆机与 1 组 P2 轻量身份缓存彻底闭环**：
+  - **P1-1（持久化事务 ID 幂等防重复入账）**：新增 `AppliedFaultTxIds` 与按 `txId` 索引的 `PendingFaultTx`，回滚落盘、`tryFlushFaultJournal` 重试及 `settleRemoval` 合并结算均先核对 `AppliedFaultTxIds`；写后抛错（`setCustomData` 先赋值再抛或 `markDirty` 抛）立刻读回核实 `txId` 已落地即停止重加，彻底消除写后异常与多次重试导致的物品/流体翻倍。
+  - **P1-2（拆机清 NBT 成功前不删唯一内存账本 + 保留流体/魔源/魔力凭据）**：`onBlockBreak` / `shouldBlockCancelableBreak` 同时核查 NBT 与内存故障账本及运行锁；`settleRemoval` 先 `peek` 读取内存账本，仅在确认 NBT 清理成功后才移除内存记录与运行锁，失败时返回 `settlementFailed=true` 保持锁与账本完整可重试，并将未返还流体/魔源/魔力幂等合并写入 `RemovalDrops` 审计凭据。
+  - **P1-3（扣电前 `CmnhPendingFeTick` WAL + 卸载失败不清项防硬重载重扣）**：每工作刻实扣 FE 前先落盘 `CmnhPendingFeTick` WAL（首写失败直接零扣电中止），实扣后单次原子写入 `FePaid` 并清除 `CmnhPendingFeTick`；重载检测到未结清 `CmnhPendingFeTick` 立即锁死并记 `UnverifiedEnergyAudit` 绝不重扣；区块/维度卸载与停服仅清理冲刷成功项，保留失败项。
+  - **P2（生产 `PART_CACHE` 校验 `IMachine.ofMachine(liveBe) == pm` 并拆分轻量身份校验与能力包装构建）**：缓存命中仅走 `inspectPartIdentities()`（校验 `liveMachineAtBe == partIdentity` 防同坐标换 BE 滞后，零包装器分配），仅失效重建时才调用 `buildPartCapabilities()`。
+  - `simcreative/tools/M23RegressionTest.java` 新增 Suite 9 精准覆盖全部 4 项三轮终审反例并实跑全绿。
+
+## 0.15.2 变更
+
+- **M2.3 二轮终审 3 组 P1 事务守恒与 3 组 P2 收口闭环（`SpaceMultiblockEngine` / KubeJS UI & JEI）**：
+  - **P1-1（`commitStartedJob` 写后异常按 `BatchId` 核对提交态防双给留样）**：`commitStartedJob`（含 `setCustomData` 先写入后抛错或 `markDirty` 抛错）异常时必须先读回 `store.getCustomData()` 校验 `CmnhSpaceJob.BatchId`——若已生效则锁定作业绝不回填退料，若读回异常则保守停机绝不盲目退料，仅当确认未生效时才执行回滚，确保作业托管留样与退款 100% 互斥。
+  - **P1-2（持续拒写 + 仓口拒收时保留完整真实物品/组件/流体明细）**：新增按 `MachineKey(dimensionId, pos)` 隔离的内存故障恢复账本 `PENDING_FAULT_JOURNALS`，严格区分「确认未退（`insertItem` 无异常拒收，保留完整 `ItemStack` 组件）」与「真正不确定（抛错或读回异常）」，故障恢复后首次 `tick` 自动冲刷落盘，或 `settleRemoval` 直接将确认未退物品交付 `verifiedDrops`、仅不确定项进入 `skippedUnverified`。
+  - **P1-3（跨维度同坐标严格隔离 + 区块/维度卸载前主动冲刷）**：`StateStore` 新增默认 `dimensionId()`，`settleRemoval` 与所有内存锁/诊断/缓存/故障账本均以 `MachineKey(dimensionId, pos)` 精准隔离（彻底取消裸 `BlockPos` 跨维清锁）；`onChunkUnload` / `onLevelUnload` / `ServerStoppingEvent` 卸载前主动调用 `flushPendingFaultsForChunk` / `flushPendingFaultsForDimension` 将未落盘 `FePaid` 与锁冲刷至 NBT。
+  - **P2-1 / P2-2 / P2-3**：生产 `PART_CACHE` 统一改用 `MultiblockPartSource` + `getOrCollectParts`，复检控制器与每个部件的 `isInValid()`、同维度、`isLoaded(pos)` 及 `BlockEntity` 身份一致性（防御同坐标换仓/拆仓/未加载滞后）并在 `M23RegressionTest.java` 直接测试生产缓存路径；状态 7 文案改用中性表述「退料/样板待归还 · 请腾出仓位」；未完工前进度百分比统一封顶 `99%` 并精简旧 G1 进度行字宽；移除 `m23_factory_jei.js` 括号说教注解。
+
+## 0.15.1 变更
+
+- **M2.3 首轮终审 4 组事务守恒 P1、3 组 UI/文案 P2 与仓口缓存优化彻底闭环（`SpaceMultiblockEngine` / `m23_factory_multiblocks.js`）**：
+  - **P1-1（Fluid / Source / Mana 退款 WAL 预写与异常隔离）**：`repayPendingRefunds` 对流体、魔源、魔力退款统一改为先 WAL 持久化（移出自动欠退并写入独立 `UnverifiedRefundFluids` / `UnverifiedRefundSource` / `UnverifiedRefundMana` + `CmnhSpaceLockBroken`），再单仓执行并核对前后差额；任何回调或写盘失败立即转入 `Unverified` 隔离停机，绝不跨仓或下一刻重发。
+  - **P1-2（流体 / 魔源 / 魔力扣料与回滚前后差额核对）**：新增 `safeDrainFluidSinglePort` / `safeFillFluidSinglePort` / `safeExtractSourceSinglePort` / `safeReceiveSourceSinglePort` 与魔力对称方法，单仓抛错时按前后余额精确核对已实扣/已入账差额并立刻停止，严禁重填同一仓或其他仓导致翻倍。
+  - **P1-3（开工预写 WAL 与确定性回滚防黑洞丢料）**：开工扣料前先落盘 `CmnhSpaceStaging` + 锁标记（首写失败直接零扣料中止）；若扣料后 `commitStartedJob` 写盘抛错，立即按 `ConsumptionReceipt` 执行全量回滚并落盘剩余/审计记录，彻底杜绝黑洞蒸发。
+  - **P1-4（64 位扣电与落盘异常完整拦截防重扣）**：`drainEnergySafe` 逐仓记录扣前余额、`confirmedDrained` 先于 `markDirty()` 入账，拦截所有扣电/回调/写盘异常并落盘已扣 `FePaid` + `UnverifiedEnergyAudit` + `CmnhSpaceLockBroken`（辅以内存熔断锁），绝不抛出 `tickEngine` 导致重复收费。
+  - **仓口结构失效缓存**：新增 `PART_CACHE` 与通用 `StructurePartCache`，仅在结构失效/重成型、部件列表变动或任一缓存仓口 `isInValid()` / `isRemoved()` 时失效重建。
+  - **P2-1 / P2-2 / P2-3**：新增 `STATUS_KEEP_RETURN_BLOCKED = 7` 区分输出仓满与样板/退料待归还；非扫描刻保持 `LAST_IDLE_DIAG` 消除 UI 闪烁；暂停/停机状态耗电一律显示 `0 FE/t`；D1 与 L3 移除冗余样板槽并提示从物品输入仓投料；精简电力与进度条文本宽度杜绝溢出；JEI 与提示统一使用「重型钢板」「恶念之铅」。
+  - `simcreative/tools/M23RegressionTest.java` 新增 Suite 7 覆盖全部 4 组 P1 故障注入、P2 状态防闪烁与仓口缓存失效单测并实跑全绿。
+
+## 0.15.0 变更
+
+- **M2.3 广义多方块事务引擎升级与 6 座轻中型多方块支持（`SpaceMultiblockEngine` / `AdaptiveHatchRenderer`）**：
+  - 扩展 `SpaceMultiblockEngine` 在完整保留原有四座星际/恒星巨构（`L1 / L2 / M3 / G1`）零回归的同时，统一承载 M2.3 新增 6 座轻中型多方块：`cmnh:relic_appraisal_table`（遗物勘验台 D1）、`cmnh:peach_prefab_workshop`（黄桃预制间 L3）、`cmnh:heavy_oil_press`（重油压板车间 T1）、`cmnh:bookwyrm_print_house`（书龙制版房 L5）、`cmnh:spirit_casting_altar`（万魂熔铸祭坛 W2）与 `cmnh:magnetic_precision_works`（磁轨精工坊 D2），并预留魔力输入与批次完工回调钩子。
+  - **留样 `keep` 严格隔离与物理托管**：启动时在统一虚拟余额表上校验 `consume + keep` 互不重叠占用，加工期间将留样物理托管至 Job NBT（附唯一 `batchId`），杜绝中途抽走白嫖，完工、中止或拆机时精准归还。
+  - **D1 纯净组件校验与多堆叠输出模拟**：支持 `rejectModifiedInputs`（拒绝非空 `DataComponentPatch` 物品且不阻塞其他合法槽位），以及跨堆叠输出空间精确模拟（如黄桃 160 按 `64+64+32` 校验 3 格空位）。
+  - **Ars Nouveau 魔源输入与 M2.1 级物品守恒**：支持 `source_in` 仓口实扣/回滚与持久化欠退；完整继承 `safeExtractCount` / `safeInsertIntoSlot` 前后差值核对、遇不确定态立即停止跨槽重试、`"Unverified": true` 审计占位、Write-Ahead 先持久化再发物/还退料，以及不可取消 `MachineRemovedEvent` 单次结清（跳过 `Unverified` 且绝不同时退输入与发成品）。
+  - `AdaptiveHatchRenderer` 补齐 6 座 M2.3 主控伪装机壳映射；新增并实跑真实 NeoForge 离线回归测试 `simcreative/tools/M23RegressionTest.java`（含 6 机×10 批账本、D1 纯净过滤、L3 多堆叠、留样锁定、断电/满仓/WAL/回调故障与 L1–G1 零回归）。
+
+## 0.14.4 变更
+
+- **M2.1 四轮终审最后 4 组不确定态物品守恒反例（P1-3）彻底闭环**：
+  - **跨槽防复制（`AuthorityPortEngine.safeInsertBack` / `rollbackPair`）**：`insertItem` 抛错且读回失败或存在未核清余量时立即 `break` 终止跨槽重试，不再向后续空槽插入同一件物品；不确定余量记为带 `"Unverified": true` 持久化标记的待核隔离记录（`RefundEntry.ofUnverified`）并立即落盘 `UNVERIFIED_LOCK`。
+  - **异常锁前置拦截与待核记录不重放不掉落（`AuthorityPortEngine` / `NailongControllerManager`）**：`serverTick` 与 `repayPendingRefunds` 均最先检查 `isBrokenPauseLock`，处于 `UNVERIFIED_LOCK` 时直接停机跳过偿还；`repayPendingRefunds` 永不自动偿还 `unverified` / `corrupted` 条目；`onMachineRemoved` 拆机时对 `unverified` 条目仅记日志审计、绝不自动掉落。
+  - **严格单件扣料核对（`AuthorityPortEngine.safeExtractOne`）**：仅当读回确认同物且精确满足 `beforeCount - afterCount == 1` 时才自动退还 1 件；遇到 `delta > 1`（如回调移走剩余物品）、异物或读回失败时绝不按整槽差量退多件，仅记录上限 1 件的 `unverified` 待核记录并落盘 `UNVERIFIED_LOCK`。
+  - **Write-Ahead 先持久化再偿还（`AuthorityPortEngine.repayPendingRefunds`）**：调用 `insertItem(..., false)` 前先将拟偿还项降级为 `unverified` 占位并连同 `UNVERIFIED_LOCK` 持久化，预提交写盘失败则中止绝不发物；写槽后若提交写盘失败，持久化端已保留 `unverified` + `UNVERIFIED_LOCK`，重载绝不重发第二件。
+  - `simcreative/tools/M21RegressionTest.java` 追加 Suite 5 四组守恒反例与 `"Unverified": true` NBT 编解码测试并实跑全通过。
+
+## 0.14.3 变更
+
+- **M2.1 三轮终审最后 5 组回调故障反例（P1-3）与 2 项 P2 彻底闭环**：
+  - **P1-3 回调异常逐槽核账与先锁后检（`AuthorityPortEngine`）**：
+    - `safeExtractOne` 与 `safeInsertBack` 在每次 `extractItem` / `insertItem` 前记录目标槽快照，若底层写槽后 `onContentsChanged` 抛异常，立刻读回目标槽核对真实增减量（杜绝扣料抛错吞料、退料抛错重复入欠退，读回异常则保守加 `UNVERIFIED_LOCK`）；
+    - `rollbackPair` 将样品与催化剂退料拆为两个独立 `try/catch` 块，第一件退料抛错绝不阻断第二件退料；
+    - `repayPendingRefunds` 改为逐项实时清账并实时落盘 NBT，彻底杜绝第 2 项回调抛错导致重试全队列翻倍；
+    - 写盘确认后**先立即落盘 `UNVERIFIED_LOCK`**，再于独立 `try/catch` 中执行 `shouldArmExhaustionPause` 与计算 `v1:` 签名，仅无异常确认不需暂停时才清锁。
+  - **P2-A 消除随身盘跨会话提示污染（`UnitTierConfig` / `ModEvents`）**：`ServerStoppedEvent` 立即清理服务端静态快照 `active`；`checkForClientTooltip` 严格优先使用当前连接的 S2C `clientSynced`（含无效策略快照），不再被先前单人世界残留覆盖。
+  - **P2-B 区分异常暂停锁与正常耗尽暂停（`NailongControllerManager` / `mbd2_machines.js`）**：`NaidouStatus` 拆出独立 `catalystLockBroken()` 与 `catalystPaused()`，异常锁展示独立排查提示并保持箭头 `0.0`。
+  - `simcreative/tools/M21RegressionTest.java` 追加全部 5 组 P1-3 回调故障反例与 P2-A 跨会话用例并实跑全通过。
+
+## 0.14.2 变更
+
+- **M2.1 复审剩余 2 处 P1 失败分支与 2 处 P2 收口**：
+  - **P1-3 事务单次结算、回调异常核对、反馈隔离与不可取消拆机结算（`AuthorityPortEngine` / `NailongControllerManager`）**：
+    - `executeCatalystCommit` 在退回样品/催化剂前先清零暂存引用，外层 `catch` 绝不重复退款；`setStackInSlot` 抛错时先读回目标槽核对，已写入激活盘则保留提交不退料，仅槽内仍为原盘时才回滚；遇到回调换入其他盘或读回失败等不确定态时绝不覆盖当前槽，记录 `ERROR` 并转入 `UNVERIFIED_LOCK` 保守停机；提交后消息/音效/统计/见证移出主回滚块独立 `try/catch`。
+    - 持久化欠退解析改用 `RefundEntry`，遇到损坏/空解析条目保留原始占位并记 `ERROR` 继续阻塞新批；欠退掉落从可取消 `BreakEvent` 迁移至不可取消 `MachineRemovedEvent`，先清 NBT 与内存并标脏再掉落，保证单次结算。
+  - **P1-4 严格四态 fail-closed 暂停签名（`AuthorityPortEngine` / `NailongControllerManager`）**：
+    - `readPersistedPauseSig` 与 `shouldStayPaused` 严格区分键不存在、旧锁/坏锁/截断 `v1:bad`/未知版本/错类型（一律归一为 `UNVERIFIED_LOCK` 保守暂停）、合法 `v1:<64-hex>` 相等（暂停）及合法 `v1:<64-hex>` 明确不等（仅此解锁）。
+  - **P2-1 / P2-2**：欠退未清时 `NaidouStatus.hasPendingRefunds` 同步暂停状态与 `0.0` 静止箭头；新增 `ModNetwork.TierPolicyPayload`（协议升级至 `"4"`）在玩家登录与 `/simcreative reload` 时向客户端同步轻量分阶/禁学规则（登出清空），使独立专服客户端悬停随身创造资源单元也能准确提示受限条目。
+  - 新增并执行离线真实 Java 回归测试 `simcreative/tools/M21RegressionTest.java`（覆盖 `P1-1` 配置反例与旧快照保留、`P1-3` 四组故障注入及 `P1-4` 五态校验）。
+
+## 0.14.1 变更
+
+- **M2.1 审计 4 组 P1 与 3 组 P2 收口**：
+  - **P1-1 严格配置 fail-closed（`UnitTierConfig`）**：移除缺失自动写弱默认表行为；显式要求顶层存在非空 `rules` 数组与非空 `banned_items` 数组（且必须包含 `avaritia:infinity_catalyst`），拒绝缺文件、`{}`、`{"rules":[]}`、缺字段与 `minTier=6`；重载失败保留上一份有效策略，冷启动无有效配置时停用普通盘学习与提取并记 `ERROR` 告警。
+  - **P1-2 催化剂槽显式三态保护（`AuthorityPortEngine` / `NailongControllerManager`）**：显式区分 `CONFIRMED_EMPTY` / `VALID_CATALYST` / `ABNORMAL`（空存储/0 槽/改名或带外来组件催化剂/脏物），异常态绝不回退普通学习或随机续投，保持暂停锁、双零消耗并给玩家清晰提示；`NailongControllerManager` 禁止传 `null` 并走统一入口。
+  - **P1-3 催化直激事务化闭环（`AuthorityPortEngine` / `NailongControllerManager`）**：独立 `copy()` 快照、按 `GlobalPos` 重入保护、提取后严格复核物品 ID 与数量、写盘前复核目标盘与写盘后读回校验、任意失败完整回滚并接入持久化欠退队列 `NaidouPendingRefunds`（拆机按未取消事件掉落），待写盘与暂停签名持久化全部完成后再发动作栏消息/音效/统计/见证。
+  - **P1-4 原生确定性 NBT 暂停签名（`AuthorityPortEngine`）**：禁用 `Object::toString()`，改用 `ItemStack.saveOptional` + 按键字典序递归规范化 NBT 的 SHA-256 签名；编解码或读取异常时保守 fail-closed 保持暂停，绝不自动解锁。
+  - **P2-1 服务端同步真实受限原因与协议升级 `"3"`（`ModNetwork` / `AuthorityService` / `SimCreativeScreen`）**：`CatalogPayload` 新增 `LockedEntry(itemId, reason, requiredTier)` 区分 `NEEDS_ACTIVATION` / `BANNED` / `TIER_TOO_LOW` / `POLICY_UNAVAILABLE`，协议升级至 `"3"`，终端悬停与点击清晰展示对应中文原因。
+  - **P2-2 / P2-3**：`st.catalystPaused()` / `st.catalystAbnormal()` 时奶豆进度箭头归零静止；`config/simulated_creative/unit_tiers.json` 补齐 `neovitae:raw_demonite*` / `demonite_{fragment,gravel}`（V 阶）及神秘农业 `fluix` / `compressed_iron` / `rubber`（II 阶）、`vibrant_alloy`（III 阶）、`crystal_matrix`（V 阶）精华与种子。
+
+## 0.14.0 变更
+
+- **奶豆核心中央箭头正上方独立无尽催化剂专槽（M2.1）**：
+  - 在 `cmnh:naidou_controller` 中央 `arrowBox`（`22×58`）内于 `20×16` 箭头正上方居中新增独立 `port_catalyst` 槽位（`18×18`，白名单仅收 `avaritia:infinity_catalyst`，同步对 `port_inputs` 加黑名单防止催化剂误入普通输入，空槽悬停提示「无尽催化剂」，其余 UI 与 Jade 零变动）。
+  - `AuthorityPortEngine` 新增原子化催化直激路径：投入合法普通样品 + 1 枚无尽催化剂与合格创造资源单元时，消耗 1+1 直接激活该物品（跳过 32 样本与两层随机、不改全服 `PityData`），每刻最多激活 1 项；非法/禁学/低阶/带外来数据/已激活/满盘/冷却中均双零消耗且不回退随机；最后一枚催化剂耗尽且仍有未激活目标时，以跨重启稳定的容器签名锁持久化至主控 NBT（`NaidouCatalystPauseSig`）暂停剩料直至补料或编辑；权能卡始终独立走 50% 概率不参与催化。
+- **普通盘统一判定、分阶与独立禁学机制（M2.1，禁用 `minTier=6`）**：
+  - `UnitTierConfig` 拆分独立 `banned_items` / `banned_tags` / `banned_namespaces` 与硬编码安全底线（含 `avaritia:infinity_catalyst`、`simcreative:postdoc_certificate`、`simcreative:domain_memory_chip`），严格校验 `minTier` 为 `1..5`（遇到 `6` 或损坏 JSON 时保留上一份有效策略；首次无有效策略时停止普通盘学习与提取并告警），并新增 `hasForeignData` 拦截带库存/特殊数据的物品。
+  - 普通学习、已有待激活续投、催化直激与普通盘目录提取（`AuthorityService`）复用同一判定；**通用创造单元（`simcreative:creative_unit`）完全豁免**；旧盘中历史受限条目只读保留不删数据并在 Tooltip 与学习摘要中明确提示。
+- **成功见证收紧与星穹秘境 P2-C 合流**：
+  - `QuestProgress.onItemCrafted` 增加 `!player.isSpectator()`、`!(player instanceof FakePlayer)` 与 `!event.getCrafting().isEmpty()` 边界保护；万机星穹传送门换证在原生事件无法无猜归人前保持原转换与证书/目录边界不动。
+  - 合流星穹秘境 `P2-C`（`DomainInstance` / `DomainManager` 严格校验 Lootr `getInfoPos` / `getInfoDimension` / `getInfoUUID` 并在空 UUID 时显式报错拒绝放行）。
+  - 同步更新 GuideME 中文指南、`zh_cn.json`/`en_us.json` 与 `tools/validate_jar.py` 静态契约断言。
+
+## 0.13.0 变更
+
+- **双奶龙动态 FE 供电与付费快照授权（2222 第 05 节）**：
+  - `NailongControllerManager` 在保留四维奥术条件基础上接入主控原生高吞吐 FE 输入（圆墩墩 16 亿 / 64M FE/t，肌肉 3.6 亿 / 16M FE/t，奶豆不收电），按有效资源盘 I–V（25/50/100/200/400 万 FE/t）、通用创造单元（整座 4000 万 FE/t）与去重有效权能（每项 100 万 FE/t）动态计费，满载 4900 万 FE/t、空载 0 FE/t；实现 20 刻启动缓冲、不足 10 刻低电预警、真实可抽量模拟与实扣验证、按已付费快照 ∩ 实时槽位授权（防空载换盘白嫖并保持拆盘瞬时撤销）及区块卸载/重启 NBT 持久化。
+  - `AbilityEngine` 保留断电期间复生冷却不清空、空中失飞赋予 5 秒缓降，并新增公开接口 `AbilityEngine.resync(ServerPlayer)` / `resyncFlight(ServerPlayer)`；`AuthorityService.takeCreativeItem` 增加节点在线实时复验。
+- **64 位长整型星际/恒星多方块批次引擎（`SpaceMultiblockEngine`）**：
+  - 统一驱动首批四座新 MBD2 多方块（深空监听站、月兔捣矿台、星帆织造厂、星火恒星炉），支持多能源仓真实可抽吞吐模拟与 64 位 `long` 实扣累加、停电保进度暂停、事务性物品/流体扣料与全量回滚、两段式输出模拟/实插对齐与残余持久化、拒绝未注册输出 ID、`GlobalPos` 跨维度防串台与卸载清理及 KubeJS `/reload` 热重载配方接口。
+- **仓口自适应材质去 MI & 标题界面伪装作用域收紧**：
+  - `AdaptiveHatchRenderer` 移除全部 4 处 MI 机壳依赖，切换为新主线机壳并对齐首批四座新多方块回退材质链。
+  - `BrandingControlMixin` 配合 `DisplaySpoofHelper.isTitleScreenActive()` 严格收紧至标题界面渲染作用域。
+- **网络协议升级至 `"2"` 与星穹秘境去 MI/审计修复合流**：
+  - `ModNetwork` 协议版本由 `"1"` 升级至 `"2"`，与星穹秘境更新后的网络负载结构（含 `DomainLobbyPayload`、`DomainBlessingPayload`）、`DomainReturnData` 持久化回传、离场/重登调用 `AbilityEngine.resync` 防过期飞行恢复及全秘境模块去 MI 替换统一合流。
 
 ## 0.12.3 变更
 

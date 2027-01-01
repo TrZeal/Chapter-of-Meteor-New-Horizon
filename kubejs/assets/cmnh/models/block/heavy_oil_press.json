@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/heavy_oil_press_side",
+    "north": "cmnh:block/heavy_oil_press_front",
+    "south": "cmnh:block/heavy_oil_press_back",
+    "east": "cmnh:block/heavy_oil_press_side",
+    "west": "cmnh:block/heavy_oil_press_side",
+    "up": "cmnh:block/heavy_oil_press_top",
+    "down": "cmnh:block/heavy_oil_press_bottom"
+  }
+}

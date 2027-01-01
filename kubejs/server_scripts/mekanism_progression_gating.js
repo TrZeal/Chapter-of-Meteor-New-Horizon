@@ -1,12 +1,12 @@
-// 通用机械（Mekanism）前/后期分级解锁脚本（参照《贪婪2》设计）
-// 前期：实用小物件（纸箱、配置工具、复合工具护甲、私人箱桶、基础管道线缆）+ 小学毕业后解锁单台入门冶金灌注机与热力发电机
-// 后期：打通奥术 ME 与高中 MV/HV/量子工业后，逐级解锁钢质机壳、高级/精英/终极控制电路、全部正式加工机器、发电组、数字型采矿机与核电反物质线
+// 通用机械（Mekanism）前/后期分级解锁脚本（v0.2.0 七阶汇流版）
+// 前期：实用小物件（纸箱、配置工具、复合工具护甲、私人箱桶、基础管道线缆）+ 小学毕业后解锁入门冶金灌注机
+// 后期：打通奥术 ME 与高中石化/生物双线及七阶汇流后，逐级解锁钢质机壳、高级/精英/终极控制电路、数字型采矿机与核电反物质线
 
 ServerEvents.recipes(function (event) {
     if (!Platform.isLoaded('mekanism')) return
 
     // ─────────────────────────────────────────────────────────────
-    // A. 前期小东西便利与入门冶金灌注机收口（绑定小学 MI 炼钢 + LV 模拟电路）
+    // A. 前期实用便利与入门冶金灌注机收口（对齐小学炼钢 + 精密构件）
     // ─────────────────────────────────────────────────────────────
     if (Item.exists('create:cardboard')) {
         event.shaped('mekanism:cardboard_box', ['CC', 'CC'], {
@@ -27,26 +27,32 @@ ServerEvents.recipes(function (event) {
         I: '#c:ingots/iron',
         F: 'minecraft:furnace',
         R: 'minecraft:redstone',
-        C: 'modern_industrialization:steel_machine_casing',
+        C: 'tfmg:steel_casing',
         O: '#c:ingots/osmium',
-        A: 'modern_industrialization:analog_circuit'
+        A: 'create:precision_mechanism'
     }).id('cmnh:mekanism/metallurgic_infuser')
 
     // ─────────────────────────────────────────────────────────────
-    // B. 后期第一把锁（奥术 ME + 高中 MV 中压工业）：
-    //    钢质机壳、高级控制电路与 6 台原版不吃钢机壳的正式机器/发电机
+    // B. 后期第一把锁（初中奥术 ME + 气动 PCB + 逻辑处理器 + 奥瑞坚金）：
+    //    钢质机壳、高级控制电路与原版不吃钢机壳的正式机器/发电机
     // ─────────────────────────────────────────────────────────────
+    var MEK_ARCANE_CABLE = Platform.isLoaded('arcanegrid')
+        ? 'arcanegrid:arcane_smart_cable'
+        : 'ae2:fluix_smart_cable'
+
     event.remove({ id: 'mekanism:steel_casing' })
     event.remove({ output: 'mekanism:steel_casing' })
     event.shaped('mekanism:steel_casing', [
-        'PGP',
+        'PKP',
         'OCO',
-        'PGP'
+        'ALA'
     ], {
-        P: 'modern_industrialization:aluminum_plate',
-        G: 'ae2:quartz_glass',
+        P: 'pneumaticcraft:printed_circuit_board',
+        K: MEK_ARCANE_CABLE,
         O: '#c:ingots/osmium',
-        C: 'modern_industrialization:steel_machine_casing'
+        C: 'tfmg:steel_casing',
+        A: 'oritech:adamant_ingot',
+        L: 'ae2:logic_processor'
     }).id('cmnh:mekanism/steel_casing')
 
     event.remove({ id: 'mekanism:control_circuit/advanced' })
@@ -58,7 +64,7 @@ ServerEvents.recipes(function (event) {
         'ABA',
         ' L '
     ], {
-        E: 'modern_industrialization:electronic_circuit',
+        E: 'pneumaticcraft:printed_circuit_board',
         A: 'mekanism:alloy_infused',
         B: 'mekanism:basic_control_circuit',
         L: 'ae2:logic_processor'
@@ -172,7 +178,7 @@ ServerEvents.recipes(function (event) {
     }
 
     // ─────────────────────────────────────────────────────────────
-    // C. 后期第二把锁（高中 HV 高压工业与钛时代）：
+    // C. 后期第二把锁（高中中阶 · 奥瑞处理单元与坚钢时代）：
     //    精英控制电路与数字型采矿机
     // ─────────────────────────────────────────────────────────────
     event.remove({ id: 'mekanism:control_circuit/elite' })
@@ -184,7 +190,7 @@ ServerEvents.recipes(function (event) {
         'ABA',
         ' L '
     ], {
-        D: 'modern_industrialization:digital_circuit',
+        D: 'oritech:processing_unit',
         A: 'mekanism:alloy_reinforced',
         B: 'mekanism:advanced_control_circuit',
         L: 'ae2:calculation_processor'
@@ -202,7 +208,7 @@ ServerEvents.recipes(function (event) {
         key: {
             A: { tag: 'mekanism:alloys/atomic' },
             C: { item: 'mekanism:elite_control_circuit' },
-            P: { item: 'modern_industrialization:titanium_plate' },
+            P: { item: 'oritech:duratium_ingot' },
             R: { item: 'mekanism:robit' },
             T: { item: 'mekanism:teleportation_core' },
             X: { item: 'mekanism:steel_casing' }
@@ -214,7 +220,7 @@ ServerEvents.recipes(function (event) {
     }).id('cmnh:mekanism/digital_miner')
 
     // ─────────────────────────────────────────────────────────────
-    // D. 后期第三把锁（高中终点 量子工业）：终极控制电路
+    // D. 后期第三把锁（高中终点 · 七阶汇流量子电路）：终极控制电路
     // ─────────────────────────────────────────────────────────────
     event.remove({ id: 'mekanism:control_circuit/ultimate' })
     event.remove({ id: 'mekanism:control_circuit/infused_ultimate' })
@@ -225,7 +231,7 @@ ServerEvents.recipes(function (event) {
         'ABA',
         ' L '
     ], {
-        Q: 'modern_industrialization:quantum_circuit',
+        Q: 'kubejs:quantum_circuit',
         A: 'mekanism:alloy_atomic',
         B: 'mekanism:elite_control_circuit',
         L: 'ae2:engineering_processor'

@@ -1,0 +1,316 @@
+{
+  id: "7230000000000001",
+  filename: "30_arcane_printing_and_crystals",
+  title: "水晶与附魔",
+  icon: {
+    id: "kubejs:arcane_printed_matrix"
+  },
+  group: "48E17BA57CB27ADB",
+  order_index: 30,
+  default_quest_shape: "rsquare",
+  default_hide_dependency_lines: false,
+  progression_mode: "flexible",
+  quest_links: [],
+  quests: [
+    {
+      id: "7230000000000010",
+      title: "原子重构机与钻石水晶",
+      description: [
+        "实用拓展（Actually Additions）与机械动力：附魔工业（Create: Enchantment Industry）携手构建高中魔导印制产线，奥术 ME 之前无需急于搭建，进入中后期后按需展开即可。",
+        "",
+        "·&b原子重构机&r：接通 FE 电力并在正前方投下钻石或钻石块，触发脉冲激光即可将其重构为&b钻石水晶&r（手持红石火把右键机器可切换脉冲/红石触发模式）。"
+      ],
+      icon: {
+        id: "actuallyadditions:atomic_reconstructor"
+      },
+      tasks: [
+        {
+          id: "7230000000000011",
+          type: "item",
+          item: "actuallyadditions:atomic_reconstructor",
+          title: "原子重构机"
+        },
+        {
+          id: "7230000000000012",
+          type: "item",
+          item: "actuallyadditions:diamatine_crystal",
+          title: "钻石水晶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7230000000000013",
+          type: "item",
+          item: "actuallyadditions:diamatine_crystal",
+          count: 4
+        },
+        {
+          id: "7230000000000014",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -7.50,
+      y: -1.50,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 390,
+      dependencies: ["7C0560CE04C7CCBF"],
+      optional: true
+    },
+    {
+      id: "7230000000000020",
+      title: "展示台与强化装置",
+      description: [
+        "以&e强化装置&r为中心，在东南西北四个方向各隔 2 格摆放 1 座&7展示台&r并给四座展示台通入 FE 电力。",
+        "",
+        "将钻石水晶放上中央强化装置，四周展示台按 JEI 配方摆好辅助催化剂，光束汇聚后即可升阶出高纯&b强化钻石水晶&r。"
+      ],
+      icon: {
+        id: "actuallyadditions:empowerer"
+      },
+      tasks: [
+        {
+          id: "7230000000000021",
+          type: "item",
+          item: "actuallyadditions:empowerer",
+          title: "强化装置"
+        },
+        {
+          id: "7230000000000022",
+          type: "item",
+          item: "actuallyadditions:display_stand",
+          title: "展示台"
+        }
+      ],
+      rewards: [
+        {
+          id: "7230000000000023",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -4.50,
+      y: -1.50,
+      shape: "gear",
+      size: 1.5,
+      min_width: 390,
+      dependencies: ["7230000000000010"],
+      optional: true
+    },
+    {
+      id: "7230000000000030",
+      title: "强化钻石水晶",
+      description: [
+        "完成四台光束充能后凝成的&b强化钻石水晶&r，是合成&d魔导印制件&r与多款实用透镜的关键晶核；接入导管或机械手后可全自动连续充能。"
+      ],
+      icon: {
+        id: "actuallyadditions:empowered_diamatine_crystal"
+      },
+      tasks: [
+        {
+          id: "7230000000000031",
+          type: "item",
+          item: "actuallyadditions:empowered_diamatine_crystal",
+          title: "强化钻石水晶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7230000000000032",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -1.50,
+      y: -1.50,
+      min_width: 370,
+      dependencies: ["7230000000000020"],
+      optional: true
+    },
+    {
+      id: "7230000000000040",
+      title: "液态经验收集",
+      description: [
+        "通过机械动力：附魔工业与机械动力：龙之拓展收集大量&a液态经验&r：",
+        "",
+        "·将经验颗粒投入搅拌或吸取经验球转化为标准&a液态经验&r，存入流体储罐后经机械动力流体管道即可直供魔导印制搅拌盆与烈焰附魔师。"
+      ],
+      icon: {
+        id: "create_enchantment_industry:experience_bucket"
+      },
+      tasks: [
+        {
+          id: "7230000000000041",
+          type: "item",
+          item: "create_enchantment_industry:experience_bucket",
+          title: "液态经验桶"
+        }
+      ],
+      rewards: [
+        {
+          id: "7230000000000042",
+          type: "xp",
+          xp: 20
+        }
+      ],
+      x: -4.50,
+      y: 2.00,
+      shape: "gear",
+      size: 1.5,
+      min_width: 380,
+      dependencies: ["1A6B1C96A788148C"],
+      optional: true
+    },
+    {
+      id: "7230000000000050",
+      title: "烈焰附魔师与复印机",
+      description: [
+        "打造自动附魔与批量复制高阶附魔书的附魔工坊：",
+        "",
+        "1、&6烈焰附魔师与烈焰锻造师&r：通入液态经验后可在传送带上为工具护甲自动附魔或合并附魔书，并突破原版铁砧等级上限；",
+        "2、&d复印机&r：以精密构件、注液器与气动印刷电路板打造，装入成书或附魔书作母版并通入液态经验与空白书即可自动复印高阶附魔书与成书。"
+      ],
+      icon: {
+        id: "create_enchantment_industry:printer"
+      },
+      tasks: [
+        {
+          id: "7230000000000051",
+          type: "item",
+          item: "create_enchantment_industry:blaze_enchanter",
+          title: "烈焰附魔师"
+        },
+        {
+          id: "7230000000000052",
+          type: "item",
+          item: "create_enchantment_industry:printer",
+          title: "复印机"
+        }
+      ],
+      rewards: [
+        {
+          id: "7230000000000053",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: -1.50,
+      y: 2.00,
+      min_width: 390,
+      dependencies: ["7230000000000040"],
+      optional: true
+    },
+    {
+      id: "7230000000000060",
+      title: "魔导印制件",
+      description: [
+        "将 1 枚&b奥瑞处理单元&r、1 颗&b强化钻石水晶&r与 &a270 mB 液态经验&r送入加热中的机械动力搅拌盆，即可一次凝印出 &e4 枚魔导印制件&r。",
+        "",
+        "·&d精准定位&r：魔导印制件专门接入&d量子机壳&r以及高级计算引擎的 2× 高产旁路，常规量产量子电路时无需逐批消耗。"
+      ],
+      icon: {
+        id: "kubejs:arcane_printed_matrix"
+      },
+      tasks: [
+        {
+          id: "7230000000000061",
+          type: "item",
+          item: "kubejs:arcane_printed_matrix",
+          title: "魔导印制件"
+        }
+      ],
+      rewards: [
+        {
+          id: "7230000000000062",
+          type: "item",
+          item: "minecraft:lapis_lazuli",
+          count: 8
+        },
+        {
+          id: "7230000000000063",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 1.50,
+      y: 0.25,
+      shape: "hexagon",
+      size: 1.75,
+      min_width: 390,
+      dependencies: ["7230000000000030", "7230000000000040"],
+      optional: true
+    },
+    {
+      id: "7230000000000070",
+      title: "高产旁路与超经验",
+      description: [
+        "掌握魔导印制件后，即可开启两项高收益工业与附魔红利：",
+        "",
+        "·&b双倍计算引擎&r：用魔导印制件搭配 1× 高级计算引擎原件、奥瑞处理单元、振金合金锭与通量晶体在工作台直接合成 &e2× 高级计算引擎&r，大幅压缩原子锻炉负载；",
+        "·&d超经验与烈焰锻造&r：进一步提纯&d超经验粒&r，借助烈焰锻造师打造超等级附魔装备应对高难星穹秘境。"
+      ],
+      icon: {
+        id: "create_enchantment_industry:super_experience_nugget"
+      },
+      tasks: [
+        {
+          id: "7230000000000071",
+          type: "item",
+          item: "create_enchantment_industry:blaze_forger",
+          title: "烈焰锻造师"
+        },
+        {
+          id: "7230000000000072",
+          type: "item",
+          item: "create_enchantment_industry:super_experience_nugget",
+          title: "超经验粒"
+        }
+      ],
+      rewards: [
+        {
+          id: "7230000000000073",
+          type: "xp",
+          xp: 30
+        }
+      ],
+      x: 4.50,
+      y: 1.50,
+      min_width: 390,
+      dependencies: ["7230000000000050", "7230000000000060"],
+      optional: true
+    },
+    {
+      id: "7230000000000080",
+      title: "书龙制版房",
+      description: [
+        "留一件魔导印制件作样版。补入处理单元、强化钻石水晶、液态经验和魔源，一批能印十件。"
+      ],
+      icon: {
+        id: "cmnh:bookwyrm_print_house"
+      },
+      tasks: [
+        {
+          id: "7230000000000081",
+          type: "item",
+          item: "cmnh:bookwyrm_print_house",
+          title: "书龙制版房"
+        }
+      ],
+      rewards: [
+        {
+          id: "7230000000000082",
+          type: "xp",
+          xp: 25
+        }
+      ],
+      x: 1.50,
+      y: -2.25,
+      shape: "gear",
+      size: 1.4,
+      min_width: 370,
+      dependencies: ["7230000000000060"],
+      optional: true
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 // 在 JEI 中隐藏高危/禁用/创造复制物品并标红说明
 
-const CMNH_BANNED_JEI_ITEMS = [
+var CMNH_BANNED_JEI_ITEMS = [
     'oritech:nuke',
     'oritech:low_yield_nuke',
     'oritech:black_hole_block',
     'alexscaves:nuclear_bomb',
+    'industrialforegoing:infinity_nuke',
     'mysticalagriculture:infusion_altar',
     'mysticalagriculture:awakening_altar',
     'sophisticatedbackpacks:inception_upgrade',
@@ -27,25 +28,9 @@ const CMNH_BANNED_JEI_ITEMS = [
     'ars_nouveau:mycelial_sourcelink',
     'ars_nouveau:vitalic_sourcelink',
     'ars_nouveau:agronomic_sourcelink',
-    'modern_industrialization:lv_steam_turbine',
-    'modern_industrialization:mv_steam_turbine',
-    'modern_industrialization:hv_steam_turbine',
-    'oritech:powered_furnace_block',
-    'oritech:fragment_forge_block',
 ]
 
-const CMNH_BANNED_MI_TURBINES = [
-    'modern_industrialization:lv_steam_turbine',
-    'modern_industrialization:mv_steam_turbine',
-    'modern_industrialization:hv_steam_turbine',
-]
-
-const CMNH_BANNED_ORITECH_OVERLAP = [
-    'oritech:powered_furnace_block',
-    'oritech:fragment_forge_block',
-]
-
-const CMNH_BANNED_ARS_SOURCELINKS = [
+var CMNH_BANNED_ARS_SOURCELINKS = [
     'ars_nouveau:volcanic_sourcelink',
     'ars_nouveau:mycelial_sourcelink',
     'ars_nouveau:vitalic_sourcelink',
@@ -95,21 +80,9 @@ ItemEvents.modifyTooltips(function (event) {
             id !== 'mysticalagriculture:infusion_altar' &&
             id !== 'mysticalagriculture:awakening_altar' &&
             CMNH_BANNED_ARS_SOURCELINKS.indexOf(id) === -1 &&
-            CMNH_BANNED_MI_TURBINES.indexOf(id) === -1 &&
-            CMNH_BANNED_ORITECH_OVERLAP.indexOf(id) === -1 &&
             Item.exists(id)
         ) {
             event.add(id, ['§c已禁用：防炸档与平衡保护'])
-        }
-    })
-    CMNH_BANNED_MI_TURBINES.forEach(function (id) {
-        if (Item.exists(id)) {
-            event.add(id, ['§c已禁用：MI 电气时代请接入奥瑞科技发电体系供电（支持 1 EU = 10 FE 直供）。'])
-        }
-    })
-    CMNH_BANNED_ORITECH_OVERLAP.forEach(function (id) {
-        if (Item.exists(id)) {
-            event.add(id, ['§c已禁用：基础熔炼与矿石精加工请使用现代工业化（MI）机器体系。'])
         }
     })
     CMNH_BANNED_ARS_SOURCELINKS.forEach(function (id) {
@@ -138,6 +111,6 @@ ItemEvents.modifyTooltips(function (event) {
         event.add('avaritia:endest_pearl', ['§e终局合成材料，已禁用右键投掷。'])
     }
     if (Item.exists('mekanism:steel_casing')) {
-        event.add('mekanism:steel_casing', ['§b通用机械后期工业骨架，需打通奥术网络与中压铝工业后解锁。'])
+        event.add('mekanism:steel_casing', ['§b通用机械后期工业骨架，需打通奥术网络后解锁。'])
     }
 })

@@ -9,8 +9,16 @@
     "CommonHandlerMixin",
     "AlchemicalSourcelinkTileMixin",
     "SimpleCapabilityTraitTypeMixin",
+    "ItemSlotCapabilityTraitMixin",
+    "Mbd2MachineDefinitionMixin",
     "SpiritCensusMixin",
-    "SmithingMenuWithdrawalMixin"
+    "SmithingMenuWithdrawalMixin",
+    "AdAstraRocketMixin",
+    "AdAstraModUtilsMixin",
+    "AdAstraPacketsMixin",
+    "AdAstraNasaWorkbenchMixin",
+    "VanillaPortalGuardMixin",
+    "OrbitBelowWorldMixin"
   ],
   "client": [
     "CreativeSearchDedupMixin"

@@ -32,6 +32,7 @@ public final class DomainLobbyScreen extends Screen {
     private static final int RIGHT_W = 106;
     private static final int ROW_H = 24;
     private static final int VISIBLE_ROWS = 8;
+    private static final int VISIBLE_CANDIDATES = 4;
 
     private static final int BG_OUTER = 0xEE12101E;
     private static final int BG_CARD = 0xCC1B172C;
@@ -49,6 +50,7 @@ public final class DomainLobbyScreen extends Screen {
     private final DomainLobbyPayload.OpenLobby data;
     private int activeTab = 0; // 0 = ARTIFACT, 1 = BOSS, 2 = ENDLESS
     private int scrollOffset = 0;
+    private int candidateScrollOffset = 0;
     private String selectedDomainId = null;
     private int selectedTier = 1;
     private final Set<UUID> selectedMates = new HashSet<>();
@@ -370,24 +372,36 @@ public final class DomainLobbyScreen extends Screen {
             g.drawCenteredString(font, lvLabel, x + w / 2, y + 50, TEXT_CORAL);
         }
 
-        // Party candidates section
+        // Party candidates section (scrollable + capped by server maxPartySize)
         int partyY = y + 64;
+        int maxExtra = Math.max(0, data.maxPartySize() - 1);
         g.drawString(font, Component.translatable("gui.simcreative.domain.party_header"), x + 6, partyY, TEXT_MAIN, false);
+        String capText = selectedMates.size() + "/" + maxExtra;
+        g.drawString(font, capText, x + w - 6 - font.width(capText), partyY, TEXT_MUTED, false);
         partyY += 12;
         if (data.candidates().isEmpty()) {
             g.drawString(font, Component.translatable("gui.simcreative.domain.party_empty"), x + 6, partyY + 4, TEXT_MUTED, false);
         } else {
-            int maxShow = Math.min(4, data.candidates().size());
-            for (int i = 0; i < maxShow; i++) {
-                DomainLobbyPayload.CandidateView c = data.candidates().get(i);
+            int totalCands = data.candidates().size();
+            int maxCandScroll = Math.max(0, totalCands - VISIBLE_CANDIDATES);
+            if (candidateScrollOffset > maxCandScroll) candidateScrollOffset = maxCandScroll;
+            int showCount = Math.min(VISIBLE_CANDIDATES, totalCands - candidateScrollOffset);
+            for (int i = 0; i < showCount; i++) {
+                DomainLobbyPayload.CandidateView c = data.candidates().get(candidateScrollOffset + i);
                 int ry = partyY + i * 18;
                 boolean checked = selectedMates.contains(c.id());
-                boolean hov = inRect(mx, my, x + 5, ry, w - 10, 16);
+                boolean capReached = !checked && selectedMates.size() >= maxExtra;
+                boolean hov = !capReached && inRect(mx, my, x + 5, ry, w - 10, 16);
                 g.fill(x + 5, ry, x + w - 5, ry + 16, checked ? BG_ROW_SEL : (hov ? BG_ROW_HOV : BG_ROW));
                 drawBorder(g, x + 5, ry, w - 10, 16, checked ? BORDER_GOLD : BORDER_MAIN);
                 String tag = c.ftbTeammate() ? "T " : "";
                 String label = (checked ? "✓ " : "  ") + tag + font.plainSubstrByWidth(c.name(), w - 26);
-                g.drawString(font, label, x + 8, ry + 4, checked ? 0xFF7BFF9A : TEXT_MAIN, false);
+                int txtCol = checked ? 0xFF7BFF9A : (capReached ? TEXT_MUTED : TEXT_MAIN);
+                g.drawString(font, label, x + 8, ry + 4, txtCol, false);
+            }
+            if (totalCands > VISIBLE_CANDIDATES) {
+                String scrollHint = (candidateScrollOffset + 1) + "-" + (candidateScrollOffset + showCount) + "/" + totalCands;
+                g.drawCenteredString(font, scrollHint, x + w / 2, partyY + VISIBLE_CANDIDATES * 18 + 1, TEXT_MUTED);
             }
         }
 
@@ -474,14 +488,18 @@ public final class DomainLobbyScreen extends Screen {
             }
         }
 
-        // Party checkboxes
+        // Party checkboxes (respect scroll offset and server maxPartySize)
         int partyY = contentY + 76;
-        int maxShow = Math.min(4, data.candidates().size());
-        for (int i = 0; i < maxShow; i++) {
+        int totalCands = data.candidates().size();
+        int maxExtra = Math.max(0, data.maxPartySize() - 1);
+        int showCount = Math.min(VISIBLE_CANDIDATES, Math.max(0, totalCands - candidateScrollOffset));
+        for (int i = 0; i < showCount; i++) {
             int ry = partyY + i * 18;
             if (inRect(mx, my, rightX + 5, ry, RIGHT_W - 10, 16)) {
-                UUID cid = data.candidates().get(i).id();
-                if (!selectedMates.remove(cid)) selectedMates.add(cid);
+                UUID cid = data.candidates().get(candidateScrollOffset + i).id();
+                if (!selectedMates.remove(cid) && selectedMates.size() < maxExtra) {
+                    selectedMates.add(cid);
+                }
                 return true;
             }
         }
@@ -510,6 +528,17 @@ public final class DomainLobbyScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        int listX = left + 8;
+        int centerX = listX + LIST_W + 6;
+        int centerW = PANEL_W - 16 - LIST_W - RIGHT_W - 12;
+        int rightX = centerX + centerW + 6;
+        if (mouseX >= rightX && mouseX < rightX + RIGHT_W) {
+            int maxCandScroll = Math.max(0, data.candidates().size() - VISIBLE_CANDIDATES);
+            if (maxCandScroll > 0) {
+                candidateScrollOffset = Math.max(0, Math.min(maxCandScroll, candidateScrollOffset - (scrollY > 0 ? 1 : -1)));
+                return true;
+            }
+        }
         int maxScroll = Math.max(0, domainsInTab().size() - VISIBLE_ROWS);
         if (maxScroll > 0) {
             scrollOffset = Math.max(0, Math.min(maxScroll, scrollOffset - (scrollY > 0 ? 1 : -1)));

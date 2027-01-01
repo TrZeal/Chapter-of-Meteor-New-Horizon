@@ -183,6 +183,25 @@ public final class DomainProxyBlock extends Block implements EntityBlock {
 
     // ── Placement & Cleanup Helpers ──
 
+    /**
+     * Checks that every proxy cell of the 3x5 gate archway is within build height, loaded,
+     * and air/replaceable before allowing a gate block to be placed.
+     */
+    public static boolean canPlaceGate(Level level, BlockPos masterPos, Direction facing) {
+        if (level == null || masterPos == null || facing == null) return false;
+        if (level.isOutsideBuildHeight(masterPos)) return false;
+        for (int[] off : GATE_PROXY_OFFSETS) {
+            BlockPos target = gateOffsetPos(masterPos, facing, off[0], off[1]);
+            if (level.isOutsideBuildHeight(target)) return false;
+            if (!level.isLoaded(target)) return false;
+            BlockState existing = level.getBlockState(target);
+            if (!existing.isAir() && !existing.canBeReplaced()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static void placeGateProxies(Level level, BlockPos masterPos, Direction facing) {
         if (level == null || level.isClientSide() || masterPos == null) return;
         BlockState proxyState = ModRegistry.DOMAIN_PROXY.get().defaultBlockState();

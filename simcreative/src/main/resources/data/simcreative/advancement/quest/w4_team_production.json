@@ -1,0 +1,13 @@
+{
+  "parent": "simcreative:root",
+  "display": {
+    "icon": { "count": 1, "id": "kubejs:four_phase_stardust" },
+    "title": { "translate": "advancement.simcreative.quest.w4_team_production.title" },
+    "description": { "translate": "advancement.simcreative.quest.w4_team_production.description" },
+    "frame": "goal",
+    "hidden": true
+  },
+  "criteria": { "witness": { "trigger": "minecraft:impossible" } },
+  "requirements": [["witness"]],
+  "sends_telemetry_event": false
+}

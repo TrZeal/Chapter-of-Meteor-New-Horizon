@@ -1,5 +1,10 @@
 package com.cmnh.curvymagic;
 
+import com.cmnh.curvymagic.ascension.AscensionCommand;
+import com.cmnh.curvymagic.ascension.AscensionFlightService;
+import com.cmnh.curvymagic.ascension.AscensionItems;
+import com.cmnh.curvymagic.ascension.AscensionStationService;
+import com.cmnh.curvymagic.ascension.DimensionGateGuard;
 import com.cmnh.curvymagic.block.AstralRiftCurtainBlock;
 import com.cmnh.curvymagic.block.AstralRiftManager;
 import com.cmnh.curvymagic.block.JarredMobBlock;
@@ -24,6 +29,7 @@ import com.cmnh.curvymagic.client.CurvyMagicClient;
 import com.cmnh.curvymagic.nailong.NailongControllerManager;
 import com.cmnh.curvymagic.nailong.NailongExportCommand;
 import com.cmnh.curvymagic.sideconfig.HatchSideConfigManager;
+import com.cmnh.curvymagic.space.SpaceMultiblockEngine;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentType;
@@ -289,6 +295,9 @@ public final class CurvyMagicMod {
             .displayItems((params, output) -> {
                 output.accept(BACKPACK_PLUS_TEMPLATE_ITEM.get());
                 output.accept(WANJI_PORTAL_ANCHOR_ITEM.get());
+                for (var eye : AscensionItems.ALL_EYES) {
+                    output.accept(eye.get());
+                }
             })
             .build()
     );
@@ -303,11 +312,16 @@ public final class CurvyMagicMod {
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         ITEMS.register(modBus);
+        AscensionItems.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
         DATA_COMPONENTS.register(modBus);
         CREATIVE_TABS.register(modBus);
         JarredMobEvents.registerEvents();
         AstralRiftManager.registerEvents();
+        AscensionCommand.registerEvents();
+        AscensionStationService.registerEvents();
+        AscensionFlightService.registerEvents();
+        DimensionGateGuard.registerEvents();
         if (ModList.get().isLoaded("sophisticatedbackpacks")) {
             BackpackPlusEvents.registerEvents();
         }
@@ -327,6 +341,7 @@ public final class CurvyMagicMod {
             FluidHatchBarHandler.registerEvents();
             GreenhouseVisualSync.registerEvents();
             GreenhousePlantingManager.registerEvents();
+            SpaceMultiblockEngine.registerEvents();
         }
         if (FMLEnvironment.dist == Dist.CLIENT) {
             CurvyMagicClient.init(modBus);

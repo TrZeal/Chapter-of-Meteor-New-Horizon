@@ -70,12 +70,19 @@ public class AutoDomainGateBlock extends HorizontalDirectionalBlock implements E
         return CODEC;
     }
 
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState()
-                .setValue(FACING, context.getHorizontalDirection().getOpposite())
-                .setValue(ACTIVE, false);
-    }
+        @Override
+        public BlockState getStateForPlacement(BlockPlaceContext context) {
+            Direction facing = context.getHorizontalDirection().getOpposite();
+            if (!DomainProxyBlock.canPlaceGate(context.getLevel(), context.getClickedPos(), facing)) {
+                if (!context.getLevel().isClientSide() && context.getPlayer() instanceof ServerPlayer sp) {
+                    sp.displayClientMessage(Component.literal("自动化秘境之门需要 3×5 净空空间，请清理周围遮挡方块。").withStyle(ChatFormatting.RED), true);
+                }
+                return null;
+            }
+            return defaultBlockState()
+                    .setValue(FACING, facing)
+                    .setValue(ACTIVE, false);
+        }
 
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
@@ -156,6 +163,16 @@ public class AutoDomainGateBlock extends HorizontalDirectionalBlock implements E
                     ItemStack s = be.keyBuffer().getStackInSlot(i);
                     if (!s.isEmpty()) {
                         Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, s);
+                    }
+                }
+                for (ItemStack pending : be.drainPaidPendingOutputs()) {
+                    if (!pending.isEmpty()) {
+                        Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, pending);
+                    }
+                }
+                for (ItemStack refund : be.drainPendingKeyRefunds()) {
+                    if (!refund.isEmpty()) {
+                        Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, refund);
                     }
                 }
             }

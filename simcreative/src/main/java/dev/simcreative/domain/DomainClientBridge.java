@@ -11,7 +11,15 @@ public final class DomainClientBridge {
     }
 
     public static void openBlessing(DomainBlessingPayload.Offer payload) {
-        Minecraft.getInstance().setScreen(new DomainBlessingScreen(payload));
+        Minecraft mc = Minecraft.getInstance();
+        // Empty blessingIds list is the server's confirmation to close the blessing screen
+        if (payload == null || payload.blessingIds().isEmpty()) {
+            if (mc.screen instanceof DomainBlessingScreen) {
+                mc.setScreen(null);
+            }
+            return;
+        }
+        mc.setScreen(new DomainBlessingScreen(payload));
     }
 
     public static void openAutoGate(AutoDomainPayload.OpenScreen payload) {

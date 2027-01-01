@@ -71,6 +71,7 @@
     var $Label = Java.loadClass('com.lowdragmc.lowdraglib2.gui.ui.elements.Label')
     var $Horizontal = Java.loadClass('com.lowdragmc.lowdraglib2.gui.ui.data.Horizontal')
     var $Vertical = Java.loadClass('com.lowdragmc.lowdraglib2.gui.ui.data.Vertical')
+    var $TextWrap = Java.loadClass('com.lowdragmc.lowdraglib2.gui.ui.data.TextWrap')
     var $ItemSlot = Java.loadClass('com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot')
     var $FluidSlot = Java.loadClass('com.lowdragmc.lowdraglib2.gui.ui.elements.FluidSlot')
     var $InventorySlots = Java.loadClass('com.lowdragmc.lowdraglib2.gui.ui.elements.inventory.InventorySlots')
@@ -92,6 +93,8 @@
     var muscularUnitsTraitRef = null
     var chubbyBindTraitRef = null
     var muscularBindTraitRef = null
+    var naidouInputsTraitRef = null
+    var naidouCatalystTraitRef = null
     var naidouUnitsTraitRef = null
 
     var BAR_FRAME_BG = new $ColorRectTexture(0xCC0A0E12 | 0)
@@ -343,30 +346,43 @@
         return $UITemplate.of(root)
     }
 
-    // 自适应 1:1 俯视圆盘星穹种植仓 GTL 界面（自动按所连温室展开 小 21 格 5×5 / 中 37 格 7×7 / 大 61 格 9×9 圆盘槽位，下方朝向主控正面）
+    // 自适应 1:1 俯视方形星穹种植仓 GTL 左右双栏界面（左栏自适应 5×5 / 7×7 / 9×9 满耕地槽位，右栏状态提示 + 玩家背包，总宽 366px、总高 ≤ 198px 适配高缩放）
     function makePlantingHatchUI(traitDef) {
         var prefix = traitDef.uiId()
         var root = new $UIElement()
         root.setId('planting_hatch_ui')
-        root.layout(function (l) { l.width(190).paddingLeft(6).paddingRight(6).paddingTop(4).paddingBottom(4).gapAll(3) })
+        root.layout(function (l) { l.width(366).paddingLeft(5).paddingRight(5).paddingTop(5).paddingBottom(5).gapAll(0) })
         root.style(function (s) { s.backgroundTexture(GTL_CHASSIS_BG) })
 
-        root.addChild(makeGtlTitleTab('星穹种植仓', '19'))
+        root.addChild(makeGtlTitleTab('星穹种植仓', '16'))
 
-        var frame = makeGtlDisplayFrame(178, 3, 4, 2)
-        var display = frame.display
+        var bodyRow = new $UIElement()
+        bodyRow.setId('planting_body_row')
+        bodyRow.lss('flex-direction', 'row', $StyleOrigin.INLINE)
+        bodyRow.lss('align-items', 'center', $StyleOrigin.INLINE)
+        bodyRow.lss('justify-content', 'space-between', $StyleOrigin.INLINE)
+        bodyRow.layout(function (l) { l.width(356).gapAll(4) })
+        bodyRow.style(function (s) { s.backgroundTexture($IGuiTexture.EMPTY) })
+
+        // 左栏：174×174px 暗屏区，居中承载 5×5 / 7×7 / 9×9 种植格或未成型/锁定提示
+        var leftFrame = makeGtlDisplayFrame(174, 3, 3, 0)
+        var display = leftFrame.display
+        display.lss('justify-content', 'center', $StyleOrigin.INLINE)
+        display.lss('min-height', '168', $StyleOrigin.INLINE)
 
         var unformedBox = new $UIElement()
         unformedBox.setId('planting_unformed_box')
         unformedBox.lss('align-items', 'center', $StyleOrigin.INLINE)
         unformedBox.lss('justify-content', 'center', $StyleOrigin.INLINE)
-        unformedBox.layout(function (l) { l.width(162).paddingTop(14).paddingBottom(12) })
+        unformedBox.layout(function (l) { l.width(162).paddingTop(6).paddingBottom(6) })
         unformedBox.style(function (s) { s.backgroundTexture($IGuiTexture.EMPTY) })
         var unformedLbl = new $Label()
-        unformedLbl.layout(function (l) { l.width(154).height(11) })
+        unformedLbl.setId('planting_unformed_lbl')
+        unformedLbl.layout(function (l) { l.width(160).height(26) })
         unformedLbl.textStyle(function (s) {
             s.textAlignHorizontal($Horizontal.CENTER)
             s.textAlignVertical($Vertical.CENTER)
+            s.textWrap($TextWrap.WRAP)
         })
         unformedLbl.setText($Component.literal('§7未接入成型的星穹温室'))
         unformedBox.addChild(unformedLbl)
@@ -375,7 +391,7 @@
         var discPanel = new $UIElement()
         discPanel.setId('planting_disc_panel')
         discPanel.lss('align-items', 'center', $StyleOrigin.INLINE)
-        discPanel.layout(function (l) { l.width(164).paddingAll(0).gapAll(0) })
+        discPanel.layout(function (l) { l.width(162).paddingAll(0).gapAll(0) })
         discPanel.style(function (s) { s.backgroundTexture($IGuiTexture.EMPTY) })
 
         for (var gy = -4; gy <= 4; gy++) {
@@ -396,19 +412,34 @@
             discPanel.addChild(row)
         }
         display.addChild(discPanel)
+        bodyRow.addChild(leftFrame.bezel)
 
+        // 右栏：上方状态提示暗屏小卡 + 下方玩家 9×4 背包
+        var rightCol = new $UIElement()
+        rightCol.setId('planting_right_col')
+        rightCol.lss('align-items', 'center', $StyleOrigin.INLINE)
+        rightCol.lss('justify-content', 'center', $StyleOrigin.INLINE)
+        rightCol.layout(function (l) { l.width(178).gapAll(6) })
+        rightCol.style(function (s) { s.backgroundTexture($IGuiTexture.EMPTY) })
+
+        var statusFrame = makeGtlDisplayFrame(178, 3, 4, 0)
+        statusFrame.display.lss('justify-content', 'center', $StyleOrigin.INLINE)
         var hint = new $Label()
         hint.setId('planting_hatch_ui_hint')
-        hint.layout(function (l) { l.width(154).height(11) })
+        hint.layout(function (l) { l.width(164).height(24) })
         hint.textStyle(function (s) {
             s.textAlignHorizontal($Horizontal.CENTER)
             s.textAlignVertical($Vertical.CENTER)
+            s.textWrap($TextWrap.WRAP)
         })
         hint.setText($Component.literal('§e装入星穹温室成型后自动展开槽位'))
-        display.addChild(hint)
+        statusFrame.display.addChild(hint)
+        rightCol.addChild(statusFrame.bezel)
 
-        root.addChild(frame.bezel)
-        root.addChild(makeInventoryCard(178))
+        rightCol.addChild(makeInventoryCard(178))
+        bodyRow.addChild(rightCol)
+
+        root.addChild(bodyRow)
         $Mbd2SideConfigUI.installHatchSideTab(root)
         return $UITemplate.of(root)
     }
@@ -698,6 +729,7 @@
         display.addChild(makeThinBarBlock('bar_nailong_source', 'lbl_nailong_source', SOURCE_BAR_XP, '§d魔源 §f0 §7/ 20.0K Source', 154))
         display.addChild(makeThinBarBlock('bar_nailong_mana', 'lbl_nailong_mana', MANA_BAR_XP, '§b魔力 §f0 §7/ 200.0K Mana', 154))
         display.addChild(makeThinBarBlock('bar_nailong_air', 'lbl_nailong_air', ENERGY_BAR_XP, '§a气压 §f0.00 §7/ >4.50 bar', 154))
+        display.addChild(makeThinBarBlock('bar_nailong_energy', 'lbl_nailong_energy', ENERGY_BAR_XP, isChubby ? '§e电力 §f0 §7/ 1.60G FE' : '§e电力 §f0 §7/ 360.00M FE', 154))
 
         var bwLbl = new $Label()
         bwLbl.setId('nailong_bookwyrm')
@@ -773,8 +805,9 @@
         return $UITemplate.of(root)
     }
 
-    function makeNaidouControllerUI(inTrait, unitTrait) {
+    function makeNaidouControllerUI(inTrait, catTrait, unitTrait) {
         var inPfx = inTrait.uiId()
+        var catPfx = catTrait.uiId()
         var unitPfx = unitTrait.uiId()
         var root = new $UIElement()
         root.setId('naidou_ui')
@@ -878,9 +911,13 @@
         arrowSpacer.layout(function (l) { l.width(22).height(11) })
         arrowCol.addChild(arrowSpacer)
         var arrowBox = new $UIElement()
+        arrowBox.lss('flex-direction', 'column', $StyleOrigin.INLINE)
         arrowBox.lss('align-items', 'center', $StyleOrigin.INLINE)
-        arrowBox.lss('justify-content', 'center', $StyleOrigin.INLINE)
-        arrowBox.layout(function (l) { l.width(22).height(58) })
+        arrowBox.lss('justify-content', 'flex-start', $StyleOrigin.INLINE)
+        arrowBox.layout(function (l) { l.width(22).height(58).paddingTop(1).gapAll(2) })
+        var sCat = new $ItemSlot()
+        sCat.setId(catPfx + '_0')
+        arrowBox.addChild(sCat)
         arrowBox.addChild(makeCleanArrowBar(20, 16))
         arrowCol.addChild(arrowBox)
         slotsRow.addChild(arrowCol)
@@ -984,7 +1021,7 @@
 
         var timeLbl = new $Label()
         timeLbl.setId('lbl_jei_time')
-        timeLbl.setText($Component.literal('§7耗时 60.0s'))
+        timeLbl.setText($Component.literal('§7耗时 30.0s'))
         infoCol.addChild(timeLbl)
 
         demoPanel.addChild(infoCol)
@@ -1761,33 +1798,689 @@
 
         var plantingTrait = new $ItemSlotTraitDef()
         plantingTrait.setName('seed_in')
-        plantingTrait.setSlotSize(61)
+        plantingTrait.setSlotSize(81)
         plantingTrait.setSlotLimit(1)
+        // MBD2 21.1.3 ItemHandlerWrapper 反向语义：allowSameItems=false 才允许不同槽位放入同一种子
+        plantingTrait.setAllowSameItems(false)
         plantingTrait.setRecipeHandlerIO($IO.IN)
         plantingTrait.getCapabilityIO().setAllIO($IO.IN)
         plantingTraitRef = plantingTrait
         global.CMNH_PLANTING_TRAIT_REF.put('trait', plantingTrait)
         registerPartMachine('cmnh:planting_hatch', 'cmnh:block/planting_hatch', 'cmnh:block/overlay/planting_cube', [
-            '§a星穹温室自适应 1:1 俯视圆盘种子仓§r',
-            '§7自动按所连温室耕地规模展开 21 / 37 / 61 格，每座温室限装 1 个§r'
+            '§a星穹温室自适应 1:1 俯视方形种子仓§r',
+            '§7自动按所连温室满耕地规模展开 25 / 49 / 81 格，每座温室限装 1 个§r'
         ], [plantingTrait], makePlantingHatchUI(plantingTrait))
 
-        // ── B. 小 / 中 / 大三级半球形穹顶星穹温室（4 线程并行 + 阶位解锁 + 跨阶并行抬升） ──
-        var GREENHOUSE_SOIL_BLOCKS = [
-            'minecraft:farmland',
-            'mysticalagriculture:inferium_farmland',
-            'mysticalagriculture:prudentium_farmland',
-            'mysticalagriculture:tertium_farmland',
-            'mysticalagriculture:imperium_farmland',
-            'mysticalagriculture:supremium_farmland',
-            'mysticalagradditions:insanium_farmland'
-        ]
-        var GREENHOUSE_BULB_BLOCKS = [
-            'minecraft:copper_bulb',
-            'minecraft:exposed_copper_bulb',
-            'minecraft:weathered_copper_bulb',
-            'minecraft:oxidized_copper_bulb'
-        ]
+        // ── B. 小 / 中 / 大三级方形满耕地星穹温室（H1/H2/H3，与 K1/N1 共享蓝图构建器） ──
+        var CMNH_MBD2_BLUEPRINTS = {
+        "H1": {
+                "modelId": "cmnh:block/starlight_greenhouse",
+                "activeModelId": "cmnh:block/starlight_greenhouse_active",
+                "level": 1,
+                "title": "小型星穹温室",
+                "tooltips": [
+                        "§a25 格方形满耕地小型灵植温室控制器§r",
+                        "§7可培育 1~2 阶灵植与基础作物，按种植仓摆种格数并行产出§r"
+                ],
+                "code": "H1",
+                "id": "cmnh:starlight_greenhouse",
+                "size": [
+                        7,
+                        4,
+                        7
+                ],
+                "controller": [
+                        3,
+                        1,
+                        6
+                ],
+                "palette": {
+                        "g": "create:framed_glass",
+                        "d": "minecraft:farmland",
+                        "l": "minecraft:copper_bulb",
+                        "P": "create:polished_cut_andesite",
+                        "C": "cmnh:starlight_greenhouse",
+                        "b": "create:polished_cut_andesite"
+                },
+                "pad": {
+                        "shell": "create:polished_cut_andesite",
+                        "display": [
+                                "create:polished_cut_andesite"
+                        ],
+                        "allow": [
+                                "cmnh:item_output_hatch",
+                                "cmnh:fluid_input_hatch",
+                                "cmnh:energy_input_hatch",
+                                "cmnh:source_input_hatch",
+                                "cmnh:mana_input_hatch",
+                                "cmnh:input_assembly",
+                                "cmnh:mv_item_output_hatch",
+                                "cmnh:mv_fluid_input_hatch",
+                                "cmnh:mv_energy_input_hatch",
+                                "cmnh:mv_source_input_hatch",
+                                "cmnh:mv_mana_input_hatch",
+                                "cmnh:mv_input_assembly",
+                                "cmnh:hv_item_output_hatch",
+                                "cmnh:hv_fluid_input_hatch",
+                                "cmnh:hv_energy_input_hatch",
+                                "cmnh:hv_source_input_hatch",
+                                "cmnh:hv_mana_input_hatch",
+                                "cmnh:hv_input_assembly",
+                                "cmnh:ev_item_output_hatch",
+                                "cmnh:ev_fluid_input_hatch",
+                                "cmnh:ev_energy_input_hatch",
+                                "cmnh:ev_source_input_hatch",
+                                "cmnh:ev_mana_input_hatch",
+                                "cmnh:ev_input_assembly",
+                                "cmnh:planting_hatch"
+                        ]
+                },
+                "padExtra": [
+                        "tfmg:steel_casing"
+                ],
+                "symbolVariants": {
+                        "d": [
+                                "minecraft:farmland",
+                                "mysticalagriculture:inferium_farmland",
+                                "mysticalagriculture:prudentium_farmland",
+                                "mysticalagriculture:tertium_farmland",
+                                "mysticalagriculture:imperium_farmland",
+                                "mysticalagriculture:supremium_farmland",
+                                "mysticalagradditions:insanium_farmland"
+                        ],
+                        "g": [
+                                "#c:glass_blocks"
+                        ],
+                        "l": [
+                                "minecraft:copper_bulb",
+                                "minecraft:exposed_copper_bulb",
+                                "minecraft:weathered_copper_bulb",
+                                "minecraft:oxidized_copper_bulb"
+                        ]
+                },
+                "limitedPadBlock": "cmnh:planting_hatch",
+                "limitedPadMax": 1,
+                "layers": [
+                        [
+                                "PPPPPPP",
+                                "PdddddP",
+                                "PdddddP",
+                                "PdddddP",
+                                "PdddddP",
+                                "PdddddP",
+                                "PPPPPPP"
+                        ],
+                        [
+                                "bgggggb",
+                                "g.....g",
+                                "g.....g",
+                                "g.....g",
+                                "g.....g",
+                                "g.....g",
+                                "bgbCbgb"
+                        ],
+                        [
+                                "bgggggb",
+                                "g.....g",
+                                "g.....g",
+                                "g.....g",
+                                "g.....g",
+                                "g.....g",
+                                "bgggggb"
+                        ],
+                        [
+                                "bbbbbbb",
+                                "bgggggb",
+                                "bgggggb",
+                                "bgglggb",
+                                "bgggggb",
+                                "bgggggb",
+                                "bbbbbbb"
+                        ]
+                ]
+        },
+        "H2": {
+                "modelId": "cmnh:block/medium_starlight_greenhouse",
+                "activeModelId": "cmnh:block/medium_starlight_greenhouse_active",
+                "level": 2,
+                "title": "中型星穹温室",
+                "tooltips": [
+                        "§b49 格方形满耕地中型灵植温室控制器§r",
+                        "§7解锁 3~4 阶灵植，1~2 阶单格提高一倍并行§r"
+                ],
+                "code": "H2",
+                "id": "cmnh:medium_starlight_greenhouse",
+                "size": [
+                        9,
+                        5,
+                        9
+                ],
+                "controller": [
+                        4,
+                        1,
+                        8
+                ],
+                "palette": {
+                        "g": "create:framed_glass",
+                        "d": "minecraft:farmland",
+                        "l": "minecraft:copper_bulb",
+                        "P": "create:industrial_iron_block",
+                        "C": "cmnh:medium_starlight_greenhouse",
+                        "b": "create:industrial_iron_block"
+                },
+                "pad": {
+                        "shell": "create:industrial_iron_block",
+                        "display": [
+                                "create:industrial_iron_block"
+                        ],
+                        "allow": [
+                                "cmnh:item_output_hatch",
+                                "cmnh:fluid_input_hatch",
+                                "cmnh:energy_input_hatch",
+                                "cmnh:source_input_hatch",
+                                "cmnh:mana_input_hatch",
+                                "cmnh:input_assembly",
+                                "cmnh:mv_item_output_hatch",
+                                "cmnh:mv_fluid_input_hatch",
+                                "cmnh:mv_energy_input_hatch",
+                                "cmnh:mv_source_input_hatch",
+                                "cmnh:mv_mana_input_hatch",
+                                "cmnh:mv_input_assembly",
+                                "cmnh:hv_item_output_hatch",
+                                "cmnh:hv_fluid_input_hatch",
+                                "cmnh:hv_energy_input_hatch",
+                                "cmnh:hv_source_input_hatch",
+                                "cmnh:hv_mana_input_hatch",
+                                "cmnh:hv_input_assembly",
+                                "cmnh:ev_item_output_hatch",
+                                "cmnh:ev_fluid_input_hatch",
+                                "cmnh:ev_energy_input_hatch",
+                                "cmnh:ev_source_input_hatch",
+                                "cmnh:ev_mana_input_hatch",
+                                "cmnh:ev_input_assembly",
+                                "cmnh:planting_hatch"
+                        ]
+                },
+                "padExtra": [
+                        "tfmg:heavy_machinery_casing"
+                ],
+                "symbolVariants": {
+                        "d": [
+                                "minecraft:farmland",
+                                "mysticalagriculture:inferium_farmland",
+                                "mysticalagriculture:prudentium_farmland",
+                                "mysticalagriculture:tertium_farmland",
+                                "mysticalagriculture:imperium_farmland",
+                                "mysticalagriculture:supremium_farmland",
+                                "mysticalagradditions:insanium_farmland"
+                        ],
+                        "g": [
+                                "#c:glass_blocks"
+                        ],
+                        "l": [
+                                "minecraft:copper_bulb",
+                                "minecraft:exposed_copper_bulb",
+                                "minecraft:weathered_copper_bulb",
+                                "minecraft:oxidized_copper_bulb"
+                        ]
+                },
+                "limitedPadBlock": "cmnh:planting_hatch",
+                "limitedPadMax": 1,
+                "layers": [
+                        [
+                                "PPPPPPPPP",
+                                "PdddddddP",
+                                "PdddddddP",
+                                "PdddddddP",
+                                "PdddddddP",
+                                "PdddddddP",
+                                "PdddddddP",
+                                "PdddddddP",
+                                "PPPPPPPPP"
+                        ],
+                        [
+                                "bgggggggb",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "bggbCbggb"
+                        ],
+                        [
+                                "bgggggggb",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "bgggggggb"
+                        ],
+                        [
+                                "bgggggggb",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "g.......g",
+                                "bgggggggb"
+                        ],
+                        [
+                                "bbbbbbbbb",
+                                "bgggggggb",
+                                "bgggggggb",
+                                "bgggggggb",
+                                "bggglgggb",
+                                "bgggggggb",
+                                "bgggggggb",
+                                "bgggggggb",
+                                "bbbbbbbbb"
+                        ]
+                ]
+        },
+        "H3": {
+                "modelId": "cmnh:block/large_starlight_greenhouse",
+                "activeModelId": "cmnh:block/large_starlight_greenhouse_active",
+                "level": 3,
+                "title": "大型星穹温室",
+                "tooltips": [
+                        "§d81 格方形满耕地大型灵植温室控制器§r",
+                        "§7解锁 5~6 阶灵植，1~2 阶单格提高两倍并行，3~4 阶提高一倍并行§r"
+                ],
+                "code": "H3",
+                "id": "cmnh:large_starlight_greenhouse",
+                "size": [
+                        11,
+                        6,
+                        11
+                ],
+                "controller": [
+                        5,
+                        1,
+                        10
+                ],
+                "palette": {
+                        "g": "create:framed_glass",
+                        "d": "minecraft:farmland",
+                        "l": "minecraft:copper_bulb",
+                        "P": "create:polished_cut_calcite",
+                        "C": "cmnh:large_starlight_greenhouse",
+                        "b": "create:polished_cut_calcite"
+                },
+                "pad": {
+                        "shell": "create:polished_cut_calcite",
+                        "display": [
+                                "create:polished_cut_calcite"
+                        ],
+                        "allow": [
+                                "cmnh:item_output_hatch",
+                                "cmnh:fluid_input_hatch",
+                                "cmnh:energy_input_hatch",
+                                "cmnh:source_input_hatch",
+                                "cmnh:mana_input_hatch",
+                                "cmnh:input_assembly",
+                                "cmnh:mv_item_output_hatch",
+                                "cmnh:mv_fluid_input_hatch",
+                                "cmnh:mv_energy_input_hatch",
+                                "cmnh:mv_source_input_hatch",
+                                "cmnh:mv_mana_input_hatch",
+                                "cmnh:mv_input_assembly",
+                                "cmnh:hv_item_output_hatch",
+                                "cmnh:hv_fluid_input_hatch",
+                                "cmnh:hv_energy_input_hatch",
+                                "cmnh:hv_source_input_hatch",
+                                "cmnh:hv_mana_input_hatch",
+                                "cmnh:hv_input_assembly",
+                                "cmnh:ev_item_output_hatch",
+                                "cmnh:ev_fluid_input_hatch",
+                                "cmnh:ev_energy_input_hatch",
+                                "cmnh:ev_source_input_hatch",
+                                "cmnh:ev_mana_input_hatch",
+                                "cmnh:ev_input_assembly",
+                                "cmnh:planting_hatch"
+                        ]
+                },
+                "padExtra": [
+                        "mekanism:steel_casing"
+                ],
+                "symbolVariants": {
+                        "d": [
+                                "minecraft:farmland",
+                                "mysticalagriculture:inferium_farmland",
+                                "mysticalagriculture:prudentium_farmland",
+                                "mysticalagriculture:tertium_farmland",
+                                "mysticalagriculture:imperium_farmland",
+                                "mysticalagriculture:supremium_farmland",
+                                "mysticalagradditions:insanium_farmland"
+                        ],
+                        "g": [
+                                "#c:glass_blocks"
+                        ],
+                        "l": [
+                                "minecraft:copper_bulb",
+                                "minecraft:exposed_copper_bulb",
+                                "minecraft:weathered_copper_bulb",
+                                "minecraft:oxidized_copper_bulb"
+                        ]
+                },
+                "limitedPadBlock": "cmnh:planting_hatch",
+                "limitedPadMax": 1,
+                "layers": [
+                        [
+                                "PPPPPPPPPPP",
+                                "PdddddddddP",
+                                "PdddddddddP",
+                                "PdddddddddP",
+                                "PdddddddddP",
+                                "PdddddddddP",
+                                "PdddddddddP",
+                                "PdddddddddP",
+                                "PdddddddddP",
+                                "PdddddddddP",
+                                "PPPPPPPPPPP"
+                        ],
+                        [
+                                "bgggggggggb",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "bgggbCbgggb"
+                        ],
+                        [
+                                "bgggggggggb",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "bgggggggggb"
+                        ],
+                        [
+                                "bgggggggggb",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "bgggggggggb"
+                        ],
+                        [
+                                "bgggggggggb",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "g.........g",
+                                "bgggggggggb"
+                        ],
+                        [
+                                "bbbbbbbbbbb",
+                                "bgggggggggb",
+                                "bgggggggggb",
+                                "bgggggggggb",
+                                "bgggggggggb",
+                                "bgggglggggb",
+                                "bgggggggggb",
+                                "bgggggggggb",
+                                "bgggggggggb",
+                                "bgggggggggb",
+                                "bbbbbbbbbbb"
+                        ]
+                ]
+        },
+        "K1": {
+                "code": "K1",
+                "id": "cmnh:starfire_primitive_kiln",
+                "size": [
+                        3,
+                        3,
+                        3
+                ],
+                "controller": [
+                        1,
+                        1,
+                        2
+                ],
+                "palette": {
+                        "g": "minecraft:glass",
+                        "f": "minecraft:campfire",
+                        "P": "create:cut_granite_bricks",
+                        "C": "cmnh:starfire_primitive_kiln",
+                        "b": "create:cut_granite_bricks"
+                },
+                "pad": {
+                        "shell": "create:cut_granite_bricks",
+                        "display": [
+                                "create:cut_granite_bricks"
+                        ],
+                        "allow": [
+                                "cmnh:item_input_hatch",
+                                "cmnh:item_output_hatch"
+                        ]
+                },
+                "padExtra": [
+                        "minecraft:bricks",
+                        "minecraft:deepslate_bricks"
+                ],
+                "symbolVariants": {
+                        "g": [
+                                "minecraft:glass",
+                                "#c:glass_blocks",
+                                "minecraft:bricks",
+                                "minecraft:deepslate_bricks"
+                        ],
+                        "f": [
+                                "minecraft:campfire",
+                                "minecraft:soul_campfire",
+                                "minecraft:magma_block"
+                        ],
+                        "b": [
+                                "minecraft:bricks",
+                                "minecraft:deepslate_bricks"
+                        ]
+                },
+                "layers": [
+                        [
+                                "PPP",
+                                "PbP",
+                                "PPP"
+                        ],
+                        [
+                                "bbb",
+                                "gfg",
+                                "bCb"
+                        ],
+                        [
+                                "bbb",
+                                "bAb",
+                                "bbb"
+                        ]
+                ]
+        },
+        "N1": {
+                "code": "N1",
+                "id": "cmnh:glimmer_nursery",
+                "size": [
+                        3,
+                        3,
+                        3
+                ],
+                "controller": [
+                        1,
+                        1,
+                        2
+                ],
+                "palette": {
+                        "g": "minecraft:glass",
+                        "d": "minecraft:dirt",
+                        "l": "minecraft:copper_bulb",
+                        "P": "minecraft:oak_planks",
+                        "C": "cmnh:glimmer_nursery",
+                        "b": "minecraft:oak_planks"
+                },
+                "pad": {
+                        "shell": "minecraft:oak_planks",
+                        "display": [
+                                "minecraft:oak_planks"
+                        ],
+                        "allow": [
+                                "cmnh:item_input_hatch",
+                                "cmnh:item_output_hatch",
+                                "cmnh:input_assembly",
+                                "cmnh:mv_item_input_hatch",
+                                "cmnh:mv_item_output_hatch",
+                                "cmnh:mv_input_assembly",
+                                "cmnh:hv_item_input_hatch",
+                                "cmnh:hv_item_output_hatch",
+                                "cmnh:hv_input_assembly",
+                                "cmnh:ev_item_input_hatch",
+                                "cmnh:ev_item_output_hatch",
+                                "cmnh:ev_input_assembly"
+                        ]
+                },
+                "padExtra": [
+                        "#minecraft:planks",
+                        "#minecraft:logs"
+                ],
+                "symbolVariants": {
+                        "d": [
+                                "minecraft:dirt",
+                                "minecraft:grass_block",
+                                "minecraft:moss_block",
+                                "minecraft:farmland"
+                        ],
+                        "g": [
+                                "#c:glass_blocks"
+                        ],
+                        "l": [
+                                "minecraft:copper_bulb",
+                                "minecraft:exposed_copper_bulb",
+                                "minecraft:weathered_copper_bulb",
+                                "minecraft:oxidized_copper_bulb"
+                        ],
+                        "b": [
+                                "#minecraft:planks",
+                                "#minecraft:logs"
+                        ]
+                },
+                "layers": [
+                        [
+                                "PPP",
+                                "PdP",
+                                "PPP"
+                        ],
+                        [
+                                "bgb",
+                                "gAg",
+                                "bCb"
+                        ],
+                        [
+                                "ggg",
+                                "glg",
+                                "ggg"
+                        ]
+                ]
+        }
+}
+
+        function buildBlueprintPattern(spec) {
+                var layers = spec.layers
+                var H = layers.length
+                var D = layers[0].length
+                var W = layers[0][0].length
+                var usedChars = {}
+                var pat = $FactoryBlockPattern.start()
+                for (var z = 0; z < D; z++) {
+                        var aisle = []
+                        for (var y = 0; y < H; y++) {
+                                var srcRow = layers[y][z]
+                                var outChars = []
+                                for (var x = 0; x < W; x++) {
+                                        var c = srcRow.charAt(x)
+                                        if (c === '.') {
+                                                outChars.push(' ')
+                                        } else {
+                                                outChars.push(c)
+                                                usedChars[c] = true
+                                        }
+                                }
+                                aisle.push(outChars.join(''))
+                        }
+                        pat.aisle(aisle)
+                }
+                pat.where('C', $Predicates.controller($Mbd2ShapeInfoBridge.strictBlock(spec.id)))
+                if (usedChars['A']) {
+                        pat.where('A', $Predicates.air())
+                }
+                if (usedChars['P']) {
+                        var padBlocks = []
+                        var padTags = []
+                        var rawAllow = spec.pad.allow || []
+                        for (var ai = 0; ai < rawAllow.length; ai++) {
+                                var aid = rawAllow[ai]
+                                if (spec.limitedPadBlock && aid === spec.limitedPadBlock) continue
+                                if (aid.charAt(0) === '#') padTags.push(aid)
+                                else padBlocks.push(aid)
+                        }
+                        var pExtra = spec.padExtra || []
+                        for (var ei = 0; ei < pExtra.length; ei++) {
+                                var eid = pExtra[ei]
+                                if (eid.charAt(0) === '#') padTags.push(eid)
+                                else padBlocks.push(eid)
+                        }
+                        pat.where('P', $Mbd2ShapeInfoBridge.padPredicate(
+                                spec.pad.shell,
+                                padBlocks,
+                                padTags,
+                                spec.limitedPadBlock || null,
+                                spec.limitedPadMax || 0
+                        ))
+                }
+                var palKeys = Object.keys(spec.palette)
+                for (var j = 0; j < palKeys.length; j++) {
+                        var sym = palKeys[j]
+                        if (sym === 'C' || sym === 'P' || sym === 'A') continue
+                        if (!usedChars[sym]) continue
+                        var extra = spec.symbolVariants ? spec.symbolVariants[sym] : null
+                        if (extra && extra.length > 0) {
+                                var vBlocks = []
+                                var vTags = []
+                                for (var vi = 0; vi < extra.length; vi++) {
+                                        var vid = extra[vi]
+                                        if (vid.charAt(0) === '#') vTags.push(vid)
+                                        else vBlocks.push(vid)
+                                }
+                                pat.where(sym, $Mbd2ShapeInfoBridge.matchWithDisplay(spec.palette[sym], vBlocks, vTags))
+                        } else {
+                                pat.where(sym, $Mbd2ShapeInfoBridge.strictBlock(spec.palette[sym]))
+                        }
+                }
+                return pat.build()
+        }
 
         function registerGreenhouseMultiblock(opts) {
             var ctrlId = rl(opts.id)
@@ -1829,75 +2522,18 @@
             var cachedPattern = null
             function getPattern() {
                 if (cachedPattern != null) return cachedPattern
-                var casing = blocksPred([opts.casing])
-                var portList = [opts.casing].concat(ALL_GREENHOUSE_IO_HATCH_IDS)
-                var singlePlanting = $Mbd2ShapeInfoBridge.limitGlobalMax(blocksPred(['cmnh:planting_hatch']), 1)
-                var baseOrPort = blocksPred(portList).or(singlePlanting)
-                var pat = $FactoryBlockPattern.start()
-                var aisles = buildGreenhouseDomeAisles(opts.radius, opts.threshold)
-                for (var i = 0; i < aisles.length; i++) {
-                    pat.aisle(aisles[i])
-                }
-                cachedPattern = pat
-                    .where('C', $Predicates.controller(blocksPred([opts.id])))
-                    .where('F', casing)
-                    .where('P', baseOrPort)
-                    .where('D', blocksPred(GREENHOUSE_SOIL_BLOCKS))
-                    .where('G', tagPred('c:glass_blocks'))
-                    .where('L', blocksPred(GREENHOUSE_BULB_BLOCKS))
-                    .build()
+                cachedPattern = buildBlueprintPattern(opts)
                 return cachedPattern
             }
             def.blockPatternFactory(getPattern)
-            def.shapeInfoFactory(makeShapeInfoFactory(getPattern, 2 * opts.radius + 1))
+            def.shapeInfoFactory(makeShapeInfoFactory(getPattern, opts.layers[0].length))
             $MBDRegistries.MACHINE_DEFINITIONS.register(ctrlId, def)
             return def
         }
 
-        registerGreenhouseMultiblock({
-            id: 'cmnh:starlight_greenhouse',
-            modelId: 'cmnh:block/starlight_greenhouse',
-            activeModelId: 'cmnh:block/starlight_greenhouse_active',
-            level: 1,
-            title: '小型星穹温室',
-            radius: 3,
-            threshold: 11,
-            casing: 'modern_industrialization:steel_machine_casing',
-            tooltips: [
-                '§a21 格耕地小型灵植穹顶控制器§r',
-                '§7可培育 1~2 阶灵植与基础作物，按种植仓摆种格数并行产出§r'
-            ]
-        })
-
-        registerGreenhouseMultiblock({
-            id: 'cmnh:medium_starlight_greenhouse',
-            modelId: 'cmnh:block/medium_starlight_greenhouse',
-            activeModelId: 'cmnh:block/medium_starlight_greenhouse_active',
-            level: 2,
-            title: '中型星穹温室',
-            radius: 4,
-            threshold: 19,
-            casing: 'modern_industrialization:clean_stainless_steel_machine_casing',
-            tooltips: [
-                '§b37 格耕地中型灵植穹顶控制器§r',
-                '§7解锁 3~4 阶灵植，1~2 阶单格提高一倍并行§r'
-            ]
-        })
-
-        registerGreenhouseMultiblock({
-            id: 'cmnh:large_starlight_greenhouse',
-            modelId: 'cmnh:block/large_starlight_greenhouse',
-            activeModelId: 'cmnh:block/large_starlight_greenhouse_active',
-            level: 3,
-            title: '大型星穹温室',
-            radius: 5,
-            threshold: 27,
-            casing: 'modern_industrialization:solid_titanium_machine_casing',
-            tooltips: [
-                '§d61 格耕地大型灵植穹顶控制器§r',
-                '§7解锁 5~6 阶灵植，1~2 阶单格提高两倍并行，3~4 阶提高一倍并行§r'
-            ]
-        })
+        registerGreenhouseMultiblock(CMNH_MBD2_BLUEPRINTS.H1)
+        registerGreenhouseMultiblock(CMNH_MBD2_BLUEPRINTS.H2)
+        registerGreenhouseMultiblock(CMNH_MBD2_BLUEPRINTS.H3)
 
         // ── C. 星穹注魔祭坛 (15×6×15 三层 360° 完全对称圆形，祭坛本体在顶层正中央放取主料，底层外围全圈随意替换魔源/魔力仓) ──
         var infId = rl('cmnh:starlight_infusion_altar')
@@ -2052,6 +2688,14 @@
             airTrait.setRecipeHandlerIO($IO.NONE)
             airTrait.getCapabilityIO().setAllIO($IO.BOTH)
 
+            var energyTrait = new $FETraitDef()
+            energyTrait.setName('energy_in')
+            energyTrait.setCapacity(opts.isChubby ? 1600000000 : 360000000)
+            energyTrait.setMaxReceive(opts.isChubby ? 64000000 : 16000000)
+            energyTrait.setMaxExtract(opts.isChubby ? 64000000 : 16000000)
+            energyTrait.setRecipeHandlerIO($IO.NONE)
+            energyTrait.getCapabilityIO().setAllIO($IO.IN)
+
             var unitTrait = new $ItemSlotTraitDef()
             unitTrait.setName('unit_slots')
             unitTrait.setSlotSize(opts.isChubby ? 10 : 9)
@@ -2100,6 +2744,7 @@
                     settings.addTraitDefinition(srcTrait)
                     settings.addTraitDefinition(manaTrait)
                     settings.addTraitDefinition(airTrait)
+                    settings.addTraitDefinition(energyTrait)
                     settings.addTraitDefinition(unitTrait)
                     settings.addTraitDefinition(bindTrait)
                     return settings
@@ -2204,6 +2849,23 @@
             portInTrait.setGuiIO($IO.BOTH)
             portInTrait.setRecipeHandlerIO($IO.NONE)
             portInTrait.getCapabilityIO().setAllIO($IO.BOTH)
+            portInTrait.getItemFilterSettings().setEnable(true)
+            portInTrait.getItemFilterSettings().setWhitelist(false)
+            portInTrait.getItemFilterSettings().setMatchComponent(false)
+            naidouInputsTraitRef = portInTrait
+
+            var portCatalystTrait = new $ItemSlotTraitDef()
+            portCatalystTrait.setName('port_catalyst')
+            portCatalystTrait.setSlotSize(1)
+            portCatalystTrait.setSlotLimit(64)
+            portCatalystTrait.setDropItems(true)
+            portCatalystTrait.setGuiIO($IO.BOTH)
+            portCatalystTrait.setRecipeHandlerIO($IO.NONE)
+            portCatalystTrait.getCapabilityIO().setAllIO($IO.BOTH)
+            portCatalystTrait.getItemFilterSettings().setEnable(true)
+            portCatalystTrait.getItemFilterSettings().setWhitelist(true)
+            portCatalystTrait.getItemFilterSettings().setMatchComponent(false)
+            naidouCatalystTraitRef = portCatalystTrait
 
             var portUnitTrait = new $ItemSlotTraitDef()
             portUnitTrait.setName('port_units')
@@ -2218,7 +2880,7 @@
             portUnitTrait.getItemFilterSettings().setMatchComponent(false)
             naidouUnitsTraitRef = portUnitTrait
 
-            var naidouUiTpl = makeNaidouControllerUI(portInTrait, portUnitTrait)
+            var naidouUiTpl = makeNaidouControllerUI(portInTrait, portCatalystTrait, portUnitTrait)
             var naidouDef = $MultiblockMachineDefinition.builder()
                 .id(naidouId)
                 .rootState(naidouRootState)
@@ -2233,6 +2895,7 @@
                         .uiTemplate(naidouUiTpl)
                         .build()
                     settings.addTraitDefinition(portInTrait)
+                    settings.addTraitDefinition(portCatalystTrait)
                     settings.addTraitDefinition(portUnitTrait)
                     return settings
                 })
@@ -2313,7 +2976,7 @@
             .blockProperties($ConfigBlockProperties.builder().build())
             .itemProperties($ConfigItemProperties.builder().itemTooltips(makeTooltipList([
                 '§63×3×3 早期并列焖烧冶炼窑主控§r',
-                '§7免仓口直放直取，快速烧制焦炭、青铜、耐火砖、橡胶与应急钢锭§r'
+                '§7免仓口直放直取，烧制焦炭、青铜与应急钢锭§r'
             ])).build())
             .machineSettings(function () {
                 var settings = $ConfigMachineSettings.builder()
@@ -2336,29 +2999,7 @@
         var kilnCachedPattern = null
         function getKilnPattern() {
             if (kilnCachedPattern != null) return kilnCachedPattern
-            var kilnBrick = blocksPred([
-                'minecraft:bricks',
-                'minecraft:deepslate_bricks',
-                'modern_industrialization:fire_clay_bricks',
-                'cmnh:item_input_hatch',
-                'cmnh:item_output_hatch'
-            ])
-            var kilnWindow = blocksPred(['minecraft:glass']).or(tagPred('c:glass_blocks')).or(kilnBrick)
-            var kilnHeat = blocksPred([
-                'minecraft:campfire',
-                'minecraft:soul_campfire',
-                'minecraft:magma_block'
-            ])
-            kilnCachedPattern = $FactoryBlockPattern.start()
-                .aisle(['BBB', 'BBB', 'BBB'])
-                .aisle(['BBB', 'WFW', 'BAB'])
-                .aisle(['BBB', 'BCB', 'BBB'])
-                .where('C', $Predicates.controller(blocksPred(['cmnh:starfire_primitive_kiln'])))
-                .where('B', kilnBrick)
-                .where('W', kilnWindow)
-                .where('F', kilnHeat)
-                .where('A', $Predicates.air())
-                .build()
+            kilnCachedPattern = buildBlueprintPattern(CMNH_MBD2_BLUEPRINTS.K1)
             return kilnCachedPattern
         }
         kilnDef.blockPatternFactory(getKilnPattern)
@@ -2429,28 +3070,7 @@
         var nurseryCachedPattern = null
         function getNurseryPattern() {
             if (nurseryCachedPattern != null) return nurseryCachedPattern
-            var woodBase = blocksPred(['minecraft:oak_planks'])
-                .or(tagPred('minecraft:planks'))
-                .or(tagPred('minecraft:logs'))
-                .or(blocksPred(ALL_NURSERY_HATCH_IDS))
-            var nurserySoil = blocksPred([
-                'minecraft:dirt',
-                'minecraft:grass_block',
-                'minecraft:moss_block',
-                'minecraft:farmland'
-            ])
-            var nurseryGlass = blocksPred(['minecraft:glass']).or(tagPred('c:glass_blocks'))
-            nurseryCachedPattern = $FactoryBlockPattern.start()
-                .aisle(['PPP', 'GGG', 'GGG'])
-                .aisle(['PDP', 'GAG', 'GLG'])
-                .aisle(['PPP', 'GCG', 'GGG'])
-                .where('C', $Predicates.controller(blocksPred(['cmnh:glimmer_nursery'])))
-                .where('P', woodBase)
-                .where('D', nurserySoil)
-                .where('G', nurseryGlass)
-                .where('L', blocksPred(GREENHOUSE_BULB_BLOCKS))
-                .where('A', $Predicates.air())
-                .build()
+            nurseryCachedPattern = buildBlueprintPattern(CMNH_MBD2_BLUEPRINTS.N1)
             return nurseryCachedPattern
         }
         nurseryDef.blockPatternFactory(getNurseryPattern)
@@ -2517,6 +3137,27 @@
             ])
             populateItemWhitelist(muscularBindTraitRef, [
                 'simcreative:binding_card'
+            ])
+            var populateItemBlacklist = function (traitRef, itemIds) {
+                if (!traitRef) return
+                var f = traitRef.getItemFilterSettings()
+                f.setEnable(true)
+                f.setWhitelist(false)
+                f.setMatchComponent(false)
+                f.getFilterItems().clear()
+                for (var i = 0; i < itemIds.length; i++) {
+                    var itemRl = rl(itemIds[i])
+                    if ($BuiltInRegistries.ITEM.containsKey(itemRl)) {
+                        f.getFilterItems().add(new $ItemStack($BuiltInRegistries.ITEM.get(itemRl)))
+                    }
+                }
+            }
+
+            populateItemBlacklist(naidouInputsTraitRef, [
+                'avaritia:infinity_catalyst'
+            ])
+            populateItemWhitelist(naidouCatalystTraitRef, [
+                'avaritia:infinity_catalyst'
             ])
             populateItemWhitelist(naidouUnitsTraitRef, [
                 'simcreative:general_disk_1',

@@ -894,7 +894,7 @@ hash = "cf18c79df34368f65795bbe5ab39a58be3c61527c1bb6185ac8a90946bedb272"
 
 [[files]]
 file = "config/cucumber-tags.json"
-hash = "0b22bd09f9b5fb0795996a3ded7bdcf10dca50a536849a2c667353db36b43768"
+hash = "56074ebc5a4773deef41b7a0ddc5a507f6a9ce04bbd2510b401b545a919cb1df"
 
 [[files]]
 file = "config/cupboard.json"
@@ -935,6 +935,10 @@ hash = "7303f1d849e8df344b902cdbdfcff282e3d01fcf77e63f326a25958eaa298a8c"
 [[files]]
 file = "config/dynamic_fps.json"
 hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "config/dysoncubeproject/dysoncubeproject.toml"
+hash = "f66ae300a5989f84de4a40d4a425ce9db01809bf473c03758fe142b1bec65604"
 
 [[files]]
 file = "config/entityculling.json"
@@ -1074,7 +1078,7 @@ hash = "4ae4bcb313f7215d1466a36e008e0f20805c98e1aa5b46b154a81dbfdb098e9d"
 
 [[files]]
 file = "config/fml.toml"
-hash = "cc59fb1039726fda3ab1eb69b06d9b9aebb7496604ea579cfb735bc5377e7825"
+hash = "eaf4213b0df92b886806c30007537f6e3fc25a011f1398ba20927e0c28e72bb0"
 
 [[files]]
 file = "config/ftbbackups2.json"
@@ -1106,111 +1110,135 @@ hash = "fd79ee7f3573f47a4b2e71af5b70784a8892a2366bb68cc91d9ffc1d4248d8fb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/00_welcome.snbt"
-hash = "00b95855bbd4364f1796c69dd592307b230094d5704c545fbfffd0bb10191fb3"
+hash = "64f6a93ed0b6b02a4d7302f967fff99c3313926810c66f19098d2027406009b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_primary_steel.snbt"
-hash = "777e4d06d11411acf9738f8571d6877f110285739000f4c698a3d04b9d8a5ac7"
+hash = "a2a31505dc4dcb010fd0dc21843c63d674e76e7d8985493eac5ae859828fc57b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_middle_road_to_ae.snbt"
-hash = "1fe5c2a734c2ce328133efeda028e1db245f9ec06683785a0eb90abb0750b102"
+hash = "fa38cbe217cda3cf411c9294a5e50d30d9fad93c2df0c0fbbffe40d51100bebd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_high_quantum_industry.snbt"
-hash = "4ea43b59d6fe747a7f2f332a0d94a89f8bf29a8caad3e8a2827b4a4402602350"
+hash = "acce3c8f653d2a4b7ab9320fbb31014e91b35fed369359a7a1cefbd1250c369d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_uni_authority_era.snbt"
-hash = "cf92854b30db1ea7c111cf6113c3f9a5c69669b740d4f3c0ce3d575de4f7b2c9"
+hash = "34f5f89a056ef6c648eabc9de7463f979cc949798dfd28ca7b82854ccb7d5a95"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_grad_infinity.snbt"
-hash = "0e49b6f92813847f90f6d46ceab61e93f574f15109d22cc39908553501a88793"
+hash = "fc00ceb86fdda077b34126b550c57d9d329855f60ce9023c9ba1894a8fbe6251"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/06_phd_new_horizon.snbt"
-hash = "0df2dab439fcef4ac586b0604436d7f7a37c95ce50b908d370cac21484ca651d"
+hash = "b44fef6c66b65d53e6afa1349b4cc7a2ab196c94a0f7aeb5612926a418b8652a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/07_postdoc_certificate.snbt"
-hash = "75121bb73782f8898613807d466eac2d4984d5e79b22c8e92a87c9bea80526b9"
+hash = "fb5f55903e868bcaacfeed5e3bfea79aeb3c77cbd5aba1e246766212c07842db"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/08_credits.snbt"
-hash = "8bbfdb8645cf0834f4dd91bde36078ff1cf5622e6bcf46dfeb459ee17b66a206"
+hash = "dc25e60ed8c918293e8372df83fd28cee99175027bf1d6b628e1cbcaf2d990a6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10_storage_and_tools.snbt"
-hash = "ef8e47a8a63e61df284960cb3394b7b2e3b685a4b18ec199e439e5038918f4f7"
+hash = "b6e9954fcebe0bd1ceecf1c4b491483c0f99435450c8050b26f4f4396b4c0aca"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/11_pneumatic_advanced.snbt"
-hash = "3001d57ca1d2b168ac787662c33094975aa0f5420b1bc64172074211bfa89b68"
+hash = "91aafa310823a72c30e6f6fc92e17cceecbe2deb4abca076fbee0afd61b7a786"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/12_logistics.snbt"
-hash = "5e38a2f8ba9d30e7966a531652490e6af6b0e75cf0b0ba3a912ea17d09cad273"
+hash = "f240ee8d2729b087db65009e386f11f69652f8de85a34edd61b25c9ebfe6441d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/12_oritech.snbt"
-hash = "d032bbaed9352ab184d819ef57bf9ce5e336a693eeec306d8be5168a2c23ab08"
+hash = "240aea47586924356c94a3ec6c4fdbae7ae3c0ed8544157db18d5ead9125d86c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/13_ars_nouveau.snbt"
-hash = "5eecd0b773e9dfe7cacb75ce36111b778a5e0d947779ae6c1601a78d4d652a18"
+hash = "bd057fa0018148c530e6fde4b31608b692e7139c3afe25826b83eda7c5a12a77"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/13_starlight_greenhouse.snbt"
-hash = "62510ed57f0e0bceead1c4bde15e74c7b19a524e0bb58541e56e5b1647a1a4a7"
+hash = "51bdaf375cedd6c2feedf4e4ad4fc698478139c73828bbf05a0b3405f4a1b603"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/14_botania.snbt"
-hash = "49cf821c981fe891f3160a6be800614c032f677aa9ecec043df1483a4759e832"
+hash = "209ce07cf90824ad1b70618096dfae365e4164e199dce104eaa304138593863d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/15_relics_and_wonders.snbt"
-hash = "a2113a9ebac687c87fadb4f7ae98274d97d5dfbe83a813894edc5ceb9eeb5ebf"
+hash = "d5e9d9122db0c650976fe92cf6eb7c51593fc7fd8bf898274c04d8855d639ba3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/16_create.snbt"
-hash = "55f86f9f22b2dd246efbf217fd8783d6ff109d0ebbaec3fd6c10d780e7f06f38"
+hash = "bc0625516f923ffa1628dc3902fe9515c496cf773c5e0889918d0d35d958b129"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/17_mekanism.snbt"
-hash = "ed4f699ed982738c653eb5fb43b3eb5d1870350ff8fc979106f4e8501bd652ea"
+hash = "f271cacfc6811bf4414c9c3ddcf223000cc06ab0790c11091b9503242f050a0f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/18_occultism.snbt"
-hash = "a858794110983f67fae9f7d3999d6af1d92801a9eb31da72ba6fa7579999510f"
+hash = "10e4d8d6a7df1f331520489258a374e514ca3de5d5c0b085ad9f694e55f5154d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/19_neovitae.snbt"
-hash = "1ed67d762000ffefb3703a66d68aaf51f7eec37a62d01869f5ca0b7bdb86f176"
+hash = "96bf38f712fb18c21a6f20b0f533a364c6f45b1785da8f37efe6019ab9889261"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/20_astral_domains.snbt"
-hash = "8e34fda8cf1c96a3ee53d9b3ba31e371ccdf76edda29bc4ff8d48c07491416ce"
+hash = "6823da82675d0ac4f9c40f7eb8f5a205e1c5250d2ff3ad488b8588f60a67ba42"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/21_malum_and_malstone.snbt"
-hash = "04ceb65169a105236a5bc2b3e56fe8122411b6ec9448e7930d789a65e6c98f09"
+hash = "ef776670ae2fde0db3df86d36d36ffd0efbda1ee4fced054c51d83e9775670b1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/22_goety_and_addons.snbt"
-hash = "7ec373ddcfcd36135d8d425573a48d52e6d48878faf75acfeebbfd693f3ebd88"
+hash = "df8fae3e26127e4a0a5dfc25a22ae03fbbd7c1bbd506a92a937bf7d187d48501"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/23_irons_spellbooks_and_addons.snbt"
-hash = "b66a8d60f0f809d86733e6064798e1f6921dc9bc67514a7ad323ae7f85a04dc4"
+hash = "25723376b6caa48e2d4d523bd9e3bbeb090e623bb4d38ab8bdb6acc24437dd7d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/24_domain_bestiary_and_achievements.snbt"
-hash = "7d983bb070201af3839ace32f6434e2de4372910c7d7978911e62d4d2bd26876"
+hash = "f1da5478cfe07ab56ea832f5cad5841bda132b2da06eb147ed19163e92efaf73"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/25_apotheosis.snbt"
 hash = "589743e426d3a04e0a93f3f24db6b59f818dd6f529868c0320ef6094fa047f47"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/26_embers_foundry.snbt"
+hash = "f276e7f305a5961501ce1a7ad008cf8b8a02066f3e6389f70118538d2ae55036"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/27_enderio_conduits.snbt"
+hash = "c01283be97803b87a926d381547abb93082bdb032bf3d818845d18b321786d44"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/28_tfmg_and_ie.snbt"
+hash = "3a30e9c9be189e148c28c3d5b01e047c7b0e9f4380e067afe2a5ee7e64a1823e"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/29_industrial_foregoing.snbt"
+hash = "7f25d9d853ffdaff7dc459397383fa898aacf5ad7dec0232aded834d6115ffa3"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/30_arcane_printing_and_crystals.snbt"
+hash = "27245a5519019aa62b7f5111c18811de31f2588245d175ab8a85e57c4445497d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/31_space_and_dyson.snbt"
+hash = "d65587e43965d15530e80db82ef354543f4d7ebd85622f4cac7ae654f9016bdc"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -1302,11 +1330,11 @@ hash = "f9f68a1557cdfab8394d2f4b54a2756d96451dcdddea4f5e04cb912b516ffa05"
 
 [[files]]
 file = "config/jade/plugins.json"
-hash = "9cdee26dd26c2de53c424f641a73224af040c823e28921a435b04f6fecc1e1e0"
+hash = "ae5a14a11136b3e7e6bfc7b3a3fd62f0dcf23b5bc07f022723fb7e804f61a551"
 
 [[files]]
 file = "config/jade/sort-order.json"
-hash = "985589e08400bb377125d9389524abdc5954399e885ebd818a64e7bc7d983514"
+hash = "7b25aaf58b3030297c194845c87f8395dc22bd2c5e6bc7c82e3af65fbb7be9dc"
 
 [[files]]
 file = "config/jecharacters-client.toml"
@@ -1346,7 +1374,7 @@ hash = "45239a9462b327ebbed17ffe28e23ff0a37c66b9aa190066c07a99b3531fb53a"
 
 [[files]]
 file = "config/jei/client/recipe-category-sort-order.ini"
-hash = "2a35dd8189f9e995a278d1a467417252478f2edff39f9fd6329c211bbeefecb3"
+hash = "1d46acf183d143da1e8db16249622ba705d90c809a1a70d9a0f907dd6877f3cc"
 
 [[files]]
 file = "config/justzoom/config.json"
@@ -1409,18 +1437,6 @@ file = "config/mod_menu-client.toml"
 hash = "2d96a991d9d3a7816f84052b0972c980974aade85d87f63f5331d6a4faaeff4e"
 
 [[files]]
-file = "config/modern_industrialization-client.toml"
-hash = "1bb21f4b667d5e121cf16b199c775c6ecf619db845eace68d7e9c0e1fd14b9be"
-
-[[files]]
-file = "config/modern_industrialization-server.toml"
-hash = "b0580e9beebdaad740a163be9b35c42cf2ac07b47a18b10502effa424f6dae7a"
-
-[[files]]
-file = "config/modern_industrialization-startup.toml"
-hash = "ba625759fde660ebb5958e7b618c8bd340bc10aca1441fa83ab5f5793e116707"
-
-[[files]]
 file = "config/modernfix-common.toml"
 hash = "72ca2bcea2a9946a3a54842f14eff6f7b47d8fc96ef497c1b56406643b153fd7"
 
@@ -1446,7 +1462,7 @@ hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 
 [[files]]
 file = "config/mysticalcustomization/configure-crops.json"
-hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+hash = "96547917daa6e54bd4c1d32f0ea8e017ef0035b1b16c98f7629353564bcce96b"
 
 [[files]]
 file = "config/mysticalcustomization/configure-mobsoultypes.json"
@@ -1459,6 +1475,18 @@ hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 [[files]]
 file = "config/mysticalcustomization/configure-types.json"
 hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+
+[[files]]
+file = "config/mysticalcustomization/crops/black_quartz.json"
+hash = "e19e577245d833acfea4055e6be999c3163e3153ce53c8074412372ef98a7d1a"
+
+[[files]]
+file = "config/mysticalcustomization/crops/calorite.json"
+hash = "f3cc7e40cacce98098af2c13b08b29310b6b9eba5771fdbec64a62094e3ff076"
+
+[[files]]
+file = "config/mysticalcustomization/crops/cast_iron.json"
+hash = "4e5ae6e52712b29d4d8ce88cf682fa7adf07ff9649c0d237cb159721bc50a8a4"
 
 [[files]]
 file = "config/mysticalcustomization/crops/cataclysm_abyss_symbiont.json"
@@ -1575,6 +1603,46 @@ hash = "0140cc52bdb20f0c5b3416271f1db041a3b3f09226fa8fd9bb01d0566eeadb2f"
 [[files]]
 file = "config/mysticalcustomization/crops/cataclysm_wadjet.json"
 hash = "1cc8071f3b100d9a839a5dc5d261705cbdab45e607e258f75c36a400aca7e662"
+
+[[files]]
+file = "config/mysticalcustomization/crops/coal_coke.json"
+hash = "5a0b13ca678509905477d3df7d65b739404a59022614280b1f71dd4cc9a91054"
+
+[[files]]
+file = "config/mysticalcustomization/crops/dawnstone.json"
+hash = "7bdbbd66d015b11baf2214cdbf8cd114299dfa6329bc88727dc5c89aae19cab7"
+
+[[files]]
+file = "config/mysticalcustomization/crops/desh.json"
+hash = "de8506cb9f746b383585c8c26cb7752dec9ebec6909bad83bc8031bb6e2f1250"
+
+[[files]]
+file = "config/mysticalcustomization/crops/ember_shard.json"
+hash = "3d526dc7171b69ae40207110ab80a7c28353e86a29404eeb1db7b28ce718a440"
+
+[[files]]
+file = "config/mysticalcustomization/crops/etrium.json"
+hash = "99cfc0210cea0d8fc937cd262c85efb069797a90914fe6a0691be59562db8a71"
+
+[[files]]
+file = "config/mysticalcustomization/crops/ice_shard.json"
+hash = "aae36174ed27376d5e13bfcc0306f2afa833ab538169f34eec6c4c5419d1e0ba"
+
+[[files]]
+file = "config/mysticalcustomization/crops/lithium.json"
+hash = "0288cc7873864d2e56abf5aa4549962fde02a497868806670c17812f7751f4c9"
+
+[[files]]
+file = "config/mysticalcustomization/crops/ostrum.json"
+hash = "ad2b5185795f5470331484f8404afcc61f2aa74c2ab2df562444e928d3d2b2b2"
+
+[[files]]
+file = "config/mysticalcustomization/crops/pink_slime.json"
+hash = "0d454eb238a226bfc1bb4743bc4382c71cb4450021f7341e52784f6553186e0d"
+
+[[files]]
+file = "config/mysticalcustomization/crops/plastic.json"
+hash = "785012c152d8ccd22d4307b25627d6877d4d5ff7970ac046944295b5d906c895"
 
 [[files]]
 file = "config/mysticalcustomization/mobsoultypes/cataclysm_abyss_symbiont.json"
@@ -1810,7 +1878,7 @@ hash = "ed527b1ad5371b802aac7d17d6275ff54844f4fac063e6f96827989d3ea30eb7"
 
 [[files]]
 file = "config/simulated_creative/unit_tiers.json"
-hash = "65315e88713ba3f50278437d70a793d3b26da795654a53f7c840b16d1ba8f068"
+hash = "e57988f5cbfd4c7fb7d249b785ca064494aa305cae0d7c70eff600fd2e3363d5"
 
 [[files]]
 file = "config/skinlayers.json"
@@ -2066,15 +2134,31 @@ hash = "901eda84fee7bc054cce4f633129d58c53f5e43538a1814ab5e68b0795b4d3ce"
 
 [[files]]
 file = "kubejs/assets/cmnh/lang/en_us.json"
-hash = "2d0eeaf9283f94ed2c5824935fd8ecb4220c068a4eedf79b442326cb955c2f1a"
+hash = "ed76573725bb0d16e9e45fab13128a223dfcca507d3d377fc111055f6bba75a1"
 
 [[files]]
 file = "kubejs/assets/cmnh/lang/zh_cn.json"
-hash = "c8ac24ca88d107b4ea58c8e4278f9b875ccf19c1837adb60a912b8ee4126758d"
+hash = "cb9d23ee40bf80396c42b55dc495e1be57d535b3ce46f6ecd076e736a8d506c6"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/astral_frame.json"
 hash = "592e52ed876a59cac9ef0a969d852513c8569a0b7cada06c9edb0e04b13f6a02"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/astral_mana_tower.json"
+hash = "aebb1a10ac2a0a6e29351247f1c85272c0d7ed4337c7a19e6e0f96bf61b5785f"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/astral_mana_tower_active.json"
+hash = "ba475d024b40b66d6e536cba60895e3c50262b62c4806832fe63e330296af3cd"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/bookwyrm_print_house.json"
+hash = "32e17ea1260a85b7077967d85e55bd986456246fb8eb6fe6f56408d6524a7d4b"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/bookwyrm_print_house_active.json"
+hash = "d80ce8391569762d6e5d8eacae82b2d8f656e276458a71abd26f5d0c017e5d2a"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/brown_coconut.json"
@@ -2083,6 +2167,22 @@ hash = "881825675f945f0cb962a8feff70f423d42faec877e87281f6d3b0dda37aa15b"
 [[files]]
 file = "kubejs/assets/cmnh/models/block/chubby_nailong_controller.json"
 hash = "d7debe46725a3a627824285639991e9977b67153a8ec3d46c5812e420585202e"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/deep_space_listening_station.json"
+hash = "af1ec6761f595620dad6d027e20689ada96e01fe3043a1b904549167dc0f94e5"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/deep_space_listening_station_active.json"
+hash = "90f523bc32bd20f7764ddd38c8fd4f8fa50484267d2f64983f870f038a1a034a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/dimensional_ascension_station.json"
+hash = "22489f1d096688ad0d574629637496fcad1e10def58d266e4d8ebb6b2b1fff89"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/dimensional_ascension_station_active.json"
+hash = "005c5c2dfabc5b272e25ecacd22eaed6ef93ec00a7f4b8c8fd4915f929951684"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/egg_white.json"
@@ -2138,7 +2238,15 @@ hash = "7d7df6348662ee126d4d23fe60cfcaf1a1181983684bd29618ba40d624e527ed"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/glimmer_nursery_active.json"
-hash = "e4a6a614690a9f78510c79353ed84e94035b88978e27bb4afcf256db89fac757"
+hash = "39727ae4b79e94af27040144330b14a967562f1c400e1f1e280210d03e5feb1c"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/heavy_oil_press.json"
+hash = "7d50150c64b92a1e9ab311b003ee0d6a0d880a4aa2cfe7d0496d8a75e742061a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/heavy_oil_press_active.json"
+hash = "836c9c1712639356cb55bfd31f302ff6c9b4dec355d9a732f2b64a8e191f0650"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/hv_energy_input_hatch.json"
@@ -2182,15 +2290,23 @@ hash = "24e2cdf138ff8b0e056336ba5b0a0324ddc4a97e962cce1bbbf887359eed8270"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/large_starlight_greenhouse.json"
-hash = "a45dabe3c94d71bc64e9e315a135c56c6985cf4d598be4202ba3f74b237267b6"
+hash = "b53e20bae67a39aee0f071e00af54a078d9e887f6be45f5252f0f1cdd841e220"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/large_starlight_greenhouse_active.json"
-hash = "2d65350d0043f253fe4b2a59b566f8ea6cf558cc3fc602690fd896540bc27cdc"
+hash = "0c8e021098f908a48698156b1ba6c1411970c5217d35a72acc3d8937d0e55771"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/longan_pit.json"
 hash = "c1a892f156a64926ad05f44a3dd442f5947a47522d78acd89018923f984ee697"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/magnetic_precision_works.json"
+hash = "b8c2a34682d1c7373b7ae3d88326e68703af61bc78d4b8a6a40e86b2253ce4c6"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/magnetic_precision_works_active.json"
+hash = "2fa646b57ac54d0642f42ff1a1831e9025de56eadcac610d102ca323cb9134e3"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/mana_input_hatch.json"
@@ -2198,15 +2314,23 @@ hash = "20436192240a3cb0f1aa9a49fbe378be4fb5bdc5e3212c02e45306869578c622"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/medium_starlight_greenhouse.json"
-hash = "b2d64e09aaeb3ddbfa0578d74a4b2a1f591f4904551c4382adc1dfc173cd8b9d"
+hash = "dcfdad0d928774e56432e3aafcef68e4eff877e2ba9838c6387a90a2155a3f60"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/medium_starlight_greenhouse_active.json"
-hash = "56d110032a55031ec15ac64c1528c99a08762a261955635a8ed769a5aa279045"
+hash = "53358388ff22647050cd6c1e4af4ab5e61f716f4d2c572b198a3bd18babacafb"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/milk_algae.json"
 hash = "c4382e9f227667b9f58ef1397b760d528b51016c984133f640414d7369a33d36"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/moon_rabbit_pounding_table.json"
+hash = "a68f4fd35d6b159f17731bfc56a57bb383157a0654738d5613235c22551389e6"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/moon_rabbit_pounding_table_active.json"
+hash = "c6e1ab01a2460cf9ae96f825d1024ec6c4389f7824ccecf9f4b9347edb9fd3e6"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/muscular_nailong_controller.json"
@@ -2373,12 +2497,44 @@ file = "kubejs/assets/cmnh/models/block/overlay/source_input_cube.json"
 hash = "f94c6460ec4d97268adc53cec7eba8891f7de3d287f0291980681a39fb659dcc"
 
 [[files]]
+file = "kubejs/assets/cmnh/models/block/peach_prefab_workshop.json"
+hash = "b1c7c77ad4d32d10e1529734f29267f0087a2bb4666aadd5a8341d5411396f05"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/peach_prefab_workshop_active.json"
+hash = "4cf3d59690268c44b123fe407e08e8e75b0396330f322606ea1415ac6b97523c"
+
+[[files]]
 file = "kubejs/assets/cmnh/models/block/planting_hatch.json"
 hash = "2336cef01e522c745ad40223492a65823890bceafc3d1abf425d60f05897327a"
 
 [[files]]
+file = "kubejs/assets/cmnh/models/block/relic_appraisal_table.json"
+hash = "26c9340f1a1b7fff771c4dae3d0186f7c21050faf4c2078d0c803dd4a741ea75"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/relic_appraisal_table_active.json"
+hash = "1b62c240b056062c0dd010306c9a4077f14b32f2dbcaaa875eab853af4a08eeb"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/solar_sail_weaving_mill.json"
+hash = "023d8bcb2f5bce794efffb51cf93d9947e5cd8eabfcdd709019e5317a3b60b11"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/solar_sail_weaving_mill_active.json"
+hash = "f52d27ef314194de396449628cb2ef8f03180fb180a5881f3c5c999b17f0c797"
+
+[[files]]
 file = "kubejs/assets/cmnh/models/block/source_input_hatch.json"
 hash = "61c5ea5c991b48ef81b43e7e9e35f4f0089d43be39d94209a85a2179d368ddde"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/spirit_casting_altar.json"
+hash = "88bb0a2231a40969dc3741d57b6d199a2a88417497f1ea07984aa2b1df24d5cc"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/spirit_casting_altar_active.json"
+hash = "aaa0f3bb108643b92c53786b9031cbac9e7fc659699bdb1ebbc40452ed10efff"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/starfire_primitive_kiln.json"
@@ -2386,7 +2542,15 @@ hash = "d6bd6d53425b42df123fbacdc916b3eb0f870407cea51ad077393231a02abf77"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/starfire_primitive_kiln_active.json"
-hash = "571c94ebf5ab09dda707087bd25f92b7dcea81da1f27843176c6412f6d28c8f6"
+hash = "51b931b25ef9b265ffb76085439df90721c527c70029c7c21d46fe389d4bbae2"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/starfire_stellar_furnace.json"
+hash = "0e88057da351421918ea931a28466d8768f88be831f755872effd281bd993c4a"
+
+[[files]]
+file = "kubejs/assets/cmnh/models/block/starfire_stellar_furnace_active.json"
+hash = "b069bab80d9c8a7dcade3fb6f3215313c2e11dc6cfd4079a9369f32d36787348"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/starlight_awakening_altar.json"
@@ -2394,11 +2558,11 @@ hash = "ba19cf513cd9db05d65e711adecbb123cfdcc4832efbb910ea7ddd4609879fbe"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/starlight_greenhouse.json"
-hash = "d3ab3ef834078c56087b0972b71672cb2d9bd0f7c81969da5ef8b3436460648a"
+hash = "7874c49639f3e262ad3895e0a9b9bd3fecf16bccec2cd742961abeb8e8ee9ee2"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/starlight_greenhouse_active.json"
-hash = "ee68943879d73c874fcc9c5d9bf3958011e91c98b89dfc63c160302290dfdcd4"
+hash = "26f113092ae69ba6c1e0c2b064c8b3900e08f63ac5cc43c7fdb5ed33205ed89b"
 
 [[files]]
 file = "kubejs/assets/cmnh/models/block/starlight_infusion_altar.json"
@@ -2465,12 +2629,124 @@ file = "kubejs/assets/cmnh/textures/block/astral_frame_ctm/vertical.png"
 hash = "0d55d9d094e5101ba4304fea93ef14909fadb899d6a3d3bc024d78281c079633"
 
 [[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_mana_tower_back.png"
+hash = "13ce892a814ed26007de1a4bb0cf0334b8111a535a8b433bdf1775118a3e0aa5"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_mana_tower_bottom.png"
+hash = "9235ada69d26801f8d57d9722c1e07c92c7a82c0a646e9adb73612405bb69f02"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_mana_tower_front.png"
+hash = "9d6f39d90e411d44013317f85f622ad4978b1460e02fc290a855e41b624a461e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_mana_tower_front_active.png"
+hash = "cebeefbaddd141cd6e06f126541f5f2213ae6ede04ce464f3e15c779caac6cbd"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_mana_tower_front_emissive.png"
+hash = "e4a37aca846e721b7ca0e848b908b3e44a52195adc06f01a57f997ddf416de80"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_mana_tower_side.png"
+hash = "887af38c989f91112e84e6a4493516b8bcc9b9c35afd54ca66d610b2e8bad217"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/astral_mana_tower_top.png"
+hash = "4784bc0e3ab800199e4b520979a4525e8345f9cf02faaee316266aacc20b970b"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/bookwyrm_print_house_back.png"
+hash = "d4332d08f666f875343f333aa37681f5fbdbbc41b37627d7ed59a7e5f5e6ab11"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/bookwyrm_print_house_bottom.png"
+hash = "f7307ec985be5ae753736985fa56fee2605543513e611cf53a56b00e34ea94ec"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/bookwyrm_print_house_front.png"
+hash = "a5e11b0f6e26aa774aa8483f559209145ede7ca96e1f17d7f6588fc66d0c1ff7"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/bookwyrm_print_house_front_active.png"
+hash = "c8943af4d0eb85a55bfeefdba84e9aca43d587bc35f589209c1472a1d3f3d579"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/bookwyrm_print_house_front_emissive.png"
+hash = "6287eae79de9c6f8ca60673d1692c65f9785c082d23d89e48e329f6b91ff2f54"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/bookwyrm_print_house_side.png"
+hash = "31552775a408f8c6b5f2db27d92ce38f178858e6c1f68d1adaeae2fcd1890efd"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/bookwyrm_print_house_top.png"
+hash = "b93e77e5da018e3e934a62379af237092a52fc27147e372fe3f097579f014eeb"
+
+[[files]]
 file = "kubejs/assets/cmnh/textures/block/chubby_nailong_front.png"
 hash = "112a7ef8498ecba1329a59580fae81b9ff9395523fcd26e87f06dbdb481746cd"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/chubby_nailong_top.png"
 hash = "e6bf159896de1b272e244fcdf9455df04ce1e164f166e3c277228e62658d2e85"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/deep_space_listening_station_back.png"
+hash = "57a8f28edfa075308d65e0d27a3e1bf4eb188cada82100ee135ab3b1ad638274"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/deep_space_listening_station_bottom.png"
+hash = "eb758372885abf575546c6b0273287545349fba423c70d94abd66108d58ae375"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/deep_space_listening_station_front.png"
+hash = "ba9cf07a99ecb52c9023d2582fd4815f09c3039e6940be1b5fd7eb684dc68111"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/deep_space_listening_station_front_active.png"
+hash = "a1bef480c5afb099340c70c010af121be5a469a27d94a64f759ed8a7ad881e4f"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/deep_space_listening_station_front_emissive.png"
+hash = "9244e59960a7049d50f374b5cbc497713466985fbee4bc910c4b0e7b68f8bb02"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/deep_space_listening_station_side.png"
+hash = "9c4936b682f389f7f16621dd6f7c220ee4072e83ba302d0fcde0d00a3816a8b8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/deep_space_listening_station_top.png"
+hash = "189d99de144cb5725d5534ae2e568bc15f8ac7792280d1ddd0491af6e6039286"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/dimensional_ascension_station_back.png"
+hash = "d2511cd37b7d4aedae447bbfb41b5da3b6b02a4b13db5aa24e418a90a1b6d822"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/dimensional_ascension_station_bottom.png"
+hash = "34a7035b7e74b91be748eef1f8175884bf840963c967c536ee8f6757fee5dde4"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/dimensional_ascension_station_front.png"
+hash = "7acc9d2c30354b0699d7fda4e35a9d062f91ac40ef3b81000965960f90768178"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/dimensional_ascension_station_front_active.png"
+hash = "ffb42e0dc62cb919d669af7ab1889e0cb22d9e8cda2ca3700107670a6dceee17"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/dimensional_ascension_station_front_emissive.png"
+hash = "fcf496dd4fb9e69343ee35db9db8af664a20f00dd08e99565e950c5e8667442c"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/dimensional_ascension_station_side.png"
+hash = "c6560b220d5488286cf82fa276ae69f29cd3f8c28f237d4ec96edeeaeb7ad295"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/dimensional_ascension_station_top.png"
+hash = "8d7d94e2a4760603e255714ff76a2ff3d79174bf50bfe5f681851c0756bcb5a9"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/energy_input_front.png"
@@ -2530,27 +2806,31 @@ hash = "54fbfb065862ea4847138e9bdbcbe41ca722ae121afb8ee9b0fb4691427f4fcb"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_back.png"
-hash = "eadc273e4d8bc4dee9ebc47f01fb039341c9777333b098b87eddbb92c96fb591"
+hash = "5d4503ecaac2133530cc0e79e9018dfa2c8b02c94c9992ba54c62ff920d876b1"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_bottom.png"
-hash = "a56a5cf3f968fb4820f27ca35ee7330dcc22cf12e82cf466ea9cc7b9e1b1b1ca"
+hash = "038bbe29646bf3139c438c55805a9146533b0b757def0b0941e91acd8b1ef06f"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_front.png"
-hash = "ed1e7bca8b7fa1abc5f8f980f4e45a895011bda2722465a967df81dea5626ff3"
+hash = "5e251481faaa4c158faffbe4463d02911bca4c35a4dbd5e23a5fda538e950bf2"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_front_active.png"
-hash = "25638fcb317c2e520022b5ee40ffdda149e824d984def9d9cd4a0d7dda6b4e9a"
+hash = "afb17e27ca49f8ee4c788d7c56fe598f7e5197a6c82a9b40b336702c3aa4fe8e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_front_emissive.png"
+hash = "2d673f22bae5350885c7e5bea3c07448597754608064cefc91f2e742a92da4fc"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_side.png"
-hash = "171da6a0bf52c80945ed8dbc1e60f396cb57a21da1726e47a9114b135f6d1600"
+hash = "0b93b7881a30dfe9c4f6fed01642224c3319219fb73ed15b60ab5586a543b174"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/glimmer_nursery_top.png"
-hash = "c7290292d3c1e9928a95ee458259e5b33542a98de057dcfa97a0661886a80339"
+hash = "e7ad9ef2c64d5aa942486840f260e832b110ff7171fcb286b9613768a2247741"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/greenhouse_front.png"
@@ -2563,6 +2843,34 @@ hash = "60e4e28fbc93236b7dd16be5b544101e2adee1647a330e453e432466a639bf17"
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/greenhouse_front_active.png.mcmeta"
 hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/heavy_oil_press_back.png"
+hash = "57a8f28edfa075308d65e0d27a3e1bf4eb188cada82100ee135ab3b1ad638274"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/heavy_oil_press_bottom.png"
+hash = "eb758372885abf575546c6b0273287545349fba423c70d94abd66108d58ae375"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/heavy_oil_press_front.png"
+hash = "f7949728814fe3c8cea081b09de0685559ba21b3f817af45c18a005bb5e6ef16"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/heavy_oil_press_front_active.png"
+hash = "25c0a65ec5c077fbb1ac834352a475c3f7b1cd3b05041e8884c6a0efa348776e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/heavy_oil_press_front_emissive.png"
+hash = "4b7e55d95c99a7ccb984d690ba13ba6f8d6aea50145c234a54c358c3c3fa0b08"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/heavy_oil_press_side.png"
+hash = "9c4936b682f389f7f16621dd6f7c220ee4072e83ba302d0fcde0d00a3816a8b8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/heavy_oil_press_top.png"
+hash = "189d99de144cb5725d5534ae2e568bc15f8ac7792280d1ddd0491af6e6039286"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/hv_energy_input_front.png"
@@ -2653,6 +2961,62 @@ file = "kubejs/assets/cmnh/textures/block/large_greenhouse_front_active.png.mcme
 hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
 
 [[files]]
+file = "kubejs/assets/cmnh/textures/block/large_starlight_greenhouse_back.png"
+hash = "603e74c9eab0ef0173580181340465746721a1a72408b69d4477beee9675b26b"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_starlight_greenhouse_bottom.png"
+hash = "93fba4c20f4cfd05eb7fbf7727caaf834b00fbe70d91584943ba2d496d4ecd91"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_starlight_greenhouse_front.png"
+hash = "58ee014a1f0f94e09e67f7d74e191dce73c2000449e996db558b80c8634149e1"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_starlight_greenhouse_front_active.png"
+hash = "a2aa14e495f7745e96e14f0811899fa1158507fada556a03bc5971e23a14be99"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_starlight_greenhouse_front_emissive.png"
+hash = "cff64e6056df476f7dd89b992e53e8f7a8b0ccc475c3c68715e3c993f9d3a785"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_starlight_greenhouse_side.png"
+hash = "01f19577100271c447988f9a3a2d872bc0f2ee8f5f3cbd1de509399c0fa434be"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/large_starlight_greenhouse_top.png"
+hash = "5cff8cf0086583f0cfb80ca497c52f9558521c9bda49700ea2f77f68ad2ba953"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/magnetic_precision_works_back.png"
+hash = "57a8f28edfa075308d65e0d27a3e1bf4eb188cada82100ee135ab3b1ad638274"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/magnetic_precision_works_bottom.png"
+hash = "eb758372885abf575546c6b0273287545349fba423c70d94abd66108d58ae375"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/magnetic_precision_works_front.png"
+hash = "13a642dfabad8d972afd812551708fcc68aa784f0e8085912c82e85336c37d54"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/magnetic_precision_works_front_active.png"
+hash = "a00e3fcbef05148682ba3d70be37a0594cc361e600f6b1e61460af5e5605fa69"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/magnetic_precision_works_front_emissive.png"
+hash = "bb72277df942add62e2e71616bf99b4cb252f7cd6aadd9a6d2009202679bc8c5"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/magnetic_precision_works_side.png"
+hash = "9c4936b682f389f7f16621dd6f7c220ee4072e83ba302d0fcde0d00a3816a8b8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/magnetic_precision_works_top.png"
+hash = "189d99de144cb5725d5534ae2e568bc15f8ac7792280d1ddd0491af6e6039286"
+
+[[files]]
 file = "kubejs/assets/cmnh/textures/block/mana_input_front.png"
 hash = "cb47bc5e1124860240c8f3d95b9e8de88ee0dc025c021da9a53a3d634f8da4d1"
 
@@ -2671,6 +3035,62 @@ hash = "1e8db6c9914436b9c624c9efcba6b89e309309a8f728a9628f63192d22e3c585"
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/medium_greenhouse_front_active.png.mcmeta"
 hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_starlight_greenhouse_back.png"
+hash = "57a8f28edfa075308d65e0d27a3e1bf4eb188cada82100ee135ab3b1ad638274"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_starlight_greenhouse_bottom.png"
+hash = "eb758372885abf575546c6b0273287545349fba423c70d94abd66108d58ae375"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_starlight_greenhouse_front.png"
+hash = "38ff36207d1bfdb1d669739e4ec70955ad602af82c16ab928b9fe033f179cadf"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_starlight_greenhouse_front_active.png"
+hash = "9d51f523907c030c28b0b544e3dbc5180b5212ad73c30f115c03110d2e891ee6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_starlight_greenhouse_front_emissive.png"
+hash = "81a9600a6969eec8ae95898037c9e071061841cf5d36565f59e59a9acfab6c03"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_starlight_greenhouse_side.png"
+hash = "9c4936b682f389f7f16621dd6f7c220ee4072e83ba302d0fcde0d00a3816a8b8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/medium_starlight_greenhouse_top.png"
+hash = "189d99de144cb5725d5534ae2e568bc15f8ac7792280d1ddd0491af6e6039286"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/moon_rabbit_pounding_table_back.png"
+hash = "6fa1497828972b7f17b2e4928928fa9dd259bb211ca10b3a19f3d5f93aa9f0b6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/moon_rabbit_pounding_table_bottom.png"
+hash = "3efb8e7eaaf1f6da1cc88aedd5c5c5f50097008f9b702ccd9df626cda7453a2e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/moon_rabbit_pounding_table_front.png"
+hash = "ad5444ef8fb50b3bb4379f7d5fb3feb18f204afbfa3e9943a3b8886e29a5bd43"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/moon_rabbit_pounding_table_front_active.png"
+hash = "95aa6020331c9cf08cad188b54b2844c232f73343b205a50f8f54983e4bfc31a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/moon_rabbit_pounding_table_front_emissive.png"
+hash = "1d6b9932a43f32a41e2034c488446e7434e8d2c2fcf07205279916e946349562"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/moon_rabbit_pounding_table_side.png"
+hash = "7c97e9b14ae564f890bf4f791541a5baa575dd1311f5a01796e81962f70c137a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/moon_rabbit_pounding_table_top.png"
+hash = "bdd3af637ce45647a9833ae4da73eb197f1031960ea8774a16d95cd21c8cbe80"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/muscular_nailong_front.png"
@@ -2885,40 +3305,184 @@ file = "kubejs/assets/cmnh/textures/block/overlay/source_input_overlay.png"
 hash = "2702bb91042fef4597b5127f302dff0de316916d85f1eff2fd996a64b39459fd"
 
 [[files]]
+file = "kubejs/assets/cmnh/textures/block/peach_prefab_workshop_back.png"
+hash = "3ece90375e07e4bd5051c5a0c57f0a7a6c02b701306c654348e35bd0da2976f5"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/peach_prefab_workshop_bottom.png"
+hash = "38387635351592ae2a8840984fc0513f257109713fad27bb111c77fdf63a307a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/peach_prefab_workshop_front.png"
+hash = "8c992bee9dc5df25bc76fb1c4c6c67a44bb99ca073083c0331529e212a05bfb1"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/peach_prefab_workshop_front_active.png"
+hash = "1811d10cfe98332678378f1c99fb1d364c4197a1436716d6ff7c603b0c583acf"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/peach_prefab_workshop_front_emissive.png"
+hash = "7482654075dd1eaafd0296419ae61fccfe65350c77836548a75abbc1a919e7f0"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/peach_prefab_workshop_side.png"
+hash = "2b6ff038bb703b151a07aef6dd72b06add25442f2525b4a10c580e87730460f3"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/peach_prefab_workshop_top.png"
+hash = "5b6571770a454d1c10187bf921444f8015ff2b0f1b7d02f1fc12c560641a07c4"
+
+[[files]]
 file = "kubejs/assets/cmnh/textures/block/planting_front.png"
 hash = "d5f2e6a75358dba684237a56b346d58b7504d52cf30485b2866a65ffd5728450"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/primitive_kiln_back.png"
-hash = "f4a367ab0aefd966b98a0885259da68f0dfef41c814811223fa31e2c694f3579"
+hash = "d8628974648d23dd5401deb8e1f33e4dcc61a990da93fe075602849ebd17f3fb"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/primitive_kiln_bottom.png"
-hash = "8cd40ff6ec16936a01dda045deef1759e26ad49e73849969e721811f085e1470"
+hash = "2babdb1376457e42edb2c397178a2f0b5c50cfe619093bae58c94514bbb2f8de"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/primitive_kiln_front.png"
-hash = "15ad95a25942d55580e144fe20b7848a1cb8a709e18943ed1c09b8c5bd60f4b8"
+hash = "8e50bac02aec0e34fb2afa4cc0d8328dd9c7e565e4e1e0e31540b3a0135dbb70"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/primitive_kiln_front_active.png"
-hash = "f3f14777ebb34138008d5c26ee3f790d0aec3c92d20e7af839a35712516286c1"
+hash = "7b9ab30b56edb7381ca4ba23246ef9e1b3ef45cd296a1c6b4aca5b7f3c1c0e23"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/primitive_kiln_front_emissive.png"
+hash = "7af4fa0ce42eef6cac03e971481a2eb36d7921a44516ab8911e09d4f67c903f9"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/primitive_kiln_side.png"
-hash = "c650e0a52b378b4954d187c3f14afd5f4f3d51583b3396a97a8d925262866830"
+hash = "91184be4dab9d7b0b23847ee20ea6004720c311ccedafa75bfa6a2752f08fbfc"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/primitive_kiln_top.png"
-hash = "94e760793df521eb7e67d18e89619c13f18a490f94be499aacc57f7aee351975"
+hash = "eebb96013fb64027aaee4a99f8cc462a39bd8aae61a87391871b2c41704e2962"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/relic_appraisal_table_back.png"
+hash = "5f1ce0b24cb84ffd5de28727095df6899f1d0aadc2a4161aecfbd4d4fc0ec77e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/relic_appraisal_table_bottom.png"
+hash = "9906156ae76b211a796f2e1046b7649d0d1051b52a75743e85b5cdda3662a7ef"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/relic_appraisal_table_front.png"
+hash = "0c2130b16c52ff53eef3f7f066e0bfcf2a7cd8d5c6bc526d39a4ed66222ccbbf"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/relic_appraisal_table_front_active.png"
+hash = "7e3f622648269c4ec0da0f171e0b331b53dd9ea11751387742412f7e38531601"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/relic_appraisal_table_front_emissive.png"
+hash = "634906b9d547c7e9cf616b580902adac17de05a964c33251e77e1545ab575b84"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/relic_appraisal_table_side.png"
+hash = "b9f53e87901a5f5f59d9879644e38e80d9da73a49b84c4ab6f3aecd12e6c52b0"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/relic_appraisal_table_top.png"
+hash = "b2cb4956f4c72ddd1622b901bbb2b645f91d8d74f1067bb76c6e77a9064aabb5"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/solar_sail_weaving_mill_back.png"
+hash = "57a8f28edfa075308d65e0d27a3e1bf4eb188cada82100ee135ab3b1ad638274"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/solar_sail_weaving_mill_bottom.png"
+hash = "eb758372885abf575546c6b0273287545349fba423c70d94abd66108d58ae375"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/solar_sail_weaving_mill_front.png"
+hash = "ba9cf07a99ecb52c9023d2582fd4815f09c3039e6940be1b5fd7eb684dc68111"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/solar_sail_weaving_mill_front_active.png"
+hash = "a1bef480c5afb099340c70c010af121be5a469a27d94a64f759ed8a7ad881e4f"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/solar_sail_weaving_mill_front_emissive.png"
+hash = "9244e59960a7049d50f374b5cbc497713466985fbee4bc910c4b0e7b68f8bb02"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/solar_sail_weaving_mill_side.png"
+hash = "9c4936b682f389f7f16621dd6f7c220ee4072e83ba302d0fcde0d00a3816a8b8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/solar_sail_weaving_mill_top.png"
+hash = "189d99de144cb5725d5534ae2e568bc15f8ac7792280d1ddd0491af6e6039286"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/source_input_front.png"
 hash = "798da28b67fb65f16442e575a9565ca6ff28a3ae867731314178058e95320796"
 
 [[files]]
+file = "kubejs/assets/cmnh/textures/block/spirit_casting_altar_back.png"
+hash = "ebeafe91affa078b4f256ff78808a3f5b1eab5d5705cdd61811e72349ecdefce"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/spirit_casting_altar_bottom.png"
+hash = "26a38168a7a9e7e52d6c6434d691567bf174bc7e131c91daa637d16c769d2ee5"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/spirit_casting_altar_front.png"
+hash = "5a97ce9d0090df8b7deadde60737f634627e4b3d7c2b62d185463511a6a5a87e"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/spirit_casting_altar_front_active.png"
+hash = "ef503bb8e6130adea9be7d697be820da965be220674d176c96183e3340c96839"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/spirit_casting_altar_front_emissive.png"
+hash = "cd853033f664298ffd4e498a2e285c86012c352b7eb17811f43b81acfe0b01a6"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/spirit_casting_altar_side.png"
+hash = "ed674fb62857f587beb42731bfc142f0660a57cc66c4173a064cbbbb14596b38"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/spirit_casting_altar_top.png"
+hash = "ef11a58ad52d7b0f2e36137d375bda5bf0d3f6897a89692e23d112102899e926"
+
+[[files]]
 file = "kubejs/assets/cmnh/textures/block/stainless_casing.png"
 hash = "a17d6c0d0547531ec4069dccc28eccfc0497075e86621f163fc23a5b5039366d"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starfire_stellar_furnace_back.png"
+hash = "57a8f28edfa075308d65e0d27a3e1bf4eb188cada82100ee135ab3b1ad638274"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starfire_stellar_furnace_bottom.png"
+hash = "eb758372885abf575546c6b0273287545349fba423c70d94abd66108d58ae375"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starfire_stellar_furnace_front.png"
+hash = "13b6d4fc289961ac643f1973d3399a061c588d5345b9d77694d9a4d2504f62fa"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starfire_stellar_furnace_front_active.png"
+hash = "1a5014ed0a776452a45daaf2e8da36595a23175e17cd1bee4731617804c4bc4d"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starfire_stellar_furnace_front_emissive.png"
+hash = "14c44afd77a19a8cdb29713c502bfad3d93011f37d18eb8c46905c9579cbd213"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starfire_stellar_furnace_side.png"
+hash = "9c4936b682f389f7f16621dd6f7c220ee4072e83ba302d0fcde0d00a3816a8b8"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starfire_stellar_furnace_top.png"
+hash = "189d99de144cb5725d5534ae2e568bc15f8ac7792280d1ddd0491af6e6039286"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/starlight_awakening_altar_bottom.png"
@@ -2931,6 +3495,34 @@ hash = "2f0f3c332a87764fcc8c04f29f429ea80d0fb5f5bc6c921ee7cf08c2a34ea21e"
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/starlight_awakening_altar_top.png"
 hash = "5c5834c2ae83d4f4405dde7a1d8692459d5d1c49ba2e269b6e3957f05cb96279"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_greenhouse_back.png"
+hash = "3ece90375e07e4bd5051c5a0c57f0a7a6c02b701306c654348e35bd0da2976f5"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_greenhouse_bottom.png"
+hash = "38387635351592ae2a8840984fc0513f257109713fad27bb111c77fdf63a307a"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_greenhouse_front.png"
+hash = "8c992bee9dc5df25bc76fb1c4c6c67a44bb99ca073083c0331529e212a05bfb1"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_greenhouse_front_active.png"
+hash = "1811d10cfe98332678378f1c99fb1d364c4197a1436716d6ff7c603b0c583acf"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_greenhouse_front_emissive.png"
+hash = "7482654075dd1eaafd0296419ae61fccfe65350c77836548a75abbc1a919e7f0"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_greenhouse_side.png"
+hash = "2b6ff038bb703b151a07aef6dd72b06add25442f2525b4a10c580e87730460f3"
+
+[[files]]
+file = "kubejs/assets/cmnh/textures/block/starlight_greenhouse_top.png"
+hash = "5b6571770a454d1c10187bf921444f8015ff2b0f1b7d02f1fc12c560641a07c4"
 
 [[files]]
 file = "kubejs/assets/cmnh/textures/block/starlight_infusion_altar_bottom.png"
@@ -3006,7 +3598,7 @@ hash = "1a85e69404e27757c1d3e8bb282fe35dc813ef1d4c3c88e3036b45713fd0092c"
 
 [[files]]
 file = "kubejs/assets/dungeonconfig/lang/zh_cn.json"
-hash = "0c4acbb74dc76999a861e1cd2e30c9ce72f76b191758941ca916d77bce3a44dc"
+hash = "586e016c25a69a3cd31ae91a3d47af1d0ce26814b199135d411e368e6deb139f"
 
 [[files]]
 file = "kubejs/assets/dungeons_arise/lang/zh_cn.json"
@@ -3017,16 +3609,12 @@ file = "kubejs/assets/dynamic_fps/lang/zh_cn.json"
 hash = "d8f9997d7bf6de6ba4f78739d6169980bde497d6baa0a12ae5361490cbc856e7"
 
 [[files]]
-file = "kubejs/assets/endrem/lang/zh_cn.json"
-hash = "2f4d4f764fc26a6dab02948e52b78cda9fcf1a8cb4a928ca2071366a41fa70c0"
-
-[[files]]
 file = "kubejs/assets/fastbench/lang/zh_cn.json"
 hash = "9e798ced037d48556cc2c58324700beaa36b26914e0a9b4d9a5c2d962da29e94"
 
 [[files]]
 file = "kubejs/assets/flyimpact/lang/zh_cn.json"
-hash = "9d41e81a77e7dce01b4684677129f27bc569ca46cf04173944ad5c4c0f5550f7"
+hash = "335a91d914e73dd3f1169f8d33da379664000a779c40f8412559365757be3835"
 
 [[files]]
 file = "kubejs/assets/flywheel/lang/zh_cn.json"
@@ -3098,27 +3686,43 @@ hash = "03428d91c8e627af2590270060afe3992179f864992dd96f8b83eaa4288bde56"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "def4166962b324b6ab791d79c26d649847079c7b3923b5f677d316f26e32a321"
+hash = "7a6c906bbb1aa0fb3042b8640ce8abd2325deeb4b76e227fdb06a6e6bafc8352"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/zh_cn.json"
-hash = "d3296bdd2f0fa1b5f903d7f1bd810f3e7add01b7049d9982380077dd7f871580"
+hash = "f7479dc04ed0456d0423b7c9905fa7f962d76438f6a18fcb07606ce8b7b6ab58"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/item/alien_music_disc.json"
 hash = "f8ae4cb062493071c2e6658b85dbe9c3374f20e13ed952263c4476ff49711577"
 
 [[files]]
+file = "kubejs/assets/kubejs/models/item/arcane_printed_matrix.json"
+hash = "6396de766380dcafec228e3552223b90fc401a3366e6f0e4ce8a7f2e4c5316f8"
+
+[[files]]
 file = "kubejs/assets/kubejs/models/item/astral_igniter.json"
 hash = "0f6df91026003e1f6f36346c9a21fd1ba9bd99dccb938b36ce46e57be1c194a2"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/avionics_module.json"
+hash = "2f9d6beb4924429f1cedcbbebba397a9151a0e33ce809a1d093341cee5af11e2"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/calibrated_infinity_circuit.json"
+hash = "a3dd8f97705a1d711ef3cf3dd9a3e8c5b90ef7c50ef20745cb0e16e408673a9b"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/item/fermented_poop_briquette.json"
 hash = "c693e4c38e7d729ae2b5464fded9fd68f845f3d6fa7871d556ff3676a6b37fc3"
 
 [[files]]
+file = "kubejs/assets/kubejs/models/item/four_phase_stardust.json"
+hash = "80acf9aa5daf9022c998471551ea9af5cbc747e4d6bf8efaad03b0dac29cb9af"
+
+[[files]]
 file = "kubejs/assets/kubejs/models/item/incomplete_analog_circuit.json"
-hash = "bca44dd749e6d3ed4a598a6c229b566752b190bb5e49d1fb88f5e8e649ad3817"
+hash = "c7eaaf89cd1bd691e604e456657e029adde6682fbdffb65dd5894e7fa0d6c160"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/item/incomplete_botania_flask.json"
@@ -3129,12 +3733,64 @@ file = "kubejs/assets/kubejs/models/item/incomplete_botania_vial.json"
 hash = "b0a38fd743dfc96941afad96ead23cc415ad20078a24309478c8e1a36236be22"
 
 [[files]]
+file = "kubejs/assets/kubejs/models/item/lunar_coordinates.json"
+hash = "81319d2058f1b1ebbf55c81832cd182438fb34c1ee9b0e642402bd20ed8c0bf8"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/lunar_martian_star_chart.json"
+hash = "4fbceb8dd16ace54980971d5dadb5f981cb117a8c172684c49bb8605a3706a5d"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/magic_field_shield_1.json"
+hash = "0b03d86e67383d57daa7142b32d37688e47da77c03c2bef789f77d2ad21cdb63"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/magic_field_shield_2.json"
+hash = "34d710dd16ac3def9a286107e0a0064a0a733873febbad2e46eac6b80f8cc894"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/magic_field_shield_3.json"
+hash = "a75ea55caa0c3e097c57d93e02eb25041d7deffed267fedfaf15536568afdadf"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/magic_field_shield_4.json"
+hash = "11c297cada7198f6a2b0acd588b0b523014ae7667d43730956eedb8438df1a28"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/mercury_focusing_lens.json"
+hash = "815cf686539248af9b0f94ab02efd076f4fbbe475885578623e4c6f6ff82620e"
+
+[[files]]
 file = "kubejs/assets/kubejs/models/item/naiwa_worker_figurine.json"
 hash = "fa2dd0f3bd5a4b4c9386ecaca4bca819221e4cf959b8536208846fd8e7f8428b"
 
 [[files]]
+file = "kubejs/assets/kubejs/models/item/proxima_star_chart.json"
+hash = "c79d66c0a84bfc0508569ff9d1b73f1c76f1881ac09f11b9d7b220f51b95c710"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/quantum_casing.json"
+hash = "b59d8fbad16e85c1a158ee4e7dc1f49b35f3e50121071a290cb9fffe32399e9b"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/quantum_circuit.json"
+hash = "cfdb2ddf9ae639b2962e83b03ada6a218e89a465001153eae54e9c104ff837af"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/ribbed_aluminum_skin.json"
+hash = "609090c29f263120ce15eefba94f56567306ee74e30d5950ca565806b94015c2"
+
+[[files]]
 file = "kubejs/assets/kubejs/models/item/starlight_altar_core.json"
 hash = "8ef6dc8921c3351b1465feedb929be375bd278ebd1700c1ab20f2768839cb078"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/stellar_navigation_wafer.json"
+hash = "32b812c357b68287c10b21f705efcce8c96c22db5d1e1b8bb2a03f008f51dd2f"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/thermal_engine_liner.json"
+hash = "c055af9e3e916e550417d635cce81f905637ab0536889a9222eed99e5cffb524"
 
 [[files]]
 file = "kubejs/assets/kubejs/sounds.json"
@@ -3153,20 +3809,88 @@ file = "kubejs/assets/kubejs/textures/item/alien_music_disc.png.mcmeta"
 hash = "e9b8025fde1b09b0a4d2a38427b04f98f28a593045be6d177eb2b29164c872b0"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/item/arcane_printed_matrix.png"
+hash = "242cc4baaa9d2f37b3433dc44c312dde737f57a39ba08c68109be9bf6ebb47da"
+
+[[files]]
 file = "kubejs/assets/kubejs/textures/item/astral_igniter.png"
-hash = "63548403157d904e1fd18c584fe3dd042782e46b02ce3da67d2bddc70ee0150e"
+hash = "2833eed3e86a707d6859098e87d28dd35352a3f0ccb19d54029164a5093cb3e1"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/avionics_module.png"
+hash = "fa07103f75a978887d36c5ae4fc57af07250a9dfe5956f0a5dd02b9a3839f4b7"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/calibrated_infinity_circuit.png"
+hash = "f91486c36bfd9a7c35a8f14c4e2a1d96ef590eaeeac51e7990fb4376a2fb1a1f"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/fermented_poop_briquette.png"
-hash = "9dbbff98ad88ab223b9c23a114e38aa76e7d4c33542903c075d14e0c87e437d8"
+hash = "f6b2e90d6cf92eab1b9e21e831f0da348fbd1a8dfd95f40214765ea6c8b15995"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/four_phase_stardust.png"
+hash = "bba5d85914e24a5a09bb65a87c2aaf820e9afac717cf8c727247a7c29ae779a4"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/lunar_coordinates.png"
+hash = "695f8218be3999782964d14c76eb500fb8d99683e748f72303e4b6b36d923674"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/lunar_martian_star_chart.png"
+hash = "b9ba041ec0abb754100b4aa2be11957fe49480c0abf24fc8b431b8ed1b9b269d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/magic_field_shield_1.png"
+hash = "5d3974d2c93907e933ef9dd431ac4819b4a06016d625ddd9719ec1445a5aa791"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/magic_field_shield_2.png"
+hash = "09daeeb65d097524d9bec6ffb03aec96f4da25d31e3d99f880bc8acbcaf02e12"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/magic_field_shield_3.png"
+hash = "5e9b0022c09183efd979c4d8b7d85d6a889dc94bc98f2f5c965292e3d20364e3"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/magic_field_shield_4.png"
+hash = "16fd54e583d8b279c185ccca790c9663e85ef0a415d97b546fc1320cf6bbab48"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/mercury_focusing_lens.png"
+hash = "33be98b6396d7e0d5ea15d936e09873393d1a0bfdc0a308ebd5f5b86843d8e20"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/naiwa_worker_figurine.png"
-hash = "ba6d211066e88b424079abc4a3806a56a9ed5b3a678e7401c32ef3352537ced3"
+hash = "955b18928ebfcc6c7ee988c19f1ff2278ce83269434e6d6be6e1642185d068f2"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/proxima_star_chart.png"
+hash = "86bc6c876fc46ca5cacf9fcffdee548e5681014e33b195864dc109b37350f940"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/quantum_casing.png"
+hash = "3046d2e1658b9cae3fd036d629bd2b50fc2bcc525a16b587fa08e6907a6360cf"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/quantum_circuit.png"
+hash = "c19d9246bec6c3a37a361ee34633544b79d468d8c13aa1162b8ac0f6ae170dd6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ribbed_aluminum_skin.png"
+hash = "f13d5124dd63b017df0fde0258b0c13432e6b8c10a01b08ecac4c58c2470276c"
 
 [[files]]
 file = "kubejs/assets/kubejs/textures/item/starlight_altar_core.png"
-hash = "670b3701b80b32ed2e4311ecaf5efc4248b8959971692bc9f9df3f977b72adc9"
+hash = "f17b447d64446fa0f4874012f7accec367603314436ae4961b7ffc14be12b216"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/stellar_navigation_wafer.png"
+hash = "349609001a4cba71ac546a48b0e9c58d4fa6d47b11f4d28b13a3b83c5fa2c7ac"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/thermal_engine_liner.png"
+hash = "91c88115378c96979b6d0440b2e4552f826bb1727538641063b23303bca6bc82"
 
 [[files]]
 file = "kubejs/assets/lionfishapi/lang/zh_cn.json"
@@ -3199,10 +3923,6 @@ hash = "d4e6c18d1f34ad26e6a00017bf2032c12cf74f1bac5b814398e4f249106aaa1b"
 [[files]]
 file = "kubejs/assets/mod_menu/lang/zh_cn.json"
 hash = "19c7d162e0ade17ba83e29647311696c57f9f16e048ff1ebdf893d1cba23bf47"
-
-[[files]]
-file = "kubejs/assets/modern_industrialization/lang/zh_cn.json"
-hash = "f938244934ad37f8d168e489af1435d7203c26e7a052c5b77bfa2b4726771a46"
 
 [[files]]
 file = "kubejs/assets/modernfix/lang/zh_cn.json"
@@ -3390,7 +4110,7 @@ hash = "a843d4acc5a8c49df1a042e27036b47eb481a3855fba95c1d93bbe50a7072080"
 
 [[files]]
 file = "kubejs/assets/poopsky/lang/zh_cn.json"
-hash = "1724ae163fdba3cdf22693a4ac3c63af04288e2ce67530658e35c97bc0f8f8fc"
+hash = "4fcfd26ecb38088f493be91c113a672bb6b508857e4bbd1e08df55b6b08a5b90"
 
 [[files]]
 file = "kubejs/assets/reeses-sodium-options/lang/zh_cn.json"
@@ -3466,7 +4186,7 @@ hash = "04ea6467dd012c5728633320d715eb9d24b87d49575d92cbe881a5472f356c19"
 
 [[files]]
 file = "kubejs/client_scripts/arcane_and_progression_jei.js"
-hash = "6d81c2723f1d7d08badd33756387d979a8d23557671cd0e08ed662c5ec14a34e"
+hash = "8dd0c31b8f3d4ac03ad191509b463456e7de992c3a8be5b08e04ae643969b71e"
 
 [[files]]
 file = "kubejs/client_scripts/ban_seed_reprocessor.js"
@@ -3478,7 +4198,15 @@ hash = "89dccf1e05a73a74e145d558d854dc6d43571a529c7fb153e2a3ed4cf2225e76"
 
 [[files]]
 file = "kubejs/client_scripts/early_game_jei.js"
-hash = "cb93eec877e375bf1a43c619dc8485ad43efe2b7fdd0bcaac410fedc8d979eb0"
+hash = "6107031497c5ce190c12c263c9f15f5ec12fd4b5fb2adc56600841224d94e8bc"
+
+[[files]]
+file = "kubejs/client_scripts/m23_factory_jei.js"
+hash = "8a12e35d2a0ce1c04e0c61e11382e8707d43bc17e23ea02be0e2c21f55027ff2"
+
+[[files]]
+file = "kubejs/client_scripts/m24_astral_mana_tower_jei.js"
+hash = "f9f89a0c75474b30d4e50ccdca36e55e0f80dc24e8c4054b53a16c7c03bf29e0"
 
 [[files]]
 file = "kubejs/client_scripts/main.js"
@@ -3486,11 +4214,11 @@ hash = "3df46f0add819bf2602642215b5c62f0581ffdaaf97e77c80a8c4d966e05adcf"
 
 [[files]]
 file = "kubejs/client_scripts/mbd2_jei_ui.js"
-hash = "91693ef2f14fde00ea29643dbfde7679d384b2f73ddcfde0a3f87e98699c0df1"
+hash = "91514f7e825b11cd1967c813e2248d5c8d3a27107d71390e3889b86354e2f25a"
 
 [[files]]
 file = "kubejs/client_scripts/modpack_bans_jei.js"
-hash = "24d334794b0bed89cd88f57bdb288b611797ef2f69a6cf27cc0b4ca0fb544a9c"
+hash = "86ee61d0abc6998aa511f59a72b1c7376655d732135b4be7ef95a2d44ac20195"
 
 [[files]]
 file = "kubejs/config/client.json"
@@ -4358,7 +5086,7 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/block/mineable/pickaxe.json"
-hash = "664e2b26ed78cd8144137f239a34135fc2f0f9ca0276dd5f3d90fdca9bff22f7"
+hash = "98daaac5ef3cc06ee415714ec0610f2c9e0eedb6ae3359e6f06a4bc9fce73591"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/item/music_discs.json"
@@ -4398,7 +5126,7 @@ hash = "0463ca6efdf1920e0f6536a40354990b00fe302b1444bc96e5f0d9a2ab398440"
 
 [[files]]
 file = "kubejs/server_scripts/adventure_tech_acceleration.js"
-hash = "6efef704107e14e268418db7b8d61cdbb5e938544c656266fcbc2adfaad11b6c"
+hash = "da1a29ea541ceed64defb8f866e0fef9c60ddcc7cc0f03ca7221a938707ac442"
 
 [[files]]
 file = "kubejs/server_scripts/alien_disc_flawless_budding_quartz.js"
@@ -4406,7 +5134,7 @@ hash = "9e62cc033a7b64d8e20df98249fcce0a513ff77b8ac1c75724da6b1467e11331"
 
 [[files]]
 file = "kubejs/server_scripts/apotheosis_balance.js"
-hash = "21e5f99db863c3ba22a85ebf28f8ef4aa9d5455223115e05a1f24a35ae9008e9"
+hash = "6d7f4f7e8d138b5a8a24aeb0201c8301cd9f6d067fefff6c1f842813c4badfc6"
 
 [[files]]
 file = "kubejs/server_scripts/arcane_cross_mod_synergy.js"
@@ -4418,7 +5146,7 @@ hash = "242b6db2daade092a33d89854f275feff86ed81b6892bba7bd61a83d27a0aaa7"
 
 [[files]]
 file = "kubejs/server_scripts/astral_domain_recipes.js"
-hash = "8f3f7609ee1815d26547f0736c2feaee707c51c47b4defdf9078a6631d263149"
+hash = "fcb3d498646ea9b6a47c0dd5cf636ba0371b5cf571d23a490f2c47d1f1ca3297"
 
 [[files]]
 file = "kubejs/server_scripts/avaritia_equipment_chain.js"
@@ -4429,8 +5157,20 @@ file = "kubejs/server_scripts/curvy_magic_recipes.js"
 hash = "4e52bc9c6fd941d47d454fbc48f4ea6724821fbdb30ea4f3272231a2c9a447ff"
 
 [[files]]
+file = "kubejs/server_scripts/dimensional_ascension_station.js"
+hash = "590c014be53f8da72134411ce2e4679ced8a0ba2d70b5b45941e98f62e11d0c0"
+
+[[files]]
 file = "kubejs/server_scripts/early_game_expansion.js"
-hash = "f9122134736c5f52446a7cec9ad2c7f982c89739a0da72b7cbc96a6440efb422"
+hash = "60a98d43663bab931f89537d8947b64c469f06cc26ea414d0164a9d5367d42c3"
+
+[[files]]
+file = "kubejs/server_scripts/m23_factory_multiblocks.js"
+hash = "085e9666e747e660f5dda8d6d03887ecb2387577ac36a02e7f489eed3b623e67"
+
+[[files]]
+file = "kubejs/server_scripts/m24_astral_mana_tower.js"
+hash = "8ba4153cf8dee5a4455b18456ac27c74e555d3b04ddcfd74a14566e3d97685ec"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
@@ -4438,19 +5178,19 @@ hash = "dae099ae3be7f033c0c190ee8c3b023b42f6b235d9d0591be5926e8435dbd67f"
 
 [[files]]
 file = "kubejs/server_scripts/mbd2_machines.js"
-hash = "3546e9ff391b40deee1bd9b84afca6911d12bb632d0b2b7e80f9b8a836073256"
+hash = "0fe20cf0147d77b5ef99c53e37f270481dbacf3607ced43c23819fddc4faf907"
 
 [[files]]
 file = "kubejs/server_scripts/mekanism_progression_gating.js"
-hash = "12ee9160718bb6d85a89001e7b454025635abc6516c88c3ff84b1bc99c5ca3a8"
+hash = "1e677616f9244646b1e5a368df7d81bfbd0ed3d11cdb76314502da644c177831"
 
 [[files]]
 file = "kubejs/server_scripts/mi_oritech_symbiosis.js"
-hash = "6b0e3265b1ac043fb59c64263c04344ef738eae30038dd1671844c75e8b78498"
+hash = "b1c04f1f3b9b852fd0d7e7a2db88d27233325fdf37c632045384a0952238e7bc"
 
 [[files]]
 file = "kubejs/server_scripts/modpack_bans.js"
-hash = "46ead7ba6716c04bdb368fce109106b142fc9849470bebdfba4cd0d264d2bdd2"
+hash = "83825505b8e1d9a308225e25356b5d61bcd6c18a70d3863bfdac745ab214a289"
 
 [[files]]
 file = "kubejs/server_scripts/nailong_blocks_recipes.js"
@@ -4458,19 +5198,43 @@ hash = "68696dd4326ade878cc1df092362ed3f28ba134405b688960a13402b21f8db88"
 
 [[files]]
 file = "kubejs/server_scripts/occult_neovitae_ae2_integration.js"
-hash = "728bdbb73452c7b0f2f919e8d4caf216e7020b8b1c52c5454d2f366976119245"
+hash = "8eb8024fb5a7f19fa3d788df150ced26a72feb0e68570880f8c7ad2783f8af24"
 
 [[files]]
 file = "kubejs/server_scripts/simcreative_progression_recipes.js"
-hash = "fb2daf689f8e185869203886bde9dc0858e63747e02f9e81d2245ced41bbaef5"
+hash = "df2bc126b5142a42441d840b98835efcabb6f083e8edfc7b5f65b96989666867"
+
+[[files]]
+file = "kubejs/server_scripts/space_multiblocks.js"
+hash = "2950677a0d4177b80976a8c02696729ef0f7ed3cdc166a6edd3b9f64db17cc19"
+
+[[files]]
+file = "kubejs/server_scripts/v020_mineral_tags_and_seeds.js"
+hash = "b972d30873246e302acd867b313aa63707f190835415fbeb966e35585f925584"
+
+[[files]]
+file = "kubejs/server_scripts/v020_recipe_hardening.js"
+hash = "2307adb753dc6ad0e0ba62ced4b83cc277dbeb36d05bb141f720387324a9d4a9"
 
 [[files]]
 file = "kubejs/startup_scripts/alien_music_disc.js"
 hash = "3a643fbf331eae15dd9a1041f7fbf6164b27e37e7cff3cfe597a10391d938b21"
 
 [[files]]
+file = "kubejs/startup_scripts/dimensional_ascension_station.js"
+hash = "c7aabae6ae6f4fc387d0d7d52f46e4b2441313ee79b33f18ecae8f2a7061d3d4"
+
+[[files]]
 file = "kubejs/startup_scripts/early_game_expansion.js"
-hash = "dd2cb5ef60fac2815078046f4bf64baa66600833cb7f40b7b1b2929abd76523e"
+hash = "83947183d3a7e8779e63bd94284b3a42cd0cf1585c079c23d5b3123503e87e85"
+
+[[files]]
+file = "kubejs/startup_scripts/m23_factory_multiblocks.js"
+hash = "5e181c5d207a1efabf4dd2648a18f9c8b011e1442a84cacd782c67bac8166642"
+
+[[files]]
+file = "kubejs/startup_scripts/m24_astral_mana_tower.js"
+hash = "409f3b2dd5b04bdcfe72c5b9f048cce05188b2878b1da60fed722ab8763a7f1e"
 
 [[files]]
 file = "kubejs/startup_scripts/main.js"
@@ -4478,20 +5242,28 @@ hash = "5c4659e7bb368960801ccfce24ac3493fa14aae88a7e17b2a9cdfe1931985ffe"
 
 [[files]]
 file = "kubejs/startup_scripts/mbd2_machines.js"
-hash = "d43c9452aec325a2f5d4adaf79f4661eaea84cb1c9e57e04669ca2b98aabc0c5"
+hash = "0b22050494ce2b8b11807eaa2ace8764f8b9ce7dae92231e94b3ca7c5c616d05"
 
 [[files]]
 file = "kubejs/startup_scripts/nailong_blocks.js"
 hash = "c34d1beb9854a8523981a45b06b25ad0ea36b4cec1e43c1f80d261d7782ac6ef"
 
 [[files]]
+file = "kubejs/startup_scripts/space_multiblocks.js"
+hash = "6280637d8a479908f030757338b14c13ced6fb964afb81a1778b3c61bdbd0ddf"
+
+[[files]]
+file = "kubejs/startup_scripts/v020_items.js"
+hash = "ba7d2e994839f5a48320ccf1f5eaeb4b2acbc73998a25895724eee456fbc9e7a"
+
+[[files]]
 file = "mods/3dskinlayers.pw.toml"
-hash = "6282c1f27f8320afc980f1bfe7ac05f761b9213387a42aad4014733c8d8690e0"
+hash = "bf244197c8eb81aa5328e74ff39aab106a59d3383f9af73963f399b88ad063f3"
 metafile = true
 
 [[files]]
-file = "mods/CMNHcore-0.12.3.jar"
-hash = "540408caf450c38f8772c94b5503950a9ab90104e24801a0a60dead7f10c83a9"
+file = "mods/CMNHcore-0.19.10.jar"
+hash = "2ce1352a7bbec97881b71b20b825d84503dca8066bfbe6da34fd4bfc7efcbf3d"
 
 [[files]]
 file = "mods/[空中厕所] poopsky-2.2+NeoForge1.21.1-Hotfix2.jar"
@@ -4503,8 +5275,18 @@ hash = "f91bf2ea39e715386705ba3be4014d3f6f406027e4dd21862fa55378e6778b43"
 metafile = true
 
 [[files]]
+file = "mods/actually-additions.pw.toml"
+hash = "5e5181efb24e2a300d5009bcb31c4419d7f71d739a893b3c94b78173712df371"
+metafile = true
+
+[[files]]
+file = "mods/ad-astra.pw.toml"
+hash = "d8476195bed3f74db047eb90c87f98e7efbae8ebafd545d5f3431982b559b956"
+metafile = true
+
+[[files]]
 file = "mods/ae2-jei-integration.pw.toml"
-hash = "491974dc6adba0e893fb755f55dfe833a1076ba49fdf9e4f92b8b9fa069ce9b5"
+hash = "ca8c7d2232f0f667c25c22dd404aaa0c0b521278142aa15df550d79a1ca25f5b"
 metafile = true
 
 [[files]]
@@ -4583,7 +5365,7 @@ metafile = true
 
 [[files]]
 file = "mods/athena-ctm.pw.toml"
-hash = "f712ebb7e876e1e4c967828b1d88801e76225ab51a90b9cd35538fd0eff4fae3"
+hash = "70b6b909f0704e4fc6ac8f37cd39b6bcd7a1821f0e39110983292722e89aef9f"
 metafile = true
 
 [[files]]
@@ -4613,7 +5395,7 @@ metafile = true
 
 [[files]]
 file = "mods/badoptimizations.pw.toml"
-hash = "0c2ba9cbfd4fcb19c756e66c5b45d76cd0e94d9f7f0b25a0d1165f947a504ac7"
+hash = "38948e30a2688e361e22fb110ba6bc26219b11a4fd62be15180ebba300e8db94"
 metafile = true
 
 [[files]]
@@ -4623,7 +5405,7 @@ metafile = true
 
 [[files]]
 file = "mods/better_modlist.pw.toml"
-hash = "a92c0ccd7a19751bd16e0297401156eb326df1081577c5caf9408e4869787414"
+hash = "d68b54a8652ebb384fddf6900afd0a489e649650ef4c6243e449b362384540ad"
 metafile = true
 
 [[files]]
@@ -4633,12 +5415,12 @@ metafile = true
 
 [[files]]
 file = "mods/betterf3.pw.toml"
-hash = "d6c9e1e58f9352921509c9a430d93b696170dee66b2848edab4baeceec445e26"
+hash = "d4dd270a3e0e8d998988e09e76a027cab99fe325362f5e76a6d24b6eb8051620"
 metafile = true
 
 [[files]]
 file = "mods/betterfpsdist.pw.toml"
-hash = "7dd4220e3ab3de5c2044676610c8bd461b57420d0546e07ad79e87f05ea6f0bf"
+hash = "65ffc1736a1a0ae52abf0adf1bd9cf995b09ddf2ce4cede00c6f727f64cef3ae"
 metafile = true
 
 [[files]]
@@ -4662,7 +5444,7 @@ metafile = true
 
 [[files]]
 file = "mods/chat-heads.pw.toml"
-hash = "86bacdd1181464751a6471c716556a3a7ada3c271b7baf53147dc5489405d47a"
+hash = "fdf1e07ff0addc2cf0f17af8b9b814103d2699175d35cd4fd8cdef6094988d3d"
 metafile = true
 
 [[files]]
@@ -4691,17 +5473,37 @@ hash = "cb134cce5bd48bd0d48480cb9c07915182de6ffbed0c855d61692bedcd2dce7d"
 metafile = true
 
 [[files]]
+file = "mods/common-storage-lib.pw.toml"
+hash = "b292e4e2f0f604a045e54590d484bdbc046e1a47225acbe2f6a72fec91ada449"
+metafile = true
+
+[[files]]
 file = "mods/conditional-mixin-neoforge-0.6.5.jar"
 hash = "389c38e5d7e10ffd306c309f0e2a9d96db7010fbe2f8d439a64c6a8d867417c6"
 
 [[files]]
 file = "mods/controlling.pw.toml"
-hash = "92a09cbc1ee05aebc10fd1f16a50453f21fd144b04c4d5aa5fed8097d09b521d"
+hash = "6f701ba3e6ea182615a171318cd55db122114914d7e8200201a2b4813596ab3d"
 metafile = true
 
 [[files]]
 file = "mods/crafting-tweaks.pw.toml"
 hash = "f7f1a72b61178f6129cfad7bb46da84cac190e2517acadef996e3e4858f5e5fc"
+metafile = true
+
+[[files]]
+file = "mods/create-dragons-plus.pw.toml"
+hash = "dd071a56addd5fd61db06b08d9e619aaa85ae70372f2737fd222b6f340fc1a33"
+metafile = true
+
+[[files]]
+file = "mods/create-enchantment-industry.pw.toml"
+hash = "90a9c2f8f149717615f97371c55896eaa45ff2cccca17f45fbcb6a227bcf0bbd"
+metafile = true
+
+[[files]]
+file = "mods/create-tfmg.pw.toml"
+hash = "4d529d4c7966f6cfc3395df808da08fee5068f4455aca2c915b53ce89f5347c0"
 metafile = true
 
 [[files]]
@@ -4711,7 +5513,7 @@ metafile = true
 
 [[files]]
 file = "mods/cubes-without-borders.pw.toml"
-hash = "c401cf1237f80829865d51effbc735522422e949bbf12a17ecdff6dab7358324"
+hash = "3811f83710b2363263c861ed629541e38c69ad87a42372ee3dc2d2757940bf73"
 metafile = true
 
 [[files]]
@@ -4741,7 +5543,7 @@ metafile = true
 
 [[files]]
 file = "mods/diorama-map.pw.toml"
-hash = "05ac8ae179ef3b59d22c24d40ed939b2cba86592e4fc85d83c0d0f47263b2367"
+hash = "caa0021e48a2381a827d21782d66cf9698943a1d6a2043b61f35289843c7227d"
 metafile = true
 
 [[files]]
@@ -4756,17 +5558,27 @@ metafile = true
 
 [[files]]
 file = "mods/dynamic_fps.pw.toml"
-hash = "972ec38530063beb88f3b684968349848aa670bc7357007bcc2eea149b1b0ee4"
+hash = "89ec98f203403d36f713cf9a79b4c531c9e4a1e8b32d342609f1bb234e028326"
 metafile = true
 
 [[files]]
-file = "mods/endrem.pw.toml"
-hash = "ba903657640f6ce5e82ddfa9e13e35019758cb948a799bc485ee2e5ab62c7e27"
+file = "mods/dyson-cube-project.pw.toml"
+hash = "1c8bced0d438028749bdae28d96647825ff469ec9780fb269e0ee421012aec64"
+metafile = true
+
+[[files]]
+file = "mods/embers-re-ignited.pw.toml"
+hash = "d27960aec0f0eb921587dd8f3e167623285ae5228a0e282b3e408b0072bc541a"
+metafile = true
+
+[[files]]
+file = "mods/ender-io.pw.toml"
+hash = "30456819781b614c0300f428984bde388177a28e2f31ce3c2ee9609b7cdf0850"
 metafile = true
 
 [[files]]
 file = "mods/entityculling.pw.toml"
-hash = "81bd529e2ed432aa865ff90fcb529302acbb63439da93b52d49dfe8f2257403b"
+hash = "f20396cd5771b9bd6412cc0144655bd76990b9517ba2e6612a8ca47ce6277b3e"
 metafile = true
 
 [[files]]
@@ -4790,7 +5602,7 @@ metafile = true
 
 [[files]]
 file = "mods/fast-ip-ping-v1-0-12.pw.toml"
-hash = "f01441e7a8979436a0a0d3e96ce0b6d271fb2e339e3a6fb580bc5a50c6baafed"
+hash = "b31d25ec8327b74b80907cbd8ae5379c208e752c90470170c72af680c93f0878"
 metafile = true
 
 [[files]]
@@ -4919,12 +5731,22 @@ metafile = true
 
 [[files]]
 file = "mods/immediatelyfast.pw.toml"
-hash = "95406778ce4e0650fe0da90a485472ee85b7f38ce490879dab93412d873a16a2"
+hash = "a0642e1a782b7cd5455d0da301a454a0d56b6bb184e4e7d9d1f5f44dbeb4786e"
+metafile = true
+
+[[files]]
+file = "mods/immersiveengineering.pw.toml"
+hash = "c39ae71ccdfb1df0fecb958af41a671eaae46674ec630a1fa6004f23a5bf78de"
+metafile = true
+
+[[files]]
+file = "mods/industrial-foregoing.pw.toml"
+hash = "e70800fb4b5335b55e71d3d8d9e590754e9034ccf16a1e6cca8000e6c2088b9e"
 metafile = true
 
 [[files]]
 file = "mods/iris.pw.toml"
-hash = "e92e58451c8f57f78ac237502a4225e7042df14590239b750bd44424e0a49111"
+hash = "58e951a945d11fbca73d540f94fa12da51415e7e03329f1b4712c9c5f2a01313"
 metafile = true
 
 [[files]]
@@ -4954,12 +5776,12 @@ metafile = true
 
 [[files]]
 file = "mods/just-zoom.pw.toml"
-hash = "78c16a7594b27775b8b267a998422fd2e096b3294a72121adaf5015e2ca20a85"
+hash = "6cc0565ae1424746d8eaedf1d9c8b9ff90dfb7d80acf5977a3f901ad180ccd4d"
 metafile = true
 
 [[files]]
 file = "mods/justenoughcharacters.pw.toml"
-hash = "99de7a9ea10b4d5325f264b65a03d7fcf394f31bbd64be9916c89a9775b934ea"
+hash = "693d02a8aad7e7b5b8deafb767b60142271df9a1f7fb09b825dc8f8f8041139a"
 metafile = true
 
 [[files]]
@@ -5113,11 +5935,6 @@ hash = "42c7ec68381ef42591ef5796771bf9c0e0de211c9ff44a15dee77a7a5022efad"
 metafile = true
 
 [[files]]
-file = "mods/modern-industrialization.pw.toml"
-hash = "8751e1fc6d9cea93c4d6a04166ae057f6712f258a505a8ec7d87b206bc6f179b"
-metafile = true
-
-[[files]]
 file = "mods/modernfix.pw.toml"
 hash = "4049ac3c9f324678e02fc39ab0efc445c908fe56b1fbe09245109b3f81635238"
 metafile = true
@@ -5129,12 +5946,12 @@ metafile = true
 
 [[files]]
 file = "mods/moreculling.pw.toml"
-hash = "8e303dca3ac46299d988a7537afec6abf19a9060215a5e96ff4f5380848ddbd8"
+hash = "5f45c7423d1410ebb91f7a84f1374e5552077d78a85f0124079f10c1dbf8a735"
 metafile = true
 
 [[files]]
 file = "mods/mouse-tweaks.pw.toml"
-hash = "88636753c4763521f2ce1fdb60ec623e1b071adef898ee5cea80fd034a00a444"
+hash = "66efb2cb6520af5b8b00cfd0e772cee05c6aebf44fa053bae7b4f592c635291b"
 metafile = true
 
 [[files]]
@@ -5214,7 +6031,7 @@ metafile = true
 
 [[files]]
 file = "mods/particle_core.pw.toml"
-hash = "217209f3905cfdb310546c26573ba3ea20a1e302d961ed7302b7c46aebcaec5f"
+hash = "6a4414f23b94a10d83e418eb398478eec965eb6836cf42d9ddf1bbfdf8168417"
 metafile = true
 
 [[files]]
@@ -5264,7 +6081,7 @@ metafile = true
 
 [[files]]
 file = "mods/reeses_sodium_options.pw.toml"
-hash = "4ebdefc5768aee56d0e04c80434b481b08c674a3d5082fe8a061a1107cb3034c"
+hash = "4041558bc8ffee1b45801f4f4a05362920d9540c68bcd504e9de6d9776bad382"
 metafile = true
 
 [[files]]
@@ -5275,6 +6092,16 @@ metafile = true
 [[files]]
 file = "mods/reliquified-irons-spells-n-spellbooks.pw.toml"
 hash = "043fa57ffa79962524e7c8a4ad439bce16bb309fe6fba9a6e6e37efab0999225"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-config.pw.toml"
+hash = "3026bd583799dfe1dcd4cb2e3e4c8ca3e7561c0097bd8a91f8915b55a7042be5"
+metafile = true
+
+[[files]]
+file = "mods/resourceful-lib.pw.toml"
+hash = "b6e9b22720e3f0f96a3dd58a9261cb4de00755b34206533e3017fd0443c8f8fa"
 metafile = true
 
 [[files]]
@@ -5289,7 +6116,7 @@ metafile = true
 
 [[files]]
 file = "mods/searchables.pw.toml"
-hash = "fc7301c30e3400762fbe9a43a33559f8e1c63d61e73eb27b307fa75e7c20b5d5"
+hash = "971a6bcf5ba80ff58eafd50a9f13894fd17f6be7426ebb5b9537472e111a4324"
 metafile = true
 
 [[files]]
@@ -5304,7 +6131,7 @@ metafile = true
 
 [[files]]
 file = "mods/simple-quick-keys.pw.toml"
-hash = "23f98ebc483b4287f190cdf0c80085dcc69ba097ac6a0f6eee6bd81519fba257"
+hash = "ab1290f7d4af3f02d102e1630f8d11312f8d2b960a72b5f6db8515e76af60517"
 metafile = true
 
 [[files]]
@@ -5319,17 +6146,17 @@ metafile = true
 
 [[files]]
 file = "mods/sodium-extra.pw.toml"
-hash = "5bfecfa5a53de2de2f85b46f09d896e2fb756548d31e23d24722f181d5f8ad1a"
+hash = "fafc66c8fe6a0e4a4303f3e81a8e9b81fc8620220a0901423f391f9d6f8352be"
 metafile = true
 
 [[files]]
 file = "mods/sodium-shadowy-path-blocks.pw.toml"
-hash = "7269dc27d5264d4faffcb26eb180e0eaa78211cfa315286dc579925253ecbfe0"
+hash = "87b9df7c475bb47a1029b08e002c821d3c623ffef28f5c55536f01d90dbb7db9"
 metafile = true
 
 [[files]]
 file = "mods/sodium.pw.toml"
-hash = "ed1a982f22565153f7a0f70fa18a1742887e99421fd1da77c23562f056e37c69"
+hash = "9005428dfcd79ff5cb80913b49e226235ef8a9998f35a3666c9d77b4cd56b4e7"
 metafile = true
 
 [[files]]
@@ -5378,6 +6205,11 @@ hash = "e8d614004545fe1ab5ce68d37e74ffd15b711135fde2a03a8f8e2938a7ba778a"
 metafile = true
 
 [[files]]
+file = "mods/titanium.pw.toml"
+hash = "4d2a20900c8608b67e85c0d40602e6dab5c5a1e2693d82f1dc08c842e4cf19bf"
+metafile = true
+
+[[files]]
 file = "mods/torchmaster.pw.toml"
 hash = "c3525ea43e10e04a33895c2b8316e9d11405830e97929cdaea0cd1543ff4511d"
 metafile = true
@@ -5399,7 +6231,7 @@ metafile = true
 
 [[files]]
 file = "mods/vanillin.pw.toml"
-hash = "571021ec8f4cd29341ce4ace03a6d8b9e516b6558613ebc2129458caee9fb9f5"
+hash = "fe43c965e7fcc5bad112d29be3dfac85c308347032ec65c0a72125fdcb252ebe"
 metafile = true
 
 [[files]]
@@ -5443,7 +6275,7 @@ hash = "306582e548c51ee0b60c33c1cd90172aaec20a9578321ee68f6a1e0ee6fcaebe"
 
 [[files]]
 file = "resourcepacks/CMNH-汉化补充包-1.21.1.zip"
-hash = "38f9f4475e03e7fd7ee61933fe8d04e75b9f77216cf1eb7b9b5630b265a6fd86"
+hash = "8ba6a9c271a7244be8299370eeb8d35c9e40043cab49cae253c026ef569435c7"
 
 [[files]]
 file = "resourcepacks/Minecraft-Mod-Language-Modpack-Converted-1.21.1.zip"

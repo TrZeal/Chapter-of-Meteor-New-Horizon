@@ -3,6 +3,7 @@ package dev.simcreative;
 import net.minecraft.core.Holder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -38,6 +39,10 @@ import java.util.concurrent.ConcurrentHashMap;
 /** Applies the live ability permissions granted by drives. Grants disappear as soon as their drive/card is gone. */
 public final class AbilityEngine {
     private record SavedFlight(boolean mayfly, boolean flying) { }
+    private static final String NBT_FLIGHT_OWNED = "simcreative_flight_owned";
+    private static final String NBT_FLIGHT_BASE_MAYFLY = "simcreative_flight_base_mayfly";
+    private static final String NBT_FLIGHT_BASE_FLYING = "simcreative_flight_base_flying";
+    private static final String NBT_DOMAIN_SPEC_ABILITIES = "simcreative_domain_spec_abilities";
     private static final Map<UUID, SavedFlight> SAVED_FLIGHT = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> REVIVAL_READY_AT = new ConcurrentHashMap<>();
     /** Players who currently hold the insight night-vision grant (so we can remove only our own effect). */
@@ -51,8 +56,9 @@ public final class AbilityEngine {
 
     public static void tick(ServerPlayer player) {
         if (player.isCreative() || player.isSpectator()) {
-            // Real creative/spectator already has everything. Do not overwrite that flight state.
-            restore(player);
+            // Real creative/spectator already has everything. Clear our ownership markers without overwriting flight.
+            clearOwnedFlightBaseline(player);
+            clearInsightEffect(player);
             return;
         }
         if (!player.isAlive()) {
@@ -71,15 +77,15 @@ public final class AbilityEngine {
         }
         if (abilities.contains("armament")) repairGear(player);
         if (abilities.contains("purity")) cleanse(player);
+        long now = player.level().getGameTime();
+        Long readyAt = REVIVAL_READY_AT.get(player.getUUID());
+        if (readyAt != null && now >= readyAt) {
+            REVIVAL_READY_AT.remove(player.getUUID());
+        }
         if (abilities.contains("revival")) {
-            long now = player.level().getGameTime();
-            Long readyAt = REVIVAL_READY_AT.get(player.getUUID());
-            if (readyAt != null && now >= readyAt) REVIVAL_READY_AT.remove(player.getUUID());
             if (player.getHealth() < player.getMaxHealth() && player.tickCount % 20 == 0) {
                 player.heal(Math.min(2.0F, player.getMaxHealth() - player.getHealth()));
             }
-        } else {
-            REVIVAL_READY_AT.remove(player.getUUID());
         }
     }
 
@@ -111,18 +117,82 @@ public final class AbilityEngine {
         for (Holder<MobEffect> effect : harmful) player.removeEffect(effect);
     }
 
-    private static void applyFlight(ServerPlayer player, boolean enabled) {
+    @javax.annotation.Nullable
+    private static SavedFlight readOwnedFlightBaseline(ServerPlayer player) {
+        SavedFlight cached = SAVED_FLIGHT.get(player.getUUID());
+        if (cached != null) return cached;
+        CompoundTag pd = player.getPersistentData();
+        if (pd.getBoolean(NBT_FLIGHT_OWNED)) {
+            SavedFlight restored = new SavedFlight(
+                    pd.getBoolean(NBT_FLIGHT_BASE_MAYFLY),
+                    pd.getBoolean(NBT_FLIGHT_BASE_FLYING)
+            );
+            SAVED_FLIGHT.put(player.getUUID(), restored);
+            return restored;
+        }
+        return null;
+    }
+
+    private static void recordOwnedFlightBaseline(ServerPlayer player, SavedFlight baseline) {
+        SAVED_FLIGHT.put(player.getUUID(), baseline);
+        CompoundTag pd = player.getPersistentData();
+        pd.putBoolean(NBT_FLIGHT_OWNED, true);
+        pd.putBoolean(NBT_FLIGHT_BASE_MAYFLY, baseline.mayfly());
+        pd.putBoolean(NBT_FLIGHT_BASE_FLYING, baseline.flying());
+    }
+
+    private static void clearOwnedFlightBaseline(ServerPlayer player) {
+        SAVED_FLIGHT.remove(player.getUUID());
+        CompoundTag pd = player.getPersistentData();
+        pd.remove(NBT_FLIGHT_OWNED);
+        pd.remove(NBT_FLIGHT_BASE_MAYFLY);
+        pd.remove(NBT_FLIGHT_BASE_FLYING);
+    }
+
+    private static boolean isDomainSpectating(ServerPlayer player) {
+        return player != null && player.getPersistentData().getBoolean(NBT_DOMAIN_SPEC_ABILITIES);
+    }
+
+    /**
+     * Returns the player's true external flight baseline {@code {mayfly, flying}}, excluding
+     * grants owned by {@link AbilityEngine} and temporary domain-spectator flight.
+     */
+    public static boolean[] getExternalFlightBaseline(ServerPlayer player) {
+        if (player == null) return new boolean[] { false, false };
+        SavedFlight ownedBaseline = readOwnedFlightBaseline(player);
+        if (ownedBaseline != null) {
+            return new boolean[] { ownedBaseline.mayfly(), ownedBaseline.flying() };
+        }
+        if (isDomainSpectating(player)) {
+            return new boolean[] { false, false };
+        }
         Abilities abilities = player.getAbilities();
-        UUID id = player.getUUID();
+        return new boolean[] { abilities.mayfly, abilities.flying };
+    }
+
+    private static void applyFlight(ServerPlayer player, boolean enabled) {
+        // Never capture temporary domain-spectator flight as an external baseline or interfere while spectating.
+        // DomainInstance clears NBT_DOMAIN_SPEC_ABILITIES and calls resync(player) upon leaving spectator state.
+        if (isDomainSpectating(player)) {
+            return;
+        }
+        Abilities abilities = player.getAbilities();
         if (enabled) {
-            SAVED_FLIGHT.computeIfAbsent(id, ignored -> new SavedFlight(abilities.mayfly, abilities.flying));
+            if (readOwnedFlightBaseline(player) == null) {
+                // Record the player's true pre-grant flight baseline (preserves external flight mods)
+                recordOwnedFlightBaseline(player, new SavedFlight(abilities.mayfly, abilities.flying));
+            }
             if (!abilities.mayfly) {
                 abilities.mayfly = true;
                 player.onUpdateAbilities();
             }
         } else {
-            SavedFlight saved = SAVED_FLIGHT.remove(id);
-            if (saved != null) restoreFlight(player, saved);
+            // Only revoke flight when it was genuinely granted by AbilityEngine; never clear external flight mods
+            SavedFlight ownedBaseline = readOwnedFlightBaseline(player);
+            if (ownedBaseline != null) {
+                clearOwnedFlightBaseline(player);
+                restoreFlight(player, ownedBaseline);
+            }
         }
     }
 
@@ -181,18 +251,50 @@ public final class AbilityEngine {
 
     private static void restoreFlight(ServerPlayer player, SavedFlight saved) {
         Abilities abilities = player.getAbilities();
+        boolean wasFlying = abilities.flying;
         boolean mayfly = saved.mayfly;
         if (abilities.mayfly != mayfly || abilities.flying != saved.flying) {
             abilities.mayfly = mayfly;
             abilities.flying = saved.flying;
             player.onUpdateAbilities();
+            // Grant brief Slow Falling if flight was revoked mid-air (e.g. Nailong blackout)
+            if (!mayfly && player.isAlive() && !player.isCreative() && !player.isSpectator()
+                    && (wasFlying || (!player.onGround() && !player.isInWater() && !player.isInLava()))) {
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 100, 0, false, true, true));
+            }
         }
     }
 
-    /** Revoke the flight grant. Food, healing, repairs and immunities are evaluated live and need no restoration. */
-    public static void restore(ServerPlayer player) {
-        SavedFlight saved = SAVED_FLIGHT.remove(player.getUUID());
-        if (saved != null) restoreFlight(player, saved);
+    /**
+     * Immediately recomputes live ability permissions and reconciles flight &amp; insight states.
+     * Preserves any external flight not granted by {@code AbilityEngine}, while revoking stale
+     * authority-granted flight according to the player's recorded true pre-grant baseline.
+     */
+    public static void resync(ServerPlayer player) {
+        if (player == null) return;
+        if (player.isCreative() || player.isSpectator()) {
+            clearOwnedFlightBaseline(player);
+            clearInsightEffect(player);
+            return;
+        }
+        if (!player.isAlive()) {
+            restore(player);
+            return;
+        }
+        Set<String> abilities = AuthorityService.permissions(player).abilities();
+        applyFlight(player, abilities.contains("flight"));
+        applyInsight(player, abilities.contains("insight"));
+        AuthorityService.sendCatalog(player);
+    }
+
+    /** Reconciles authority-owned flight strictly against live permissions without touching external flight. */
+    public static void resyncFlight(ServerPlayer player) {
+        if (player == null || player.isCreative() || player.isSpectator() || !player.isAlive()) return;
+        boolean hasFlight = AuthorityService.permissions(player).abilities().contains("flight");
+        applyFlight(player, hasFlight);
+    }
+
+    private static void clearInsightEffect(ServerPlayer player) {
         if (INSIGHT_ACTIVE.remove(player.getUUID())) {
             MobEffectInstance current = player.getEffect(MobEffects.NIGHT_VISION);
             if (current != null && current.isAmbient() && !current.showIcon()) {
@@ -201,9 +303,20 @@ public final class AbilityEngine {
         }
     }
 
+    /** Revoke any flight grant owned by AbilityEngine. External flight is never cleared. */
+    public static void restore(ServerPlayer player) {
+        SavedFlight ownedBaseline = readOwnedFlightBaseline(player);
+        if (ownedBaseline != null) {
+            clearOwnedFlightBaseline(player);
+            if (!player.isCreative() && !player.isSpectator()) {
+                restoreFlight(player, ownedBaseline);
+            }
+        }
+        clearInsightEffect(player);
+    }
+
     public static void forget(ServerPlayer player) {
         restore(player);
-        REVIVAL_READY_AT.remove(player.getUUID());
     }
 
     public static void restoreAll(MinecraftServer server) {

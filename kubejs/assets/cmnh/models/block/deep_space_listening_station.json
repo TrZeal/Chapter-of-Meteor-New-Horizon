@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/deep_space_listening_station_side",
+    "north": "cmnh:block/deep_space_listening_station_front",
+    "south": "cmnh:block/deep_space_listening_station_back",
+    "east": "cmnh:block/deep_space_listening_station_side",
+    "west": "cmnh:block/deep_space_listening_station_side",
+    "up": "cmnh:block/deep_space_listening_station_top",
+    "down": "cmnh:block/deep_space_listening_station_bottom"
+  }
+}

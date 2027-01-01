@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "cmnh:block/starfire_stellar_furnace_side",
+    "north": "cmnh:block/starfire_stellar_furnace_front",
+    "south": "cmnh:block/starfire_stellar_furnace_back",
+    "east": "cmnh:block/starfire_stellar_furnace_side",
+    "west": "cmnh:block/starfire_stellar_furnace_side",
+    "up": "cmnh:block/starfire_stellar_furnace_top",
+    "down": "cmnh:block/starfire_stellar_furnace_bottom"
+  }
+}

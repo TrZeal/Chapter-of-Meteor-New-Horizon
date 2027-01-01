@@ -1,5 +1,6 @@
 package dev.simcreative;
 
+import com.cmnh.curvymagic.space.W4ProductionLedger;
 import dev.simcreative.domain.DomainEventHandler;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -12,9 +13,11 @@ import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class ModEvents {
     private ModEvents() { }
@@ -23,6 +26,7 @@ public final class ModEvents {
 
     public static void register() {
         DomainEventHandler.register();
+        W4ProductionLedger.registerTeamChangeListener();
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, ModCommands::register);
         NeoForge.EVENT_BUS.addListener(ServerStartingEvent.class, e -> {
             UnitTierConfig.reload();
@@ -32,6 +36,10 @@ public final class ModEvents {
             AbilityEngine.restoreAll(e.getServer());
             AuthorityService.forgetAllPlayers();
             AuthorityPortEngine.clearCooldowns();
+            W4ProductionLedger.clearDeferredTeamSyncForServer(e.getServer());
+        });
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, e -> {
+            UnitTierConfig.clearServerSnapshot();
         });
         NeoForge.EVENT_BUS.addListener(LivingIncomingDamageEvent.class, AbilityEngine::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(PlayerInteractEvent.LeftClickBlock.class, AbilityEngine::onLeftClickBlock);
@@ -51,7 +59,9 @@ public final class ModEvents {
         });
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, e -> {
             if (e.getEntity() instanceof ServerPlayer sp) {
+                PacketDistributor.sendToPlayer(sp, UnitTierConfig.toClientPayload());
                 AuthorityService.sendCatalog(sp);
+                W4ProductionLedger.syncPlayerState(sp);
             }
         });
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerRespawnEvent.class, e -> {
@@ -60,6 +70,7 @@ public final class ModEvents {
             }
         });
         NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, e -> {
+            W4ProductionLedger.drainDeferredTeamSyncForServer(e.getServer());
             if (++tickCounter >= 20) {
                 tickCounter = 0;
                 AuthorityService.refreshOnline(e.getServer());

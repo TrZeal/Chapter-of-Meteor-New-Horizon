@@ -1,7 +1,7 @@
-// 神秘学（Occultism）× 命血术（Neo Vitae）× 奥术 ME × AE2 三大附属联动配方脚本
+// 神秘学（Occultism）× 命血术（Neo Vitae）× 奥术 ME × AE2 附属联动配方脚本
 
 ServerEvents.recipes(function (event) {
-    // 1. Applied Mekanistics 化学品元件外壳分期对齐（对齐本包 Mekanism 中后期与 MV 铝工业）
+    // 1. Applied Mekanistics 化学品元件外壳分期对齐（对齐中后期工业铝板）
     if (Platform.isLoaded('appmek')) {
         event.remove({ id: 'appmek:chemical_cell_housing' })
         event.shaped('appmek:chemical_cell_housing', [
@@ -11,7 +11,7 @@ ServerEvents.recipes(function (event) {
         ], {
             Q: 'ae2:quartz_glass',
             M: 'mekanism:alloy_infused',
-            A: 'modern_industrialization:aluminum_plate'
+            A: '#c:plates/aluminum'
         }).id('cmnh:appmek/chemical_cell_housing')
     }
 
@@ -89,7 +89,7 @@ ServerEvents.recipes(function (event) {
         ], {
             Q: 'ae2:quartz_glass',
             S: 'ars_nouveau:source_gem',
-            A: 'modern_industrialization:aluminum_plate'
+            A: '#c:plates/aluminum'
         }).id('cmnh:arseng/source_cell_housing_mv')
     }
 
@@ -123,9 +123,8 @@ ServerEvents.recipes(function (event) {
         }).id('cmnh:appliedpneumatics/me_pressure_interface_arcane')
     }
 
-    // 5. 血魔法附属 Animus（血魂苏生）× 新生魔艺 × 现代工业化联动补完
+    // 5. 血魔法附属 Animus（血魂苏生）× 新生魔艺 × 钢铁重工联动补完
     if (Platform.isLoaded('animusnv') && Platform.isLoaded('neovitae')) {
-        // 原版注血法术书仅绑定未安装的铁魔法，此处补齐由新生魔艺法师法术书在 2 级命血祭坛注炼的联动配方
         if (Platform.isLoaded('ars_nouveau') && Item.exists('animusnv:blood_infused_spellbook')) {
             event.custom({
                 type: 'neovitae:ara_vitae_recipe',
@@ -141,7 +140,7 @@ ServerEvents.recipes(function (event) {
             }).id('cmnh:animusnv/blood_infused_spellbook_from_ars')
         }
 
-        // 血染能源炉（LP 魂网直转 FE 电力）工业魔导互通配方：支持用 MI 钢机器外壳在狱火锻炉铸造
+        // 血染能源炉（LP 魂网直转 FE 电力）工业魔导互通配方
         if (Item.exists('animusnv:sanguine_dynamo')) {
             event.custom({
                 type: 'neovitae:hellfire_forge',
@@ -149,8 +148,8 @@ ServerEvents.recipes(function (event) {
                 minDrain: 240.0,
                 inputs: [
                     { item: 'neovitae:tabula_animata' },
-                    { item: 'modern_industrialization:steel_machine_casing' },
-                    { item: 'modern_industrialization:analog_circuit' },
+                    { item: 'tfmg:steel_casing' },
+                    { item: 'create:precision_mechanism' },
                     { item: 'minecraft:redstone_block' }
                 ],
                 output: { count: 1, id: 'animusnv:sanguine_dynamo' }
@@ -158,7 +157,7 @@ ServerEvents.recipes(function (event) {
         }
     }
 
-    // 6. 动力魔灵工程（Create: Occult Engineering）× 现代工业化银铜合金 & 命血台桌燃素提纯联动
+    // 6. 动力魔灵工程（Create: Occult Engineering）× 银铜合金 & 命血台桌燃素提纯联动
     if (Platform.isLoaded('occultengineering') && Platform.isLoaded('create') && Platform.isLoaded('occultism')) {
         event.custom({
             type: 'create:mixing',
@@ -191,7 +190,7 @@ ServerEvents.recipes(function (event) {
         }
     }
 
-    // 7. 奥瑞科技拓展（Oritech Things）× AE2 量子奇点 / 血魔法转位焦点 / 现代工业化钛合金联动
+    // 7. 奥瑞科技拓展（Oritech Things）× AE2 量子奇点 / 血魔法转位焦点 / 坚钢合金联动
     if (Platform.isLoaded('oritechthings') && Platform.isLoaded('oritech')) {
         if (Item.exists('oritechthings:addon_block_cross_dimensional') && Platform.isLoaded('neovitae')) {
             event.custom({
@@ -213,7 +212,7 @@ ServerEvents.recipes(function (event) {
             event.custom({
                 type: 'oritech:assembler',
                 ingredients: [
-                    { item: 'modern_industrialization:titanium_plate' },
+                    { item: 'oritech:duratium_ingot' },
                     { item: 'oritech:superconductor' },
                     { item: 'mekanism:alloy_reinforced' },
                     { item: 'oritech:magnetic_coil' }
@@ -222,7 +221,7 @@ ServerEvents.recipes(function (event) {
                     { id: 'oritechthings:accelerator_magnetic_field', count: 2 }
                 ],
                 time: 180
-            }).id('cmnh:oritechthings/accelerator_magnetic_field_titanium')
+            }).id('cmnh:oritechthings/accelerator_magnetic_field_duratium')
         }
     }
 
@@ -242,11 +241,11 @@ ServerEvents.recipes(function (event) {
                 'SFS',
                 'PCP'
             ], {
-                P: 'modern_industrialization:iron_plate',
+                P: 'create:iron_sheet',
                 I: 'poopsky:shit',
                 S: 'flyimpact:copper_fly_barrel',
                 F: 'create:andesite_alloy',
-                C: 'modern_industrialization:bronze_gear'
+                C: 'create:cogwheel'
             }).id('cmnh:flyimpact/iron_fly_barrel_industrial')
         }
 
@@ -255,9 +254,43 @@ ServerEvents.recipes(function (event) {
                 .duration(200)
                 .inputItems('2x poopsky:shit')
                 .inputItems('#c:ingots/osmium')
-                .inputItems('modern_industrialization:coke')
+                .inputItems('#c:coal_coke')
                 .outputItems('2x mekanismpoop:poop_ingot')
                 .id('cmnh:mekanismpoop/kiln_poop_ingot')
+        }
+
+        // 修复 flyimpact 截胡龙息辣椒喂食导致红苍蝇无获取途径：
+        // 1) 堆粪桶岩浆原生转化：普通苍蝇 -> 红苍蝇
+        if (Item.exists('poopsky:fly')) {
+            event.custom({
+                type: 'poopsky:compooper',
+                fluid_type: 'lava',
+                input: {
+                    id: 'poopsky:fly',
+                    count: 1,
+                    components: {
+                        'poopsky:fly_type': 'normal'
+                    }
+                },
+                output: {
+                    id: 'poopsky:fly',
+                    count: 1,
+                    components: {
+                        'poopsky:fly_type': 'red'
+                    }
+                }
+            }).id('cmnh:poopsky/compooper_lava_fly_normal_to_red')
+        }
+
+        // 2) 繁育箱原生兜底：辣椒苍蝇 + 普通苍蝇 -> 红苍蝇（仅当 flyimpact 存在时注册）
+        if (Platform.isLoaded('flyimpact') && Item.exists('poopsky:fly')) {
+            event.custom({
+                type: 'poopsky:breeding_chest',
+                parent1: 'chili',
+                parent2: 'normal',
+                result: 'red',
+                chance: 1.0
+            }).id('cmnh:poopsky/breeding_chest_chili_normal_to_red')
         }
     }
 })

@@ -5,6 +5,7 @@ import com.cmnh.curvymagic.bridge.ManaHatchBridge;
 import com.cmnh.curvymagic.client.JadeCenteredProgressStyle;
 import com.cmnh.curvymagic.nailong.NailongControllerManager;
 import com.cmnh.curvymagic.sideconfig.HatchSideConfigManager;
+import com.cmnh.curvymagic.space.SpaceMultiblockEngine;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -45,6 +46,8 @@ public final class AltarJadePlugin implements IWailaPlugin {
         ResourceLocation.fromNamespaceAndPath("cmnh", "starlight_infusion_altar");
     private static final ResourceLocation ID_AWAKENING =
         ResourceLocation.fromNamespaceAndPath("cmnh", "starlight_awakening_altar");
+    private static final ResourceLocation ID_DIMENSIONAL_ASCENSION =
+        ResourceLocation.fromNamespaceAndPath("cmnh", "dimensional_ascension_station");
     private static final ResourceLocation ID_GREENHOUSE =
         ResourceLocation.fromNamespaceAndPath("cmnh", "starlight_greenhouse");
     private static final ResourceLocation ID_SOURCE_HATCH =
@@ -77,8 +80,10 @@ public final class AltarJadePlugin implements IWailaPlugin {
     private static boolean isCmnhManagedBlock(ResourceLocation id) {
         return HatchSideConfigManager.isGreenhouseControllerId(id)
             || NailongControllerManager.isNailongControllerId(id)
+            || SpaceMultiblockEngine.isSpaceControllerId(id)
             || ID_INFUSION.equals(id)
             || ID_AWAKENING.equals(id)
+            || ID_DIMENSIONAL_ASCENSION.equals(id)
             || HatchSideConfigManager.isManagedHatchId(id);
     }
 
@@ -152,13 +157,21 @@ public final class AltarJadePlugin implements IWailaPlugin {
             tooltip.remove(JadeIds.UNIVERSAL_PROGRESS);
 
             if (ManaHatchBridge.MANA_HATCH_ID.equals(id)
-                || NailongControllerManager.isNailongControllerId(id)
                 || ID_FLUID_HATCH.equals(id)
                 || ID_SOURCE_HATCH.equals(id)) {
                 tooltip.remove(JadeIds.UNIVERSAL_FLUID_STORAGE);
                 tooltip.remove(JadeIds.UNIVERSAL_FLUID_STORAGE_DEFAULT);
                 tooltip.remove(JadeIds.UNIVERSAL_FLUID_STORAGE_DETAILED);
                 tooltip.remove(FLUID_STORAGE_DEFAULT_UID);
+            } else if (NailongControllerManager.isNailongControllerId(id)) {
+                tooltip.remove(JadeIds.UNIVERSAL_FLUID_STORAGE);
+                tooltip.remove(JadeIds.UNIVERSAL_FLUID_STORAGE_DEFAULT);
+                tooltip.remove(JadeIds.UNIVERSAL_FLUID_STORAGE_DETAILED);
+                tooltip.remove(FLUID_STORAGE_DEFAULT_UID);
+                tooltip.remove(JadeIds.UNIVERSAL_ENERGY_STORAGE);
+                tooltip.remove(JadeIds.UNIVERSAL_ENERGY_STORAGE_DEFAULT);
+                tooltip.remove(JadeIds.UNIVERSAL_ENERGY_STORAGE_DETAILED);
+                tooltip.remove(ENERGY_STORAGE_DEFAULT_UID);
             } else if (ID_ENERGY_HATCH.equals(id)) {
                 tooltip.remove(JadeIds.UNIVERSAL_ENERGY_STORAGE);
                 tooltip.remove(JadeIds.UNIVERSAL_ENERGY_STORAGE_DEFAULT);
